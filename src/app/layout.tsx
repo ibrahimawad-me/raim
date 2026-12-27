@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
+import { RaimProvider } from "@/lib/providers";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { BackupModal } from "@/components/modals/BackupModal";
+import { AboutModal } from "@/components/modals/AboutModal";
+import { ReportModal } from "@/components/modals/ReportModal";
+import { ShortcutsModal } from "@/components/modals/ShortcutsModal";
+import { IntroOverlay } from "@/components/ui/IntroOverlay";
+import { ToastBar } from "@/components/ui/ToastBar";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Raim — Computer Science Study Platform",
+  description:
+    "Structured lecture notes, exam-night summaries, and verified question banks for a 4-year Computer Science curriculum.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Raim",
+  },
+};
+
+const PRE_HYDRATION_SCRIPT = `
+(function() {
+  try {
+    var raw = localStorage.getItem('raim:state:v1');
+    var theme = 'light';
+    var lang = 'en';
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) theme = parsed.theme;
+      if (parsed && (parsed.uiLang === 'ar' || parsed.uiLang === 'en')) lang = parsed.uiLang;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'dark';
+    }
+    var root = document.documentElement;
+    if (theme === 'dark') root.classList.add('dark');
+    else root.classList.remove('dark');
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      dir="ltr"
+      suppressHydrationWarning
+      className={`${inter.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRE_HYDRATION_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+        <RaimProvider>
+          <IntroOverlay />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <BackupModal />
+          <AboutModal />
+          <ReportModal />
+          <ShortcutsModal />
+          <ToastBar />
+        </RaimProvider>
+      </body>
+    </html>
+  );
+}

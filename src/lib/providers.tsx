@@ -1,0 +1,641 @@
+"use client";
+
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  DEFAULT_STATE,
+  STORAGE_KEY,
+  getMasteryPercent,
+  readStoredState,
+  sanitizeStoredState,
+  writeStoredState,
+  type LastVisitedState,
+  type RaimStoredState,
+  type ThemeMode,
+  type UiLanguage,
+} from "@/lib/storage";
+import {
+  DEFAULT_MASTERY_STORE,
+  MASTERY_STORAGE_KEY,
+  applyFlashcardFeedback,
+  commitCompletedSession,
+  computeSubjectMasteryPercent,
+  getSubjectMasteryData,
+  readMasteryStore,
+  sanitizeMasteryStore,
+  setPracticalSolvedState,
+  writeMasteryStore,
+  type AttemptHistoryRecord,
+  type QuizSessionMode,
+  type RaimMasteryStore,
+  type SavedQuizProgress,
+  type SubjectMasteryData,
+} from "@/lib/mastery";
+import { UI_COPY, type UiCopy } from "@/lib/i18n";
+import type { Question, WorkspaceTab } from "@/types/curriculum";
+
+interface RaimContextValue {
+  hydrated: boolean;
+  theme: ThemeMode;
+  uiLang: UiLanguage;
+  dir: "ltr" | "rtl";
+  copy: UiCopy;
+  lastVisited: LastVisitedState;
+  state: RaimStoredState;
+  masteryStore: RaimMasteryStore;
+  backupModalOpen: boolean;
+  aboutModalOpen: boolean;
+  shortcutsModalOpen: boolean;
+  reportContext: string | null;
+  introReplayNonce: number;
+  toastMessage: string | null;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
+  setUiLang: (lang: UiLanguage) => void;
+  setDisplayName: (name: string) => void;
+  recordVisit: (
+    subjectId: string,
+    tab?: WorkspaceTab,
+    lessonId?: string
+  ) => void;
+  toggleLessonRead: (subjectId: string, lessonId: string) => boolean;
+  isLessonRead: (subjectId: string, lessonId: string) => boolean;
+  getReadLessonCount: (subjectId: string, validLessonIds?: string[]) => number;
+  getSubjectMastery: (subjectId: string, totalQuestions: number) => number;
+  getSubjectMasteryState: (subjectId: string) => SubjectMasteryData;
+  toggleBookmark: (subjectId: string, questionId: string) => boolean;
+  recordFlashcardReview: (
+    subjectId: string,
+    question: Question,
+    gotIt: boolean
+  ) => void;
+  markPracticalSolved: (
+    subjectId: string,
+    problemId: string,
+    solved: boolean
+  ) => void;
+  saveQuizProgress: (subjectId: string, progress: SavedQuizProgress) => void;
+  clearQuizProgress: (subjectId: string, modelId: string) => void;
+  finishQuizSession: (params: {
+    subjectId: string;
+    modelId?: string;
+    title: string;
+    mode: QuizSessionMode;
+    questions: Question[];
+    answers: Record<string, string>;
+    timeTakenSec: number;
+  }) => AttemptHistoryRecord;
+  exportBackupJson: () => string;
+  importBackupJson: (rawJson: string) => { ok: boolean };
+  resetAllData: () => void;
+  openBackupModal: () => void;
+  closeBackupModal: () => void;
+  openAboutModal: () => void;
+  closeAboutModal: () => void;
+  openShortcutsModal: () => void;
+  closeShortcutsModal: () => void;
+  openReportModal: (context: string) => void;
+  closeReportModal: () => void;
+  submitReport: (context: string, message: string) => void;
+  replayIntro: () => void;
+  showToast: (message: string) => void;
+}
+
+const RaimContext = createContext<RaimContextValue | null>(null);
+
+function applyDocumentAttributes(theme: ThemeMode, uiLang: UiLanguage) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.classList.toggle("dark", theme === "dark");
+  root.lang = uiLang;
+  root.dir = uiLang === "ar" ? "rtl" : "ltr";
+}
+
+export function RaimProvider({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<RaimStoredState>(DEFAULT_STATE);
+  const [masteryStore, setMasteryStore] = useState<RaimMasteryStore>(
+    DEFAULT_MASTERY_STORE
+  );
+  const masteryRef = useRef<RaimMasteryStore>(DEFAULT_MASTERY_STORE);
+  const [hydrated, setHydrated] = useState(false);
+  const [backupModalOpen, setBackupModalOpen] = useState(false);
+  const [aboutModalOpen, setAboutModalOpen] = useState(false);
+  const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const [reportContext, setReportContext] = useState<string | null>(null);
+  const [introReplayNonce, setIntroReplayNonce] = useState(0);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const stored = readStoredState();
+    const storedMastery = readMasteryStore();
+    setState(stored);
+    masteryRef.current = storedMastery;
+    setMasteryStore(storedMastery);
+    applyDocumentAttributes(stored.theme, stored.uiLang);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 2400);
+  }, []);
+
+  const updateState = useCallback(
+    (updater: (prev: RaimStoredState) => RaimStoredState) => {
+      setState((prev) => {
+        const next = updater(prev);
+        writeStoredState(next);
+        applyDocumentAttributes(next.theme, next.uiLang);
+        return next;
+      });
+    },
+    []
+  );
+
+  const updateMastery = useCallback(
+    (updater: (prev: RaimMasteryStore) => RaimMasteryStore) => {
+      const next = updater(masteryRef.current);
+      masteryRef.current = next;
+      writeMasteryStore(next);
+      setMasteryStore(next);
+    },
+    []
+  );
+
+  const setTheme = useCallback(
+    (theme: ThemeMode) => {
+      updateState((prev) => ({ ...prev, theme }));
+    },
+    [updateState]
+  );
+
+  const toggleTheme = useCallback(() => {
+    updateState((prev) => ({
+      ...prev,
+      theme: prev.theme === "dark" ? "light" : "dark",
+    }));
+  }, [updateState]);
+
+  const setUiLang = useCallback(
+    (uiLang: UiLanguage) => {
+      updateState((prev) => ({ ...prev, uiLang }));
+    },
+    [updateState]
+  );
+
+  const setDisplayName = useCallback(
+    (name: string) => {
+      const cleaned = name.trim().slice(0, 40);
+      updateState((prev) => ({
+        ...prev,
+        displayName: cleaned || undefined,
+      }));
+    },
+    [updateState]
+  );
+
+  const recordVisit = useCallback(
+    (subjectId: string, tab?: WorkspaceTab, lessonId?: string) => {
+      updateState((prev) => {
+        const sameSubject = prev.lastVisited.subjectId === subjectId;
+        const nextTab =
+          tab ?? (sameSubject ? prev.lastVisited.tab : "overview") ?? "overview";
+        const nextLessonId =
+          lessonId !== undefined
+            ? lessonId
+            : sameSubject
+              ? prev.lastVisited.lessonId
+              : undefined;
+
+        if (
+          prev.lastVisited.subjectId === subjectId &&
+          prev.lastVisited.tab === nextTab &&
+          prev.lastVisited.lessonId === nextLessonId
+        ) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          lastVisited: {
+            subjectId,
+            tab: nextTab,
+            lessonId: nextLessonId,
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const toggleLessonRead = useCallback(
+    (subjectId: string, lessonId: string): boolean => {
+      let nowRead = false;
+      updateState((prev) => {
+        const current = prev.progress[subjectId] ?? {
+          masteredQuestionIds: [],
+          answeredQuestionIds: [],
+          completedLectureIds: [],
+          completedLessonIds: [],
+        };
+        const exists = current.completedLessonIds.includes(lessonId);
+        nowRead = !exists;
+        const nextLessonIds = exists
+          ? current.completedLessonIds.filter((id) => id !== lessonId)
+          : [...current.completedLessonIds, lessonId];
+
+        return {
+          ...prev,
+          progress: {
+            ...prev.progress,
+            [subjectId]: {
+              ...current,
+              completedLessonIds: nextLessonIds,
+            },
+          },
+        };
+      });
+      return nowRead;
+    },
+    [updateState]
+  );
+
+  const isLessonRead = useCallback(
+    (subjectId: string, lessonId: string): boolean => {
+      return (
+        state.progress[subjectId]?.completedLessonIds.includes(lessonId) ??
+        false
+      );
+    },
+    [state.progress]
+  );
+
+  const getReadLessonCount = useCallback(
+    (subjectId: string, validLessonIds?: string[]): number => {
+      const readIds = state.progress[subjectId]?.completedLessonIds ?? [];
+      if (!validLessonIds) return readIds.length;
+      const validSet = new Set(validLessonIds);
+      return readIds.filter((id) => validSet.has(id)).length;
+    },
+    [state.progress]
+  );
+
+  const getSubjectMastery = useCallback(
+    (subjectId: string, totalQuestions: number) => {
+      const fromEngine = computeSubjectMasteryPercent(
+        masteryStore,
+        subjectId,
+        totalQuestions
+      );
+      if (fromEngine > 0) return fromEngine;
+      return getMasteryPercent(state.progress, subjectId, totalQuestions);
+    },
+    [masteryStore, state.progress]
+  );
+
+  const getSubjectMasteryState = useCallback(
+    (subjectId: string) => getSubjectMasteryData(masteryStore, subjectId),
+    [masteryStore]
+  );
+
+  const toggleBookmark = useCallback(
+    (subjectId: string, questionId: string): boolean => {
+      let nowBookmarked = false;
+      updateMastery((prev) => {
+        const current = getSubjectMasteryData(prev, subjectId);
+        const exists = current.bookmarks.includes(questionId);
+        nowBookmarked = !exists;
+        const nextBookmarks = exists
+          ? current.bookmarks.filter((id) => id !== questionId)
+          : [...current.bookmarks, questionId];
+
+        return {
+          ...prev,
+          subjects: {
+            ...prev.subjects,
+            [subjectId]: {
+              ...current,
+              bookmarks: nextBookmarks,
+            },
+          },
+        };
+      });
+      return nowBookmarked;
+    },
+    [updateMastery]
+  );
+
+  const recordFlashcardReview = useCallback(
+    (subjectId: string, question: Question, gotIt: boolean) => {
+      updateMastery((prev) =>
+        applyFlashcardFeedback(prev, subjectId, question, gotIt)
+      );
+    },
+    [updateMastery]
+  );
+
+  const markPracticalSolved = useCallback(
+    (subjectId: string, problemId: string, solved: boolean) => {
+      updateMastery((prev) =>
+        setPracticalSolvedState(prev, subjectId, problemId, solved)
+      );
+    },
+    [updateMastery]
+  );
+
+  const exportBackupJson = useCallback(() => {
+    return JSON.stringify(
+      {
+        format: "raim-backup",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state,
+        mastery: masteryRef.current,
+      },
+      null,
+      2
+    );
+  }, [state]);
+
+  const importBackupJson = useCallback((rawJson: string): { ok: boolean } => {
+    try {
+      const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== "object") return { ok: false };
+
+      const hasBundle =
+        parsed.format === "raim-backup" &&
+        typeof parsed.state === "object" &&
+        typeof parsed.mastery === "object";
+
+      if (!hasBundle) return { ok: false };
+
+      const nextState = sanitizeStoredState(parsed.state);
+      const nextMastery = sanitizeMasteryStore(parsed.mastery);
+
+      writeStoredState(nextState);
+      applyDocumentAttributes(nextState.theme, nextState.uiLang);
+      setState(nextState);
+
+      masteryRef.current = nextMastery;
+      writeMasteryStore(nextMastery);
+      setMasteryStore(nextMastery);
+
+      return { ok: true };
+    } catch {
+      return { ok: false };
+    }
+  }, []);
+
+  const resetAllData = useCallback(() => {
+    const keepTheme = state.theme;
+    const keepLang = state.uiLang;
+    const freshState: RaimStoredState = {
+      ...DEFAULT_STATE,
+      theme: keepTheme,
+      uiLang: keepLang,
+    };
+    const freshMastery: RaimMasteryStore = DEFAULT_MASTERY_STORE;
+
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(MASTERY_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+
+    writeStoredState(freshState);
+    applyDocumentAttributes(freshState.theme, freshState.uiLang);
+    setState(freshState);
+
+    masteryRef.current = freshMastery;
+    writeMasteryStore(freshMastery);
+    setMasteryStore(freshMastery);
+  }, [state.theme, state.uiLang]);
+
+  const saveQuizProgress = useCallback(
+    (subjectId: string, progress: SavedQuizProgress) => {
+      updateMastery((prev) => {
+        const current = getSubjectMasteryData(prev, subjectId);
+        return {
+          ...prev,
+          subjects: {
+            ...prev.subjects,
+            [subjectId]: {
+              ...current,
+              quizProgress: {
+                ...current.quizProgress,
+                [progress.modelId]: progress,
+              },
+            },
+          },
+        };
+      });
+    },
+    [updateMastery]
+  );
+
+  const clearQuizProgress = useCallback(
+    (subjectId: string, modelId: string) => {
+      updateMastery((prev) => {
+        const current = getSubjectMasteryData(prev, subjectId);
+        if (!current.quizProgress[modelId]) return prev;
+        const nextProgress = { ...current.quizProgress };
+        delete nextProgress[modelId];
+        return {
+          ...prev,
+          subjects: {
+            ...prev.subjects,
+            [subjectId]: {
+              ...current,
+              quizProgress: nextProgress,
+            },
+          },
+        };
+      });
+    },
+    [updateMastery]
+  );
+
+  const finishQuizSession = useCallback(
+    (params: {
+      subjectId: string;
+      modelId?: string;
+      title: string;
+      mode: QuizSessionMode;
+      questions: Question[];
+      answers: Record<string, string>;
+      timeTakenSec: number;
+    }): AttemptHistoryRecord => {
+      const { nextStore, record } = commitCompletedSession(
+        masteryRef.current,
+        params
+      );
+      masteryRef.current = nextStore;
+      writeMasteryStore(nextStore);
+      setMasteryStore(nextStore);
+      return record;
+    },
+    []
+  );
+
+  const openBackupModal = useCallback(() => setBackupModalOpen(true), []);
+  const closeBackupModal = useCallback(() => setBackupModalOpen(false), []);
+  const openAboutModal = useCallback(() => setAboutModalOpen(true), []);
+  const closeAboutModal = useCallback(() => setAboutModalOpen(false), []);
+  const openShortcutsModal = useCallback(() => setShortcutsModalOpen(true), []);
+  const closeShortcutsModal = useCallback(
+    () => setShortcutsModalOpen(false),
+    []
+  );
+  const openReportModal = useCallback((context: string) => {
+    setReportContext(context);
+  }, []);
+  const closeReportModal = useCallback(() => setReportContext(null), []);
+
+  const submitReport = useCallback(
+    (context: string, message: string) => {
+      const trimmed = message.trim();
+      if (!trimmed) return;
+      updateState((prev) => ({
+        ...prev,
+        reports: [
+          {
+            id: `rep_${Date.now()}`,
+            context,
+            message: trimmed,
+            createdAt: new Date().toISOString(),
+          },
+          ...prev.reports,
+        ].slice(0, 50),
+      }));
+    },
+    [updateState]
+  );
+
+  const replayIntro = useCallback(() => {
+    setIntroReplayNonce((n) => n + 1);
+  }, []);
+
+  const value = useMemo<RaimContextValue>(
+    () => ({
+      hydrated,
+      theme: state.theme,
+      uiLang: state.uiLang,
+      dir: state.uiLang === "ar" ? "rtl" : "ltr",
+      copy: UI_COPY[state.uiLang],
+      lastVisited: state.lastVisited,
+      state,
+      masteryStore,
+      backupModalOpen,
+      aboutModalOpen,
+      shortcutsModalOpen,
+      reportContext,
+      introReplayNonce,
+      toastMessage,
+      setTheme,
+      toggleTheme,
+      setUiLang,
+      setDisplayName,
+      recordVisit,
+      toggleLessonRead,
+      isLessonRead,
+      getReadLessonCount,
+      getSubjectMastery,
+      getSubjectMasteryState,
+      toggleBookmark,
+      recordFlashcardReview,
+      markPracticalSolved,
+      saveQuizProgress,
+      clearQuizProgress,
+      finishQuizSession,
+      exportBackupJson,
+      importBackupJson,
+      resetAllData,
+      openBackupModal,
+      closeBackupModal,
+      openAboutModal,
+      closeAboutModal,
+      openShortcutsModal,
+      closeShortcutsModal,
+      openReportModal,
+      closeReportModal,
+      submitReport,
+      replayIntro,
+      showToast,
+    }),
+    [
+      hydrated,
+      state,
+      masteryStore,
+      backupModalOpen,
+      aboutModalOpen,
+      shortcutsModalOpen,
+      reportContext,
+      introReplayNonce,
+      toastMessage,
+      setTheme,
+      toggleTheme,
+      setUiLang,
+      setDisplayName,
+      recordVisit,
+      toggleLessonRead,
+      isLessonRead,
+      getReadLessonCount,
+      getSubjectMastery,
+      getSubjectMasteryState,
+      toggleBookmark,
+      recordFlashcardReview,
+      markPracticalSolved,
+      saveQuizProgress,
+      clearQuizProgress,
+      finishQuizSession,
+      exportBackupJson,
+      importBackupJson,
+      resetAllData,
+      openBackupModal,
+      closeBackupModal,
+      openAboutModal,
+      closeAboutModal,
+      openShortcutsModal,
+      closeShortcutsModal,
+      openReportModal,
+      closeReportModal,
+      submitReport,
+      replayIntro,
+      showToast,
+    ]
+  );
+
+  return <RaimContext.Provider value={value}>{children}</RaimContext.Provider>;
+}
+
+export function useRaim(): RaimContextValue {
+  const ctx = useContext(RaimContext);
+  if (!ctx) {
+    throw new Error("useRaim must be used within a RaimProvider");
+  }
+  return ctx;
+}

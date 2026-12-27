@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "MGT-001",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Stakeholders are the people whose:",
+    "options": [
+      "Jobs are unrelated to the organization",
+      "Salaries are paid by the government only",
+      "Interests are affected by an organization's activities",
+      "Names appear on the organization's products"
+    ],
+    "correctAnswerText": "Interests are affected by an organization's activities",
+    "explanation": "أصحاب المصلحة (Stakeholders) هم الأفراد أو المجموعات الذين تتأثر مصالحهم بأنشطة المنظمة.",
+    "hintAr": "فكّر في من يتأثر بنشاط المنظمة."
+  },
+  {
+    "id": "MGT-002",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is an internal stakeholder?",
+    "options": [
+      "Employees",
+      "Customers",
+      "Suppliers",
+      "Competitors"
+    ],
+    "correctAnswerText": "Employees",
+    "explanation": "الموظفون (Employees) جزء أساسي من أصحاب المصلحة الداخليين.",
+    "hintAr": "اختر المجموعة الموجودة داخل المنظمة."
+  },
+  {
+    "id": "MGT-003",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which group is classified as an internal stakeholder?",
+    "options": [
+      "Media",
+      "Distributors",
+      "Government regulators",
+      "Board of directors"
+    ],
+    "correctAnswerText": "Board of directors",
+    "explanation": "مجلس الإدارة (Board of directors) يُصنف ضمن أصحاب المصلحة الداخليين.",
+    "hintAr": "الجهة التي تتولى الحوكمة داخل الشركة."
+  },
+  {
+    "id": "MGT-004",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Owners of an organization are classified as:",
+    "options": [
+      "Internal stakeholders",
+      "Task environment stakeholders",
+      "General environment forces",
+      "International forces"
+    ],
+    "correctAnswerText": "Internal stakeholders",
+    "explanation": "الملاك (Owners) هم أحد المكونات الثلاثة لأصحاب المصلحة الداخليين (مع الموظفين ومجلس الإدارة).",
+    "hintAr": "الملّاك ضمن الدائرة الداخلية للمنظمة."
+  },
+  {
+    "id": "MGT-005",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is NOT an internal stakeholder?",
+    "options": [
+      "Board of directors",
+      "Suppliers",
+      "Employees",
+      "Owners"
+    ],
+    "correctAnswerText": "Suppliers",
+    "explanation": "الموردون (Suppliers) يتبعون بيئة المهام الخارجية (Task environment) وليس الداخلية.",
+    "hintAr": "واحد من هؤلاء يتبع بيئة المهام الخارجية."
+  },
+  {
+    "id": "MGT-006",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "External stakeholders belong to which two environments?",
+    "options": [
+      "The task and general environments",
+      "The local and private environments",
+      "The financial and family environments",
+      "The internal and personal environments"
+    ],
+    "correctAnswerText": "The task and general environments",
+    "explanation": "أصحاب المصلحة الخارجيون ينقسمون إلى بيئة المهام (Task) والبيئة العامة (General).",
+    "hintAr": "البيئة القريبة والبيئة الكلية."
+  },
+  {
+    "id": "MGT-007",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is part of the task environment?",
+    "options": [
+      "Sociocultural forces",
+      "Economic forces",
+      "Demographic forces",
+      "Customers"
+    ],
+    "correctAnswerText": "Customers",
+    "explanation": "العملاء (Customers) من بيئة المهام، بينما باقي الاختيارات قوى ضمن البيئة العامة.",
+    "hintAr": "عنصر مباشر يتعامل مع المنظمة يومياً."
+  },
+  {
+    "id": "MGT-008",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is part of the general environment?",
+    "options": [
+      "Competitors",
+      "Economic forces",
+      "Distributors",
+      "Suppliers"
+    ],
+    "correctAnswerText": "Economic forces",
+    "explanation": "القوى الاقتصادية (Economic forces) ضمن البيئة العامة، أما البقية فمن بيئة المهام.",
+    "hintAr": "قوة كلية تؤثر على كل المنظمات."
+  },
+  {
+    "id": "MGT-009",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Those who pay to use an organization's goods or services are called:",
+    "options": [
+      "Customers",
+      "Competitors",
+      "Strategic allies",
+      "Suppliers"
+    ],
+    "correctAnswerText": "Customers",
+    "explanation": "العملاء (Customers) هم من يدفعون لاستخدام سلع المنظمة أو خدماتها.",
+    "hintAr": "من يشتري السلع أو الخدمات."
+  },
+  {
+    "id": "MGT-010",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "People or organizations that compete for customers or resources are called:",
+    "options": [
+      "Suppliers",
+      "Distributors",
+      "Lenders",
+      "Competitors"
+    ],
+    "correctAnswerText": "Competitors",
+    "explanation": "المنافسون (Competitors) هم من يتنافسون مع المنظمة على العملاء أو الموارد.",
+    "hintAr": "يتنافسون على نفس العملاء أو الموارد."
+  },
+  {
+    "id": "MGT-011",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A person or organization that helps another organization sell its goods and services to customers is a:",
+    "options": [
+      "Government regulator",
+      "Competitor",
+      "Distributor",
+      "Special-interest group"
+    ],
+    "correctAnswerText": "Distributor",
+    "explanation": "الموزع (Distributor) يساعد المنظمة على بيع وتوصيل سلعها وخدماتها للعملاء.",
+    "hintAr": "حلقة وصل لبيع المنتج للعميل."
+  },
+  {
+    "id": "MGT-012",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An organization that provides raw materials, services, equipment, labor, or energy to others is a:",
+    "options": [
+      "Competitor",
+      "Customer",
+      "Regulator",
+      "Supplier"
+    ],
+    "correctAnswerText": "Supplier",
+    "explanation": "المورد (Supplier) يمد المنظمة بالمواد الخام والمعدات والخدمات والعمالة والطاقة.",
+    "hintAr": "الجهة التي توفر المدخلات والمواد الخام."
+  },
+  {
+    "id": "MGT-013",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two organizations that join forces to gain advantages neither can achieve as well alone are:",
+    "options": [
+      "Direct competitors",
+      "Strategic allies",
+      "Internal owners",
+      "Government regulators"
+    ],
+    "correctAnswerText": "Strategic allies",
+    "explanation": "الحلفاء الاستراتيجيون (Strategic allies) يتعاونون لتحقيق مزايا يصعب تحقيقها بشكل منفرد.",
+    "hintAr": "تحالف لتحقيق منفعة مشتركة."
+  },
+  {
+    "id": "MGT-014",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Labor unions and professional associations that represent employees are called:",
+    "options": [
+      "Special-interest groups",
+      "Employee organizations",
+      "Financial institutions",
+      "Strategic allies"
+    ],
+    "correctAnswerText": "Employee organizations",
+    "explanation": "النقابات العمالية والجمعيات المهنية تُسمى منظمات الموظفين (Employee organizations).",
+    "hintAr": "منظمات تمثل العاملين."
+  },
+  {
+    "id": "MGT-015",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a financial institution?",
+    "options": [
+      "Labor union",
+      "Consumer club",
+      "Trade distributor",
+      "Credit union"
+    ],
+    "correctAnswerText": "Credit union",
+    "explanation": "الاتحاد الائتماني (Credit union) مثال على المؤسسات المالية في بيئة المهام.",
+    "hintAr": "مؤسسة مالية/ائتمانية."
+  },
+  {
+    "id": "MGT-016",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Groups whose members try to influence specific issues are called:",
+    "options": [
+      "Special-interest groups",
+      "Distributors",
+      "Financial institutions",
+      "Boards of directors"
+    ],
+    "correctAnswerText": "Special-interest groups",
+    "explanation": "مجموعات المصالح الخاصة (Special-interest groups) تحاول التأثير في قضايا محددة.",
+    "hintAr": "مجموعات ضغط تركز على قضايا معينة."
+  },
+  {
+    "id": "MGT-017",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Regulatory agencies that set ground rules under which organizations may operate are:",
+    "options": [
+      "Employee organizations",
+      "Government regulators",
+      "Strategic allies",
+      "Suppliers"
+    ],
+    "correctAnswerText": "Government regulators",
+    "explanation": "الجهات التنظيمية الحكومية (Government regulators) تضع القواعد التي تعمل المنظمات ضمنها.",
+    "hintAr": "تضع القواعد القانونية للعمل."
+  },
+  {
+    "id": "MGT-018",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Raising money for a project by collecting many small amounts from many people is called:",
+    "options": [
+      "Outsourcing",
+      "Crowdfunding",
+      "Distribution",
+      "Benchmarking"
+    ],
+    "correctAnswerText": "Crowdfunding",
+    "explanation": "التمويل الجماعي (Crowdfunding) هو جمع مبالغ صغيرة من عدد كبير من الأشخاص لتمويل مشروع.",
+    "hintAr": "تمويل من الجمهور."
+  },
+  {
+    "id": "MGT-019",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which force includes unemployment, interest rates, and trade balance?",
+    "options": [
+      "Sociocultural forces",
+      "Economic forces",
+      "Demographic forces",
+      "Technological forces"
+    ],
+    "correctAnswerText": "Economic forces",
+    "explanation": "هذه المؤشرات كلها تنتمي إلى القوى الاقتصادية (Economic forces).",
+    "hintAr": "البطالة وأسعار الفائدة."
+  },
+  {
+    "id": "MGT-020",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "New developments in methods for transforming resources into goods or services are called:",
+    "options": [
+      "Political-legal forces",
+      "Economic forces",
+      "Technological forces",
+      "Demographic forces"
+    ],
+    "correctAnswerText": "Technological forces",
+    "explanation": "التطورات في طرق تحويل الموارد إلى سلع أو خدمات هي القوى التكنولوجية (Technological forces).",
+    "hintAr": "التطور في أساليب الإنتاج."
+  },
+  {
+    "id": "MGT-021",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Influences arising from changes in population characteristics, such as age, are called:",
+    "options": [
+      "Economic forces",
+      "International forces",
+      "Sociocultural forces",
+      "Demographic forces"
+    ],
+    "correctAnswerText": "Demographic forces",
+    "explanation": "التغيرات في خصائص السكان (مثل العمر) تُسمى القوى الديموغرافية (Demographic forces).",
+    "hintAr": "خصائص السكان كالعمر."
+  },
+  {
+    "id": "MGT-022",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a type of owner?",
+    "options": [
+      "Competitor",
+      "Government regulator",
+      "Sole proprietor",
+      "Distributor"
+    ],
+    "correctAnswerText": "Sole proprietor",
+    "explanation": "المالك الفردي (Sole proprietor) هو أحد أشكال الملكية في المنظمات.",
+    "hintAr": "مالك فردي لمشروع."
+  },
+  {
+    "id": "MGT-023",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Changes in the global economic, political, legal, and technological system are called:",
+    "options": [
+      "Sociocultural forces",
+      "Internal forces",
+      "International forces",
+      "Demographic forces"
+    ],
+    "correctAnswerText": "International forces",
+    "explanation": "التغيرات في النظام العالمي هي القوى الدولية (International forces).",
+    "hintAr": "تغيرات على المستوى العالمي."
+  },
+  {
+    "id": "MGT-024",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is an example of a bank-like institution in the task environment?",
+    "options": [
+      "Labor union",
+      "Interest group",
+      "Media company",
+      "Savings and loan"
+    ],
+    "correctAnswerText": "Savings and loan",
+    "explanation": "جمعية الادخار والإقراض (Savings and loan) مثال على المؤسسات المالية الشبيهة بالبنوك.",
+    "hintAr": "مؤسسة شبيهة بالبنوك."
+  },
+  {
+    "id": "MGT-025",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Local communities are part of an organization's:",
+    "options": [
+      "Task environment",
+      "General environment forces",
+      "Internal stakeholders",
+      "Board of directors"
+    ],
+    "correctAnswerText": "Task environment",
+    "explanation": "المجتمعات المحلية (Local communities) جزء من بيئة المهام (Task environment).",
+    "hintAr": "المجتمع المحلي ضمن البيئة الخارجية القريبة."
+  },
+  {
+    "id": "MGT-026",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Workers who also hold ownership in the company where they work are called:",
+    "options": [
+      "Professional associations",
+      "Employee owners",
+      "Private distributors",
+      "Strategic allies"
+    ],
+    "correctAnswerText": "Employee owners",
+    "explanation": "العاملون الذين يمتلكون حصصاً في شركتهم يُسمون الموظفون الملاك (Employee owners).",
+    "hintAr": "موظفون يملكون حصصاً في الشركة."
+  },
+  {
+    "id": "MGT-027",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Influences and trends from human relationships and values in a society or culture are:",
+    "options": [
+      "Sociocultural forces",
+      "Economic forces",
+      "Technological forces",
+      "Political-legal forces"
+    ],
+    "correctAnswerText": "Sociocultural forces",
+    "explanation": "القيم والعلاقات الإنسانية والثقافية تنتمي للقوى الاجتماعية الثقافية (Sociocultural forces).",
+    "hintAr": "العلاقات الإنسانية والقيم الثقافية."
+  },
+  {
+    "id": "MGT-028",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Changes in how politics shape laws, and how laws shape opportunities and threats, are:",
+    "options": [
+      "Sociocultural forces",
+      "Technological forces",
+      "Political-legal forces",
+      "Demographic forces"
+    ],
+    "correctAnswerText": "Political-legal forces",
+    "explanation": "تأثير السياسة والقوانين على الفرص والتهديدات يمثل القوى السياسية-القانونية (Political-legal forces).",
+    "hintAr": "السياسة والقوانين."
+  },
+  {
+    "id": "MGT-029",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a demographic characteristic?",
+    "options": [
+      "Interest rate",
+      "Trade balance",
+      "Ethnic origin",
+      "Production method"
+    ],
+    "correctAnswerText": "Ethnic origin",
+    "explanation": "الأصل العرقي (Ethnic origin) من الخصائص الديموغرافية، أما البقية فاقتصادية أو تكنولوجية.",
+    "hintAr": "صفة مرتبطة بالسكان."
+  },
+  {
+    "id": "MGT-030",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A company that sells flour to a bakery is the bakery's:",
+    "options": [
+      "Distributor",
+      "Supplier",
+      "Customer",
+      "Competitor"
+    ],
+    "correctAnswerText": "Supplier",
+    "explanation": "الشركة التي تبيع الدقيق (مادة خام) للمخبز هي المورد (Supplier).",
+    "hintAr": "تبيع مواد خام للمخبز."
+  },
+  {
+    "id": "MGT-031",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two coffee shops on the same street trying to attract the same buyers are:",
+    "options": [
+      "Suppliers",
+      "Strategic allies",
+      "Distributors",
+      "Competitors"
+    ],
+    "correctAnswerText": "Competitors",
+    "explanation": "المقهيان يتنافسان على نفس العملاء، لذا فهما منافسان (Competitors).",
+    "hintAr": "يتنافسان على نفس الزبائن."
+  },
+  {
+    "id": "MGT-032",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-stakeholders",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In the stakeholder diagram, which group appears in the innermost circle?",
+    "options": [
+      "The general environment",
+      "International forces",
+      "Internal stakeholders",
+      "The task environment"
+    ],
+    "correctAnswerText": "Internal stakeholders",
+    "explanation": "تظهر مجموعة أصحاب المصلحة الداخليين (Internal stakeholders) في الدائرة الداخلية الأعمق.",
+    "hintAr": "الأقرب لمركز المنظمة."
+  },
+  {
+    "id": "MGT-033",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "How many steps are in the decision-making process presented in the lecture?",
+    "options": [
+      "Five",
+      "Nine",
+      "Seven",
+      "Three"
+    ],
+    "correctAnswerText": "Seven",
+    "explanation": "تتكون عملية اتخاذ القرار في المحاضرة من سبع خطوات (Seven steps).",
+    "hintAr": "العدد بين 5 و9."
+  },
+  {
+    "id": "MGT-034",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the first step in the decision-making process?",
+    "options": [
+      "Situation identification",
+      "Information search",
+      "Feedback",
+      "Decision taking"
+    ],
+    "correctAnswerText": "Situation identification",
+    "explanation": "أول خطوة هي تحديد الموقف (Situation identification).",
+    "hintAr": "تبدأ بتحديد الموقف أو المشكلة."
+  },
+  {
+    "id": "MGT-035",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the last step in the decision-making process?",
+    "options": [
+      "Decision implementation",
+      "Feedback",
+      "Situation identification",
+      "Alternatives evaluation"
+    ],
+    "correctAnswerText": "Feedback",
+    "explanation": "آخر خطوة هي التغذية الراجعة (Feedback).",
+    "hintAr": "مراجعة فعالية القرار بعد التنفيذ."
+  },
+  {
+    "id": "MGT-036",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves clearly defining what needs to be decided?",
+    "options": [
+      "Situation identification",
+      "Alternatives evaluation",
+      "Decision implementation",
+      "Feedback"
+    ],
+    "correctAnswerText": "Situation identification",
+    "explanation": "تحديد الموقف (Situation identification) يتضمن تعريف ما يحتاج إلى قرار بوضوح.",
+    "hintAr": "التحديد الواضح للمشكلة."
+  },
+  {
+    "id": "MGT-037",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves collecting relevant data, facts, and insights?",
+    "options": [
+      "Decision implementation",
+      "Feedback",
+      "Decision taking",
+      "Information search"
+    ],
+    "correctAnswerText": "Information search",
+    "explanation": "البحث عن المعلومات (Information search) هو خطوة جمع البيانات والحقائق ذات الصلة.",
+    "hintAr": "جمع البيانات والحقائق."
+  },
+  {
+    "id": "MGT-038",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves brainstorming possible courses of action?",
+    "options": [
+      "Feedback",
+      "Alternatives evaluation",
+      "Alternatives determination",
+      "Situation identification"
+    ],
+    "correctAnswerText": "Alternatives determination",
+    "explanation": "تحديد البدائل (Alternatives determination) يشمل العصف الذهني للخيارات الممكنة.",
+    "hintAr": "العصف الذهني لتوليد بدائل."
+  },
+  {
+    "id": "MGT-039",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves judging each option based on criteria such as risks and costs?",
+    "options": [
+      "Information search",
+      "Decision implementation",
+      "Alternatives evaluation",
+      "Alternatives determination"
+    ],
+    "correctAnswerText": "Alternatives evaluation",
+    "explanation": "تقييم البدائل (Alternatives evaluation) يحكم على الخيارات حسب المخاطر والتكاليف.",
+    "hintAr": "الحكم على كل خيار وفق معايير."
+  },
+  {
+    "id": "MGT-040",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves selecting the option with the highest probability of success?",
+    "options": [
+      "Feedback",
+      "Situation identification",
+      "Information search",
+      "Decision taking"
+    ],
+    "correctAnswerText": "Decision taking",
+    "explanation": "اتخاذ القرار (Decision taking) هو اختيار البديل صاحب أعلى احتمال للنجاح.",
+    "hintAr": "الاختيار الفعلي للبديل الأفضل."
+  },
+  {
+    "id": "MGT-041",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step involves putting the chosen decision into action?",
+    "options": [
+      "Information search",
+      "Alternatives determination",
+      "Decision taking",
+      "Decision implementation"
+    ],
+    "correctAnswerText": "Decision implementation",
+    "explanation": "تنفيذ القرار (Decision implementation) يعني وضع القرار المختار موضع التطبيق.",
+    "hintAr": "نقل القرار إلى حيز التنفيذ."
+  },
+  {
+    "id": "MGT-042",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step evaluates the effectiveness of a decision after it is carried out?",
+    "options": [
+      "Alternatives evaluation",
+      "Feedback",
+      "Decision taking",
+      "Situation identification"
+    ],
+    "correctAnswerText": "Feedback",
+    "explanation": "التغذية الراجعة (Feedback) تقيم فعالية القرار بعد تنفيذه.",
+    "hintAr": "التقييم بعد التنفيذ."
+  },
+  {
+    "id": "MGT-043",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a characteristic of managerial decisions?",
+    "options": [
+      "Complete certainty",
+      "Total agreement",
+      "Uncertainty",
+      "Simplicity"
+    ],
+    "correctAnswerText": "Uncertainty",
+    "explanation": "عدم اليقين (Uncertainty) من الخصائص الأربع للقرارات الإدارية.",
+    "hintAr": "إحدى الخصائص الأربع للقرارات الإدارية."
+  },
+  {
+    "id": "MGT-044",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decisions that have been encountered and made before are called:",
+    "options": [
+      "Nonprogrammed decisions",
+      "Programmed decisions",
+      "Conflicting decisions",
+      "Uncertain decisions"
+    ],
+    "correctAnswerText": "Programmed decisions",
+    "explanation": "القرارات المبرمجة (Programmed decisions) هي قرارات سبق مواجهتها واتخاذها.",
+    "hintAr": "قرارات متكررة وروتينية."
+  },
+  {
+    "id": "MGT-045",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "New, novel, and complex decisions with no proven answers are:",
+    "options": [
+      "Nonprogrammed decisions",
+      "Programmed decisions",
+      "Certain decisions",
+      "Routine decisions"
+    ],
+    "correctAnswerText": "Nonprogrammed decisions",
+    "explanation": "القرارات غير المبرمجة (Nonprogrammed decisions) جديدة ومعقدة ولا توجد لها حلول مجربة مسبقاً.",
+    "hintAr": "قرارات جديدة ومعقدة."
+  },
+  {
+    "id": "MGT-046",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The state in which decision makers have accurate and comprehensive information is:",
+    "options": [
+      "Conflict",
+      "Certainty",
+      "Risk",
+      "Uncertainty"
+    ],
+    "correctAnswerText": "Certainty",
+    "explanation": "اليقين (Certainty) هو الحالة التي تتوافر فيها معلومات دقيقة وشاملة لصانع القرار.",
+    "hintAr": "توفر معلومات دقيقة وشاملة."
+  },
+  {
+    "id": "MGT-047",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The state in which decision makers have insufficient information is:",
+    "options": [
+      "Uncertainty",
+      "Certainty",
+      "Structure",
+      "Feedback"
+    ],
+    "correctAnswerText": "Uncertainty",
+    "explanation": "عدم اليقين (Uncertainty) يحدث عند عدم كفاية المعلومات لدى صانع القرار.",
+    "hintAr": "نقص وعدم كفاية المعلومات."
+  },
+  {
+    "id": "MGT-048",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The state in which success is less than 100 percent likely and losses may occur is:",
+    "options": [
+      "Structure",
+      "Certainty",
+      "Risk",
+      "Implementation"
+    ],
+    "correctAnswerText": "Risk",
+    "explanation": "المخاطرة (Risk) تعني أن احتمال النجاح أقل من 100% وقد تقع خسائر.",
+    "hintAr": "احتمال النجاح أقل من 100%."
+  },
+  {
+    "id": "MGT-049",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Opposing pressures from different sources are known as:",
+    "options": [
+      "Conflict",
+      "Feedback",
+      "Brainstorming",
+      "Certainty"
+    ],
+    "correctAnswerText": "Conflict",
+    "explanation": "الصراع (Conflict) هو وجود ضغوط متعارضة من مصادر مختلفة.",
+    "hintAr": "ضغوط متعارضة."
+  },
+  {
+    "id": "MGT-050",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Information in the second step should be collected from:",
+    "options": [
+      "Internal sources only",
+      "External sources only",
+      "Both internal and external sources",
+      "Personal guesses only"
+    ],
+    "correctAnswerText": "Both internal and external sources",
+    "explanation": "يجب جمع المعلومات من المصادر الداخلية والخارجية معاً.",
+    "hintAr": "لا تقتصر على مصدر واحد."
+  },
+  {
+    "id": "MGT-051",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is one of the four characteristics of managerial decisions?",
+    "options": [
+      "Lack of products",
+      "Lack of employees",
+      "Lack of customers",
+      "Lack of structure"
+    ],
+    "correctAnswerText": "Lack of structure",
+    "explanation": "غياب الهيكلة (Lack of structure) من الخصائص الأربع للقرارات الإدارية.",
+    "hintAr": "الخصائص: عدم الهيكلة، عدم اليقين، المخاطرة، الصراع."
+  },
+  {
+    "id": "MGT-052",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step comes immediately after information search?",
+    "options": [
+      "Alternatives determination",
+      "Decision taking",
+      "Situation identification",
+      "Alternatives evaluation"
+    ],
+    "correctAnswerText": "Alternatives determination",
+    "explanation": "بعد البحث عن المعلومات (2) تأتي مباشرة خطوة تحديد البدائل (3).",
+    "hintAr": "الخطوة الثالثة."
+  },
+  {
+    "id": "MGT-053",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step comes immediately before decision taking?",
+    "options": [
+      "Feedback",
+      "Information search",
+      "Decision implementation",
+      "Alternatives evaluation"
+    ],
+    "correctAnswerText": "Alternatives evaluation",
+    "explanation": "قبل اتخاذ القرار (5) تأتي خطوة تقييم البدائل (4).",
+    "hintAr": "الخطوة الرابعة."
+  },
+  {
+    "id": "MGT-054",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which step comes immediately after decision taking?",
+    "options": [
+      "Decision implementation",
+      "Alternatives determination",
+      "Alternatives evaluation",
+      "Feedback"
+    ],
+    "correctAnswerText": "Decision implementation",
+    "explanation": "بعد اتخاذ القرار (5) تأتي خطوة تنفيذ القرار (6).",
+    "hintAr": "الخطوة السادسة."
+  },
+  {
+    "id": "MGT-055",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is NOT one of the four characteristics of managerial decisions?",
+    "options": [
+      "Lack of structure",
+      "Risk",
+      "Conflict",
+      "Certainty"
+    ],
+    "correctAnswerText": "Certainty",
+    "explanation": "اليقين (Certainty) ليس من الخصائص الأربع للقرارات الإدارية.",
+    "hintAr": "عكس Uncertainty."
+  },
+  {
+    "id": "MGT-056",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a criterion mentioned for evaluating alternatives?",
+    "options": [
+      "Color of the product",
+      "Feasibility",
+      "Length of the report",
+      "Popularity of the manager"
+    ],
+    "correctAnswerText": "Feasibility",
+    "explanation": "الجدوى (Feasibility) معيار أساسي لتقييم البدائل.",
+    "hintAr": "إمكانية التطبيق العملي."
+  },
+  {
+    "id": "MGT-057",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-decision",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The key feature of uncertainty is:",
+    "options": [
+      "Complete information",
+      "A routine rule",
+      "A guaranteed result",
+      "Insufficient information"
+    ],
+    "correctAnswerText": "Insufficient information",
+    "explanation": "السمة الرئيسية لعدم اليقين هي عدم كفاية المعلومات (Insufficient information).",
+    "hintAr": "نقص البيانات."
+  },
+  {
+    "id": "MGT-058",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Control involves monitoring performance and comparing it with:",
+    "options": [
+      "The personal opinions of customers only",
+      "Previously set standards or goals",
+      "The salaries paid by other firms",
+      "The size of the office building"
+    ],
+    "correctAnswerText": "Previously set standards or goals",
+    "explanation": "الرقابة تتضمن مراقبة الأداء ومقارنته بالمعايير أو الأهداف المحددة مسبقاً.",
+    "hintAr": "بماذا نقارن الأداء الفعلي؟"
+  },
+  {
+    "id": "MGT-059",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Control is any process that directs the activities of individuals toward:",
+    "options": [
+      "Increasing personal conflicts",
+      "Achieving organizational goals",
+      "Reducing communication",
+      "Avoiding all planning"
+    ],
+    "correctAnswerText": "Achieving organizational goals",
+    "explanation": "الرقابة توجه أنشطة الأفراد نحو تحقيق الأهداف التنظيمية.",
+    "hintAr": "الهدف النهائي للمنظمة."
+  },
+  {
+    "id": "MGT-060",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which management function is closely associated with control?",
+    "options": [
+      "Selling",
+      "Packaging",
+      "Planning",
+      "Advertising"
+    ],
+    "correctAnswerText": "Planning",
+    "explanation": "التخطيط (Planning) يرتبط ارتباطاً وثيقاً بالرقابة لأن المعايير تنبع منه.",
+    "hintAr": "توأم الرقابة في الإدارة."
+  },
+  {
+    "id": "MGT-061",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a sign that a company lacks controls?",
+    "options": [
+      "Lax top management",
+      "Good information systems",
+      "Clear written policies",
+      "Regular reviews"
+    ],
+    "correctAnswerText": "Lax top management",
+    "explanation": "تراخي الإدارة العليا (Lax top management) علامة واضحة على افتقار الشركة للرقابة.",
+    "hintAr": "علامة سلبية على ضعف الإدارة."
+  },
+  {
+    "id": "MGT-062",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the first step in the control process?",
+    "options": [
+      "Comparing performance",
+      "Measuring performance",
+      "Setting performance standards",
+      "Taking corrective action"
+    ],
+    "correctAnswerText": "Setting performance standards",
+    "explanation": "الخطوة الأولى هي وضع معايير الأداء (Setting performance standards).",
+    "hintAr": "قبل القياس يجب تحديد المعيار."
+  },
+  {
+    "id": "MGT-063",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Targets that establish desired performance levels are called:",
+    "options": [
+      "Deviations",
+      "Standards",
+      "Reports",
+      "Exceptions"
+    ],
+    "correctAnswerText": "Standards",
+    "explanation": "المعايير (Standards) هي الأهداف التي تحدد مستويات الأداء المرغوبة.",
+    "hintAr": "مستويات الأداء المرغوبة."
+  },
+  {
+    "id": "MGT-064",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a common measure of performance standards?",
+    "options": [
+      "Office color",
+      "Company slogan",
+      "Nationality",
+      "Quantity"
+    ],
+    "correctAnswerText": "Quantity",
+    "explanation": "الكمية (Quantity) أحد المقاييس الأربعة الشائعة لمعايير الأداء.",
+    "hintAr": "واحد من: Quantity, Quality, Cost, Time used."
+  },
+  {
+    "id": "MGT-065",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the second step of the control process?",
+    "options": [
+      "Comparing with the standard",
+      "Setting standards",
+      "Taking corrective action",
+      "Measuring performance"
+    ],
+    "correctAnswerText": "Measuring performance",
+    "explanation": "الخطوة الثانية هي قياس الأداء (Measuring performance).",
+    "hintAr": "القياس الفعلي."
+  },
+  {
+    "id": "MGT-066",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a source of performance data?",
+    "options": [
+      "Written reports",
+      "Product colors",
+      "Building designs",
+      "Company logos"
+    ],
+    "correctAnswerText": "Written reports",
+    "explanation": "التقارير المكتوبة (Written reports) من مصادر بيانات الأداء.",
+    "hintAr": "تقرير مكتوب."
+  },
+  {
+    "id": "MGT-067",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In the third step of control, performance is compared with the:",
+    "options": [
+      "Standard",
+      "Employee's age",
+      "Customer's address",
+      "Competitor's logo"
+    ],
+    "correctAnswerText": "Standard",
+    "explanation": "في الخطوة الثالثة يُقارن الأداء بالمعيار (Standard).",
+    "hintAr": "نقارن الأداء الفعلي بالـ..."
+  },
+  {
+    "id": "MGT-068",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The principle of exception focuses managers' attention on:",
+    "options": [
+      "Every routine detail equally",
+      "Significant deviations from expected results",
+      "Personal matters of employees",
+      "Only results that match the standard exactly"
+    ],
+    "correctAnswerText": "Significant deviations from expected results",
+    "explanation": "مبدأ الاستثناء (Principle of exception) يركز انتباه المديرين على الانحرافات الجوهرية عن النتائج المتوقعة.",
+    "hintAr": "الانحرافات الجوهرية فقط."
+  },
+  {
+    "id": "MGT-069",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The fourth step of the control process involves:",
+    "options": [
+      "Setting the first performance standards",
+      "Ignoring significant deviations",
+      "Collecting oral reports only",
+      "Taking action to correct problems and reinforce successes"
+    ],
+    "correctAnswerText": "Taking action to correct problems and reinforce successes",
+    "explanation": "الخطوة الرابعة هي اتخاذ إجراء لتصحيح المشكلات وتعزيز النجاحات.",
+    "hintAr": "تصحيح المشكلات وتعزيز النجاحات."
+  },
+  {
+    "id": "MGT-070",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The best corrective action depends on the:",
+    "options": [
+      "Manager's favorite method",
+      "Nature of the problem",
+      "Age of the company",
+      "Number of competitors"
+    ],
+    "correctAnswerText": "Nature of the problem",
+    "explanation": "أفضل إجراء تصحيحي يعتمد على طبيعة المشكلة (Nature of the problem).",
+    "hintAr": "حسب طبيعة المشكلة."
+  },
+  {
+    "id": "MGT-071",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If performance meets standards, the manager should:",
+    "options": [
+      "Take corrective action",
+      "Stop measuring performance",
+      "Reinforce and continue work",
+      "Remove all standards"
+    ],
+    "correctAnswerText": "Reinforce and continue work",
+    "explanation": "إذا حقق الأداء المعايير، يجب على المدير التعزيز والاستمرار في العمل.",
+    "hintAr": "لا داعي للتصحيح عند تحقق المعيار."
+  },
+  {
+    "id": "MGT-072",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If performance does not meet standards, the manager should:",
+    "options": [
+      "Reinforce and continue unchanged",
+      "Cancel the organizational goals",
+      "Take corrective action",
+      "Ignore the result"
+    ],
+    "correctAnswerText": "Take corrective action",
+    "explanation": "إذا لم يحقق الأداء المعايير، يجب اتخاذ إجراء تصحيحي (Take corrective action).",
+    "hintAr": "يجب التدخل لتصحيح الانحراف."
+  },
+  {
+    "id": "MGT-073",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Standards can be set for:",
+    "options": [
+      "Financial activities only",
+      "Top management only",
+      "Production activities only",
+      "Any organizational activity"
+    ],
+    "correctAnswerText": "Any organizational activity",
+    "explanation": "يمكن وضع معايير لأي نشاط تنظيمي (Any organizational activity).",
+    "hintAr": "ليست مقتصرة على قسم واحد."
+  },
+  {
+    "id": "MGT-074",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following lists the four common measures of performance standards?",
+    "options": [
+      "Planning, organizing, leading, and controlling",
+      "Age, gender, income, and education",
+      "Quantity, quality, cost, and time used",
+      "Price, place, product, and promotion"
+    ],
+    "correctAnswerText": "Quantity, quality, cost, and time used",
+    "explanation": "المقاييس الأربعة الشائعة هي: الكمية، الجودة، التكلفة، والوقت المستغرق.",
+    "hintAr": "كمية، جودة، تكلفة، وقت."
+  },
+  {
+    "id": "MGT-075",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is one of the purposes of standards?",
+    "options": [
+      "Removing the need for goals",
+      "Motivating performance",
+      "Hiding actual results",
+      "Replacing all employees"
+    ],
+    "correctAnswerText": "Motivating performance",
+    "explanation": "من أغراض المعايير تحفيز الأداء (Motivating performance).",
+    "hintAr": "تحفيز الأداء."
+  },
+  {
+    "id": "MGT-076",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Standards serve as benchmarks against which to assess:",
+    "options": [
+      "Brand popularity",
+      "Office location",
+      "Consumer nationality",
+      "Actual performance"
+    ],
+    "correctAnswerText": "Actual performance",
+    "explanation": "المعايير بمثابة مرجع قياسي لتقييم الأداء الفعلي (Actual performance).",
+    "hintAr": "لتقييم الأداء الفعلي."
+  },
+  {
+    "id": "MGT-077",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-control",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is NOT listed as a way to provide performance data?",
+    "options": [
+      "Random guessing",
+      "Oral reports",
+      "Written reports",
+      "Personal observation"
+    ],
+    "correctAnswerText": "Random guessing",
+    "explanation": "التخمين العشوائي (Random guessing) ليس من طرق توفير بيانات الأداء.",
+    "hintAr": "التخمين ليس أسلوباً إدارياً."
+  },
+  {
+    "id": "MGT-078",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What does the abbreviation BATNA stand for?",
+    "options": [
+      "Best Alternative To a Negotiated Agreement",
+      "Best Approach To Negotiating Agreements",
+      "Basic Agreement Taken in a Negotiated Arrangement",
+      "Balanced Alternative To a New Agreement"
+    ],
+    "correctAnswerText": "Best Alternative To a Negotiated Agreement",
+    "explanation": "BATNA اختصار لـ Best Alternative To a Negotiated Agreement.",
+    "hintAr": "أفضل بديل للاتفاق التفاوضي."
+  },
+  {
+    "id": "MGT-079",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "When should preparation for a negotiation occur?",
+    "options": [
+      "When the negotiation is about to end",
+      "Before the negotiation begins",
+      "Only after an agreement is signed",
+      "After the first offer is rejected"
+    ],
+    "correctAnswerText": "Before the negotiation begins",
+    "explanation": "يجب أن يتم التحضير قبل بدء التفاوض (Before the negotiation begins).",
+    "hintAr": "التحضير المسبق ضروري."
+  },
+  {
+    "id": "MGT-080",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "According to best practices, negotiators should set aspirations that are:",
+    "options": [
+      "Unclear and changeable",
+      "High and impossible",
+      "High but achievable",
+      "Low and very easy"
+    ],
+    "correctAnswerText": "High but achievable",
+    "explanation": "أفضل الممارسات تنصح بوضع طموحات عالية لكن قابلة للتحقيق (High but achievable).",
+    "hintAr": "عالية ولكن واقعية."
+  },
+  {
+    "id": "MGT-081",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Strong negotiators walk away when:",
+    "options": [
+      "Any offer is made for the first time",
+      "The other party asks a question",
+      "The meeting takes more than one hour",
+      "No agreement is better than a poor agreement"
+    ],
+    "correctAnswerText": "No agreement is better than a poor agreement",
+    "explanation": "المفاوض القوي ينسحب عندما يكون عدم الاتفاق أفضل من قبول اتفاق سيئ.",
+    "hintAr": "عدم الاتفاق أفضل من اتفاق سيئ."
+  },
+  {
+    "id": "MGT-082",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "People tend to view the world in a manner that is:",
+    "options": [
+      "Always objective",
+      "Fully neutral",
+      "Completely selfless",
+      "Self-serving"
+    ],
+    "correctAnswerText": "Self-serving",
+    "explanation": "يميل الناس إلى رؤية العالم بطريقة تخدم مصالحهم الذاتية (Self-serving).",
+    "hintAr": "انحياز لخدمة الذات."
+  },
+  {
+    "id": "MGT-083",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Most negotiators believe power is important because it gives:",
+    "options": [
+      "Both parties identical outcomes",
+      "One negotiator an advantage over the other",
+      "Each side less information",
+      "The audience control of the deal"
+    ],
+    "correctAnswerText": "One negotiator an advantage over the other",
+    "explanation": "القوة مهمة لأنها تمنح أحد المفاوضين ميزة (Advantage) على الطرف الآخر.",
+    "hintAr": "تمنح ميزة لطرف على الآخر."
+  },
+  {
+    "id": "MGT-084",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "How many major types of power are identified?",
+    "options": [
+      "Five",
+      "Three",
+      "Nine",
+      "Seven"
+    ],
+    "correctAnswerText": "Five",
+    "explanation": "يوجد خمسة أنواع رئيسية للقوة (Five major types of power).",
+    "hintAr": "Expert, Reward, Coercive, Legitimate, Referent."
+  },
+  {
+    "id": "MGT-085",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which type of power comes from having unique, in-depth information about a subject?",
+    "options": [
+      "Reward power",
+      "Referent power",
+      "Expert power",
+      "Coercive power"
+    ],
+    "correctAnswerText": "Expert power",
+    "explanation": "قوة الخبرة (Expert power) تنبع من امتلاك معلومات فريدة ومتعمقة.",
+    "hintAr": "قوة الخبرة والمعرفة."
+  },
+  {
+    "id": "MGT-086",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which type of power comes from being able to reward others for doing what needs to be done?",
+    "options": [
+      "Expert power",
+      "Coercive power",
+      "Reward power",
+      "Legitimate power"
+    ],
+    "correctAnswerText": "Reward power",
+    "explanation": "قوة المكافأة (Reward power) تأتي من القدرة على مكافأة الآخرين.",
+    "hintAr": "قوة المكافأة."
+  },
+  {
+    "id": "MGT-087",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which type of power comes from being able to punish others?",
+    "options": [
+      "Coercive power",
+      "Reward power",
+      "Referent power",
+      "Expert power"
+    ],
+    "correctAnswerText": "Coercive power",
+    "explanation": "القوة القسرية (Coercive power) تأتي من القدرة على معاقبة الآخرين.",
+    "hintAr": "قوة الإكراه أو العقاب."
+  },
+  {
+    "id": "MGT-088",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which type of power comes from holding an office or a formal title?",
+    "options": [
+      "Legitimate power",
+      "Expert power",
+      "Referent power",
+      "Reward power"
+    ],
+    "correctAnswerText": "Legitimate power",
+    "explanation": "القوة الشرعية (Legitimate power) تنبع من شغل منصب أو مسمى وظيفي رسمي.",
+    "hintAr": "القوة الشرعية من المنصب."
+  },
+  {
+    "id": "MGT-089",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which type of power comes from the respect a person commands?",
+    "options": [
+      "Coercive power",
+      "Reward power",
+      "Referent power",
+      "Legitimate power"
+    ],
+    "correctAnswerText": "Referent power",
+    "explanation": "القوة المرجعية (Referent power) تأتي من الاحترام والقبول الذي يحظى به الشخص.",
+    "hintAr": "قوة المرجعية والاحترام."
+  },
+  {
+    "id": "MGT-090",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The process by which individuals connect to their environment is called:",
+    "options": [
+      "Persuasion",
+      "Preparation",
+      "Perception",
+      "Projection"
+    ],
+    "correctAnswerText": "Perception",
+    "explanation": "الإدراك (Perception) هو العملية التي يرتبط بها الأفراد ببيئتهم.",
+    "hintAr": "عملية الإدراك."
+  },
+  {
+    "id": "MGT-091",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assigning attributes to a person based on their social or demographic category is:",
+    "options": [
+      "Halo effect",
+      "Selective perception",
+      "Stereotyping",
+      "Projection"
+    ],
+    "correctAnswerText": "Stereotyping",
+    "explanation": "التنميط (Stereotyping) هو إسناد صفات لشخص بناءً على فئته الاجتماعية أو الديموغرافية.",
+    "hintAr": "التنميط."
+  },
+  {
+    "id": "MGT-092",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Using only information that supports a prior belief is called:",
+    "options": [
+      "Halo effect",
+      "Selective perception",
+      "Stereotyping",
+      "Projection"
+    ],
+    "correctAnswerText": "Selective perception",
+    "explanation": "الإدراك الانتقائي (Selective perception) يعني استخدام المعلومات التي تدعم اعتقاداً مسبقاً فقط.",
+    "hintAr": "الانتقاء حسب الاعتقاد المسبق."
+  },
+  {
+    "id": "MGT-093",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assigning to others the characteristics that you possess yourself is called:",
+    "options": [
+      "Selective perception",
+      "Projection",
+      "Stereotyping",
+      "Halo effect"
+    ],
+    "correctAnswerText": "Projection",
+    "explanation": "الإسقاط (Projection) هو إسناد صفاتك الشخصية إلى الآخرين.",
+    "hintAr": "إسقاط صفاتك على غيرك."
+  },
+  {
+    "id": "MGT-094",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Compared with a mood, an emotion is usually:",
+    "options": [
+      "Longer lasting",
+      "More intense",
+      "More subtle",
+      "More general"
+    ],
+    "correctAnswerText": "More intense",
+    "explanation": "مقارنة بالمزاج، يكون الانفعال/المشاعر (Emotion) أكثر شدة (More intense).",
+    "hintAr": "الانفعال أقوى وأكثر شدة من المزاج."
+  },
+  {
+    "id": "MGT-095",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In research, negotiators are portrayed as:",
+    "options": [
+      "Emotional beings who lack any control",
+      "Passive observers who avoid decisions",
+      "Random actors who never calculate",
+      "Rational beings who are calm and in control"
+    ],
+    "correctAnswerText": "Rational beings who are calm and in control",
+    "explanation": "صوّر البحث المفاوضين تاريخياً ككائنات عقلانية وهادئة ومتحكمة في نفسها.",
+    "hintAr": "كائنات عقلانية وهادئة."
+  },
+  {
+    "id": "MGT-096",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In team negotiations, one member should be designated to:",
+    "options": [
+      "Monitor the walkaway point",
+      "Accept every offer immediately",
+      "Replace the other party's team",
+      "Prevent any dialogue between sides"
+    ],
+    "correctAnswerText": "Monitor the walkaway point",
+    "explanation": "في تفاوض الفرق يُخصص عضو واحد لمراقبة نقطة الانسحاب (Monitor the walkaway point).",
+    "hintAr": "مراقبة نقطة الانسحاب."
+  },
+  {
+    "id": "MGT-097",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is NOT one of the five broad groupings of power sources?",
+    "options": [
+      "Relationship-based sources of power",
+      "Contextual sources of power",
+      "Informational sources of power",
+      "Seasonal sources of power"
+    ],
+    "correctAnswerText": "Seasonal sources of power",
+    "explanation": "المصادر الموسمية (Seasonal) ليست من المجموعات الخمس لمصادر القوة.",
+    "hintAr": "لا يوجد مصدر قوة 'موسمي'."
+  },
+  {
+    "id": "MGT-098",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Structural power is based on:",
+    "options": [
+      "Personality and individual differences",
+      "Position in an organization",
+      "Unique information about a subject",
+      "A temporary positive mood"
+    ],
+    "correctAnswerText": "Position in an organization",
+    "explanation": "القوة الهيكلية (Structural power) تعتمد على المنصب داخل المنظمة.",
+    "hintAr": "الموقع في الهيكل التنظيمي."
+  },
+  {
+    "id": "MGT-099",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which duration best describes an emotion?",
+    "options": [
+      "Hours to weeks",
+      "Seconds to minutes",
+      "Several weeks",
+      "Several days"
+    ],
+    "correctAnswerText": "Seconds to minutes",
+    "explanation": "أفضل وصف لمدة الانفعال (Emotion) هو من ثوانٍ إلى دقائق (Seconds to minutes).",
+    "hintAr": "مدة قصيرة جداً."
+  },
+  {
+    "id": "MGT-100",
+    "subjectId": "mgt-101",
+    "lectureId": "mgt-negotiation",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Positive emotions in negotiation generally lead to:",
+    "options": [
+      "Positive consequences",
+      "Negative consequences",
+      "A forced walkaway",
+      "No negotiation process"
+    ],
+    "correctAnswerText": "Positive consequences",
+    "explanation": "المشاعر الإيجابية في التفاوض تقود عموماً إلى نتائج إيجابية (Positive consequences).",
+    "hintAr": "نتائج إيجابية."
+  }
+]

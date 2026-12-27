@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #F5F5F7;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: #EFEFF1;
+  --surface-segment-active: #FFFFFF;
+  --surface-nav: rgba(255, 255, 255, 0.75);
+  --glass-lip: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --rim-light: rgba(0, 0, 0, 0.16);
+
+  /* Borders */
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  /* Typography */
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #86868B;
+
+  /* Actions */
+  --btn-primary-bg: #1D1D1F;
+  --btn-primary-fg: #FFFFFF;
+  --btn-primary-hover: #333336;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.09);
+  --accent-border: rgba(0, 113, 227, 0.24);
+
+  /* Semantic Status (real feedback only — never decoration) */
+  --status-correct: #248A3D;
+  --status-correct-bg: rgba(36, 138, 61, 0.10);
+  --status-correct-border: rgba(36, 138, 61, 0.24);
+  --status-wrong: #D70015;
+  --status-wrong-bg: rgba(215, 0, 21, 0.10);
+  --status-wrong-border: rgba(215, 0, 21, 0.24);
+  --status-warning: #B25000;
+  --status-warning-bg: rgba(178, 80, 0, 0.10);
+  --status-warning-border: rgba(178, 80, 0, 0.24);
+
+  --font-arabic-stack: var(--font-arabic), -apple-system, "SF Arabic", var(--font-inter), sans-serif;
+  --font-latin-stack: var(--font-inter), -apple-system, BlinkMacSystemFont, var(--font-arabic), sans-serif;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Surfaces */
+  --bg-canvas: #09090B;
+  --surface-elevated: #141416;
+  --surface-subtle: #1D1D20;
+  --surface-segment-active: #2C2C2E;
+  --surface-nav: rgba(9, 9, 11, 0.75);
+  --glass-lip: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rim-light: rgba(255, 255, 255, 0.26);
+
+  /* Borders */
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Typography */
+  --text-primary: #F5F5F7;
+  --text-secondary: #98989D;
+  --text-tertiary: #6E6E73;
+
+  /* Actions */
+  --btn-primary-bg: #F5F5F7;
+  --btn-primary-fg: #09090B;
+  --btn-primary-hover: #E5E5EA;
+  --accent: #0A84FF;
+  --accent-soft: rgba(10, 132, 255, 0.11);
+  --accent-border: rgba(10, 132, 255, 0.26);
+
+  /* Semantic Status (real feedback only — never decoration) */
+  --status-correct: #30D158;
+  --status-correct-bg: rgba(48, 209, 88, 0.10);
+  --status-correct-border: rgba(48, 209, 88, 0.26);
+  --status-wrong: #FF453A;
+  --status-wrong-bg: rgba(255, 69, 58, 0.10);
+  --status-wrong-border: rgba(255, 69, 58, 0.26);
+  --status-warning: #FF9F0A;
+  --status-warning-bg: rgba(255, 159, 10, 0.10);
+  --status-warning-border: rgba(255, 159, 10, 0.26);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-arabic), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: var(--font-arabic), -apple-system, "SF Arabic", var(--font-inter), sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-latin-stack);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Strict Arabic typography: IBM Plex Sans Arabic + SF Arabic, zero negative tracking */
+  html[dir="rtl"] body,
+  html[lang="ar"] body,
+  [dir="rtl"],
+  [lang="ar"],
+  .ar-text {
+    font-family: var(--font-arabic-stack);
+    letter-spacing: 0;
+  }
+
+  html[dir="ltr"] body,
+  html[lang="en"] body,
+  [dir="ltr"],
+  [lang="en"] {
+    font-family: var(--font-latin-stack);
+  }
+
+  /* Protect Arabic cursive glyphs from inherited negative tracking */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [lang="ar"] h1,
+  [lang="ar"] h2,
+  [lang="ar"] h3,
+  [lang="ar"] h4 {
+    letter-spacing: 0;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--text-primary);
+  }
+}
+
+/* ============================================================================
+   SURFACE & BORDER-ONLY SPECULAR EDGE TRACING (ZERO OLED INTERIOR BANDING)
+   ============================================================================ */
+.surface-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-lip);
+}
+
+.specular-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.specular-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--rim-light),
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.specular-card:hover::before {
+  opacity: 1;
+}
+
+/* Subtle monochrome vertical headline ink gradient (no color/purple slop) */
+.hero-headline {
+  background: linear-gradient(180deg, #1D1D1F 0%, #515154 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark .hero-headline {
+  background: linear-gradient(180deg, #FFFFFF 0%, #98989D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================================
+   3D FLASHCARD FLIP UTILITIES
+   ============================================================================ */
+.flash-scene {
+  perspective: 1200px;
+}
+
+.flash-card {
+  position: relative;
+  min-height: 296px;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flash-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flash-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-lip);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flash-back {
+  transform: rotateY(180deg);
+  background-color: var(--surface-subtle);
+}
+
+/* ============================================================================
+   3.2-SECOND OPTICAL INTRO OVERLAY (PURE OBSIDIAN)
+   ============================================================================ */
+.intro-aperture {
+  width: min(80vw, 520px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 20%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.22) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleX(0.02);
+  animation: raimApertureDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+@keyframes raimApertureDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.02);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleX(0.85);
+  }
+  80% {
+    opacity: 0.6;
+    transform: scaleX(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.18);
+  }
+}
+
+.intro-wordmark {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(3.1rem, 8vw, 5.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    #8E8E93 0%,
+    #F5F5F7 38%,
+    #FFFFFF 50%,
+    #F5F5F7 62%,
+    #8E8E93 100%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.96);
+  animation:
+    raimWordmarkFocus 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards,
+    raimWordmarkSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+@keyframes raimWordmarkFocus {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+@keyframes raimWordmarkSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.intro-caption {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: raimFadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+.intro-rule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  opacity: 0;
+  animation: raimRuleGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
+}
+
+@keyframes raimRuleGrow {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: 180px;
+    opacity: 1;
+  }
+}
+
+.intro-founder {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: raimFadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+}
+
+@keyframes raimFadeRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   PRINT STYLESHEET (CLEAN EXAM NIGHT PDF EXPORT)
+   ============================================================================ */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .surface-card,
+  .specular-card {
+    background: #FFFFFF !important;
+    border-color: #D1D1D6 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .specular-card::before {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

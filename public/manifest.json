@@ -1,0 +1,17 @@
+{
+  "name": "Raim — Computer Science Study Platform",
+  "short_name": "Raim",
+  "description": "Structured lecture notes, verified question banks, mistake mastery, and a C++ study lab for 4-year Computer Science.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

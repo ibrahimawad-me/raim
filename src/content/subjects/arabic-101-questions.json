@@ -1,0 +1,3658 @@
+[
+  {
+    "id": "L1-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "كل حرف من حروف الهجاء لا يدل على نفسه إلا إذا:",
+    "options": [
+      "استقل بنفسه",
+      "اتصل بغيره",
+      "اتصل بحرف واحد",
+      "اتصل بحرف مثله"
+    ],
+    "correctAnswerText": "اتصل بغيره",
+    "explanation": "الحرف معنى أداتي لا يظهر إلا إذا اتصل بغيره في تركيب، ولا يستقل بمعنى بمفرده."
+  },
+  {
+    "id": "L1-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "ضبط العرب البنية العادية للكلمة، فلا تزيد أحرف الاسم على:",
+    "options": [
+      "أربعة أحرف",
+      "خمسة أحرف",
+      "ستة أحرف",
+      "سبعة أحرف"
+    ],
+    "correctAnswerText": "سبعة أحرف",
+    "explanation": "أقصى عدد لأحرف الاسم في العربية هو سبعة أحرف (مثل: استكبار، استغفار)."
+  },
+  {
+    "id": "L1-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلمة التي لا تزيد أحرف بنيتها على ستة أحرف تسمى عند النحاة:",
+    "options": [
+      "اسما",
+      "فعلا",
+      "حرفًا",
+      "اسم فعل"
+    ],
+    "correctAnswerText": "فعلا",
+    "explanation": "الحد الأقصى لبنية الفعل في العربية هو ستة أحرف (مثل: استغفر، استكبر)."
+  },
+  {
+    "id": "L1-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلمة التي لا تزيد أحرف بنيتها على خمسة أحرف تسمى عند النحاة:",
+    "options": [
+      "اسما",
+      "فعلا",
+      "حرفًا",
+      "اسم فعل"
+    ],
+    "correctAnswerText": "حرفًا",
+    "explanation": "الحد الأقصى لأحرف الحرف خمسة أحرف (مثل: لكنَّ بثبوت الألف نطقًا)."
+  },
+  {
+    "id": "L1-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إذا ركبت الكلمة مع غيرها من الكلمات:",
+    "options": [
+      "اتسع المعنى",
+      "ضاق المعنى",
+      "اختلط المعنى",
+      "اتضح المعنى"
+    ],
+    "correctAnswerText": "اتسع المعنى",
+    "explanation": "تركيب الكلمة مع غيرها في جملة يوسّع معناها ويفتح لها دلالات سياقية."
+  },
+  {
+    "id": "L1-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلمة قبل أن تُركّب مع غيرها من الكلمات يمكن أن توصف بأنها:",
+    "options": [
+      "معربة",
+      "مبنية",
+      "لا مبنية ولا معربة",
+      "المزيدة والمجردة"
+    ],
+    "correctAnswerText": "لا مبنية ولا معربة",
+    "explanation": "الإعراب والبناء أحكام تركيبية لا تظهر إلا بعد دخول الكلمة في الجملة."
+  },
+  {
+    "id": "L1-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "اللفظة التي تتركب من بعض حروف الهجاء وتدل على معنى مفرد بالوضع تسمى عند النحاة:",
+    "options": [
+      "كلمة",
+      "صوتا",
+      "قولاً",
+      "تركيبا"
+    ],
+    "correctAnswerText": "كلمة",
+    "explanation": "هذا هو التعريف الاصطلاحي للكلمة عند النحاة."
+  },
+  {
+    "id": "L1-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلمة إن لم تدل على معنى وُضعت له كانت:",
+    "options": [
+      "حرفًا",
+      "صوتا",
+      "فعلا",
+      "اسما"
+    ],
+    "correctAnswerText": "صوتا",
+    "explanation": "اللفظ الذي لا يدل على معنى موضوع له يعد مجرد صوت لا كلمة نحوية."
+  },
+  {
+    "id": "L1-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلام المركب الدال على معنى يسمى عند النحاة:",
+    "options": [
+      "جملة",
+      "حرفًا",
+      "قولا",
+      "لفظا"
+    ],
+    "correctAnswerText": "جملة",
+    "explanation": "الكلام المفيد المركب يرادف مصطلح الجملة عند النحاة."
+  },
+  {
+    "id": "L1-MCQ-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "المعنى المستفاد من تركيب الكلمات مع بعضها بصورة يحسن السكوت عليها يسمى عند النحاة:",
+    "options": [
+      "المعنى المخصوص",
+      "المعنى الكلي",
+      "المعنى الجزئي",
+      "المعنى التام"
+    ],
+    "correctAnswerText": "المعنى التام",
+    "explanation": "تمام الفائدة بحيث يحسن السكوت عليها هو المعنى التام."
+  },
+  {
+    "id": "L1-MCQ-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يشترط في الكلام عند النحاة أن يتحقق فيه:",
+    "options": [
+      "الإفادة",
+      "التركيب",
+      "التركيب والإفادة",
+      "الإفراد"
+    ],
+    "correctAnswerText": "التركيب والإفادة",
+    "explanation": "يشترط في الكلام ركنان معًا: التركيب والإفادة."
+  },
+  {
+    "id": "L1-MCQ-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يشترط النحاة للكلام المفيد أن يكون مركبا من:",
+    "options": [
+      "كلمة واحدة",
+      "كلمتين ظاهرتين فقط",
+      "كلمتين ظاهرتين أو إحداهما ظاهرة والأخرى غير ظاهرة",
+      "ثلاث كلمات"
+    ],
+    "correctAnswerText": "كلمتين ظاهرتين أو إحداهما ظاهرة والأخرى غير ظاهرة",
+    "explanation": "يكفي أن تكون إحدى الكلمتين ظاهرة والأخرى مستترة أو مقدرة."
+  },
+  {
+    "id": "L1-MCQ-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الجمل التي صارت علمًا على مسمى بعينه مثل «فتح الله» و«زاد المجد» تسمى عند النحاة:",
+    "options": [
+      "جملة خبرية",
+      "جملة إنشائية",
+      "شبه جملة",
+      "مفردًا بالوضع"
+    ],
+    "correctAnswerText": "مفردًا بالوضع",
+    "explanation": "عند نقل الجملة لتصبح علمًا على شخص تعامل معاملة المفرد بالوضع."
+  },
+  {
+    "id": "L1-MCQ-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الجملة التي تقتصر على ركني الإسناد (المبتدأ والخبر المفرد) تسمى:",
+    "options": [
+      "أصلية",
+      "كبرى",
+      "صغرى",
+      "طلبية"
+    ],
+    "correctAnswerText": "أصلية",
+    "explanation": "الجملة الأصلية تقتصر على ركني الإسناد دون تداخل جملة أخرى."
+  },
+  {
+    "id": "L1-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "كل حرف من حروف الهجاء يدل على معنى ما لم يتصل بغيره.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لا يدل الحرف على معنى إلا إذا اتصل بغيره."
+  },
+  {
+    "id": "L1-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الكلمة عند النحاة يدل جزؤها على جزء معناها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الكلمة لا يدل جزؤها على جزء معناها."
+  },
+  {
+    "id": "L1-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الكلمة عند النحاة هي اللفظة الدالة على معنى مفرد بالوضع.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة تمثل تعريف الكلمة عند النحاة."
+  },
+  {
+    "id": "L1-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الكلمة المفردة يُفهم منها أنها اسم لشيء معين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة وفق ما ورد في بنك الأسئلة."
+  },
+  {
+    "id": "L1-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "إذا ركبت الكلمة مع غيرها من كلمات اللغة اتسع المعنى.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة لأن التركيب يوسع الدلالة."
+  },
+  {
+    "id": "L1-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يشترط في الكلام المفيد أن يكون مركبا من كلمتين ظاهرتين نطقا وكتابة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يكفي أن تكون إحداهما ظاهرة والأخرى غير ظاهرة."
+  },
+  {
+    "id": "L1-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الأصلية عند النحاة هي التي تقتصر على ركني الإسناد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L1-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الأصلية عند النحاة هي الجملة الاسمية أو الفعلية التي تقع خبرًا لمبتدأ.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذا تعريف الجملة الصغرى."
+  },
+  {
+    "id": "L1-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الأصلية تتركب من مبتدأ خبره جملة اسمية أو فعلية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذا تعريف الجملة الكبرى."
+  },
+  {
+    "id": "L1-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الكبرى عند النحاة هي التي تقتصر على ركني الإسناد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذا تعريف الجملة الأصلية."
+  },
+  {
+    "id": "L1-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الكبرى هي التي تتركب من مبتدأ خبره جملة اسمية أو فعلية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L1-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الصغرى تقتصر على ركني الإسناد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذا تعريف الجملة الأصلية."
+  },
+  {
+    "id": "L1-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الجملة الصغرى هي الجملة الاسمية أو الفعلية إذا وقعت إحداهما خبرًا لمبتدأ.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة علميًا؛ وُضعت للمراجعة لأن كلمة (صح) لم تظهر واضحة في تفريغ الـ PDF.",
+    "conflictNote": "عدم وضوح طباعة الإجابة في التفريغ"
+  },
+  {
+    "id": "L1-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "مصطلح الكلم عند النحاة هو ما تركب من ثلاث كلمات فأكثر بشرط أن يفيد معنى.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الكلم لا يُشترط فيه الإفادة."
+  },
+  {
+    "id": "L1-TF-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "مصطلح القول هو كل لفظ نطق به الإنسان مفردًا أو مركبا بشرط أن يفيد معنى.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: القول يشمل المفيد وغير المفيد."
+  },
+  {
+    "id": "L1-TF-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "مصطلح القول هو كل لفظ نطق به الإنسان مفردًا كان أم مركبا، مفيدًا أم غير مفيد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L1-TF-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يطلق مصطلح القول على كل تركيب يشتمل على كلمتين لا تتم بهما الفائدة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة لأن القول أعم المصطلحات."
+  },
+  {
+    "id": "L1-TF-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-1",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "قدم النحاة تعريفات لأقسام الكلمة في البدايات الأولى لنشأة النحو العربي.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لم تظهر التعريفات في البدايات الأولى لنشأة النحو."
+  },
+  {
+    "id": "L2-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الاسم عند النحاة كلمة تدل بذاتها على:",
+    "options": [
+      "معنى مقترن بزمن",
+      "شيء محسوس أو غير محسوس",
+      "معنى في غيرها",
+      "طلب حدوث الفعل"
+    ],
+    "correctAnswerText": "شيء محسوس أو غير محسوس",
+    "explanation": "الاسم يدل بذاته على شيء محسوس أو غير محسوس غير مقترن بزمن."
+  },
+  {
+    "id": "L2-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الشاهد في قول الشاعر: «الخيل والليل والبيداء تعرفني والسيف والرمح والقرطاس والقلم» هو:",
+    "options": [
+      "دخول «أل» غير الموصولة على الاسم",
+      "دخول «أل» الموصولة على الاسم",
+      "العطف بين الأسماء",
+      "الجر في الأسماء"
+    ],
+    "correctAnswerText": "دخول «أل» غير الموصولة على الاسم",
+    "explanation": "استشهد النحاة بالبيت على قبول الأسماء لدخول «أل» غير الموصولة."
+  },
+  {
+    "id": "L2-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "نوع الجر في قول العرب: «هذا جحر ضب خرب»:",
+    "options": [
+      "بالحرف",
+      "بالجوار",
+      "بالتبعية",
+      "بالإضافة"
+    ],
+    "correctAnswerText": "بالجوار",
+    "explanation": "جُرّت كلمة (خرب) بالمجاورة لكلمة (ضب) رغم أنها في المعنى صفة لـ (جحر) المرفوع."
+  },
+  {
+    "id": "L2-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تنوين التمكين يدل على:",
+    "options": [
+      "خفة الاسم وتمكنه في باب الاسمية",
+      "ثقل الاسم",
+      "عدم تمكن الاسم",
+      "بناء الاسم"
+    ],
+    "correctAnswerText": "خفة الاسم وتمكنه في باب الاسمية",
+    "explanation": "سمي تنوين التمكين لأنه يدل على تمكن الاسم وأصالته في باب الاسمية."
+  },
+  {
+    "id": "L2-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يلحق تنوين التمكين:",
+    "options": [
+      "الأسماء المعربة المنصرفة",
+      "الأسماء غير المنصرفة",
+      "الأسماء المبنية",
+      "الأفعال"
+    ],
+    "correctAnswerText": "الأسماء المعربة المنصرفة",
+    "explanation": "تنوين التمكين يختص بالأسماء المعربة المنصرفة."
+  },
+  {
+    "id": "L2-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يلحق تنوين التنكير:",
+    "options": [
+      "الأسماء المتصرفة",
+      "بعض الأسماء المبنية",
+      "الأسماء المعربة",
+      "الأفعال المبنية"
+    ],
+    "correctAnswerText": "بعض الأسماء المبنية",
+    "explanation": "يدخل بعض الأسماء المبنية مثل (صَهٍ، سيبويهِ) للتمييز بين المعرفة والنكرة."
+  },
+  {
+    "id": "L2-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تنوين المقابلة يلحق:",
+    "options": [
+      "جمع المذكر السالم",
+      "جمع المؤنث السالم",
+      "المثنى",
+      "جمع التكسير"
+    ],
+    "correctAnswerText": "جمع المؤنث السالم",
+    "explanation": "يلحق جمع المؤنث السالم لمقابلة النون في جمع المذكر السالم."
+  },
+  {
+    "id": "L2-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يكثر تنوين العوض عن كلمة بعد:",
+    "options": [
+      "كل وبعض",
+      "إذ المسبوقة بحين",
+      "الأسماء المقصورة",
+      "جمع التكسير"
+    ],
+    "correctAnswerText": "كل وبعض",
+    "explanation": "يكثر حذف المضاف إليه بعد (كلّ) و(بعضٍ) والتعويض عنه بالتنوين."
+  },
+  {
+    "id": "L2-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الشاهد في قول الشاعر: «فيا ربَّما بات الفتى وهو آمن ... وأصبح قد شدّت عليه المطالع»:",
+    "options": [
+      "دخول حرف النداء على الاسم",
+      "دخول حرف النداء على الفعل",
+      "دخول حرف النداء على الحرف",
+      "دخول حرف النداء على مثله"
+    ],
+    "correctAnswerText": "دخول حرف النداء على الحرف",
+    "explanation": "دخلت (يا) في هذا الشاهد على الحرف (رُبّ) وهو شاذ أو بتقدير منادى محذوف."
+  },
+  {
+    "id": "L2-MCQ-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الشاهد في قول الشاعر: «يا حبذا ... وحبذا المساء فيه والسحر»:",
+    "options": [
+      "دخول حرف النداء على الاسم",
+      "دخول حرف النداء على الفعل",
+      "دخول حرف النداء على الحرف",
+      "دخول حرف النداء على مثله"
+    ],
+    "correctAnswerText": "دخول حرف النداء على الفعل",
+    "explanation": "دخلت (يا) على الفعل (حبذا)."
+  },
+  {
+    "id": "L2-MCQ-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الشاهد في قول الشاعر: «قل لمن حصل مالا واقتنى ... أقرض الله فيا نعم المدين»:",
+    "options": [
+      "دخول حرف النداء على الاسم",
+      "دخول حرف النداء على الفعل",
+      "دخول حرف النداء على الحرف",
+      "دخول حرف النداء على مثله"
+    ],
+    "correctAnswerText": "دخول حرف النداء على الفعل",
+    "explanation": "دخلت (يا) على الفعل (نعم)."
+  },
+  {
+    "id": "L2-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم كلمة تدل بذاتها على شيء محسوس أو على شيء غير محسوس.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L2-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم عند النحاة يقترن بزمن.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الاسم لا يقترن بزمن، وإنما الفعل هو المقترن بزمن."
+  },
+  {
+    "id": "L2-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "كلما ابتعد الاسم عن مشابهة الحرف أو الفعل في البناء وعدم التنوين كان أكثر أصالة في باب الاسمية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L2-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين التنكير يلحق الأسماء المعربة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يلحق بعض الأسماء المبنية."
+  },
+  {
+    "id": "L2-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين التنكير يلحق بعض الأسماء المبنية ليفرّق به بين المعرفة والنكرة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L2-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين المقابلة يلحق جمع المذكر السالم.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يلحق جمع المؤنث السالم."
+  },
+  {
+    "id": "L2-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين المقابلة يلحق جمع التكسير.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يلحق جمع المؤنث السالم."
+  },
+  {
+    "id": "L2-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين التعويض يلحق الأسماء المقصورة المنصرفة في حالتي الرفع والنصب.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تنوين العوض عن حرف يلحق الاسم المنقوص الممنوع من الصرف."
+  },
+  {
+    "id": "L2-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين العوض عن حرف يلحق الاسم المنقوص الممنوع من الصرف في حالتي الرفع والجر مثل: «جوارٍ».",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L2-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تنوين التعويض يلحق الأسماء المنقوصة في حالتي الرفع والنصب.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: في حالتي الرفع والجر."
+  },
+  {
+    "id": "L2-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يكثر تنوين العوض عن كلمة بحذف المضاف إليه بعد لفظ «كل» أو «بعض».",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L2-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يكثر تنوين العوض عن كلمة بعد «إذ» المضافة المسبوقة بـ«حين» أو «ساعة».",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: التنوين بعد (إذ) عوض عن جملة لا عن كلمة."
+  },
+  {
+    "id": "L2-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يقل تنوين العوض بعد «إذ» المسبوقة بـ«حين» أو «ساعة».",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يكثر وهو عوض عن جملة."
+  },
+  {
+    "id": "L2-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "المنادى في أصل وضعه اللغوي مفعول معه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: المنادى في أصله مفعول به (تقديره: أدعو)."
+  },
+  {
+    "id": "L3-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الفعل كلمة تدل على:",
+    "options": [
+      "معنى فقط",
+      "زمن فقط",
+      "معنى مقترن بزمن",
+      "شيء محسوس"
+    ],
+    "correctAnswerText": "معنى مقترن بزمن",
+    "explanation": "الفعل يدل على معنى في نفسه مقترن بزمن."
+  },
+  {
+    "id": "L3-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "دخول تاء الفاعل المتحركة على كلمة يدل على أنها:",
+    "options": [
+      "اسم",
+      "فعل أمر",
+      "فعل مضارع",
+      "فعل ماض"
+    ],
+    "correctAnswerText": "فعل ماض",
+    "explanation": "تاء الفاعل المتحركة من العلامات المختصة بالفعل الماضي."
+  },
+  {
+    "id": "L3-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استشهد النحاة بقول الله تعالى: «فسوف يأتي الله بقوم يحبهم ويحبونه» على:",
+    "options": [
+      "رفع الفعل المضارع",
+      "دلالة المضارع على الحال",
+      "دلالة الفعل على الاستقبال",
+      "دخول «سوف» على الفعل المضارع"
+    ],
+    "correctAnswerText": "دخول «سوف» على الفعل المضارع",
+    "explanation": "دخول (سوف) من علامات الفعل المضارع."
+  },
+  {
+    "id": "L3-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استشهد النحاة بقول الشاعر: «سيكثر المال ...» على:",
+    "options": [
+      "دخول السين على الفعل المضارع",
+      "دلالة المضارع على الاستقبال",
+      "رفع الفعل المضارع",
+      "جزم الفعل المضارع"
+    ],
+    "correctAnswerText": "دخول السين على الفعل المضارع",
+    "explanation": "دخول السين من علامات الفعل المضارع."
+  },
+  {
+    "id": "L3-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الحرف عند النحاة كلمة تدل على:",
+    "options": [
+      "معنى في نفسها",
+      "معنى في غيرها",
+      "معنى مقترن بزمن",
+      "شيء محسوس"
+    ],
+    "correctAnswerText": "معنى في غيرها",
+    "explanation": "الحرف لا يدل على معنى مستقل بذاته، بل في غيره."
+  },
+  {
+    "id": "L3-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الفعل المضارع كلمة تدل على معنى في نفسها وتقترن بزمن يحتمل الحال أو الاستقبال.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "للفعل أقسام ثلاثة تشترك جميعها في علاماتها الدالة عليها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لكل قسم (ماض، مضارع، أمر) علامات خاصة به."
+  },
+  {
+    "id": "L3-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات الفعل الماضي أن يقبل دخول تاء الفاعل المتحركة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات الفعل الماضي أن يقبل تاء التأنيث المتحركة المسبوقة بساكن.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يقبل تاء التأنيث الساكنة."
+  },
+  {
+    "id": "L3-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات الفعل الماضي أن يقبل دخول «سوف».",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: (سوف) من علامات المضارع."
+  },
+  {
+    "id": "L3-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات الفعل الماضي أن يقبل ياء المخاطبة مع الدلالة على الطلب بصيغته.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذه من علامات فعل الأمر."
+  },
+  {
+    "id": "L3-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "إذا اتصلت السين أو سوف بالفعل المضارع جعلت زمنه الحاضر.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تجعل زمنه للاستقبال فقط."
+  },
+  {
+    "id": "L3-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات المضارع أن يقبل دخول «لم» وأخواتها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات المضارع أن يقبل نون التوكيد مع دلالته على الطلب بصيغته.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هذه علامة فعل الأمر."
+  },
+  {
+    "id": "L3-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من علامات فعل الأمر أن يقبل نون التوكيد مع دلالته على الطلب بصيغته.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "فعل الأمر كلمة تدل بصيغتها على طلب الفعل بعد زمن التكلم باستعمال لام الأمر.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يدل على الطلب بصيغته دون لام الأمر."
+  },
+  {
+    "id": "L3-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الحرف كلمة تدل على معنى في نفسها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يدل على معنى في غيره."
+  },
+  {
+    "id": "L3-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الحرف عند النحاة كلمة تدل على معنى في غيرها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "حرف الاستفهام «هل» من الحروف المختصة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: «هل» حرف غير مختص يدخل على الأسماء والأفعال."
+  },
+  {
+    "id": "L3-TF-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "حرف الاستفهام «هل» يدخل على الأفعال والأسماء.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تختص حروف الجر بالدخول على الأسماء دون الأفعال.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تختص حروف النصب بالدخول على الأسماء.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تختص بالدخول على الفعل المضارع."
+  },
+  {
+    "id": "L3-TF-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الحروف لا محل لها من الإعراب.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L3-TF-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تقبل أسماء الأفعال علامات الفعل وتدخل عليها عوامل تؤثر فيها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لا تقبل علامات الفعل، لكنها تعمل عمله."
+  },
+  {
+    "id": "L3-TF-20",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "«آه» اسم فعل مضارع بمعنى أتضجر.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: «آه» بمعنى أتوجع، أما «أفٍّ» فبمعنى أتضجر."
+  },
+  {
+    "id": "L4-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الإعراب عند النحاة هو تغير:",
+    "options": [
+      "الحروف الثواني من الكلم",
+      "الحروف الأوائل من الكلم",
+      "أواخر الكلم",
+      "أوساط الكلم"
+    ],
+    "correctAnswerText": "أواخر الكلم",
+    "explanation": "الإعراب هو تغير أواخر الكلم بتغير موقعها في الجملة."
+  },
+  {
+    "id": "L4-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُبنى الفعل الماضي على الضم إذا اتصلت به:",
+    "options": [
+      "ألف الاثنين",
+      "ياء المخاطبة",
+      "واو الجماعة",
+      "نون النسوة"
+    ],
+    "correctAnswerText": "واو الجماعة",
+    "explanation": "يبنى الفعل الماضي على الضم عند اتصاله بواو الجماعة."
+  },
+  {
+    "id": "L4-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُبنى الفعل المضارع على السكون إذا اتصلت به:",
+    "options": [
+      "نون التوكيد",
+      "نون النسوة",
+      "واو الجماعة",
+      "ياء المخاطبة"
+    ],
+    "correctAnswerText": "نون النسوة",
+    "explanation": "يبنى المضارع على السكون عند اتصاله بنون النسوة."
+  },
+  {
+    "id": "L4-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُبنى الفعل المضارع على الفتح إذا اتصلت به:",
+    "options": [
+      "نون النسوة",
+      "نون التوكيد الخفيفة أو الثقيلة",
+      "واو الجماعة",
+      "ياء المخاطبة"
+    ],
+    "correctAnswerText": "نون التوكيد الخفيفة أو الثقيلة",
+    "explanation": "يبنى على الفتح لاتصاله المباشر بنون التوكيد."
+  },
+  {
+    "id": "L4-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إذا اتصلت نون التوكيد الخفيفة بفعل الأمر فإنه:",
+    "options": [
+      "يُبنى على السكون",
+      "يُبنى على الفتح",
+      "يُبنى على الضم",
+      "يُبنى على الكسر"
+    ],
+    "correctAnswerText": "يُبنى على الفتح",
+    "explanation": "يبنى فعل الأمر على الفتح مع نون التوكيد الخفيفة أو الثقيلة."
+  },
+  {
+    "id": "L4-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُبنى فعل الأمر على السكون إذا اتصلت به:",
+    "options": [
+      "نون التوكيد",
+      "نون النسوة",
+      "واو الجماعة",
+      "ياء المخاطبة"
+    ],
+    "correctAnswerText": "نون النسوة",
+    "explanation": "يبنى فعل الأمر على السكون إذا اتصلت به نون النسوة."
+  },
+  {
+    "id": "L4-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إذا اتصلت واو الجماعة بفعل الأمر فإنه يُبنى على:",
+    "options": [
+      "السكون",
+      "الفتح",
+      "حذف حرف العلة",
+      "حذف النون"
+    ],
+    "correctAnswerText": "حذف النون",
+    "explanation": "يبنى فعل الأمر على حذف النون إذا اتصل بواو الجماعة أو ألف الاثنين أو ياء المخاطبة."
+  },
+  {
+    "id": "L4-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب «تكلّمي» في قول الشاعر: «يا دار عبلة بالجواء تكلمي»:",
+    "options": [
+      "فعل أمر مبني على حذف حرف العلة",
+      "فعل أمر مبني على حذف النون",
+      "فعل أمر مبني على السكون المقدر",
+      "فعل أمر مبني على الفتح"
+    ],
+    "correctAnswerText": "فعل أمر مبني على حذف النون",
+    "explanation": "اتصلت به ياء المخاطبة فبني على حذف النون."
+  },
+  {
+    "id": "L4-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب الفعل «نسي» في قوله تعالى: «ولقد عهدنا إلى آدم من قبل فنسي ولم نجد له عزما»:",
+    "options": [
+      "فعل ماض مبني على السكون",
+      "فعل ماض مبني على الفتح",
+      "فعل ماض مبني على الضم",
+      "فعل ماض مبني على الكسر"
+    ],
+    "correctAnswerText": "فعل ماض مبني على الفتح",
+    "explanation": "فعل ماض مبني على الفتح (الفتحة تظهر على الياء لخفتها). راجع المفتاح للتأكد.",
+    "conflictNote": "ملاحظة مراجعة على مفتاح/خيارات الـ PDF"
+  },
+  {
+    "id": "L4-MCQ-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب «صدق» في «صدقتنا» من قوله تعالى: «ونعلم أن قد صدقتنا ونكون عليها من الشاهدين»:",
+    "options": [
+      "فعل ماض مبني على السكون",
+      "فعل ماض مبني على الفتح",
+      "فعل مضارع مرفوع",
+      "فعل أمر مبني على السكون"
+    ],
+    "correctAnswerText": "فعل ماض مبني على السكون",
+    "explanation": "لاتصاله بتاء الفاعل المتحركة."
+  },
+  {
+    "id": "L4-MCQ-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب «كتب» في «كتبت» من قوله تعالى: «وقالوا ربنا لم كتبت علينا القتال»:",
+    "options": [
+      "فعل مضارع مجزوم بالسكون",
+      "فعل أمر مبني على السكون",
+      "فعل ماض مبني على الفتح",
+      "فعل ماض مبني على السكون"
+    ],
+    "correctAnswerText": "فعل ماض مبني على السكون",
+    "explanation": "فعل ماض مبني على السكون لاتصاله بتاء الفاعل."
+  },
+  {
+    "id": "L4-MCQ-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب «أيد» في «أيّدتك» من قوله تعالى: «إذ أيدتك بروح القدس»:",
+    "options": [
+      "فعل مضارع مرفوع بضمة ظاهرة",
+      "فعل ماض مبني على الفتح",
+      "فعل ماض مبني على السكون",
+      "فعل مضارع مرفوع"
+    ],
+    "correctAnswerText": "فعل ماض مبني على السكون",
+    "explanation": "فعل ماض مبني على السكون لاتصاله بتاء الفاعل."
+  },
+  {
+    "id": "L4-MCQ-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب الفعل «يأتي» في قوله تعالى: «فسوف يأتي الله بقوم يحبهم ويحبونه»:",
+    "options": [
+      "مضارع مرفوع بضمة مقدرة",
+      "مضارع مرفوع بضمة ظاهرة",
+      "مضارع منصوب بفتحة ظاهرة",
+      "مضارع منصوب بفتحة مقدرة"
+    ],
+    "correctAnswerText": "مضارع مرفوع بضمة مقدرة",
+    "explanation": "معتل الآخر بالياء، تقدر عليه الضمة للثقل."
+  },
+  {
+    "id": "L4-MCQ-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب الفعل «ندخل» في قوله تعالى: «إنا لن ندخلها حتى يخرجوا منها»:",
+    "options": [
+      "مضارع مبني على السكون",
+      "مضارع منصوب بالفتحة الظاهرة",
+      "مضارع مجزوم بالسكون",
+      "مضارع مجزوم بحذف حرف العلة"
+    ],
+    "correctAnswerText": "مضارع منصوب بالفتحة الظاهرة",
+    "explanation": "سبق بأداة النصب (لن)."
+  },
+  {
+    "id": "L4-MCQ-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إعراب «حذام» في قول الشاعر: «إذا قالت حذام فصدقوها ... فإن القول ما قالت حذام»:",
+    "options": [
+      "فاعل مرفوع",
+      "فاعل مبني على الفتح في محل رفع",
+      "فاعل مبني على الكسر في محل رفع",
+      "نائب فاعل"
+    ],
+    "correctAnswerText": "فاعل مبني على الكسر في محل رفع",
+    "explanation": "العلم المؤنث على وزن (فَعالِ) يبنى على الكسر عند أهل الحجاز."
+  },
+  {
+    "id": "L4-MCQ-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "العلم المؤنث الذي يأتي على وزن «فَعالِ» مثل «حذام»:",
+    "options": [
+      "يُبنى",
+      "يُعرب",
+      "يُرفع فقط",
+      "يُنصب فقط"
+    ],
+    "correctAnswerText": "يُبنى",
+    "explanation": "يبنى على الكسر (على لغة الحجازيين)."
+  },
+  {
+    "id": "L4-MCQ-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "العلم المركب تركيبا مزجيًا إذا كان جزؤه الثاني «ويه» كما في «سيبويه» يُبنى على:",
+    "options": [
+      "الفتح",
+      "الكسر",
+      "السكون",
+      "الضم"
+    ],
+    "correctAnswerText": "الكسر",
+    "explanation": "يبنى المختوم بـ (ويه) على الكسر."
+  },
+  {
+    "id": "L4-MCQ-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استشهد النحاة بقول الشاعر: «آت الرزق يوم يوم فأجمل طلبا» على:",
+    "options": [
+      "تقديم المفعول على فعله",
+      "بناء العدد المركب",
+      "بناء الظرف المركب",
+      "تقديم الخبر على المبتدأ"
+    ],
+    "correctAnswerText": "بناء الظرف المركب",
+    "explanation": "موضع الشاهد (يوم يوم) ظرف مركب مبني."
+  },
+  {
+    "id": "L4-MCQ-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استشهد النحاة بقول الشاعر: «ومن لا يصرف الواشين عنه صباح مساء يبغوه خبالا» على:",
+    "options": [
+      "بناء الظرف المركب تركيبا مزجيا",
+      "إعراب العدد المركب",
+      "إعراب الظرف المركب",
+      "تقديم الخبر على المبتدأ"
+    ],
+    "correctAnswerText": "بناء الظرف المركب تركيبا مزجيا",
+    "explanation": "شاهد على بناء الظرف المركب (صباح مساء) على فتح الجزأين."
+  },
+  {
+    "id": "L4-MCQ-20",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "موضع الشاهد في البيت السابق هو:",
+    "options": [
+      "من لا يصرف",
+      "يصرف الواشين",
+      "صباح مساء",
+      "يبغوه خبالا"
+    ],
+    "correctAnswerText": "صباح مساء",
+    "explanation": "صباح مساء هو الظرف المركب المبني."
+  },
+  {
+    "id": "L4-MCQ-21",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الأسماء التي تنتهي بحرف واو أو ياء مسبوقين بساكن (مثل: دلو، ظبي):",
+    "options": [
+      "تُقدّر عليها علامة الإعراب",
+      "تظهر عليها علامة الإعراب",
+      "تُقدّر عليها الضمة والكسرة",
+      "تقدّر عليها الفتحة والكسرة"
+    ],
+    "correctAnswerText": "تظهر عليها علامة الإعراب",
+    "explanation": "تظهر عليها الحركات الثلاث لخفتها لأن ما قبل حرف العلة ساكن."
+  },
+  {
+    "id": "L4-MCQ-22",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "إذا أضيفت أسماء الاستفهام إلى المفرد كانت:",
+    "options": [
+      "مبنية",
+      "معربة",
+      "لا مبنية ولا معربة",
+      "كل ما سبق صحيح"
+    ],
+    "correctAnswerText": "معربة",
+    "explanation": "يشترط لبناء أسماء الاستفهام ألا تضاف إلى مفرد، فإذا أضيفت أعربت."
+  },
+  {
+    "id": "L4-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الإعراب عند النحاة هو تغير أواخر الكلم بتغير موقعها في الجملة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الإعراب عند النحاة هو تغير الحروف الثواني من الكلم.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تغير أواخر الكلم."
+  },
+  {
+    "id": "L4-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "تغير العلامة الإعرابية في أواخر الكلمات يسمى عند النحاة البناء.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يسمى الإعراب."
+  },
+  {
+    "id": "L4-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لزوم آخر الكلمة حالة واحدة يسمى عند النحاة إعرابا.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يسمى بناءً."
+  },
+  {
+    "id": "L4-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم المبني هو الذي لا يتغير شكل آخره بتغير وظيفته في الجملة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم المبني يتغير آخره بتغير العوامل الداخلة عليه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: المبني يلزم آخره حالة واحدة."
+  },
+  {
+    "id": "L4-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من الأسماء ما يظهر فيه الإعراب على آخر الكلمة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "كل الضمائر مبنية ما عدا ما وضع منها على حرف هجائي واحد فهو معرب.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: كل الضمائر مبنية بلا استثناء."
+  },
+  {
+    "id": "L4-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من الأسماء المعربة أسماء الإشارة المثناة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة (هذان، هاتان)."
+  },
+  {
+    "id": "L4-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من الأسماء المبنية الأسماء الموصولة المثناة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الأسماء الموصولة المثناة معربة (اللذان، اللتان)."
+  },
+  {
+    "id": "L4-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يشترط في بناء أسماء الاستفهام ألا تضاف إلى مفرد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "المعتل من الأسماء إما أن يكون مقصورًا وإما أن يكون ممدودًا.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: المعتل الآخر إما مقصور وإما منقوص."
+  },
+  {
+    "id": "L4-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُعرب الاسم المقصور بحركات ظاهرة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يُعرب بحركات مقدرة للتعذر."
+  },
+  {
+    "id": "L4-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم المنقوص اسم معرب آخره ياء عارضة مكسور ما قبلها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: آخره ياء لازمة."
+  },
+  {
+    "id": "L4-TF-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاسم المنقوص اسم مبني آخره ياء لازمة مكسور ما قبلها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الاسم المنقوص اسم معرب."
+  },
+  {
+    "id": "L4-TF-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "إذا ورد الاسم المنقوص نكرة مجردة من «أل» والإضافة حذفت منه الياء في حالتي النصب والرفع.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تحذف الياء في حالتي الرفع والجر فقط."
+  },
+  {
+    "id": "L4-TF-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُبنى الفعل الماضي على الضم إذا اتصلت به واو الجماعة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُبنى الفعل المضارع على الفتح إذا اتصلت به ألف الاثنين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: مع ألف الاثنين يكون معربًا (من الأفعال الخمسة)."
+  },
+  {
+    "id": "L4-TF-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الفعل المضارع من الأفعال المعربة دائما.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يُبنى إذا اتصلت به نون التوكيد أو نون النسوة."
+  },
+  {
+    "id": "L4-TF-20",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُعرب الفعل المضارع إذا لم يُسبق بناصب ولا جازم.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب في نص البنك: يُرفع إذا لم يُسبق بناصب ولا جازم."
+  },
+  {
+    "id": "L4-TF-21",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُجزم الفعل المضارع إذا سبق بـ «لم» وأخواتها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L4-TF-22",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "ينصب الفعل المضارع إذا سبق بـ «لم» وأخواتها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يجزم بـ (لم) وأخواتها."
+  },
+  {
+    "id": "L4-TF-23",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-4",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يُبنى فعل الأمر على الفتح إذا اتصلت به نون التوكيد الخفيفة دون الثقيلة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يُبنى على الفتح مع الخفيفة والثقيلة كلتيهما."
+  },
+  {
+    "id": "L5-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "وسيلة التواصل الأساسية بين بني البشر هي:",
+    "options": [
+      "الكتابة",
+      "القراءة",
+      "العلوم",
+      "اللغة"
+    ],
+    "correctAnswerText": "اللغة",
+    "explanation": "اللغة هي الوسيلة الأساسية للتواصل بين البشر."
+  },
+  {
+    "id": "L5-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أدق الأدوات للتعبير عن المشاعر والأفكار هي:",
+    "options": [
+      "الأفلام",
+      "الصور",
+      "الرسوم",
+      "اللغة"
+    ],
+    "correctAnswerText": "اللغة",
+    "explanation": "اللغة أدق أدوات التعبير عن المشاعر والأفكار."
+  },
+  {
+    "id": "L5-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أسرع الأدوات استعمالًا للتعبير عن الأفكار والمشاعر والأحاسيس:",
+    "options": [
+      "الصور",
+      "الخرائط",
+      "الإيحاءات",
+      "اللغة"
+    ],
+    "correctAnswerText": "اللغة",
+    "explanation": "اللغة أسرع الأدوات تعبيرًا وتواصلاً."
+  },
+  {
+    "id": "L5-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يمكن للإنسان التواصل مع غيره من بني جنسه باستعمال مهارة:",
+    "options": [
+      "الحديث",
+      "القراءة",
+      "الكتابة",
+      "كل ما سبق"
+    ],
+    "correctAnswerText": "كل ما سبق",
+    "explanation": "كل هذه المهارات وسائل للتواصل اللغوي."
+  },
+  {
+    "id": "L5-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الأصل في اللغة أن تكون:",
+    "options": [
+      "مسموعة",
+      "مقروءة",
+      "مكتوبة",
+      "متحدثا بها"
+    ],
+    "correctAnswerText": "مسموعة",
+    "explanation": "الأصل في اللغة أن تكون مسموعة ومنطوقة، والكتابة تالية لها."
+  },
+  {
+    "id": "L5-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تطوير اللغة المنطوقة عند الإنسان يحتاج إلى:",
+    "options": [
+      "القراءة والكتابة",
+      "التحدث والاستماع",
+      "العقل والعاطفة",
+      "القلب واللسان"
+    ],
+    "correctAnswerText": "التحدث والاستماع",
+    "explanation": "اللغة المنطوقة تنمو بمهارتي التحدث والاستماع."
+  },
+  {
+    "id": "L5-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تعتبر مهارة التحدث فنا يتعامل مع:",
+    "options": [
+      "العاطفة",
+      "العقل",
+      "العاطفة والعقل معا",
+      "الأذن"
+    ],
+    "correctAnswerText": "العاطفة والعقل معا",
+    "explanation": "التحدث يخاطب العقل والعاطفة معًا للإقناع والتأثير."
+  },
+  {
+    "id": "L5-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من أهداف التواصل اللغوي بين الإنسان وغيره:",
+    "options": [
+      "اكتشاف العالم",
+      "اكتشاف المعادن",
+      "اكتشاف الماء",
+      "اكتشاف الأصدقاء"
+    ],
+    "correctAnswerText": "اكتشاف العالم",
+    "explanation": "من أهداف التواصل اللغوي اكتشاف العالم والتقارب والإقناع."
+  },
+  {
+    "id": "L5-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "مصطلح التواصل من المصطلحات الغامضة بسبب:",
+    "options": [
+      "قلة وروده في المعاجم",
+      "اشتراكه مع مصطلحات أخرى في الدلالة",
+      "عدم وجوده في المعاجم",
+      "قلة استعماله بين البشر"
+    ],
+    "correctAnswerText": "اشتراكه مع مصطلحات أخرى في الدلالة",
+    "explanation": "غموض المصطلح سببه تداخله واشتراكه الدلالي مع مصطلحات أخرى."
+  },
+  {
+    "id": "L5-MCQ-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الجهة التي تؤثر في الآخرين بشكل معين في التواصل:",
+    "options": [
+      "المستقبل",
+      "المرسل",
+      "قناة الاتصال",
+      "الرسالة"
+    ],
+    "correctAnswerText": "المرسل",
+    "explanation": "المرسل هو من يطلق الرسالة ويؤثر في المستقبل."
+  },
+  {
+    "id": "L5-MCQ-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الجهة التي يقع عليها فعل الإرسال في عملية التواصل اللغوي:",
+    "options": [
+      "المرسل",
+      "المستقبل",
+      "بيئة الاتصال",
+      "الرسالة"
+    ],
+    "correctAnswerText": "المستقبل",
+    "explanation": "المستقبل هو المتلقي الذي يقع عليه فعل الإرسال."
+  },
+  {
+    "id": "L5-MCQ-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الوسيلة المعتمدة لنقل الرسالة بين طرفي التواصل اللغوي:",
+    "options": [
+      "قناة الاتصال",
+      "التغذية الراجعة",
+      "عناصر التشويش",
+      "الصياغة"
+    ],
+    "correctAnswerText": "قناة الاتصال",
+    "explanation": "قناة الاتصال هي الوسيلة الناقلة للرسالة."
+  },
+  {
+    "id": "L5-MCQ-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يشير مصطلح التغذية الراجعة في عملية التواصل اللغوي إلى:",
+    "options": [
+      "الكلمات المستعملة في الرسالة",
+      "رد فعل المرسل",
+      "رد فعل المستقبل",
+      "وسيلة نقل المعلومات"
+    ],
+    "correctAnswerText": "رد فعل المستقبل",
+    "explanation": "التغذية الراجعة هي رد فعل المستقبل على الرسالة."
+  },
+  {
+    "id": "L5-MCQ-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الكلمات المستعملة لنقل الرسالة من المرسل إلى المستقبل يشير إليها مصطلح:",
+    "options": [
+      "عناصر التشويش",
+      "قناة الاتصال",
+      "الصياغة",
+      "التغذية الراجعة"
+    ],
+    "correctAnswerText": "الصياغة",
+    "explanation": "الصياغة هي الألفاظ والعبارات المختارة لتكوين الرسالة."
+  },
+  {
+    "id": "L5-MCQ-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تشير الظروف المحيطة بعملية التواصل اللغوي إلى عنصر:",
+    "options": [
+      "الرسالة",
+      "المستقبل",
+      "بيئة الاتصال",
+      "المرسل"
+    ],
+    "correctAnswerText": "بيئة الاتصال",
+    "explanation": "بيئة الاتصال هي السياق والظروف المحيطة بعملية التواصل."
+  },
+  {
+    "id": "L5-MCQ-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يشير مصطلح الرسالة في عملية التواصل اللغوي إلى:",
+    "options": [
+      "بيئة الاتصال",
+      "جودة الكلام",
+      "المعلومات والأفكار",
+      "حسن الإصغاء"
+    ],
+    "correctAnswerText": "المعلومات والأفكار",
+    "explanation": "الرسالة هي مضمون المعلومات والأفكار والمشاعر."
+  },
+  {
+    "id": "L5-MCQ-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تتمثل الرسالة في الاتصال الذاتي في:",
+    "options": [
+      "الأقوال المكتوبة",
+      "الأقوال المسموعة",
+      "الأفكار والمشاعر",
+      "الرسائل المشفرة"
+    ],
+    "correctAnswerText": "الأفكار والمشاعر",
+    "explanation": "في الاتصال الذاتي تكون الرسالة داخلية (أفكار ومشاعر)."
+  },
+  {
+    "id": "L5-MCQ-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تتمثل وسيلة الاتصال في الاتصال الذاتي في:",
+    "options": [
+      "الجهاز العصبي",
+      "اللسان",
+      "المشاعر والأحاسيس",
+      "كل ما سبق"
+    ],
+    "correctAnswerText": "الجهاز العصبي",
+    "explanation": "وسيلة الاتصال الذاتي هي الجهاز العصبي داخل الإنسان."
+  },
+  {
+    "id": "L5-MCQ-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تعد المحاضرة من الاتصال:",
+    "options": [
+      "الذاتي",
+      "العام",
+      "الشخصي",
+      "الجماهيري"
+    ],
+    "correctAnswerText": "العام",
+    "explanation": "الاتصال العام يكون من فرد إلى مجموعة في مكان واحد كالمحاضرة."
+  },
+  {
+    "id": "L5-MCQ-20",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الاتصال من خلال الوسائل الإلكترونية يسمى اتصالا:",
+    "options": [
+      "عاما",
+      "ثقافيا",
+      "جماهيريا",
+      "شخصيا"
+    ],
+    "correctAnswerText": "جماهيريا",
+    "explanation": "الاتصال الجماهيري يستخدم الوسائل الإعلامية والإلكترونية."
+  },
+  {
+    "id": "L5-MCQ-21",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "نوع من الاتصال يتجاوز الحدود الجغرافية:",
+    "options": [
+      "الاتصال العام",
+      "الاتصال الذاتي",
+      "الاتصال الجماهيري",
+      "الاتصال الثقافي"
+    ],
+    "correctAnswerText": "الاتصال الجماهيري",
+    "explanation": "الاتصال الجماهيري يتخطى الحدود الجغرافية."
+  },
+  {
+    "id": "L5-MCQ-22",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "نوع من الاتصال يراعي فيه المتصل اختلاف العادات والقيم والأعراف:",
+    "options": [
+      "الاتصال الثقافي",
+      "الاتصال الجماهيري",
+      "الاتصال الذاتي",
+      "الاتصال الشخصي"
+    ],
+    "correctAnswerText": "الاتصال الثقافي",
+    "explanation": "الاتصال الثقافي يقوم بين ثقافات مختلفة."
+  },
+  {
+    "id": "L5-MCQ-23",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يتحدد نوع الاتصال اللغوي بناءً على:",
+    "options": [
+      "النوع",
+      "الجنس",
+      "اللغة",
+      "عدد المشتركين والوسيلة المستعملة"
+    ],
+    "correctAnswerText": "عدد المشتركين والوسيلة المستعملة",
+    "explanation": "يتحدد نوع الاتصال بعدد المشاركين والوسيلة."
+  },
+  {
+    "id": "L5-MCQ-24",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تتطور عملية التواصل اللغوي وتتغير بشكل:",
+    "options": [
+      "يمكن التنبؤ به",
+      "لا يمكن التنبؤ به",
+      "سريع",
+      "بطيء"
+    ],
+    "correctAnswerText": "لا يمكن التنبؤ به",
+    "explanation": "تطور التواصل اللغوي ديناميكي لا يمكن التنبؤ به."
+  },
+  {
+    "id": "L5-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يركز المتحدث على العاطفة لرغبته في إقناع الطرف الآخر بموضوع حديثه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L5-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "التواصل اللغوي عملية مهمة لكل عمليات الفهم والتوافق مع الآخرين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L5-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "التواصل المبني على اللغة من أهم المفاهيم المرتبطة بالإنسان دون غيره من الكائنات.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L5-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الشخص الذي يتواصل مع غيره إما أن يكون مرسلًا فيتكلم أو مستقبلا فيستمع.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L5-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "النشاط اللغوي نشاط خارجي فقط.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: هو نشاط خارجي وفكري معًا."
+  },
+  {
+    "id": "L5-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاتصال الذاتي نوع من التفكير يسبق عملية التواصل مع الآخرين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L5-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-5",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الأصل في اللغة أن تكون مكتوبة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الأصل في اللغة أن تكون مسموعة."
+  },
+  {
+    "id": "L6-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الاستماع عملية إنسانية:",
+    "options": [
+      "واعية مقصودة",
+      "عشوائية",
+      "بسيطة",
+      "معقدة"
+    ],
+    "correctAnswerText": "واعية مقصودة",
+    "explanation": "الاستماع عملية واعية مقصودة، بخلاف السماع العابر."
+  },
+  {
+    "id": "L6-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تعتمد عملية الاستماع في إدراك الرموز اللغوية المنطوقة على:",
+    "options": [
+      "التمييز الكتابي",
+      "التمييز السمعي",
+      "التمييز القرائي",
+      "اكتساب المعارف"
+    ],
+    "correctAnswerText": "التمييز السمعي",
+    "explanation": "يعتمد الاستماع على التمييز السمعي للأصوات."
+  },
+  {
+    "id": "L6-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُشار إلى عملية الاستماع بأنها:",
+    "options": [
+      "قراءة بالعين",
+      "قراءة باللسان",
+      "قراءة بالجوارح",
+      "قراءة بالأذن"
+    ],
+    "correctAnswerText": "قراءة بالأذن",
+    "explanation": "يوصف الاستماع بأنه قراءة بالأذن."
+  },
+  {
+    "id": "L6-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الاستماع هو الطريق الطبيعي للاستقبال:",
+    "options": [
+      "الداخلي",
+      "الخارجي",
+      "المقروء",
+      "المكتوب"
+    ],
+    "correctAnswerText": "الخارجي",
+    "explanation": "الاستماع طريق الاستقبال الخارجي للغة المنطوقة."
+  },
+  {
+    "id": "L6-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "فن التواصل الأول مع الآخرين هو:",
+    "options": [
+      "الاستماع",
+      "التحدث",
+      "القراءة",
+      "الكتابة"
+    ],
+    "correctAnswerText": "الاستماع",
+    "explanation": "الاستماع هو أسبق مهارات اللغة وأول فن تواصل."
+  },
+  {
+    "id": "L6-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يعتبر الاستماع ركنًا أساسيًا في عملية:",
+    "options": [
+      "نشر الكتب",
+      "التفكير الناقد",
+      "ممارسة الكتابة",
+      "الاستيعاب والتحصيل"
+    ],
+    "correctAnswerText": "الاستيعاب والتحصيل",
+    "explanation": "الاستماع ركن أساسي للاستيعاب والتحصيل الدراسي."
+  },
+  {
+    "id": "L6-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يتم التواصل اللغوي في أي لغة من خلال:",
+    "options": [
+      "مهارتين",
+      "ثلاث مهارات",
+      "أربع مهارات",
+      "خمس مهارات"
+    ],
+    "correctAnswerText": "أربع مهارات",
+    "explanation": "المهارات الأربع: الاستماع، التحدث، القراءة، الكتابة."
+  },
+  {
+    "id": "L6-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تحلل الأصوات في عملية الاستماع إلى:",
+    "options": [
+      "ظاهرها المنطوق",
+      "باطنها المعنوي",
+      "ظاهرها المنطوق وباطنها المعنوي معا",
+      "لا شيء مما سبق"
+    ],
+    "correctAnswerText": "ظاهرها المنطوق وباطنها المعنوي معا",
+    "explanation": "يحلل المستمع ظاهر الصوت وباطنه المعنوي معًا."
+  },
+  {
+    "id": "L6-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يستغرق الإنسان في الاستماع ...... ما يستغرقه في الكتابة:",
+    "options": [
+      "ضعف",
+      "ثلاثة أمثال",
+      "مثل",
+      "نصف"
+    ],
+    "correctAnswerText": "ثلاثة أمثال",
+    "explanation": "بحسب نص البنك: ثلاثة أمثال ما يستغرقه في الكتابة."
+  },
+  {
+    "id": "L6-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاستماع أسبق وسائل الاتصال اللغوي عند الإنسان.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L6-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "مهارة الاستماع مهارة مستقلة عن مهارات اللغة الأخرى.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: ترتبط وتتفاعل مع مهارات اللغة الأخرى."
+  },
+  {
+    "id": "L6-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يعين الاستماع المستمع على تذوق جماليات اللغة والدقة في أدائها.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L6-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الإنصات أقل درجات الاستماع.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: السماع أقل الدرجات، والإنصات أعلاها."
+  },
+  {
+    "id": "L6-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من معوقات عملية الاستماع التشتت وعدم القدرة على التركيز.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L6-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يشكل الاستماع نصف النشاط اللغوي الذي يمارسه الإنسان يوميا.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة (50%)."
+  },
+  {
+    "id": "L6-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاستماع عملية تتم من الفرد دون قصد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: السماع قد يكون دون قصد، أما الاستماع فمقصود."
+  },
+  {
+    "id": "L6-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-6",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الاستماع تدبر وإنصات مع استخلاص الفائدة وأخذ العبرة والحكمة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L7-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أقدم شكل للكتابة عرفه الإنسان هو الكتابة:",
+    "options": [
+      "الأبجدية",
+      "المقطعية",
+      "الألفبائية",
+      "التصويرية"
+    ],
+    "correctAnswerText": "التصويرية",
+    "explanation": "الكتابة التصويرية هي المرحلة الأولى والأقدم."
+  },
+  {
+    "id": "L7-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تتفق آراء الدارسين على أن الكتابة بدأت بصورة:",
+    "options": [
+      "رمزية",
+      "أبجدية",
+      "ألفبائية",
+      "تصويرية"
+    ],
+    "correctAnswerText": "تصويرية",
+    "explanation": "بدأت الكتابة تصويرية ثم مقطعية ثم أبجدية."
+  },
+  {
+    "id": "L7-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استطاع الإنسان في الكتابة المقطعية أن يحلل ألفاظ اللغة إلى:",
+    "options": [
+      "مقاطع",
+      "أصوات",
+      "رموز",
+      "كلمات"
+    ],
+    "correctAnswerText": "مقاطع",
+    "explanation": "حلل الإنسان الألفاظ إلى مقاطع صوتية."
+  },
+  {
+    "id": "L7-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تقوم الكتابة المقطعية على أساس التعبير عن المقطع الصوتي:",
+    "options": [
+      "بصورة",
+      "بحرف",
+      "برمز",
+      "برمزين"
+    ],
+    "correctAnswerText": "برمز",
+    "explanation": "يُعبّر عن كل مقطع صوتي برمز واحد."
+  },
+  {
+    "id": "L7-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من أشهر الكتابات المقطعية القديمة الكتابة:",
+    "options": [
+      "المصرية",
+      "الهيروغليفية",
+      "المسمارية",
+      "الأبجدية"
+    ],
+    "correctAnswerText": "المسمارية",
+    "explanation": "الكتابة المسمارية من أشهر الكتابات المقطعية القديمة."
+  },
+  {
+    "id": "L7-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "الصورة المثلى للكتابة الهجائية هي وجود:",
+    "options": [
+      "رمز واحد لعدة أصوات",
+      "رمز لكل صوت",
+      "رسم لكل رمز",
+      "صوت لكل رمز"
+    ],
+    "correctAnswerText": "رمز لكل صوت",
+    "explanation": "مثالية الكتابة الهجائية أن يخصَّص رمز لكل صوت."
+  },
+  {
+    "id": "L7-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يُعد نظام الكتابة العربية نظامًا مثاليا لأنه:",
+    "options": [
+      "يمثل فيه كل صوت بحرف",
+      "يمثل فيه كل صوت بحرفين",
+      "توجد النقط على الحروف",
+      "لا شيء مما سبق"
+    ],
+    "correctAnswerText": "يمثل فيه كل صوت بحرف",
+    "explanation": "يمثل فيه كل صوت صامت بحرف مكتوب."
+  },
+  {
+    "id": "L7-MCQ-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من رواد تطور الكتابة الأبجدية:",
+    "options": [
+      "الفراعنة",
+      "الآشوريون",
+      "السومريون",
+      "الكنعانيون"
+    ],
+    "correctAnswerText": "الكنعانيون",
+    "explanation": "الكنعانيون والفينيقيون هم رواد تطوير الأبجدية."
+  },
+  {
+    "id": "L7-MCQ-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "تشير الدراسات المقارنة إلى أن العرب نقلوا الكتابة عن:",
+    "options": [
+      "الفرس",
+      "الأنباط",
+      "الفراعنة",
+      "أهل اليمن"
+    ],
+    "correctAnswerText": "الأنباط",
+    "explanation": "ترجّح الدراسات المقارنة نقل الكتابة العربية عن الأنباط."
+  },
+  {
+    "id": "L7-MCQ-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "استخدم مصطلح «الرسم» في الكتابة العربية للدلالة على:",
+    "options": [
+      "رسم الحروف",
+      "كتابة آيات المصحف الشريف",
+      "كتابة النثر",
+      "كتابة الشعر"
+    ],
+    "correctAnswerText": "كتابة آيات المصحف الشريف",
+    "explanation": "ارتبط مصطلح الرسم بكتابة المصحف الشريف (الرسم العثماني)."
+  },
+  {
+    "id": "L7-MCQ-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من المصطلحات التي استخدمت قديمًا للتعبير عن الكتابة مصطلح:",
+    "options": [
+      "الإدغام",
+      "الإمالة",
+      "الإظهار",
+      "الهجاء"
+    ],
+    "correctAnswerText": "الهجاء",
+    "explanation": "الهجاء من مصطلحات الكتابة القديمة."
+  },
+  {
+    "id": "L7-MCQ-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يهتم البحث الفني الجمالي للكتابة العربية بدراسة:",
+    "options": [
+      "تحسين شكل الحروف",
+      "العلاقة بين الرموز",
+      "العلاقة بين الأصوات",
+      "نطق الحروف"
+    ],
+    "correctAnswerText": "تحسين شكل الحروف",
+    "explanation": "البحث الفني الجمالي يعنى بتحسين الخط وشكل الحروف."
+  },
+  {
+    "id": "L7-MCQ-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من أهم مجالات الكتابة لدى العرب قديمًا:",
+    "options": [
+      "الكتب الدينية",
+      "السير الذاتية",
+      "أخبار الحروب",
+      "أخبار الملوك"
+    ],
+    "correctAnswerText": "الكتب الدينية",
+    "explanation": "كتابة الكتب الدينية من أهم المجالات القديمة."
+  },
+  {
+    "id": "L7-MCQ-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "يشير قول علباء بن أرقم: «أخذتُ لديني مطمئن صحيفة ... وخالفت فيها كل من جار أو ظلم» إلى:",
+    "options": [
+      "كتابة الكتب الدينية",
+      "كتابة العهود والمواثيق",
+      "كتابة الصكوك",
+      "كل ما سبق"
+    ],
+    "correctAnswerText": "كتابة الصكوك",
+    "explanation": "البيت دليل على كتابة الصكوك وحساب الديون والحقوق."
+  },
+  {
+    "id": "L7-MCQ-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من الدوافع التي دفعت العربي لتعلم القراءة والكتابة قديما:",
+    "options": [
+      "الدوافع السياسية",
+      "الدوافع التجارية",
+      "الدوافع الدينية",
+      "دوافع الشعر"
+    ],
+    "correctAnswerText": "الدوافع التجارية",
+    "explanation": "الدوافع التجارية كانت من أبرز دوافع تعلم الكتابة."
+  },
+  {
+    "id": "L7-MCQ-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أصبحت الكتابة وظيفة من وظائف الدولة منذ أواخر العصر:",
+    "options": [
+      "الجاهلي",
+      "الإسلامي",
+      "الأموي",
+      "العباسي"
+    ],
+    "correctAnswerText": "الأموي",
+    "explanation": "أصبحت وظيفة رسمية منظمة منذ أواخر العصر الأموي."
+  },
+  {
+    "id": "L7-MCQ-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "ظهر التدوين المنظم لعلوم العربية في:",
+    "options": [
+      "القرن الثاني الهجري",
+      "القرن الأول الهجري",
+      "العصر الجاهلي",
+      "العصر الحديث"
+    ],
+    "correctAnswerText": "القرن الثاني الهجري",
+    "explanation": "ظهر التدوين المنظم للعلوم الشرعية والعربية في القرن الثاني الهجري.",
+    "conflictNote": "تأكد من ترتيب الحرف (أ) في مفتاح الـ PDF"
+  },
+  {
+    "id": "L7-MCQ-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أولى علامات الترقيم في الكتابة العربية:",
+    "options": [
+      "علامة التعجب",
+      "علامة الاستفهام",
+      "النقطة في آخر الكلام",
+      "الدائرة التي يوضع فيها رقم الآية"
+    ],
+    "correctAnswerText": "الدائرة التي يوضع فيها رقم الآية",
+    "explanation": "أولى علامات الترقيم كانت الدائرة الفاصلة لرقم الآية."
+  },
+  {
+    "id": "L7-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الرسم العثماني للمصحف الشريف رسم توقيفي.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة عند جمهور العلماء."
+  },
+  {
+    "id": "L7-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-7",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "ارتبطت الكتابة في عصر صدر الدولة الإسلامية بقواعد ثابتة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لم تكن لها قواعد ثابتة موحدة في ذلك العصر."
+  },
+  {
+    "id": "L8-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "توضع النقطة في:",
+    "options": [
+      "بداية الجملة",
+      "وسط الجملة",
+      "آخر الجملة الناقصة",
+      "آخر الجملة التامة المستقلة"
+    ],
+    "correctAnswerText": "آخر الجملة التامة المستقلة",
+    "explanation": "توضع النقطة في نهاية الجملة التامة المعنى والمستقلة."
+  },
+  {
+    "id": "L8-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "علامات الترقيم لا فائدة لها في ضبط دلالات النصوص والجمل.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لها فائدة كبيرة في ضبط الدلالات."
+  },
+  {
+    "id": "L8-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع علامات الترقيم داخل الكلام فقط للدلالة على المعاني والانفعالات.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع داخل الكلام وفي نهايته."
+  },
+  {
+    "id": "L8-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع النقطة من علامات الترقيم في بداية الفقرة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع في نهاية الفقرة."
+  },
+  {
+    "id": "L8-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع النقطتان الرأسيتان بين القول والمقول وما يشبههما.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع النقطتان الرأسيتان بين الشيء وأقسامه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لا نستعمل النقطتين الرأسيتين قبل الأمثلة التي توضح القاعدة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: تُستعمل قبل الأمثلة الموضحة للقاعدة."
+  },
+  {
+    "id": "L8-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "علامة الحذف (...) توضع مكان كلمة أو كلام محذوف تنبيها للقارئ.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "علامة الحذف (...) توضع لحذف ما يُستحسن من الكلام.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع لحذف ما يُستقبح من الكلام."
+  },
+  {
+    "id": "L8-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "القوسان الهلاليان يوضع بينهما وسط الكلام ما ليس من أركانه كالتفسير والاحتراز.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "يستخدم القوسان الهلاليان في وسط الكلام للتوضيح أو لذكر الأرقام.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لا يستعمل المحققون في كتبهم القوسين المعقوفين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: يستعملهما المحققون لإثبات الزيادات."
+  },
+  {
+    "id": "L8-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "القوسان المزركشان أو المزينان يستخدمان لتمييز الآيات القرآنية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "علامتا الاعتراض (- -) يوضع بينهما الجمل الاعتراضية التي توضح بعض المعاني.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع علامتا الاعتراض في أسلوب الاختصاص فيوضع بينهما الاسم المختص.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "علامتا التنصيص (« ») يوضع بينهما كل كلام نقل نصه من مصدر آخر دون تغيير.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع الفاصلة (،) بعد الاسم المنادى.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع الفاصلة بين الجمل التي يتكون من مجموعها كلام تام الفائدة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع الفاصلة بين أقسام الشيء وأنواعه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لا توضع الفاصلة بين الكلمات التي تشبه الجمل في الطول.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع الفاصلة بينها."
+  },
+  {
+    "id": "L8-TF-20",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لا توضع الفاصلة المنقوطة بين جملتين تكون الثانية سببًا في الأولى أو الأولى سببًا في الثانية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع الفاصلة المنقوطة بينهما."
+  },
+  {
+    "id": "L8-TF-21",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع علامة الاستفهام في نهاية الجملة التي تعبر عن الانفعال والتأثر.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: توضع علامة التعجب (!)."
+  },
+  {
+    "id": "L8-TF-22",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع علامة الاستفهام في نهاية جملة الاستفهام التي يُقصد بها السؤال.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L8-TF-23",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-8",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "توضع الشرطة بين ركني الجملة إذا طال الركن الأول.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة.",
+    "conflictNote": "ملاحظة ترقيم في تفريغ الصفحة"
+  },
+  {
+    "id": "L9-MCQ-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "كتاب مرتب ترتيبًا خاصًا يضم أكبر عدد من مفردات اللغة مقرونة بالشرح والتفسير:",
+    "options": [
+      "المعجم",
+      "الديوان",
+      "المسرح",
+      "القصة"
+    ],
+    "correctAnswerText": "المعجم",
+    "explanation": "هذا هو التعريف الاصطلاحي للمعجم اللغوي."
+  },
+  {
+    "id": "L9-MCQ-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "كتاب يضم مجموعة من الكلمات العربية مشمولة بالشرح والضبط وبيان البنية والاستشهاد وبيان المهمل والمستعمل:",
+    "options": [
+      "المعجم",
+      "المسرح",
+      "القصة",
+      "الرواية"
+    ],
+    "correctAnswerText": "المعجم",
+    "explanation": "تعريف المعجم اللغوي عند الخليل وغيره."
+  },
+  {
+    "id": "L9-MCQ-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من أشهر المعاجم العربية قديمًا كتاب «العين» ومؤلفه:",
+    "options": [
+      "ابن منظور",
+      "ابن سيده",
+      "الخليل بن أحمد الفراهيدي",
+      "الفيروزابادي"
+    ],
+    "correctAnswerText": "الخليل بن أحمد الفراهيدي",
+    "explanation": "مؤلف معجم العين هو الخليل بن أحمد الفراهيدي."
+  },
+  {
+    "id": "L9-MCQ-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "رتب الخليل بن أحمد معجم العين على أساس:",
+    "options": [
+      "صوتي",
+      "هجائي",
+      "أبجدي",
+      "كل ما سبق صحيح"
+    ],
+    "correctAnswerText": "صوتي",
+    "explanation": "اتبع الخليل الترتيب الصوتي حسب مخارج الحروف."
+  },
+  {
+    "id": "L9-MCQ-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "رتب الخليل معجم العين ترتيبا صوتيًا وبدأ بمجموعة الأصوات:",
+    "options": [
+      "الشفوية",
+      "الأسنانية اللثوية",
+      "الجوفية",
+      "الحلقية"
+    ],
+    "correctAnswerText": "الحلقية",
+    "explanation": "بدأ بالأصوات الحلقية، وأولها حرف العين."
+  },
+  {
+    "id": "L9-MCQ-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "أقدم ترتيب عرفته اللغة العربية لحروفها هو الترتيب:",
+    "options": [
+      "الأبجدي",
+      "الألفبائي",
+      "الهجائي",
+      "الصوتي"
+    ],
+    "correctAnswerText": "الأبجدي",
+    "explanation": "الترتيب الأبجدي (أبجد هوز...) هو أقدم ترتيب."
+  },
+  {
+    "id": "L9-MCQ-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "من خطوات الوصول إلى أصل الكلمة للبحث عنها في المعجم أن ترد الكلمة إلى:",
+    "options": [
+      "المضارع إن كانت أمرًا",
+      "الجمع إن كانت مفردة",
+      "الماضي إن كانت مضارعا",
+      "اسم الفاعل إن كانت مصدرًا"
+    ],
+    "correctAnswerText": "الماضي إن كانت مضارعا",
+    "explanation": "تُرد الكلمة إلى الفعل الماضي المجرد."
+  },
+  {
+    "id": "L9-TF-01",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "نظام التقليبات الصوتية اخترعه الصاحب بن عباد.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: اخترعه الخليل بن أحمد الفراهيدي."
+  },
+  {
+    "id": "L9-TF-02",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "نقل الترتيب الأبجدي للحروف عن طريق الفينيقيين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-03",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "عرف الترتيب الألفبائي منذ عصر الخليل بن أحمد وربما كان قبله.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-04",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "سار الخليل بن أحمد في ترتيب معجمه على أساس ألفبائي.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: رتّبه على أساس صوتي."
+  },
+  {
+    "id": "L9-TF-05",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "ينتمي معجم الخليل بن أحمد إلى مدرسة الترتيب الأبجدي.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: ينتمي إلى مدرسة الترتيب الصوتي."
+  },
+  {
+    "id": "L9-TF-06",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "بدأ الخليل ترتيب معجمه بمجموعة الأصوات الأسنانية اللثوية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: بدأ بالأصوات الحلقية (بحرف العين)."
+  },
+  {
+    "id": "L9-TF-07",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "بدأ الخليل بن أحمد ترتيب معجمه بحرف العين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-08",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "اتبع الخليل بن أحمد في ترتيب معجمه نظام التقليبات الصوتية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-09",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "من الأسس التي اعتمد عليها الخليل في كتاب العين التقليبات الصوتية.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-10",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "اعتمد الخليل على تغيير مواقع أحرف الكلمة لتكوين ثروة لغوية لمعجمه.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-11",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "مكّن نظام التقليبات الصوتية الخليل من حصر عدد قليل من الكلمات.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: مكّنه من حصر عدد كبير من الكلمات."
+  },
+  {
+    "id": "L9-TF-12",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "إذا كانت أصول الكلمة رباعية أمكن للخليل توليد ١٠٠ كلمة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الرباعي يولّد 24 كلمة (مضروب 4 = 24)."
+  },
+  {
+    "id": "L9-TF-13",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الأصل الخماسي مكّن الخليل من توليد ١٢٠ كلمة.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة (مضروب 5 = 120)."
+  },
+  {
+    "id": "L9-TF-14",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لم يهتم الخليل في كتاب العين بضبط البنية الأساسية للكلمات.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: اهتم بضبط البنية."
+  },
+  {
+    "id": "L9-TF-15",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "اقتصر استشهاد الخليل في كتاب العين على ما ورد بالشعر دون غيره.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: استشهد بالقرآن والحديث والشعر وغيرها."
+  },
+  {
+    "id": "L9-TF-16",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لم يلق معجم العين رواجًا ولا انتشارًا بين أهل اللغة القدامى والمحدثين.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: لقي ذيوعًا وانتشارًا حتى عصرنا الحديث."
+  },
+  {
+    "id": "L9-TF-17",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "لقي كتاب العين ذيوعًا وانتشارًا بين العلماء حتى عصرنا الحديث.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-18",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "سار على نهج الخليل عدد غير قليل من علماء العربية في ترتيب معاجمهم على أساس صوتي.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "صح",
+    "explanation": "عبارة صحيحة."
+  },
+  {
+    "id": "L9-TF-19",
+    "subjectId": "arabic-101",
+    "lectureId": "arb-lec-9",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "الترتيب الصوتي في المعاجم هو الأكثر شيوعًا في العصر الحديث.",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correctAnswerText": "خطأ",
+    "explanation": "الصواب: الترتيب الألفبائي هو الأكثر شيوعًا."
+  }
+]

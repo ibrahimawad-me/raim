@@ -1,0 +1,1066 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  Check,
+  CheckCircle2,
+  Clock,
+  Flag,
+  HelpCircle,
+  LayoutGrid,
+  Lightbulb,
+  X,
+  XCircle,
+} from "lucide-react";
+import type { Lecture, Question, Subject } from "@/types/curriculum";
+import {
+  gradeAnswer,
+  type AttemptHistoryRecord,
+  type QuizSessionMode,
+  type SavedQuizProgress,
+} from "@/lib/mastery";
+import { SpecularCard } from "@/components/ui/SpecularCard";
+import { RichText } from "@/components/workspace/RichText";
+import { useRaim } from "@/lib/providers";
+
+export interface ActiveQuizSession {
+  subjectId: string;
+  modelId?: string;
+  title: string;
+  mode: QuizSessionMode;
+  questions: Question[];
+  optionOrders: Record<string, string[]>;
+  initialAnswers?: Record<string, string>;
+  initialFlags?: Record<string, boolean>;
+  initialIndex?: number;
+  timerInitialSec: number;
+  timerRemainingSec: number;
+  initialElapsedSec?: number;
+  startedAt: string;
+}
+
+interface QuizRunnerProps {
+  subject: Subject;
+  lectures: Lecture[];
+  session: ActiveQuizSession;
+  onFinish: (record: AttemptHistoryRecord) => void;
+  onExit: () => void;
+}
+
+const LATIN_LETTERS = ["A", "B", "C", "D", "E", "F"];
+const ARABIC_LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+
+function formatTimer(seconds: number): string {
+  const safe = Math.max(0, seconds);
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+export function QuizRunner({
+  subject,
+  lectures,
+  session,
+  onFinish,
+  onExit,
+}: QuizRunnerProps) {
+  const {
+    uiLang,
+    copy,
+    getSubjectMasteryState,
+    toggleBookmark,
+    saveQuizProgress,
+    finishQuizSession,
+    openReportModal,
+    openShortcutsModal,
+    shortcutsModalOpen,
+    reportContext,
+    showToast,
+  } = useRaim();
+
+  const [currentIndex, setCurrentIndex] = useState(session.initialIndex ?? 0);
+  const [answers, setAnswers] = useState<Record<string, string>>(
+    session.initialAnswers ?? {}
+  );
+  const [flags, setFlags] = useState<Record<string, boolean>>(
+    session.initialFlags ?? {}
+  );
+  const [showHint, setShowHint] = useState(false);
+  const [fontScale, setFontScale] = useState(1);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
+  const [timerRemaining, setTimerRemaining] = useState(
+    session.timerRemainingSec
+  );
+  const [elapsedSec, setElapsedSec] = useState(session.initialElapsedSec ?? 0);
+
+  const submittedRef = useRef(false);
+  const answersRef = useRef(answers);
+  const elapsedRef = useRef(elapsedSec);
+  answersRef.current = answers;
+  elapsedRef.current = elapsedSec;
+
+  const masteryState = getSubjectMasteryState(subject.id);
+  const bookmarkSet = useMemo(
+    () => new Set(masteryState.bookmarks),
+    [masteryState.bookmarks]
+  );
+
+  const lectureMap = useMemo(() => {
+    const map = new Map<string, Lecture>();
+    for (const lec of lectures) map.set(lec.id, lec);
+    return map;
+  }, [lectures]);
+
+  const currentQuestion = session.questions[currentIndex] ?? session.questions[0];
+  const currentOptions = useMemo(() => {
+    if (!currentQuestion) return [];
+    return (
+      session.optionOrders[currentQuestion.id] ?? currentQuestion.options
+    );
+  }, [currentQuestion, session.optionOrders]);
+
+  const isNativeAr = subject.lang === "ar";
+  const contentDir = isNativeAr ? "rtl" : "ltr";
+
+  // Reset hint visibility when switching questions
+  useEffect(() => {
+    setShowHint(false);
+  }, [currentIndex]);
+
+  const executeFinalize = useCallback(
+    (timedOut = false) => {
+      if (submittedRef.current) return;
+      submittedRef.current = true;
+      setConfirmFinishOpen(false);
+      setMobileNavOpen(false);
+
+      const record = finishQuizSession({
+        subjectId: subject.id,
+        modelId: session.modelId,
+        title: session.title,
+        mode: session.mode,
+        questions: session.questions,
+        answers: answersRef.current,
+        timeTakenSec: Math.max(1, elapsedRef.current),
+      });
+
+      showToast(
+        timedOut
+          ? copy.workspace.banks.runner.timeUpToast
+          : copy.workspace.banks.runner.sessionSavedToast(
+              record.correct,
+              record.total,
+              record.accuracy
+            )
+      );
+      onFinish(record);
+    },
+    [
+      finishQuizSession,
+      subject.id,
+      session.modelId,
+      session.title,
+      session.mode,
+      session.questions,
+      showToast,
+      copy,
+      onFinish,
+    ]
+  );
+
+  // Elapsed clock + optional countdown timer
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (submittedRef.current) return;
+      setElapsedSec((prev) => prev + 1);
+      if (session.timerInitialSec > 0) {
+        setTimerRemaining((prev) => {
+          if (prev <= 1) {
+            window.setTimeout(() => executeFinalize(true), 0);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }
+    }, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [session.timerInitialSec, executeFinalize]);
+
+  // Persist resumable progress for Exam Models
+  useEffect(() => {
+    if (!session.modelId || submittedRef.current) return;
+    if (Object.keys(answers).length === 0 && currentIndex === 0) return;
+
+    const snapshot: SavedQuizProgress = {
+      modelId: session.modelId,
+      title: session.title,
+      mode: session.mode,
+      questionIds: session.questions.map((q) => q.id),
+      optionOrders: session.optionOrders,
+      answers,
+      flags,
+      currentIndex,
+      timerInitialSec: session.timerInitialSec,
+      timerRemainingSec: timerRemaining,
+      elapsedSec,
+      startedAt: session.startedAt,
+      updatedAt: new Date().toISOString(),
+    };
+    saveQuizProgress(subject.id, snapshot);
+  }, [
+    session.modelId,
+    session.title,
+    session.mode,
+    session.questions,
+    session.optionOrders,
+    session.timerInitialSec,
+    session.startedAt,
+    subject.id,
+    answers,
+    flags,
+    currentIndex,
+    timerRemaining,
+    elapsedSec,
+    saveQuizProgress,
+  ]);
+
+  const handleSelectOption = useCallback(
+    (optionText: string) => {
+      if (!currentQuestion || submittedRef.current) return;
+      // In Smart Practice mode, lock after first answer to keep feedback honest
+      if (
+        session.mode === "practice" &&
+        answers[currentQuestion.id] !== undefined
+      ) {
+        return;
+      }
+      setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionText }));
+    },
+    [currentQuestion, session.mode, answers]
+  );
+
+  const handleToggleBookmark = useCallback(() => {
+    if (!currentQuestion) return;
+    const nowBm = toggleBookmark(subject.id, currentQuestion.id);
+    showToast(
+      nowBm
+        ? copy.workspace.banks.runner.bookmarkAddedToast
+        : copy.workspace.banks.runner.bookmarkRemovedToast
+    );
+  }, [currentQuestion, toggleBookmark, subject.id, showToast, copy]);
+
+  const handleToggleFlag = useCallback(() => {
+    if (!currentQuestion) return;
+    setFlags((prev) => ({
+      ...prev,
+      [currentQuestion.id]: !prev[currentQuestion.id],
+    }));
+  }, [currentQuestion]);
+
+  const requestFinish = useCallback(() => {
+    const answeredCount = Object.keys(answersRef.current).length;
+    if (answeredCount < session.questions.length) {
+      setConfirmFinishOpen(true);
+    } else {
+      executeFinalize(false);
+    }
+  }, [session.questions.length, executeFinalize]);
+
+  const goNext = useCallback(() => {
+    setCurrentIndex((idx) => Math.min(session.questions.length - 1, idx + 1));
+  }, [session.questions.length]);
+
+  const goPrev = useCallback(() => {
+    setCurrentIndex((idx) => Math.max(0, idx - 1));
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        shortcutsModalOpen ||
+        reportContext !== null ||
+        confirmFinishOpen ||
+        mobileNavOpen
+      ) {
+        if (event.key === "Escape") {
+          setConfirmFinishOpen(false);
+          setMobileNavOpen(false);
+        }
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      const key = event.key;
+      if (key === "?") {
+        event.preventDefault();
+        openShortcutsModal();
+        return;
+      }
+
+      const lower = key.toLowerCase();
+      if (["1", "2", "3", "4"].includes(lower)) {
+        const idx = Number(lower) - 1;
+        if (currentOptions[idx] !== undefined) {
+          event.preventDefault();
+          handleSelectOption(currentOptions[idx]);
+        }
+        return;
+      }
+      if (["a", "b", "c", "d"].includes(lower)) {
+        const idx = lower.charCodeAt(0) - 97;
+        if (currentOptions[idx] !== undefined) {
+          event.preventDefault();
+          handleSelectOption(currentOptions[idx]);
+        }
+        return;
+      }
+      if (lower === "h") {
+        if (currentQuestion?.hintAr) {
+          event.preventDefault();
+          setShowHint((v) => !v);
+        }
+        return;
+      }
+      if (lower === "f") {
+        event.preventDefault();
+        handleToggleBookmark();
+        return;
+      }
+      if (lower === "m") {
+        event.preventDefault();
+        handleToggleFlag();
+        return;
+      }
+      if (key === "Enter") {
+        event.preventDefault();
+        if (currentIndex >= session.questions.length - 1) {
+          requestFinish();
+        } else {
+          goNext();
+        }
+        return;
+      }
+      if (key === "ArrowRight") {
+        event.preventDefault();
+        if (uiLang === "ar") goPrev();
+        else goNext();
+        return;
+      }
+      if (key === "ArrowLeft") {
+        event.preventDefault();
+        if (uiLang === "ar") goNext();
+        else goPrev();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    shortcutsModalOpen,
+    reportContext,
+    confirmFinishOpen,
+    mobileNavOpen,
+    openShortcutsModal,
+    currentOptions,
+    handleSelectOption,
+    currentQuestion,
+    handleToggleBookmark,
+    handleToggleFlag,
+    currentIndex,
+    session.questions.length,
+    requestFinish,
+    goNext,
+    goPrev,
+    uiLang,
+  ]);
+
+  if (!currentQuestion) return null;
+
+  const chosenText = answers[currentQuestion.id];
+  const isAnswered = chosenText !== undefined;
+  const isPracticeReveal = session.mode === "practice" && isAnswered;
+  const isRight = isAnswered && gradeAnswer(chosenText, currentQuestion);
+  const isBookmarked = bookmarkSet.has(currentQuestion.id);
+  const isFlagged = Boolean(flags[currentQuestion.id]);
+  const qRecord = masteryState.questions[currentQuestion.id];
+  const isDifficult = Boolean(qRecord?.isDifficult);
+  const currentLecture = lectureMap.get(currentQuestion.lectureId);
+
+  const answeredCount = Object.keys(answers).length;
+  const practiceCorrectCount =
+    session.mode === "practice"
+      ? session.questions.filter(
+          (q) => answers[q.id] !== undefined && gradeAnswer(answers[q.id], q)
+        ).length
+      : 0;
+  const practiceWrongCount =
+    session.mode === "practice"
+      ? answeredCount - practiceCorrectCount
+      : 0;
+
+  const timerUnderTwoMin =
+    session.timerInitialSec > 0 && timerRemaining > 0 && timerRemaining <= 120;
+
+  const navigatorPanel = (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[13px] font-semibold text-[var(--text-primary)]">
+          {copy.workspace.banks.runner.navigatorTitle}
+        </span>
+
+        {session.mode === "practice" ? (
+          <span
+            dir="ltr"
+            className="inline-flex items-center gap-2 font-mono text-[11.5px] tabular-nums"
+          >
+            <span className="inline-flex items-center gap-0.5 text-[var(--status-correct)]">
+              <Check className="h-3 w-3" strokeWidth={2} />
+              {practiceCorrectCount}
+            </span>
+            <span className="inline-flex items-center gap-0.5 text-[var(--status-wrong)]">
+              <X className="h-3 w-3" strokeWidth={2} />
+              {practiceWrongCount}
+            </span>
+          </span>
+        ) : (
+          <span className="text-[11.5px] text-[var(--text-secondary)] tabular-nums">
+            {copy.workspace.banks.runner.answeredCounter(
+              answeredCount,
+              session.questions.length
+            )}
+          </span>
+        )}
+      </div>
+
+      {/* Countdown Timer */}
+      {session.timerInitialSec > 0 && (
+        <div
+          className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-[12.5px] transition-colors ${
+            timerUnderTwoMin
+              ? "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)] text-[var(--status-wrong)] animate-pulse"
+              : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-primary)]"
+          }`}
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <span>{copy.workspace.banks.runner.timeLeft}</span>
+          </span>
+          <span
+            dir="ltr"
+            className="font-mono text-[14px] font-semibold tabular-nums"
+          >
+            {formatTimer(timerRemaining)}
+          </span>
+        </div>
+      )}
+
+      {/* Numbered Question Grid */}
+      <div
+        dir="ltr"
+        className="grid grid-cols-5 gap-1.5 font-mono text-[11.5px] tabular-nums"
+      >
+        {session.questions.map((q, idx) => {
+          const ans = answers[q.id];
+          const answered = ans !== undefined;
+          const right = answered && gradeAnswer(ans, q);
+          const flagged = Boolean(flags[q.id]);
+          const active = idx === currentIndex;
+
+          let tone =
+            "bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:border-[var(--border-strong)]";
+          if (answered) {
+            if (session.mode === "practice") {
+              tone = right
+                ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)] border-[var(--status-correct-border)]"
+                : "bg-[var(--status-wrong-bg)] text-[var(--status-wrong)] border-[var(--status-wrong-border)]";
+            } else {
+              tone =
+                "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]";
+            }
+          }
+
+          return (
+            <button
+              key={q.id}
+              type="button"
+              onClick={() => {
+                setCurrentIndex(idx);
+                setMobileNavOpen(false);
+              }}
+              aria-current={active ? "step" : undefined}
+              className={`relative flex h-8 items-center justify-center rounded-lg border font-medium transition-colors duration-150 cursor-pointer ${tone} ${
+                active ? "ring-2 ring-[var(--text-primary)] ring-offset-1 ring-offset-[var(--surface-elevated)]" : ""
+              }`}
+            >
+              {idx + 1}
+              {flagged && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-[var(--status-warning)]"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Finish & Submit Button */}
+      <button
+        type="button"
+        onClick={requestFinish}
+        className="w-full h-10 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[13px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer"
+      >
+        {copy.workspace.banks.runner.finishAndSubmit}
+      </button>
+
+      {/* Keyboard Shortcuts Footer */}
+      <div className="pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between text-[11.5px] text-[var(--text-tertiary)]">
+        <span dir="ltr" className="font-mono">
+          1–4 · H · F · M
+        </span>
+        <button
+          type="button"
+          onClick={openShortcutsModal}
+          className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+        >
+          <HelpCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>{copy.workspace.banks.runner.shortcutsBtn}</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* Top Session Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl surface-card px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={onExit}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          >
+            <ArrowLeft
+              className="h-3.5 w-3.5 rtl:rotate-180"
+              strokeWidth={1.6}
+            />
+            <span>{copy.workspace.banks.runner.backToStudio}</span>
+          </button>
+
+          <span className="text-[13.5px] font-semibold text-[var(--text-primary)] truncate">
+            {session.title}
+          </span>
+
+          <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+            {session.mode === "exam"
+              ? copy.workspace.banks.models.examModeShort
+              : copy.workspace.banks.models.practiceModeShort}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {session.timerInitialSec > 0 && (
+            <span
+              dir="ltr"
+              className={`lg:hidden inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[12px] font-semibold tabular-nums ${
+                timerUnderTwoMin
+                  ? "bg-[var(--status-wrong-bg)] text-[var(--status-wrong)] animate-pulse"
+                  : "bg-[var(--surface-subtle)] text-[var(--text-primary)]"
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+              {formatTimer(timerRemaining)}
+            </span>
+          )}
+
+          <span className="hidden sm:inline text-[12.5px] text-[var(--text-secondary)] tabular-nums">
+            {copy.workspace.banks.runner.questionCounter(
+              currentIndex + 1,
+              session.questions.length
+            )}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            className="lg:hidden inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--text-primary)] cursor-pointer"
+          >
+            <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <span>{copy.workspace.banks.runner.openNavigator}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop 2-Column Active Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_270px] gap-6 items-start">
+        {/* Main Question Card */}
+        <SpecularCard as="section" className="rounded-2xl p-6 sm:p-8">
+          {/* Badges & Action Bar (UI Language) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)]">
+            <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+              {currentLecture && (
+                <span
+                  dir={contentDir}
+                  lang={subject.lang}
+                  className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--text-secondary)] max-w-[200px] truncate"
+                >
+                  {currentLecture.title}
+                </span>
+              )}
+
+              <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--text-secondary)]">
+                {currentQuestion.type === "mcq"
+                  ? copy.workspace.banks.badges.mcq
+                  : copy.workspace.banks.badges.tf}
+              </span>
+
+              <span
+                className={`rounded-full px-2.5 py-1 font-medium ${
+                  currentQuestion.sourceBadge === "doctor"
+                    ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
+                    : currentQuestion.sourceBadge === "past-exam"
+                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+                }`}
+              >
+                {copy.workspace.banks.badges[currentQuestion.sourceBadge]}
+              </span>
+
+              {isDifficult && (
+                <span className="rounded-full bg-[var(--status-warning-bg)] px-2.5 py-1 font-medium text-[var(--status-warning)]">
+                  {copy.workspace.banks.badges.difficult}
+                </span>
+              )}
+
+              <span
+                dir="ltr"
+                className="font-mono text-[11.5px] tabular-nums text-[var(--text-tertiary)]"
+              >
+                {currentQuestion.id}
+              </span>
+            </div>
+
+            {/* Action Bar */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {currentQuestion.hintAr && (
+                <button
+                  type="button"
+                  onClick={() => setShowHint((v) => !v)}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-medium transition-colors cursor-pointer ${
+                    showHint
+                      ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning)]"
+                      : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>
+                    {showHint
+                      ? copy.workspace.banks.runner.hideHint
+                      : copy.workspace.banks.runner.showHint}
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleToggleBookmark}
+                aria-pressed={isBookmarked}
+                title={
+                  isBookmarked
+                    ? copy.workspace.banks.runner.bookmarked
+                    : copy.workspace.banks.runner.bookmark
+                }
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                  isBookmarked
+                    ? "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]"
+                    : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Bookmark className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleToggleFlag}
+                aria-pressed={isFlagged}
+                title={
+                  isFlagged
+                    ? copy.workspace.banks.runner.flagged
+                    : copy.workspace.banks.runner.flag
+                }
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                  isFlagged
+                    ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning)]"
+                    : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Flag className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </button>
+
+              <div
+                dir="ltr"
+                className="inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFontScale((s) => Math.max(0.88, +(s - 0.08).toFixed(2)))
+                  }
+                  aria-label={copy.workspace.banks.runner.fontSmaller}
+                  className="h-8 px-2 font-mono text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  A-
+                </button>
+                <span className="h-4 w-px bg-[var(--border-hairline)]" />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setFontScale((s) => Math.min(1.24, +(s + 0.08).toFixed(2)))
+                  }
+                  aria-label={copy.workspace.banks.runner.fontLarger}
+                  className="h-8 px-2 font-mono text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Native-Direction Question Content */}
+          <div
+            dir={contentDir}
+            lang={subject.lang}
+            className="mt-6 space-y-5 text-start"
+          >
+            {/* Subtle Amber Conflict Warning Banner */}
+            {currentQuestion.conflictNote && (
+              <div className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 flex items-start gap-2.5 text-[13px] leading-[1.65]">
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]"
+                  strokeWidth={1.6}
+                />
+                <div className="text-[var(--text-primary)]">
+                  <span className="font-semibold text-[var(--status-warning)] me-1.5">
+                    {copy.workspace.banks.badges.conflictTitle}:
+                  </span>
+                  <RichText text={currentQuestion.conflictNote} />
+                </div>
+              </div>
+            )}
+
+            {/* Collapsible Arabic Hint Box (Always Proportional Arabic) */}
+            {showHint && currentQuestion.hintAr && (
+              <div
+                dir="rtl"
+                lang="ar"
+                className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 text-[13.5px] leading-[1.7] text-[var(--text-primary)] text-start"
+              >
+                <span className="font-semibold text-[var(--status-warning)] me-1.5">
+                  {copy.workspace.banks.runner.hintLabel}:
+                </span>
+                <span>{currentQuestion.hintAr}</span>
+              </div>
+            )}
+
+            {/* Question Prompt */}
+            <h3
+              className="font-medium leading-[1.65] text-[var(--text-primary)] max-w-[68ch]"
+              style={{ fontSize: `${(1.06 * fontScale).toFixed(3)}rem` }}
+            >
+              <RichText text={currentQuestion.question} />
+            </h3>
+
+            {/* Optional Styled Code Block */}
+            {currentQuestion.code && (
+              <pre
+                dir="ltr"
+                lang="en"
+                className="overflow-x-auto rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)] text-left"
+              >
+                <code>{currentQuestion.code}</code>
+              </pre>
+            )}
+
+            {/* Option Cards */}
+            <div className="space-y-3 pt-1">
+              {currentOptions.map((optionText, idx) => {
+                const isSelected = chosenText === optionText;
+                const isCorrectOpt = gradeAnswer(optionText, currentQuestion);
+                const letter = isNativeAr
+                  ? ARABIC_LETTERS[idx] ?? String(idx + 1)
+                  : LATIN_LETTERS[idx] ?? String(idx + 1);
+
+                let optionClass =
+                  "bg-[var(--surface-subtle)]/55 border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--text-primary)]";
+                let badgeClass =
+                  "bg-[var(--surface-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)]";
+
+                if (isPracticeReveal) {
+                  if (isCorrectOpt) {
+                    optionClass =
+                      "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--text-primary)]";
+                    badgeClass =
+                      "bg-[var(--status-correct)] border-[var(--status-correct)] text-white";
+                  } else if (isSelected && !isRight) {
+                    optionClass =
+                      "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)] text-[var(--text-primary)]";
+                    badgeClass =
+                      "bg-[var(--status-wrong)] border-[var(--status-wrong)] text-white";
+                  } else {
+                    optionClass =
+                      "bg-[var(--surface-subtle)]/30 border-[var(--border-hairline)] text-[var(--text-secondary)] opacity-55";
+                  }
+                } else if (isSelected) {
+                  optionClass =
+                    "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]";
+                  badgeClass =
+                    "bg-[var(--accent)] border-[var(--accent)] text-white";
+                }
+
+                return (
+                  <button
+                    key={optionText}
+                    type="button"
+                    onClick={() => handleSelectOption(optionText)}
+                    disabled={isPracticeReveal}
+                    className={`w-full min-h-[54px] rounded-xl border px-4 py-3 text-start flex items-center gap-3.5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] disabled:active:scale-100 ${
+                      isPracticeReveal ? "cursor-default" : "cursor-pointer"
+                    } ${optionClass}`}
+                    style={{ fontSize: `${(0.94 * fontScale).toFixed(3)}rem` }}
+                  >
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[12px] font-semibold ${
+                        isNativeAr ? "" : "font-mono"
+                      } ${badgeClass}`}
+                    >
+                      {letter}
+                    </span>
+                    <span className="flex-1 leading-[1.55]">
+                      <RichText text={optionText} />
+                    </span>
+                    {isPracticeReveal && isCorrectOpt && (
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0 text-[var(--status-correct)]"
+                        strokeWidth={1.8}
+                      />
+                    )}
+                    {isPracticeReveal && isSelected && !isRight && (
+                      <XCircle
+                        className="h-4 w-4 shrink-0 text-[var(--status-wrong)]"
+                        strokeWidth={1.8}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Instant Practice Feedback & Explanation */}
+            {isPracticeReveal && (
+              <div
+                className={`rounded-xl border p-4 sm:p-5 space-y-2 ${
+                  isRight
+                    ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)]"
+                    : "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)]"
+                }`}
+              >
+                <div
+                  dir={uiLang === "ar" ? "rtl" : "ltr"}
+                  className={`flex items-center gap-2 text-[13px] font-semibold ${
+                    isRight
+                      ? "text-[var(--status-correct)]"
+                      : "text-[var(--status-wrong)]"
+                  }`}
+                >
+                  {isRight ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                  ) : (
+                    <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                  )}
+                  <span>
+                    {isRight
+                      ? copy.workspace.banks.runner.correctFeedback
+                      : copy.workspace.banks.runner.wrongFeedback}
+                  </span>
+                </div>
+                <p
+                  dir={/[\u0600-\u06FF]/.test(currentQuestion.explanation) ? "rtl" : contentDir}
+                  lang={/[\u0600-\u06FF]/.test(currentQuestion.explanation) ? "ar" : subject.lang}
+                  className="text-[13.5px] leading-[1.7] text-[var(--text-primary)] max-w-[68ch] text-start"
+                >
+                  <RichText text={currentQuestion.explanation} />
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Bottom Navigation Bar */}
+          <div className="mt-7 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                openReportModal(`${subject.code} · ${currentQuestion.id}`)
+              }
+              className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <Flag className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <span>{copy.workspace.banks.runner.reportMistake}</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={currentIndex === 0}
+                onClick={goPrev}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
+              >
+                <ArrowLeft
+                  className="h-3.5 w-3.5 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+                <span>{copy.workspace.banks.runner.previous}</span>
+              </button>
+
+              {currentIndex >= session.questions.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={requestFinish}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <span>{copy.workspace.banks.runner.finishAndView}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={goNext}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <span>{copy.workspace.banks.runner.next}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
+                </button>
+              )}
+            </div>
+          </div>
+        </SpecularCard>
+
+        {/* Desktop Persistent Question Navigator Sidebar */}
+        <aside className="hidden lg:block sticky top-20 surface-card rounded-2xl p-5">
+          {navigatorPanel}
+        </aside>
+      </div>
+
+      {/* Mobile Navigator Modal */}
+      {mobileNavOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={copy.workspace.banks.runner.navigatorTitle}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileNavOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl surface-card p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                {copy.workspace.banks.runner.navigatorTitle}
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(false)}
+                aria-label={copy.workspace.banks.runner.closeNavigator}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+              >
+                <X className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+            </div>
+            {navigatorPanel}
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Finish Modal (when unanswered questions remain) */}
+      {confirmFinishOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-finish-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs"
+          onClick={() => setConfirmFinishOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl surface-card p-6 sm:p-7 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h3
+                id="confirm-finish-title"
+                className="text-[17px] font-semibold text-[var(--text-primary)]"
+              >
+                {copy.workspace.banks.runner.confirmFinishTitle}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setConfirmFinishOpen(false)}
+                aria-label={copy.workspace.banks.runner.keepSolving}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+              >
+                <X className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+            </div>
+
+            <p className="mt-3 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
+              {copy.workspace.banks.runner.confirmFinishBody(
+                answeredCount,
+                session.questions.length,
+                session.questions.length - answeredCount
+              )}
+            </p>
+
+            <div className="mt-6 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmFinishOpen(false)}
+                className="rounded-xl px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+              >
+                {copy.workspace.banks.runner.keepSolving}
+              </button>
+              <button
+                type="button"
+                onClick={() => executeFinalize(false)}
+                className="rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+              >
+                {copy.workspace.banks.runner.submitNow}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

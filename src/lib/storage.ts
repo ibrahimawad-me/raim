@@ -1,0 +1,203 @@
+import { DEFAULT_SUBJECT_ID } from "@/content/registry";
+import type { WorkspaceTab } from "@/types/curriculum";
+
+export type ThemeMode = "light" | "dark";
+export type UiLanguage = "en" | "ar";
+
+export interface LastVisitedState {
+  subjectId: string;
+  tab?: WorkspaceTab;
+  lessonId?: string;
+  updatedAt: string;
+}
+
+export interface SubjectProgress {
+  masteredQuestionIds: string[];
+  answeredQuestionIds: string[];
+  completedLectureIds: string[];
+  completedLessonIds: string[];
+}
+
+export interface MistakeReportRecord {
+  id: string;
+  context: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface RaimStoredState {
+  version: 1;
+  theme: ThemeMode;
+  uiLang: UiLanguage;
+  displayName?: string;
+  lastVisited: LastVisitedState;
+  progress: Record<string, SubjectProgress>;
+  reports: MistakeReportRecord[];
+}
+
+export const STORAGE_KEY = "raim:state:v1";
+export const INTRO_SESSION_KEY = "raim:intro:seen:v1";
+
+export const DEFAULT_STATE: RaimStoredState = {
+  version: 1,
+  theme: "light",
+  uiLang: "en",
+  lastVisited: {
+    subjectId: DEFAULT_SUBJECT_ID,
+    tab: "overview",
+    updatedAt: "2026-12-27T00:00:00.000Z",
+  },
+  progress: {},
+  reports: [],
+};
+
+const VALID_TABS: ReadonlySet<string> = new Set([
+  "overview",
+  "learn",
+  "banks",
+  "mistakes",
+  "exam-night",
+  "practical",
+]);
+
+function isBrowser(): boolean {
+  return (
+    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
+  );
+}
+
+function isValidTheme(value: unknown): value is ThemeMode {
+  return value === "light" || value === "dark";
+}
+
+function isValidLang(value: unknown): value is UiLanguage {
+  return value === "en" || value === "ar";
+}
+
+function isValidTab(value: unknown): value is WorkspaceTab {
+  return typeof value === "string" && VALID_TABS.has(value);
+}
+
+function sanitizeStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === "string");
+}
+
+function sanitizeProgress(raw: unknown): Record<string, SubjectProgress> {
+  if (!raw || typeof raw !== "object") return {};
+  const result: Record<string, SubjectProgress> = {};
+  for (const [subjectId, entry] of Object.entries(
+    raw as Record<string, unknown>
+  )) {
+    if (!entry || typeof entry !== "object") continue;
+    const record = entry as Record<string, unknown>;
+    result[subjectId] = {
+      masteredQuestionIds: sanitizeStringArray(record.masteredQuestionIds),
+      answeredQuestionIds: sanitizeStringArray(record.answeredQuestionIds),
+      completedLectureIds: sanitizeStringArray(record.completedLectureIds),
+      completedLessonIds: sanitizeStringArray(record.completedLessonIds),
+    };
+  }
+  return result;
+}
+
+function sanitizeReports(raw: unknown): MistakeReportRecord[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item): item is MistakeReportRecord => {
+      if (!item || typeof item !== "object") return false;
+      const rec = item as Record<string, unknown>;
+      return (
+        typeof rec.id === "string" &&
+        typeof rec.context === "string" &&
+        typeof rec.message === "string" &&
+        typeof rec.createdAt === "string"
+      );
+    })
+    .slice(0, 50);
+}
+
+export function sanitizeStoredState(raw: unknown): RaimStoredState {
+  if (!raw || typeof raw !== "object") return DEFAULT_STATE;
+  const parsed = raw as Partial<RaimStoredState>;
+  const lastVisitedRaw = parsed.lastVisited as
+    | (Partial<LastVisitedState> & { lectureId?: string })
+    | undefined;
+
+  const lastVisited: LastVisitedState =
+    lastVisitedRaw && typeof lastVisitedRaw.subjectId === "string"
+      ? {
+          subjectId: lastVisitedRaw.subjectId,
+          tab: isValidTab(lastVisitedRaw.tab)
+            ? lastVisitedRaw.tab
+            : "overview",
+          lessonId:
+            typeof lastVisitedRaw.lessonId === "string"
+              ? lastVisitedRaw.lessonId
+              : typeof lastVisitedRaw.lectureId === "string"
+                ? lastVisitedRaw.lectureId
+                : undefined,
+          updatedAt:
+            typeof lastVisitedRaw.updatedAt === "string"
+              ? lastVisitedRaw.updatedAt
+              : DEFAULT_STATE.lastVisited.updatedAt,
+        }
+      : DEFAULT_STATE.lastVisited;
+
+  return {
+    version: 1,
+    theme: isValidTheme(parsed.theme) ? parsed.theme : DEFAULT_STATE.theme,
+    uiLang: isValidLang(parsed.uiLang) ? parsed.uiLang : DEFAULT_STATE.uiLang,
+    displayName:
+      typeof parsed.displayName === "string" && parsed.displayName.trim()
+        ? parsed.displayName.trim().slice(0, 40)
+        : undefined,
+    lastVisited,
+    progress: sanitizeProgress(parsed.progress),
+    reports: sanitizeReports(parsed.reports),
+  };
+}
+
+export function readStoredState(): RaimStoredState {
+  if (!isBrowser()) return DEFAULT_STATE;
+
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const prefersDark =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return {
+        ...DEFAULT_STATE,
+        theme: prefersDark ? "dark" : "light",
+      };
+    }
+
+    return sanitizeStoredState(JSON.parse(raw));
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+export function writeStoredState(state: RaimStoredState): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore quota or private browsing write errors gracefully.
+  }
+}
+
+export function getMasteryPercent(
+  progress: Record<string, SubjectProgress>,
+  subjectId: string,
+  totalQuestions: number
+): number {
+  if (totalQuestions <= 0) return 0;
+  const mastered = progress[subjectId]?.masteredQuestionIds.length ?? 0;
+  return Math.min(100, Math.round((mastered / totalQuestions) * 100));
+}
+
+export function exportStoredStateJson(state: RaimStoredState): string {
+  return JSON.stringify(state, null, 2);
+}

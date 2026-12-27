@@ -1,0 +1,1543 @@
+import type { UiLanguage } from "@/lib/storage";
+import type { PdfCategory, WorkspaceTab } from "@/types/curriculum";
+
+export interface UiCopy {
+  nav: {
+    home: string;
+    subjects: string;
+    compiler: string;
+    leaderboard: string;
+    allSubjects: string;
+    termTag: string;
+    live: string;
+    soon: string;
+    intro: string;
+    replayIntro: string;
+    switchThemeToDark: string;
+    switchThemeToLight: string;
+    dataAndBackup: string;
+    selectSubject: string;
+    langLabel: string;
+  };
+  intro: {
+    caption: string;
+    founder: string;
+    skip: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    continueLearning: string;
+    exploreCourses: string;
+    statQuestionsLabel: string;
+    statYearsValue: string;
+    statYearsLabel: string;
+    statAccessValue: string;
+    statAccessLabel: string;
+    statStorageValue: string;
+    statStorageLabel: string;
+  };
+  updates: {
+    latestDrops: string;
+    droppingNext: string;
+    newBadge: string;
+    stripFootnote: string;
+  };
+  curriculum: {
+    sectionEyebrow: string;
+    sectionTitle: string;
+    sectionSubtitle: string;
+    levelLabel: string;
+    semesterLabel: string;
+    levelShort: (level: number) => string;
+    semesterShort: (semester: number) => string;
+    questionsUnit: string;
+    lecturesUnit: string;
+    masteryLabel: string;
+    openSubject: string;
+    comingSoon: string;
+    emptyTermTitle: string;
+    emptyTermBody: string;
+    updatedLabel: string;
+    nativeAr: string;
+    nativeEn: string;
+  };
+  colophon: {
+    eyebrow: string;
+    statement: string;
+    universityLine: string;
+    aboutButton: string;
+  };
+  about: {
+    eyebrow: string;
+    name: string;
+    role: string;
+    body1: string;
+    body2: string;
+    close: string;
+  };
+  report: {
+    title: string;
+    subtitle: string;
+    itemLabel: string;
+    placeholder: string;
+    cancel: string;
+    submit: string;
+    submittedToast: string;
+    generalContext: string;
+  };
+  backup: {
+    title: string;
+    subtitle: string;
+    storedItems: string;
+    lastSubject: string;
+    trackedSubjects: string;
+    savedLessons: string;
+    exportBtn: string;
+    importBtn: string;
+    exportToast: string;
+    importSuccessToast: string;
+    importErrorMsg: string;
+    resetLabel: string;
+    resetBtn: string;
+    resetConfirmPrompt: string;
+    resetCancel: string;
+    resetConfirmBtn: string;
+    resetDoneToast: string;
+    close: string;
+  };
+  compilerPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    presetLabel: string;
+    copy: string;
+    copied: string;
+    reset: string;
+    stdinTitle: string;
+    stdoutTitle: string;
+    runCode: string;
+    ready: string;
+    compiledOk: string;
+    compileError: string;
+    emptyPrompt: string;
+    phase2Note: string;
+  };
+  leaderboardPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    privacyBanner: string;
+    joinBtn: string;
+    editNameBtn: string;
+    colRank: string;
+    colStudent: string;
+    colScore: string;
+    colSolved: string;
+    colStreak: string;
+    colStatus: string;
+    youBadge: string;
+    localOnlyStatus: string;
+    verifiedStatus: string;
+    modalTitle: string;
+    modalBody: string;
+    modalPlaceholder: string;
+    modalPhase2Note: string;
+    modalCancel: string;
+    modalSave: string;
+    nameSavedToast: string;
+    defaultLocalName: string;
+  };
+  footer: {
+    credit: string;
+    reportMistake: string;
+    aboutRaim: string;
+  };
+  shortcuts: {
+    title: string;
+    subtitle: string;
+    selectOption: string;
+    navigate: string;
+    toggleHint: string;
+    toggleBookmark: string;
+    toggleFlag: string;
+    openHelp: string;
+    close: string;
+  };
+  workspace: {
+    backToCurriculum: string;
+    switchSubject: string;
+    levelPrefix: string;
+    semesterPrefix: string;
+    updatedLabel: string;
+    mcqLabel: string;
+    tfLabel: string;
+    pdfsLabel: string;
+    continueLesson: string;
+    startLearning: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    comingSoonNotice: string;
+    tabs: Record<WorkspaceTab, string>;
+    overview: {
+      mastery: string;
+      lessonsRead: string;
+      verifiedMcq: string;
+      verifiedTf: string;
+      vaultTitle: string;
+      vaultSubtitle: string;
+      filterAll: string;
+      categories: Record<PdfCategory, string>;
+      viewPdf: string;
+      downloadPdf: string;
+      emptyPdfs: string;
+      previewTitle: string;
+      previewNote: string;
+      closePreview: string;
+      downloadStartedToast: string;
+      newBadge: string;
+    };
+    learn: {
+      chaptersHeading: string;
+      mobileMenuButton: string;
+      closeDrawer: string;
+      examPill: string;
+      readProgress: (done: number, total: number) => string;
+      updatedLabel: string;
+      reportMistake: string;
+      copyCode: string;
+      copiedCode: string;
+      tryInCompiler: string;
+      examNoteTitle: string;
+      rememberTitle: string;
+      quickSummaryTitle: string;
+      markAsRead: string;
+      markedAsRead: string;
+      markedToast: string;
+      unmarkedToast: string;
+      previousLesson: string;
+      nextLesson: string;
+      emptyTitle: string;
+      emptyBody: string;
+    };
+    examNight: {
+      title: string;
+      subtitle: string;
+      printButton: string;
+      keyNumbersTitle: string;
+      distinctionsTitle: string;
+      formulasTitle: string;
+      examTrapLabel: string;
+      emptyTitle: string;
+      emptyBody: string;
+    };
+    banks: {
+      subViews: {
+        models: string;
+        builder: string;
+        browser: string;
+      };
+      models: {
+        subtitle: string;
+        coverageMatrixBtn: string;
+        hideMatrixBtn: string;
+        matrixTitle: string;
+        lectureCol: string;
+        totalCol: string;
+        modelTitle: (num: number) => string;
+        questionsCount: (count: number) => string;
+        notStarted: string;
+        inProgress: string;
+        completed: (pct: number) => string;
+        startModel: string;
+        resumeModel: string;
+        retakeModel: string;
+        reviewLast: string;
+        modeLabel: string;
+        practiceModeShort: string;
+        examModeShort: string;
+        progressMeta: (answered: number, total: number) => string;
+        emptyBank: string;
+      };
+      builder: {
+        title: string;
+        subtitle: string;
+        modeLabel: string;
+        practiceMode: string;
+        practiceDesc: string;
+        examMode: string;
+        examDesc: string;
+        scopeLabel: string;
+        scopeAll: string;
+        scopeMcq: string;
+        scopeTf: string;
+        scopeDoctor: string;
+        scopeMistakes: string;
+        scopeBookmarked: string;
+        scopeUnsolved: string;
+        lecturePrefix: string;
+        countLabel: string;
+        countAll: string;
+        timerLabel: string;
+        timerNone: string;
+        minutesShort: (m: number) => string;
+        optionsLabel: string;
+        shuffleQuestions: string;
+        shuffleOptions: string;
+        matchingCount: (count: number) => string;
+        noMatchHint: string;
+        startSession: string;
+      };
+      browser: {
+        searchPlaceholder: string;
+        clearSearch: string;
+        printPdf: string;
+        allLectures: string;
+        allSources: string;
+        allMastery: string;
+        masteryMastered: string;
+        masteryImproving: string;
+        masteryNeedsPractice: string;
+        masteryUnsolved: string;
+        masteryDifficult: string;
+        showAnswers: string;
+        showExplanations: string;
+        showingCount: (shown: number, total: number) => string;
+        noResults: string;
+        correctAnswerLabel: string;
+        explanationLabel: string;
+      };
+      badges: {
+        mcq: string;
+        tf: string;
+        doctor: string;
+        "past-exam": string;
+        "ai-practice": string;
+        difficult: string;
+        conflictTitle: string;
+      };
+      runner: {
+        backToStudio: string;
+        navigatorTitle: string;
+        openNavigator: string;
+        closeNavigator: string;
+        questionCounter: (current: number, total: number) => string;
+        answeredCounter: (answered: number, total: number) => string;
+        timeLeft: string;
+        timeUpToast: string;
+        showHint: string;
+        hideHint: string;
+        hintLabel: string;
+        bookmark: string;
+        bookmarked: string;
+        bookmarkAddedToast: string;
+        bookmarkRemovedToast: string;
+        flag: string;
+        flagged: string;
+        fontSmaller: string;
+        fontLarger: string;
+        shortcutsBtn: string;
+        reportMistake: string;
+        correctFeedback: string;
+        wrongFeedback: string;
+        correctAnswerIs: string;
+        previous: string;
+        next: string;
+        finishAndSubmit: string;
+        finishAndView: string;
+        confirmFinishTitle: string;
+        confirmFinishBody: (
+          answered: number,
+          total: number,
+          unanswered: number
+        ) => string;
+        keepSolving: string;
+        submitNow: string;
+        sessionSavedToast: (score: number, total: number, pct: number) => string;
+        unansweredLabel: string;
+      };
+      results: {
+        completedLabel: string;
+        gradeLabel: (grade: string) => string;
+        correctStat: string;
+        incorrectStat: string;
+        timeStat: string;
+        accuracyStat: string;
+        drillMistakes: (count: number) => string;
+        retakeSession: string;
+        backToStudio: string;
+        lectureBreakdownTitle: string;
+        reviewTitle: string;
+        filterAll: string;
+        filterWrong: string;
+        filterCorrect: string;
+        filterBookmarked: string;
+        yourAnswer: string;
+        correctAnswer: string;
+        unanswered: string;
+        noFilterItems: string;
+        reviewGradeText: string;
+      };
+    };
+    mistakes: {
+      subViews: {
+        analytics: string;
+        flashcards: string;
+        bookmarks: string;
+        history: string;
+      };
+      kpiSolved: string;
+      kpiAccuracy: string;
+      kpiHistoricalMistakes: string;
+      kpiBestStreak: string;
+      masteryRingLabel: string;
+      masteryRuleCaption: string;
+      lifecycleTitle: string;
+      stageNeedsPractice: string;
+      stageImproving: string;
+      stageMastered: string;
+      drillsTitle: string;
+      drillAll: string;
+      drillUnmastered: string;
+      drillDifficult: string;
+      drillQuickMix: string;
+      lectureInsightsTitle: string;
+      strongestLecture: string;
+      weakestLecture: string;
+      noLectureData: string;
+      mistakesListTitle: string;
+      missedCount: (n: number) => string;
+      streakProgress: (cur: number) => string;
+      lastWrongLabel: string;
+      correctAnswerLabel: string;
+      emptyMistakesTitle: string;
+      emptyMistakesBody: string;
+      flashcards: {
+        scopeAll: string;
+        scopeMistakes: string;
+        scopeBookmarked: string;
+        cardCounter: (idx: number, total: number) => string;
+        flipHint: string;
+        showOptions: string;
+        clickToReveal: string;
+        clickToFlipBack: string;
+        verifiedAnswer: string;
+        previous: string;
+        next: string;
+        reviewAgain: string;
+        gotIt: string;
+        againToast: string;
+        gotItToast: string;
+        emptyScope: string;
+      };
+      bookmarks: {
+        title: string;
+        quizBookmarksBtn: (count: number) => string;
+        removeBtn: string;
+        emptyTitle: string;
+        emptyBody: string;
+      };
+      history: {
+        title: string;
+        reviewBtn: string;
+        scoreLabel: string;
+        accuracyLabel: string;
+        durationLabel: string;
+        emptyTitle: string;
+        emptyBody: string;
+      };
+    };
+    practical: {
+      filterAll: string;
+      filterExpected: string;
+      statusAll: string;
+      statusSolved: string;
+      statusUnsolved: string;
+      expectedBadge: string;
+      solvedBadge: string;
+      unsolvedBadge: string;
+      openProblem: string;
+      allProblems: string;
+      ioContract: string;
+      sampleInput: string;
+      expectedOutput: string;
+      copy: string;
+      copied: string;
+      showHint: string;
+      hideHint: string;
+      resetCode: string;
+      runSample: string;
+      submitSolution: string;
+      passedBanner: string;
+      failedBanner: string;
+      casesSummary: (passed: number, total: number, ms: number) => string;
+      solvedToast: string;
+      emptyFiltered: string;
+    };
+    placeholders: {
+      banksTitle: string;
+      banksBody: string;
+      banksStep: string;
+      mistakesTitle: string;
+      mistakesBody: string;
+      mistakesStep: string;
+      practicalTitle: string;
+      practicalBody: string;
+      practicalStep: string;
+    };
+  };
+}
+
+export const UI_COPY: Record<UiLanguage, UiCopy> = {
+  en: {
+    nav: {
+      home: "Home",
+      subjects: "Subjects",
+      compiler: "Compiler",
+      leaderboard: "Leaderboard",
+      allSubjects: "All courses",
+      termTag: "L1 · S1",
+      live: "Live",
+      soon: "Soon",
+      intro: "Intro",
+      replayIntro: "Replay intro sequence",
+      switchThemeToDark: "Switch to dark appearance",
+      switchThemeToLight: "Switch to light appearance",
+      dataAndBackup: "Data & Backup",
+      selectSubject: "Jump to subject",
+      langLabel: "Interface language",
+    },
+    intro: {
+      caption: "4-Year Computer Science Curriculum",
+      founder: "Engineered by Ibrahim Awad",
+      skip: "Skip",
+    },
+    hero: {
+      eyebrow: "Computer Science · Levels 1 – 4",
+      title: "Structured notes and verified question banks.",
+      subtitle:
+        "Lectures, exam-night summaries, and doctor-checked practice organized by academic level and semester.",
+      continueLearning: "Continue Learning",
+      exploreCourses: "Explore Courses",
+      statQuestionsLabel: "Verified questions",
+      statYearsValue: "4-Year",
+      statYearsLabel: "Curriculum structure",
+      statAccessValue: "Zero",
+      statAccessLabel: "Account wall",
+      statStorageValue: "Local",
+      statStorageLabel: "Browser persistence",
+    },
+    updates: {
+      latestDrops: "Latest drops",
+      droppingNext: "Dropping next",
+      newBadge: "NEW",
+      stripFootnote:
+        "Direct links for every lecture, PDF, and exam-night sheet replace scattered chat files.",
+    },
+    curriculum: {
+      sectionEyebrow: "4-Year Curriculum",
+      sectionTitle: "Select a course to open its workspace.",
+      sectionSubtitle: "Filter subjects by academic level and semester.",
+      levelLabel: "Academic level",
+      semesterLabel: "Academic semester",
+      levelShort: (level) => `Level ${level}`,
+      semesterShort: (semester) => `Sem ${semester}`,
+      questionsUnit: "questions",
+      lecturesUnit: "lectures",
+      masteryLabel: "Mastery",
+      openSubject: "Open workspace",
+      comingSoon: "Coming soon",
+      emptyTermTitle: "No subjects published for this term yet.",
+      emptyTermBody:
+        "Level 1, Semester 1 courses are currently active. Additional semesters will appear as materials are verified.",
+      updatedLabel: "Updated",
+      nativeAr: "AR",
+      nativeEn: "EN",
+    },
+    colophon: {
+      eyebrow: "Designed & engineered by Ibrahim Awad",
+      statement:
+        "Built for Computer Science undergraduates to replace scattered files with one calm, verified academic home.",
+      universityLine: "Computer Science · New Mansoura University",
+      aboutButton: "About Raim",
+    },
+    about: {
+      eyebrow: "Founder Colophon",
+      name: "Ibrahim Awad",
+      role: "Computer Science · New Mansoura University",
+      body1:
+        "Raim was designed and engineered to organize four years of Computer Science lectures, PDFs, exam-night sheets, and verified question banks in one distraction-free workspace.",
+      body2:
+        "Every subject renders in its native instructional script with local browser progress tracking and zero login walls.",
+      close: "Close",
+    },
+    report: {
+      title: "Report a mistake",
+      subtitle:
+        "Flag a typo, wrong key, or unclear explanation so it can be verified and corrected.",
+      itemLabel: "Reference",
+      placeholder: "Describe the correction briefly...",
+      cancel: "Cancel",
+      submit: "Save report",
+      submittedToast: "Report logged locally",
+      generalContext: "General Platform",
+    },
+    backup: {
+      title: "Data & Backup",
+      subtitle:
+        "All study progress, mistake mastery, bookmarks, and preferences stay stored locally in this browser.",
+      storedItems: "Schema version",
+      lastSubject: "Last opened course",
+      trackedSubjects: "Tracked subjects",
+      savedLessons: "Lessons marked read",
+      exportBtn: "Export Backup (.json)",
+      importBtn: "Import Backup (.json)",
+      exportToast: "Backup JSON downloaded",
+      importSuccessToast: "Backup restored successfully",
+      importErrorMsg:
+        "Invalid backup file. Choose a valid Raim backup JSON export.",
+      resetLabel: "Clear all local study data",
+      resetBtn: "Reset All Data",
+      resetConfirmPrompt: "Permanently wipe local progress and history?",
+      resetCancel: "Cancel",
+      resetConfirmBtn: "Confirm Wipe",
+      resetDoneToast: "Local study data reset",
+      close: "Done",
+    },
+    compilerPage: {
+      eyebrow: "Sandbox Workbench",
+      title: "Interactive Compiler",
+      subtitle:
+        "Test C++ 20 and C# .NET 10 snippets with custom stdin input and deterministic local preview.",
+      presetLabel: "Preset",
+      copy: "Copy",
+      copied: "Copied",
+      reset: "Reset",
+      stdinTitle: "Custom Input (stdin)",
+      stdoutTitle: "Output (stdout)",
+      runCode: "Run Code",
+      ready: "Ready",
+      compiledOk: "Executed",
+      compileError: "Compile Error",
+      emptyPrompt: "Click Run Code to execute your snippet.",
+      phase2Note:
+        "Local deterministic preview active. Remote Piston / Judge0 container execution connects in Phase 2.",
+    },
+    leaderboardPage: {
+      eyebrow: "Optional Rankings",
+      title: "Leaderboard",
+      subtitle:
+        "Privacy-first academic standings without forcing any student to sign in.",
+      privacyBanner:
+        "Zero PII exposed — only optional display names, solved counts, accuracy, and streaks appear publicly.",
+      joinBtn: "Join Leaderboard",
+      editNameBtn: "Edit Display Name",
+      colRank: "#",
+      colStudent: "Student",
+      colScore: "Score",
+      colSolved: "Solved",
+      colStreak: "Best Streak",
+      colStatus: "Sync",
+      youBadge: "You",
+      localOnlyStatus: "Local preview",
+      verifiedStatus: "Sample board",
+      modalTitle: "Optional Leaderboard Profile",
+      modalBody:
+        "Studying on Raim never requires an account. Set a display name to preview your local standing; verified cloud sync arrives in Phase 2.",
+      modalPlaceholder: "Public display name...",
+      modalPhase2Note:
+        "Cloud verification and cross-device sync are scheduled for Phase 2.",
+      modalCancel: "Cancel",
+      modalSave: "Save Name",
+      nameSavedToast: "Display name saved locally",
+      defaultLocalName: "Your Local Progress",
+    },
+    footer: {
+      credit: "Designed & engineered by Ibrahim Awad — Computer Science, NMU.",
+      reportMistake: "Report a mistake",
+      aboutRaim: "About Raim",
+    },
+    shortcuts: {
+      title: "Keyboard Shortcuts",
+      subtitle:
+        "Navigate and answer questions rapidly without leaving the keyboard.",
+      selectOption: "Select option",
+      navigate: "Previous / Next question",
+      toggleHint: "Toggle Arabic hint",
+      toggleBookmark: "Bookmark question",
+      toggleFlag: "Flag for review",
+      openHelp: "Show shortcuts",
+      close: "Done",
+    },
+    workspace: {
+      backToCurriculum: "All subjects",
+      switchSubject: "Switch subject",
+      levelPrefix: "Level",
+      semesterPrefix: "Semester",
+      updatedLabel: "Updated",
+      mcqLabel: "MCQ",
+      tfLabel: "T/F",
+      pdfsLabel: "PDFs",
+      continueLesson: "Continue Learning",
+      startLearning: "Start Learning",
+      notFoundTitle: "Subject not found",
+      notFoundBody:
+        "This course identifier is not registered in the curriculum catalog.",
+      comingSoonNotice:
+        "Materials for this course are currently being verified and structured.",
+      tabs: {
+        overview: "Overview & PDFs",
+        learn: "Learn",
+        banks: "Banks & Exam Studio",
+        mistakes: "Mistakes & Flashcards",
+        "exam-night": "Exam Night",
+        practical: "Practical Lab",
+      },
+      overview: {
+        mastery: "Subject Mastery",
+        lessonsRead: "Lessons Read",
+        verifiedMcq: "Verified MCQs",
+        verifiedTf: "Verified True / False",
+        vaultTitle: "Organized PDF & Materials Vault",
+        vaultSubtitle:
+          "Official lecture slides, concise summaries, and past papers grouped by lecture.",
+        filterAll: "All",
+        categories: {
+          slides: "Slides",
+          summary: "Summaries",
+          "past-exam": "Past Exams",
+        },
+        viewPdf: "View",
+        downloadPdf: "Download",
+        emptyPdfs: "No materials match this filter.",
+        previewTitle: "Material Preview",
+        previewNote:
+          "Verified document slot ready for direct PDF asset linking inside the workspace.",
+        closePreview: "Close",
+        downloadStartedToast: "Opening material link",
+        newBadge: "NEW",
+      },
+      learn: {
+        chaptersHeading: "Chapters & Lessons",
+        mobileMenuButton: "Chapters",
+        closeDrawer: "Close chapters",
+        examPill: "Exam",
+        readProgress: (done, total) => `${done} of ${total} read`,
+        updatedLabel: "Updated",
+        reportMistake: "Report a mistake",
+        copyCode: "Copy",
+        copiedCode: "Copied",
+        tryInCompiler: "Try in Compiler",
+        examNoteTitle: "Exam Note",
+        rememberTitle: "Remember / Exam Trick",
+        quickSummaryTitle: "Quick Summary",
+        markAsRead: "Mark as Read",
+        markedAsRead: "Marked as Read",
+        markedToast: "Lesson marked as read",
+        unmarkedToast: "Read mark cleared",
+        previousLesson: "Previous",
+        nextLesson: "Next",
+        emptyTitle: "No lessons published yet",
+        emptyBody: "Structured lecture chapters for this subject are in preparation.",
+      },
+      examNight: {
+        title: "Exam Night Sheet",
+        subtitle:
+          "High-yield numbers, subtle distinctions, and core patterns for final pre-exam revision.",
+        printButton: "Print / Save PDF",
+        keyNumbersTitle: "Key Numbers & Rules",
+        distinctionsTitle: "Subtle Distinctions & Traps",
+        formulasTitle: "Key Formulas & Patterns",
+        examTrapLabel: "Exam Trap",
+        emptyTitle: "Exam Night sheet in preparation",
+        emptyBody:
+          "High-yield revision tables for this subject will appear here once verified.",
+      },
+      banks: {
+        subViews: {
+          models: "Exam Models",
+          builder: "Custom Builder",
+          browser: "Bank Browser",
+        },
+        models: {
+          subtitle:
+            "Balanced, non-repeating exam models distributed evenly across every lecture.",
+          coverageMatrixBtn: "Lecture Coverage Matrix",
+          hideMatrixBtn: "Hide Coverage Matrix",
+          matrixTitle: "Lecture × Model Coverage Matrix",
+          lectureCol: "Lecture",
+          totalCol: "Total",
+          modelTitle: (num) => `Model ${String(num).padStart(2, "0")}`,
+          questionsCount: (count) => `${count} questions`,
+          notStarted: "Not Started",
+          inProgress: "In Progress",
+          completed: (pct) => `Completed (${pct}%)`,
+          startModel: "Start Model",
+          resumeModel: "Resume",
+          retakeModel: "Retake",
+          reviewLast: "Review Last",
+          modeLabel: "Model mode",
+          practiceModeShort: "Practice",
+          examModeShort: "Timed Exam",
+          progressMeta: (answered, total) => `${answered} of ${total} answered`,
+          emptyBank: "No questions are registered for this subject yet.",
+        },
+        builder: {
+          title: "Custom Session Builder",
+          subtitle:
+            "Configure a targeted practice drill or timed exam simulation.",
+          modeLabel: "Session Mode",
+          practiceMode: "Smart Practice",
+          practiceDesc: "Instant feedback & explanation after each answer",
+          examMode: "Timed Exam Simulation",
+          examDesc: "Answers and explanations revealed only after submit",
+          scopeLabel: "Question Scope",
+          scopeAll: "All Questions",
+          scopeMcq: "MCQ Only",
+          scopeTf: "True / False Only",
+          scopeDoctor: "Doctor's Bank Only",
+          scopeMistakes: "Mistakes Only",
+          scopeBookmarked: "Bookmarked",
+          scopeUnsolved: "Unsolved",
+          lecturePrefix: "Ch",
+          countLabel: "Question Count",
+          countAll: "All",
+          timerLabel: "Timer",
+          timerNone: "None",
+          minutesShort: (m) => `${m}m`,
+          optionsLabel: "Randomization",
+          shuffleQuestions: "Shuffle Questions",
+          shuffleOptions: "Shuffle Options (Text-Safe)",
+          matchingCount: (count) => `${count} matching questions available`,
+          noMatchHint:
+            "Adjust your scope filter to include at least one question.",
+          startSession: "Start Session",
+        },
+        browser: {
+          searchPlaceholder: "Search questions, options, or explanations...",
+          clearSearch: "Clear",
+          printPdf: "Print / Save PDF",
+          allLectures: "All Lectures",
+          allSources: "All Sources",
+          allMastery: "All Status",
+          masteryMastered: "Mastered",
+          masteryImproving: "Improving",
+          masteryNeedsPractice: "Needs Practice",
+          masteryUnsolved: "Unsolved",
+          masteryDifficult: "Difficult",
+          showAnswers: "Show Answers",
+          showExplanations: "Show Explanations",
+          showingCount: (shown, total) => `Showing ${shown} of ${total}`,
+          noResults: "No questions match your current search and filters.",
+          correctAnswerLabel: "Verified Answer",
+          explanationLabel: "Explanation",
+        },
+        badges: {
+          mcq: "MCQ",
+          tf: "True / False",
+          doctor: "Doctor's Bank",
+          "past-exam": "Past Exam",
+          "ai-practice": "AI Practice",
+          difficult: "Difficult",
+          conflictTitle: "Conflict Warning",
+        },
+        runner: {
+          backToStudio: "Back to Studio",
+          navigatorTitle: "Question Navigator",
+          openNavigator: "Navigator",
+          closeNavigator: "Close navigator",
+          questionCounter: (current, total) => `Question ${current} of ${total}`,
+          answeredCounter: (answered, total) => `${answered} / ${total} answered`,
+          timeLeft: "Time Left",
+          timeUpToast: "Time is up — submitting session",
+          showHint: "Hint",
+          hideHint: "Hide Hint",
+          hintLabel: "تلميح",
+          bookmark: "Bookmark",
+          bookmarked: "Bookmarked",
+          bookmarkAddedToast: "Question bookmarked",
+          bookmarkRemovedToast: "Bookmark removed",
+          flag: "Flag",
+          flagged: "Flagged",
+          fontSmaller: "Decrease text size",
+          fontLarger: "Increase text size",
+          shortcutsBtn: "Shortcuts",
+          reportMistake: "Report a mistake",
+          correctFeedback: "Correct",
+          wrongFeedback: "Incorrect · Logged to Mistake Vault",
+          correctAnswerIs: "Correct answer",
+          previous: "Previous",
+          next: "Next",
+          finishAndSubmit: "Finish & Submit",
+          finishAndView: "Finish & View Results",
+          confirmFinishTitle: "Submit session?",
+          confirmFinishBody: (answered, total, unanswered) =>
+            `You answered ${answered} of ${total} questions (${unanswered} unanswered). Unanswered items will be graded as incorrect.`,
+          keepSolving: "Keep Solving",
+          submitNow: "Submit & View Results",
+          sessionSavedToast: (score, total, pct) =>
+            `Session saved · ${score}/${total} (${pct}%)`,
+          unansweredLabel: "Unanswered",
+        },
+        results: {
+          completedLabel: "Session Completed",
+          gradeLabel: (grade) => `Grade ${grade}`,
+          correctStat: "Correct",
+          incorrectStat: "Incorrect",
+          timeStat: "Time Taken",
+          accuracyStat: "Accuracy",
+          drillMistakes: (count) => `Drill Mistakes from This Exam (${count})`,
+          retakeSession: "Retake",
+          backToStudio: "Back to Studio",
+          lectureBreakdownTitle: "Accuracy by Lecture",
+          reviewTitle: "Question Review",
+          filterAll: "All",
+          filterWrong: "Wrong",
+          filterCorrect: "Correct",
+          filterBookmarked: "Bookmarked",
+          yourAnswer: "Your answer",
+          correctAnswer: "Correct answer",
+          unanswered: "Not answered",
+          noFilterItems: "No questions match this review filter.",
+          reviewGradeText: "Review",
+        },
+      },
+      mistakes: {
+        subViews: {
+          analytics: "Mistakes & Analytics",
+          flashcards: "3D Flashcards",
+          bookmarks: "Bookmarks",
+          history: "Attempt History",
+        },
+        kpiSolved: "Total Solved",
+        kpiAccuracy: "Current Accuracy",
+        kpiHistoricalMistakes: "Historical Mistakes",
+        kpiBestStreak: "Best Streak",
+        masteryRingLabel: "Mastery",
+        masteryRuleCaption:
+          "Two consecutive correct answers move a mistake to Mastered.",
+        lifecycleTitle: "2-Streak Mastery Lifecycle",
+        stageNeedsPractice: "Needs Practice",
+        stageImproving: "Improving",
+        stageMastered: "Mastered",
+        drillsTitle: "Targeted Mistake Drills",
+        drillAll: "Drill All Mistakes",
+        drillUnmastered: "Unmastered Only",
+        drillDifficult: "Difficult (≥2)",
+        drillQuickMix: "Quick Random Mix (15 Qs)",
+        lectureInsightsTitle: "Lecture Performance",
+        strongestLecture: "Strongest",
+        weakestLecture: "Needs Focus",
+        noLectureData: "Complete a session to unlock lecture-by-lecture analytics.",
+        mistakesListTitle: "Recorded Mistakes",
+        missedCount: (n) => `Missed ${n}x`,
+        streakProgress: (cur) => `${Math.min(2, cur)} / 2 streak`,
+        lastWrongLabel: "Last wrong",
+        correctAnswerLabel: "Correct answer",
+        emptyMistakesTitle: "No mistakes recorded yet",
+        emptyMistakesBody:
+          "Any missed question from Practice or Timed Exam sessions is logged permanently here for targeted revision.",
+        flashcards: {
+          scopeAll: "All Questions",
+          scopeMistakes: "Mistakes",
+          scopeBookmarked: "Bookmarked",
+          cardCounter: (idx, total) => `Card ${idx} of ${total}`,
+          flipHint: "Press Space to flip",
+          showOptions: "Show Options",
+          clickToReveal: "Click card or press Space to reveal answer",
+          clickToFlipBack: "Click card or press Space to flip back",
+          verifiedAnswer: "Verified Answer",
+          previous: "Previous",
+          next: "Next",
+          reviewAgain: "Review Again",
+          gotIt: "Got It",
+          againToast: "Logged for review",
+          gotItToast: "Progress updated",
+          emptyScope: "No flashcards available in this scope.",
+        },
+        bookmarks: {
+          title: "Bookmarked Questions",
+          quizBookmarksBtn: (count) => `Quiz My Bookmarks (${count})`,
+          removeBtn: "Remove",
+          emptyTitle: "No bookmarks saved",
+          emptyBody:
+            "Use the bookmark action (or press F) in any quiz or browser card to collect key questions here.",
+        },
+        history: {
+          title: "Attempt History",
+          reviewBtn: "Review",
+          scoreLabel: "Score",
+          accuracyLabel: "Accuracy",
+          durationLabel: "Duration",
+          emptyTitle: "No completed sessions yet",
+          emptyBody:
+            "Finish any Exam Model or Custom Builder session to review detailed results here.",
+        },
+      },
+      practical: {
+        filterAll: "All",
+        filterExpected: "Expected Question",
+        statusAll: "All",
+        statusSolved: "Solved",
+        statusUnsolved: "Unsolved",
+        expectedBadge: "Expected Question",
+        solvedBadge: "Solved",
+        unsolvedBadge: "Unsolved",
+        openProblem: "Open Problem",
+        allProblems: "All Problems",
+        ioContract: "I/O Contract",
+        sampleInput: "Sample Input",
+        expectedOutput: "Expected Output",
+        copy: "Copy",
+        copied: "Copied",
+        showHint: "Show Hint",
+        hideHint: "Hide Hint",
+        resetCode: "Reset Code",
+        runSample: "Run Sample",
+        submitSolution: "Submit Solution",
+        passedBanner: "Accepted",
+        failedBanner: "Check Solution",
+        casesSummary: (passed, total, ms) =>
+          `${passed}/${total} cases passed · ${ms} ms`,
+        solvedToast: "Problem marked as solved",
+        emptyFiltered: "No practical problems match this filter.",
+      },
+      placeholders: {
+        banksTitle: "Banks & Exam Studio",
+        banksBody:
+          "Balanced exam models, custom timed sessions, source filters, and the interactive question runner will be connected here.",
+        banksStep: "Scheduled for Step 3",
+        mistakesTitle: "Mistakes & Flashcards",
+        mistakesBody:
+          "Automatic mistake logging, 2-streak mastery drills, attempt history, and flip flashcards will be connected here.",
+        mistakesStep: "Scheduled for Step 4",
+        practicalTitle: "Practical Lab",
+        practicalBody:
+          "Hands-on C++ coding problems, expected practical exam prompts, and sample I/O test suites will be connected here.",
+        practicalStep: "Scheduled for Step 4",
+      },
+    },
+  },
+  ar: {
+    nav: {
+      home: "الرئيسية",
+      subjects: "المواد",
+      compiler: "المترجم",
+      leaderboard: "الترتيب",
+      allSubjects: "جميع المواد",
+      termTag: "ف1 · ت1",
+      live: "متاح",
+      soon: "قريبًا",
+      intro: "المقدمة",
+      replayIntro: "إعادة عرض المقدمة",
+      switchThemeToDark: "التبديل إلى الوضع الداكن",
+      switchThemeToLight: "التبديل إلى الوضع الفاتح",
+      dataAndBackup: "البيانات والنسخ الاحتياطي",
+      selectSubject: "الانتقال إلى مادة",
+      langLabel: "لغة الواجهة",
+    },
+    intro: {
+      caption: "منهج علوم الحاسب لأربع سنوات",
+      founder: "هندسة وتصميم إبراهيم عوض",
+      skip: "تخطي",
+    },
+    hero: {
+      eyebrow: "علوم الحاسب · الفرق من 1 إلى 4",
+      title: "ملخصات منظّمة وبنوك أسئلة مراجَعة.",
+      subtitle:
+        "محاضرات وملخصات ليلة الامتحان وتدريبات مطابقة للمنهج مرتّبة حسب الفرقة والفصل الدراسي.",
+      continueLearning: "متابعة المذاكرة",
+      exploreCourses: "استكشف المواد",
+      statQuestionsLabel: "سؤال مراجَع",
+      statYearsValue: "4 سنوات",
+      statYearsLabel: "هيكلة المنهج",
+      statAccessValue: "دون",
+      statAccessLabel: "تسجيل دخول",
+      statStorageValue: "محلي",
+      statStorageLabel: "حفظ داخل المتصفح",
+    },
+    updates: {
+      latestDrops: "أحدث الإضافات",
+      droppingNext: "القادم قريبًا",
+      newBadge: "جديد",
+      stripFootnote:
+        "روابط مباشرة لكل محاضرة وملف وملخص بدلًا من البحث داخل المحادثات.",
+    },
+    curriculum: {
+      sectionEyebrow: "منهج الأربع سنوات",
+      sectionTitle: "اختر مادة لفتح مساحتها الدراسية.",
+      sectionSubtitle: "صفّي المواد حسب الفرقة والفصل الدراسي.",
+      levelLabel: "الفرقة الدراسية",
+      semesterLabel: "الفصل الدراسي",
+      levelShort: (level) => `الفرقة ${level}`,
+      semesterShort: (semester) => `الفصل ${semester}`,
+      questionsUnit: "سؤال",
+      lecturesUnit: "محاضرة",
+      masteryLabel: "نسبة الإتقان",
+      openSubject: "فتح المادة",
+      comingSoon: "قريبًا",
+      emptyTermTitle: "لا توجد مواد منشورة لهذا الفصل بعد.",
+      emptyTermBody:
+        "مواد الفرقة الأولى — الفصل الأول متاحة حاليًا، وستُضاف بقية الفصول فور مراجعة محتواها.",
+      updatedLabel: "آخر تحديث",
+      nativeAr: "عربي",
+      nativeEn: "إنجليزي",
+    },
+    colophon: {
+      eyebrow: "تصميم وهندسة إبراهيم عوض",
+      statement:
+        "مبنية لطلبة علوم الحاسب لتوحيد المحاضرات والملفات والبنوك المراجَعة في مساحة هادئة واحدة.",
+      universityLine: "علوم الحاسب · جامعة المنصورة الجديدة",
+      aboutButton: "عن ريم",
+    },
+    about: {
+      eyebrow: "عن المنصة",
+      name: "إبراهيم عوض",
+      role: "علوم الحاسب · جامعة المنصورة الجديدة",
+      body1:
+        "صُمّمت منصة ريم لتنظيم أربع سنوات من محاضرات وملفات وملخصات ليلة الامتحان وبنوك الأسئلة المراجَعة في بيئة هادئة خالية من التشتيت.",
+      body2:
+        "تُعرض كل مادة بلغتها الأصلية واتجاهها الطبيعي مع حفظ التقدم محليًا على جهازك دون الحاجة لإنشاء حساب.",
+      close: "إغلاق",
+    },
+    report: {
+      title: "الإبلاغ عن خطأ",
+      subtitle:
+        "أشِر إلى أي خطأ إملائي أو إجابة غير دقيقة أو شرح يحتاج توضيحًا ليتم مراجعته.",
+      itemLabel: "المرجع",
+      placeholder: "اكتب وصفًا مختصرًا للملاحظة...",
+      cancel: "إلغاء",
+      submit: "حفظ البلاغ",
+      submittedToast: "تم حفظ البلاغ محليًا",
+      generalContext: "المنصة بشكل عام",
+    },
+    backup: {
+      title: "البيانات والنسخ الاحتياطي",
+      subtitle:
+        "يتم حفظ تقدمك الدراسي وخزنة الأخطاء والمفضلة والإعدادات محليًا داخل هذا المتصفح.",
+      storedItems: "إصدار التخزين",
+      lastSubject: "آخر مادة مفتوحة",
+      trackedSubjects: "المواد المتابَعة",
+      savedLessons: "الدروس المقروءة",
+      exportBtn: "تصدير نسخة احتياطية (.json)",
+      importBtn: "استيراد نسخة احتياطية (.json)",
+      exportToast: "تم تنزيل ملف النسخة الاحتياطية",
+      importSuccessToast: "تمت استعادة البيانات بنجاح",
+      importErrorMsg:
+        "ملف غير صالح. اختر ملف نسخة احتياطية صحيحًا بصيغة JSON من ريم.",
+      resetLabel: "مسح جميع البيانات الدراسية المحلية",
+      resetBtn: "إعادة تعيين البيانات",
+      resetConfirmPrompt: "هل تؤكد المسح الدائم للتقدم وسجل المحاولات؟",
+      resetCancel: "إلغاء",
+      resetConfirmBtn: "تأكيد المسح",
+      resetDoneToast: "تمت إعادة تعيين البيانات المحلية",
+      close: "تم",
+    },
+    compilerPage: {
+      eyebrow: "بيئة التجربة البرمجية",
+      title: "المترجم التفاعلي",
+      subtitle:
+        "جرّب أكواد C++ 20 و C# .NET 10 مع مدخلات مخصصة ومعاينة محلية فورية.",
+      presetLabel: "مثال جاهز",
+      copy: "نسخ",
+      copied: "تم النسخ",
+      reset: "إعادة ضبط",
+      stdinTitle: "المدخلات المخصصة (stdin)",
+      stdoutTitle: "المخرجات (stdout)",
+      runCode: "تشغيل الكود",
+      ready: "جاهز",
+      compiledOk: "تم التنفيذ",
+      compileError: "خطأ في الترجمة",
+      emptyPrompt: "اضغط تشغيل الكود لمعاينة المخرجات.",
+      phase2Note:
+        "المعاينة المحلية السريعة نشطة حاليًا، وسيتم ربط خوادم التنفيذ السحابي في المرحلة الثانية.",
+    },
+    leaderboardPage: {
+      eyebrow: "تصنيف اختياري",
+      title: "لوحة الترتيب",
+      subtitle:
+        "ترتيب طلابي يحترم الخصوصية دون إجبار أي طالب على إنشاء حساب.",
+      privacyBanner:
+        "لا تُعرض أي بيانات شخصية حساسة — فقط الاسم الاختياري وعدد الأسئلة المحلولة والدقة وأطول سلسلة.",
+      joinBtn: "الانضمام للوحة الترتيب",
+      editNameBtn: "تعديل الاسم الظاهر",
+      colRank: "#",
+      colStudent: "الطالب",
+      colScore: "النقاط",
+      colSolved: "المحلول",
+      colStreak: "أفضل سلسلة",
+      colStatus: "الحالة",
+      youBadge: "أنت",
+      localOnlyStatus: "معاينة محلية",
+      verifiedStatus: "لوحة تجريبية",
+      modalTitle: "الاسم الظاهر في الترتيب",
+      modalBody:
+        "المذاكرة على ريم لا تتطلب حسابًا أبدًا. اختر اسمًا اختياريًا لمعاينة ترتيبك المحلي؛ وستُضاف المزامنة السحابية في المرحلة الثانية.",
+      modalPlaceholder: "اكتب اسمك الظاهر...",
+      modalPhase2Note: "المزامنة السحابية والتحقق الخادمي مجدولان للمرحلة الثانية.",
+      modalCancel: "إلغاء",
+      modalSave: "حفظ الاسم",
+      nameSavedToast: "تم حفظ الاسم محليًا",
+      defaultLocalName: "تقدمك المحلي",
+    },
+    footer: {
+      credit: "تصميم وهندسة إبراهيم عوض — علوم الحاسب، جامعة المنصورة الجديدة.",
+      reportMistake: "الإبلاغ عن خطأ",
+      aboutRaim: "عن ريم",
+    },
+    shortcuts: {
+      title: "اختصارات لوحة المفاتيح",
+      subtitle: "تنقّل وأجب عن الأسئلة بسرعة مباشرة من لوحة المفاتيح.",
+      selectOption: "اختيار إجابة",
+      navigate: "السؤال السابق / التالي",
+      toggleHint: "إظهار أو إخفاء التلميح",
+      toggleBookmark: "حفظ السؤال في المفضلة",
+      toggleFlag: "تمييز السؤال للمراجعة",
+      openHelp: "عرض الاختصارات",
+      close: "تم",
+    },
+    workspace: {
+      backToCurriculum: "جميع المواد",
+      switchSubject: "تبديل المادة",
+      levelPrefix: "الفرقة",
+      semesterPrefix: "الفصل",
+      updatedLabel: "آخر تحديث",
+      mcqLabel: "اختيار من متعدد",
+      tfLabel: "صح / خطأ",
+      pdfsLabel: "ملفات",
+      continueLesson: "متابعة المذاكرة",
+      startLearning: "ابدأ الشرح",
+      notFoundTitle: "المادة غير موجودة",
+      notFoundBody: "معرّف هذه المادة غير مسجّل ضمن المنهج الحالي.",
+      comingSoonNotice: "محتوى هذه المادة قيد المراجعة والتجهيز حاليًا.",
+      tabs: {
+        overview: "نظرة عامة والملفات",
+        learn: "الشرح والتعلّم",
+        banks: "بنوك الأسئلة والامتحانات",
+        mistakes: "الأخطاء والبطاقات",
+        "exam-night": "ليلة الامتحان",
+        practical: "المعمل العملي",
+      },
+      overview: {
+        mastery: "إتقان المادة",
+        lessonsRead: "الدروس المقروءة",
+        verifiedMcq: "أسئلة اختيار من متعدد",
+        verifiedTf: "أسئلة صح وخطأ",
+        vaultTitle: "خزنة الملفات والمحاضرات",
+        vaultSubtitle:
+          "سلايدات المحاضرات الرسمية والملخصات والامتحانات السابقة مرتّبة حسب المحاضرة.",
+        filterAll: "الكل",
+        categories: {
+          slides: "السلايدات",
+          summary: "الملخصات",
+          "past-exam": "امتحانات سابقة",
+        },
+        viewPdf: "معاينة",
+        downloadPdf: "تنزيل",
+        emptyPdfs: "لا توجد ملفات مطابقة لهذا التصنيف.",
+        previewTitle: "معاينة الملف",
+        previewNote:
+          "معاينة جاهزة لربط ملفات PDF الرسمية مباشرة داخل مساحة المادة.",
+        closePreview: "إغلاق",
+        downloadStartedToast: "جارٍ فتح رابط الملف",
+        newBadge: "جديد",
+      },
+      learn: {
+        chaptersHeading: "الفصول والدروس",
+        mobileMenuButton: "الفصول",
+        closeDrawer: "إغلاق الفصول",
+        examPill: "امتحان",
+        readProgress: (done, total) => `قُرئ ${done} من ${total}`,
+        updatedLabel: "آخر تحديث",
+        reportMistake: "الإبلاغ عن خطأ",
+        copyCode: "نسخ",
+        copiedCode: "تم النسخ",
+        tryInCompiler: "جرّب في المترجم",
+        examNoteTitle: "ملاحظة امتحان",
+        rememberTitle: "تذكّر / خدعة امتحان",
+        quickSummaryTitle: "ملخص سريع",
+        markAsRead: "تحديد كمقروء",
+        markedAsRead: "تمت القراءة",
+        markedToast: "تم تحديد الدرس كمقروء",
+        unmarkedToast: "تم إلغاء علامة القراءة",
+        previousLesson: "السابق",
+        nextLesson: "التالي",
+        emptyTitle: "لا توجد دروس منشورة بعد",
+        emptyBody: "جارٍ تجهيز فصول الشرح المنظّم لهذه المادة.",
+      },
+      examNight: {
+        title: "ورقة ليلة الامتحان",
+        subtitle:
+          "أهم الأرقام والقواعد والفروق الدقيقة والأنماط الأساسية للمراجعة السريعة قبل الامتحان.",
+        printButton: "طباعة / حفظ PDF",
+        keyNumbersTitle: "أرقام وقواعد محورية",
+        distinctionsTitle: "فروق دقيقة وخدع الامتحان",
+        formulasTitle: "قواعد وصيغ أساسية",
+        examTrapLabel: "خدعة امتحان",
+        emptyTitle: "ورقة ليلة الامتحان قيد التجهيز",
+        emptyBody: "ستظهر جداول المراجعة السريعة لهذه المادة فور اعتمادها.",
+      },
+      banks: {
+        subViews: {
+          models: "نماذج الامتحانات",
+          builder: "بناء جلسة مخصصة",
+          browser: "متصفح البنك",
+        },
+        models: {
+          subtitle:
+            "نماذج متوازنة غير متكررة موزّعة بالتساوي على جميع فصول ومحاضرات المادة.",
+          coverageMatrixBtn: "مصفوفة تغطية المحاضرات",
+          hideMatrixBtn: "إخفاء مصفوفة التغطية",
+          matrixTitle: "مصفوفة تغطية المحاضرات × النماذج",
+          lectureCol: "المحاضرة / الفصل",
+          totalCol: "المجموع",
+          modelTitle: (num) => `النموذج ${String(num).padStart(2, "0")}`,
+          questionsCount: (count) => `${count} سؤال`,
+          notStarted: "لم يبدأ",
+          inProgress: "قيد الحل",
+          completed: (pct) => `مكتمل (${pct}%)`,
+          startModel: "بدء النموذج",
+          resumeModel: "استكمال",
+          retakeModel: "إعادة المحاولة",
+          reviewLast: "مراجعة آخر محاولة",
+          modeLabel: "وضع النموذج",
+          practiceModeShort: "تدريب ذكي",
+          examModeShort: "امتحان بوقت",
+          progressMeta: (answered, total) => `أُجيب ${answered} من ${total}`,
+          emptyBank: "لا توجد أسئلة مسجّلة لهذه المادة بعد.",
+        },
+        builder: {
+          title: "بناء جلسة مخصصة",
+          subtitle: "اضبط جلسة تدريب موجّهة أو محاكاة امتحان محددة بوقت.",
+          modeLabel: "وضع الجلسة",
+          practiceMode: "تدريب ذكي",
+          practiceDesc: "تصحيح فوري وشرح مباشر بعد كل إجابة",
+          examMode: "محاكاة امتحان بوقت",
+          examDesc: "تظهر الإجابات والشرح فقط بعد تسليم الامتحان",
+          scopeLabel: "نطاق الأسئلة",
+          scopeAll: "جميع الأسئلة",
+          scopeMcq: "اختيار من متعدد فقط",
+          scopeTf: "صح وخطأ فقط",
+          scopeDoctor: "بنك الدكتور فقط",
+          scopeMistakes: "الأخطاء فقط",
+          scopeBookmarked: "المحفوظة فقط",
+          scopeUnsolved: "غير المحلولة",
+          lecturePrefix: "فصل",
+          countLabel: "عدد الأسئلة",
+          countAll: "الكل",
+          timerLabel: "المؤقّت",
+          timerNone: "بدون وقت",
+          minutesShort: (m) => `${m} د`,
+          optionsLabel: "العشوائية",
+          shuffleQuestions: "خلط ترتيب الأسئلة",
+          shuffleOptions: "خلط ترتيب الاختيارات (آمن بالنص)",
+          matchingCount: (count) => `يتطابق ${count} سؤال مع اختياراتك`,
+          noMatchHint: "عدّل نطاق الأسئلة لتشمل سؤالًا واحدًا على الأقل.",
+          startSession: "بدء الجلسة",
+        },
+        browser: {
+          searchPlaceholder: "ابحث في نص السؤال أو الاختيارات أو الشرح...",
+          clearSearch: "مسح",
+          printPdf: "طباعة / حفظ PDF",
+          allLectures: "كل المحاضرات",
+          allSources: "كل المصادر",
+          allMastery: "كل الحالات",
+          masteryMastered: "متقَن",
+          masteryImproving: "في تحسّن",
+          masteryNeedsPractice: "يحتاج تدريبًا",
+          masteryUnsolved: "غير محلول",
+          masteryDifficult: "صعب",
+          showAnswers: "إظهار الإجابات",
+          showExplanations: "إظهار الشرح",
+          showingCount: (shown, total) => `عرض ${shown} من ${total}`,
+          noResults: "لا توجد أسئلة تطابق البحث والفلاتر الحالية.",
+          correctAnswerLabel: "الإجابة الصحيحة",
+          explanationLabel: "الشرح",
+        },
+        badges: {
+          mcq: "اختيار من متعدد",
+          tf: "صح / خطأ",
+          doctor: "بنك الدكتور",
+          "past-exam": "امتحان سابق",
+          "ai-practice": "تدريب إضافي",
+          difficult: "سؤال صعب",
+          conflictTitle: "تنبيه خلاف / دقة",
+        },
+        runner: {
+          backToStudio: "العودة للاستوديو",
+          navigatorTitle: "خريطة الأسئلة",
+          openNavigator: "الأسئلة",
+          closeNavigator: "إغلاق خريطة الأسئلة",
+          questionCounter: (current, total) => `سؤال ${current} من ${total}`,
+          answeredCounter: (answered, total) => `أُجيب ${answered} من ${total}`,
+          timeLeft: "الوقت المتبقي",
+          timeUpToast: "انتهى الوقت — جارٍ تسليم الجلسة",
+          showHint: "تلميح",
+          hideHint: "إخفاء التلميح",
+          hintLabel: "تلميح",
+          bookmark: "حفظ",
+          bookmarked: "محفوظ",
+          bookmarkAddedToast: "تم حفظ السؤال في المفضلة",
+          bookmarkRemovedToast: "تمت إزالة الحفظ",
+          flag: "تمييز",
+          flagged: "مميز للمراجعة",
+          fontSmaller: "تصغير الخط",
+          fontLarger: "تكبير الخط",
+          shortcutsBtn: "الاختصارات",
+          reportMistake: "الإبلاغ عن خطأ",
+          correctFeedback: "إجابة صحيحة",
+          wrongFeedback: "إجابة خاطئة · سُجّلت في خزنة الأخطاء",
+          correctAnswerIs: "الإجابة الصحيحة",
+          previous: "السابق",
+          next: "التالي",
+          finishAndSubmit: "إنهاء وتسليم",
+          finishAndView: "إنهاء وعرض النتيجة",
+          confirmFinishTitle: "تأكيد تسليم الجلسة؟",
+          confirmFinishBody: (answered, total, unanswered) =>
+            `أجبت عن ${answered} من ${total} سؤال (${unanswered} بدون إجابة). تُحتسب الأسئلة غير المجاب عنها خاطئة.`,
+          keepSolving: "متابعة الحل",
+          submitNow: "تسليم وعرض النتيجة",
+          sessionSavedToast: (score, total, pct) =>
+            `تم حفظ الجلسة · ${score}/${total} (${pct}%)`,
+          unansweredLabel: "لم يُجب",
+        },
+        results: {
+          completedLabel: "اكتملت الجلسة",
+          gradeLabel: (grade) => `التقدير ${grade}`,
+          correctStat: "صحيح",
+          incorrectStat: "خطأ",
+          timeStat: "الزمن المستغرق",
+          accuracyStat: "الدقة",
+          drillMistakes: (count) => `تدرّب على أخطاء هذا الامتحان (${count})`,
+          retakeSession: "إعادة المحاولة",
+          backToStudio: "العودة للاستوديو",
+          lectureBreakdownTitle: "الدقة حسب المحاضرة",
+          reviewTitle: "مراجعة الأسئلة",
+          filterAll: "الكل",
+          filterWrong: "الخاطئة",
+          filterCorrect: "الصحيحة",
+          filterBookmarked: "المحفوظة",
+          yourAnswer: "إجابتك",
+          correctAnswer: "الإجابة الصحيحة",
+          unanswered: "لم يُجب عنه",
+          noFilterItems: "لا توجد أسئلة مطابقة لهذا الفلتر.",
+          reviewGradeText: "مراجعة",
+        },
+      },
+      mistakes: {
+        subViews: {
+          analytics: "الأخطاء والتحليلات",
+          flashcards: "البطاقات التفاعلية",
+          bookmarks: "المحفوظات",
+          history: "سجل المحاولات",
+        },
+        kpiSolved: "إجمالي المحلول",
+        kpiAccuracy: "الدقة الحالية",
+        kpiHistoricalMistakes: "الأخطاء المسجّلة",
+        kpiBestStreak: "أطول سلسلة",
+        masteryRingLabel: "الإتقان",
+        masteryRuleCaption: "إجابتان صحيحتان متتاليتان تنقلان الخطأ إلى متقَن.",
+        lifecycleTitle: "دورة إتقان الأخطاء (2 متتالي)",
+        stageNeedsPractice: "يحتاج تدريبًا",
+        stageImproving: "في تحسّن",
+        stageMastered: "متقَن",
+        drillsTitle: "تدريبات موجّهة على الأخطاء",
+        drillAll: "تدريب على كل الأخطاء",
+        drillUnmastered: "غير المتقَنة فقط",
+        drillDifficult: "الصعبة (2 فأكثر)",
+        drillQuickMix: "مراجعة عشوائية (15 سؤالًا)",
+        lectureInsightsTitle: "الأداء حسب المحاضرة",
+        strongestLecture: "الأقوى",
+        weakestLecture: "يحتاج تركيزًا",
+        noLectureData: "أكمل جلسة واحدة لعرض تحليلات الأداء لكل محاضرة.",
+        mistakesListTitle: "سجل الأخطاء",
+        missedCount: (n) => `أخطأت فيه ${n} مرة`,
+        streakProgress: (cur) => `سلسلة ${Math.min(2, cur)} / 2`,
+        lastWrongLabel: "آخر إجابة خاطئة",
+        correctAnswerLabel: "الإجابة الصحيحة",
+        emptyMistakesTitle: "لا توجد أخطاء مسجّلة بعد",
+        emptyMistakesBody:
+          "أي سؤال تخطئ فيه خلال التدريب أو الامتحان يُسجّل هنا تلقائيًا لمراجعته بتركيز.",
+        flashcards: {
+          scopeAll: "جميع الأسئلة",
+          scopeMistakes: "الأخطاء فقط",
+          scopeBookmarked: "المحفوظة",
+          cardCounter: (idx, total) => `بطاقة ${idx} من ${total}`,
+          flipHint: "اضغط مسافة لقلب البطاقة",
+          showOptions: "إظهار الاختيارات",
+          clickToReveal: "اضغط البطاقة أو زر المسافة لإظهار الإجابة",
+          clickToFlipBack: "اضغط البطاقة للعودة إلى السؤال",
+          verifiedAnswer: "الإجابة الصحيحة",
+          previous: "السابق",
+          next: "التالي",
+          reviewAgain: "راجع لاحقًا",
+          gotIt: "أتقنتها",
+          againToast: "أُبقيت البطاقة للمراجعة",
+          gotItToast: "تم تحديث مستوى الإتقان",
+          emptyScope: "لا توجد بطاقات متاحة ضمن هذا النطاق.",
+        },
+        bookmarks: {
+          title: "الأسئلة المحفوظة",
+          quizBookmarksBtn: (count) => `اختبر محفوظاتي (${count})`,
+          removeBtn: "إزالة",
+          emptyTitle: "لا توجد أسئلة محفوظة",
+          emptyBody:
+            "استخدم زر الحفظ (أو المفتاح F) أثناء الحل أو التصفح لجمع الأسئلة المهمة هنا.",
+        },
+        history: {
+          title: "سجل المحاولات",
+          reviewBtn: "مراجعة",
+          scoreLabel: "الدرجة",
+          accuracyLabel: "الدقة",
+          durationLabel: "المدة",
+          emptyTitle: "لا توجد جلسات مكتملة بعد",
+          emptyBody:
+            "أكمل أي نموذج امتحان أو جلسة مخصصة لتظهر هنا قابلة للمراجعة الكاملة.",
+        },
+      },
+      practical: {
+        filterAll: "الكل",
+        filterExpected: "سؤال متوقّع",
+        statusAll: "الكل",
+        statusSolved: "محلول",
+        statusUnsolved: "غير محلول",
+        expectedBadge: "سؤال متوقّع",
+        solvedBadge: "محلول",
+        unsolvedBadge: "غير محلول",
+        openProblem: "فتح المسألة",
+        allProblems: "كل المسائل",
+        ioContract: "مواصفات الإدخال والإخراج",
+        sampleInput: "مثال الإدخال",
+        expectedOutput: "المخرجات المتوقّعة",
+        copy: "نسخ",
+        copied: "تم النسخ",
+        showHint: "إظهار التلميح",
+        hideHint: "إخفاء التلميح",
+        resetCode: "إعادة الكود",
+        runSample: "تشغيل المثال",
+        submitSolution: "تسليم الحل",
+        passedBanner: "مقبول",
+        failedBanner: "راجع الحل",
+        casesSummary: (passed, total, ms) =>
+          `اجتياز ${passed} من ${total} حالات · ${ms} مللي ثانية`,
+        solvedToast: "تم اعتماد المسألة كمحلولة",
+        emptyFiltered: "لا توجد مسائل عملية مطابقة لهذا الفلتر.",
+      },
+      placeholders: {
+        banksTitle: "بنوك الأسئلة والامتحانات",
+        banksBody:
+          "نماذج امتحانات متوازنة وجلسات مخصصة بوقت وفلاتر للمصدر ومُشغّل أسئلة تفاعلي ستُضاف هنا.",
+        banksStep: "مجدولة للخطوة 3",
+        mistakesTitle: "الأخطاء والبطاقات",
+        mistakesBody:
+          "تسجيل تلقائي للأخطاء وتدريبات الإتقان وسجل المحاولات وبطاقات المراجعة ستُضاف هنا.",
+        mistakesStep: "مجدولة للخطوة 4",
+        practicalTitle: "المعمل العملي",
+        practicalBody:
+          "مسائل برمجة عملية بلغة C++ وأسئلة الامتحان العملي المتوقعة وحالات الاختبار ستُضاف هنا.",
+        practicalStep: "مجدولة للخطوة 4",
+      },
+    },
+  },
+};
