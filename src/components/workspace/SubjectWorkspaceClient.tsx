@@ -183,64 +183,40 @@ export function SubjectWorkspaceClient({
 
   const subjectSwitcherOptions = liveSubjects.map((s) => ({
     value: s.id,
-    label: s.code,
+    label:
+      s.id === "cs-101"
+        ? "CS 101 · C++"
+        : s.id === "arabic-101"
+          ? "ARABIC 101 · العربية"
+          : s.id === "mgt-101"
+            ? "MGT 101 · Management"
+            : s.code,
   }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      {/* Top Breadcrumb + Quick Subject Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200"
-        >
-          <ArrowLeft className="h-4 w-4 rtl:rotate-180" strokeWidth={1.6} />
-          <span>{copy.workspace.backToCurriculum}</span>
-        </Link>
-
-        <div dir="ltr" className="overflow-x-auto max-w-full">
-          <SegmentedControl<string>
-            options={subjectSwitcherOptions}
-            value={subject.id}
-            onChange={(nextId) => {
-              recordVisit(nextId, "overview");
-              router.push(`/subjects/${nextId}`);
-            }}
-            ariaLabel={copy.workspace.switchSubject}
-            size="sm"
-          />
-        </div>
-      </div>
-
-      {/* Subject Workspace Header Card */}
-      <SpecularCard as="section" className="rounded-2xl p-6 sm:p-7">
-        {/* Top Metadata Strip (UI language) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)]">
-          <div className="flex flex-wrap items-center gap-2 text-[12px]">
-            <span
-              dir="ltr"
-              className="rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1 font-mono font-medium text-[var(--text-primary)] tabular-nums"
-            >
-              {subject.code}
-            </span>
-            <span className="text-[var(--text-secondary)] tabular-nums">
-              {copy.workspace.levelPrefix}{" "}
-              <span dir="ltr" className="font-mono">
-                {subject.level}
-              </span>{" "}
-              · {copy.workspace.semesterPrefix}{" "}
-              <span dir="ltr" className="font-mono">
-                {subject.semester}
-              </span>
-            </span>
+    <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      {/* Unified Subject Switcher & Header Card (1:1 Prototype Parity) */}
+      <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
+          <div className="overflow-x-auto max-w-full no-print">
+            <SegmentedControl<string>
+              options={subjectSwitcherOptions}
+              value={subject.id}
+              onChange={(nextId) => {
+                recordVisit(nextId, "overview");
+                router.push(`/subjects/${nextId}`);
+              }}
+              ariaLabel={copy.workspace.switchSubject}
+              size="sm"
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium ${
                 isLive
-                  ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
-                  : "bg-[var(--surface-subtle)] text-[var(--text-tertiary)]"
+                  ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
+                  : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-tertiary)]"
               }`}
             >
               {isLive ? (
@@ -251,65 +227,78 @@ export function SubjectWorkspaceClient({
               <span>{verification}</span>
             </span>
 
-            <span className="text-[var(--text-tertiary)]">
+            <span className="text-[var(--text-secondary)]">
               {copy.workspace.updatedLabel}{" "}
-              <span dir="ltr" className="font-mono tabular-nums">
+              <span dir="ltr" className="font-mono text-[11px] tabular-nums">
                 {subject.updatedAt}
               </span>
             </span>
+
+            {isLive && (
+              <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] tabular-nums">
+                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
+                  {subject.mcqCount}
+                </span>{" "}
+                {copy.workspace.mcqLabel}
+                {" · "}
+                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
+                  {subject.tfCount}
+                </span>{" "}
+                {copy.workspace.tfLabel}
+                {" · "}
+                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
+                  {pdfs.length}
+                </span>{" "}
+                {copy.workspace.pdfsLabel}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Native-Direction Title + Action Row */}
-        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div
             dir={contentDir}
             lang={subject.lang}
             className="min-w-0 flex-1 text-start"
           >
+            <div className="mb-1 text-[11.5px] text-[var(--text-tertiary)]">
+              <span dir="ltr" className="font-mono tabular-nums">
+                {subject.code}
+              </span>
+              {" · "}
+              <span>
+                {copy.workspace.levelPrefix}{" "}
+                <span dir="ltr" className="font-mono tabular-nums">
+                  {subject.level}
+                </span>
+              </span>
+              {" · "}
+              <span>
+                {copy.workspace.semesterPrefix}{" "}
+                <span dir="ltr" className="font-mono tabular-nums">
+                  {subject.semester}
+                </span>
+              </span>
+            </div>
+
             <h1
-              className={`text-[26px] sm:text-[32px] font-semibold leading-[1.18] text-[var(--text-primary)] ${
+              className={`text-[24px] sm:text-[28px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
                 isNativeAr ? "tracking-normal" : "tracking-[-0.025em]"
               }`}
             >
               {nativeTitle}
             </h1>
-            <p className="mt-2 text-[14.5px] leading-[1.7] text-[var(--text-secondary)] max-w-[68ch]">
+            <p className="mt-1 text-[13.5px] leading-[1.65] text-[var(--text-secondary)] max-w-[68ch]">
               {nativeDescription}
             </p>
-
-            {isLive && (
-              <div
-                dir={uiLang === "ar" ? "rtl" : "ltr"}
-                className="mt-3.5 flex flex-wrap items-center gap-2 text-[12px] text-[var(--text-secondary)]"
-              >
-                <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 tabular-nums">
-                  <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                    {subject.mcqCount}
-                  </span>{" "}
-                  {copy.workspace.mcqLabel}
-                </span>
-                <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 tabular-nums">
-                  <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                    {subject.tfCount}
-                  </span>{" "}
-                  {copy.workspace.tfLabel}
-                </span>
-                <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 tabular-nums">
-                  <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                    {pdfs.length}
-                  </span>{" "}
-                  {copy.workspace.pdfsLabel}
-                </span>
-              </div>
-            )}
           </div>
 
           {isLive && allLessons.length > 0 && (
             <button
               type="button"
               onClick={handleContinueLearning}
-              className="inline-flex h-11 shrink-0 self-start sm:self-end items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13.5px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
+              className="inline-flex h-10 shrink-0 self-start sm:self-end items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
             >
               <span>
                 {readLessonCount > 0
@@ -317,7 +306,7 @@ export function SubjectWorkspaceClient({
                   : copy.workspace.startLearning}
               </span>
               <ArrowRight
-                className="h-4 w-4 rtl:rotate-180"
+                className="h-3.5 w-3.5 rtl:rotate-180"
                 strokeWidth={1.6}
               />
             </button>

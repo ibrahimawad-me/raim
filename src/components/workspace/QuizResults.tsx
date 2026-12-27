@@ -159,7 +159,7 @@ export function QuizResults({
   return (
     <div className="space-y-6">
       {/* Top Summary Card */}
-      <SpecularCard as="section" className="rounded-2xl p-6 sm:p-8 space-y-6">
+      <SpecularCard as="section" className="rounded-[22px] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             {/* SVG Score Ring */}
@@ -253,7 +253,7 @@ export function QuizResults({
               <button
                 type="button"
                 onClick={() => onDrillMistakes(wrongQuestions)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--status-wrong-bg)] border border-[var(--status-wrong-border)] px-4 text-[13px] font-medium text-[var(--status-wrong)] hover:opacity-90 transition-opacity active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--status-wrong-bg)] border border-[var(--status-wrong-border)] px-4 text-[13px] font-medium text-[var(--status-wrong)] hover:opacity-90 transition-opacity active:scale-[0.985] cursor-pointer"
               >
                 <Target className="h-4 w-4" strokeWidth={1.6} />
                 <span>
@@ -267,7 +267,7 @@ export function QuizResults({
             <button
               type="button"
               onClick={onRetake}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span>{copy.workspace.banks.results.retakeSession}</span>
@@ -276,7 +276,7 @@ export function QuizResults({
             <button
               type="button"
               onClick={onBackToStudio}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
             >
               <ArrowLeft
                 className="h-3.5 w-3.5 rtl:rotate-180"

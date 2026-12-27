@@ -110,7 +110,7 @@ export default function LeaderboardPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-6">
+    <div className="mx-auto max-w-[960px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -134,7 +134,7 @@ export default function LeaderboardPage() {
         <button
           type="button"
           onClick={() => setJoinOpen(true)}
-          className="inline-flex h-10 shrink-0 self-start sm:self-end items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+          className="inline-flex h-10 shrink-0 self-start sm:self-end items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
         >
           <UserPlus className="h-4 w-4" strokeWidth={1.6} />
           <span>
@@ -155,7 +155,7 @@ export default function LeaderboardPage() {
       </div>
 
       {/* Ranked Standings Table */}
-      <SpecularCard className="rounded-2xl overflow-hidden">
+      <SpecularCard className="rounded-[22px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[13.5px]">
             <thead>

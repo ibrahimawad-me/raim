@@ -29,49 +29,83 @@ export function SegmentedControl<T extends string | number>({
 }: SegmentedControlProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const animateNextRef = useRef(false);
   const [pillStyle, setPillStyle] = useState<{
     left: number;
     width: number;
     ready: boolean;
-  }>({ left: 0, width: 0, ready: false });
+    animate: boolean;
+  }>({ left: 0, width: 0, ready: false, animate: false });
 
-  const measure = useCallback(() => {
-    const container = containerRef.current;
-    const activeBtn = btnRefs.current.get(String(value));
-    if (!container || !activeBtn) return;
+  const optionsKey = options.map((o) => `${o.value}:${o.label}`).join("|");
 
-    const cRect = container.getBoundingClientRect();
-    const bRect = activeBtn.getBoundingClientRect();
-    const left = bRect.left - cRect.left - container.clientLeft + container.scrollLeft;
-    const width = bRect.width;
+  const measure = useCallback(
+    (allowAnimate = false) => {
+      const container = containerRef.current;
+      const activeBtn = btnRefs.current.get(String(value));
+      if (!container || !activeBtn) return;
 
-    if (width > 0) {
-      setPillStyle({ left, width, ready: true });
-    }
-  }, [value]);
+      const cRect = container.getBoundingClientRect();
+      const bRect = activeBtn.getBoundingClientRect();
+      const left =
+        bRect.left - cRect.left - container.clientLeft + container.scrollLeft;
+      const width = bRect.width;
+
+      if (width > 0) {
+        const shouldAnimate = allowAnimate && animateNextRef.current;
+        if (allowAnimate) {
+          animateNextRef.current = false;
+        }
+        setPillStyle({ left, width, ready: true, animate: shouldAnimate });
+      }
+    },
+    [value]
+  );
 
   useIsomorphicLayoutEffect(() => {
-    measure();
-    const raf = window.requestAnimationFrame(measure);
+    measure(true);
+    const raf = window.requestAnimationFrame(() => measure(false));
     return () => window.cancelAnimationFrame(raf);
-  }, [measure, options]);
+  }, [measure, optionsKey]);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return;
+    if (!container) return;
 
-    const observer = new ResizeObserver(() => measure());
-    observer.observe(container);
-    for (const btn of btnRefs.current.values()) {
-      observer.observe(btn);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => measure(false))
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(container);
+      for (const btn of btnRefs.current.values()) {
+        resizeObserver.observe(btn);
+      }
+    }
+
+    const dirObserver =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            measure(false);
+            window.requestAnimationFrame(() => measure(false));
+          })
+        : null;
+    if (dirObserver) {
+      dirObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["dir", "lang"],
+      });
     }
 
     if (document.fonts && typeof document.fonts.ready?.then === "function") {
-      document.fonts.ready.then(measure).catch(() => {});
+      document.fonts.ready.then(() => measure(false)).catch(() => {});
     }
 
-    return () => observer.disconnect();
-  }, [measure, options]);
+    return () => {
+      resizeObserver?.disconnect();
+      dirObserver?.disconnect();
+    };
+  }, [measure, optionsKey]);
 
   const paddingClass =
     size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-[13px]";
@@ -81,13 +115,17 @@ export function SegmentedControl<T extends string | number>({
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex items-center gap-0.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-1 ${className}`}
+      className={`relative inline-flex items-center gap-0.5 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px] ${className}`}
     >
       {/* Fluid sliding active pill indicator */}
       {pillStyle.ready && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1 bottom-1 left-0 z-0 rounded-lg bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-xs transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className={`pointer-events-none absolute top-[3px] bottom-[3px] left-0 z-0 rounded-[9px] bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-[0_1px_3px_rgba(0,0,0,0.14)] ${
+            pillStyle.animate
+              ? "transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : "transition-none"
+          }`}
           style={{
             width: `${pillStyle.width}px`,
             transform: `translateX(${pillStyle.left}px)`,
@@ -108,14 +146,19 @@ export function SegmentedControl<T extends string | number>({
             type="button"
             role="tab"
             aria-selected={isActive}
-            onClick={() => onChange(option.value)}
+            onClick={() => {
+              if (option.value !== value) {
+                animateNextRef.current = true;
+              }
+              onChange(option.value);
+            }}
             className={`relative z-10 ${paddingClass} rounded-lg font-medium tabular-nums bg-transparent transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-subtle)] cursor-pointer select-none whitespace-nowrap ${
               isActive
                 ? "text-[var(--text-primary)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             } ${!pillStyle.ready && isActive ? "bg-[var(--surface-segment-active)] shadow-xs" : ""}`}
           >
-            {option.label}
+            <bdi>{option.label}</bdi>
           </button>
         );
       })}

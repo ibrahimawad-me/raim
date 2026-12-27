@@ -19,6 +19,7 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
     uiLang,
     copy,
     getSubjectMastery,
+    getSubjectMasteryState,
     getReadLessonCount,
     showToast,
   } = useRaim();
@@ -42,6 +43,11 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
 
   const readCount = getReadLessonCount(subject.id, allLessonIds);
   const masteryPercent = getSubjectMastery(subject.id, subject.questionCount);
+  const masteryState = getSubjectMasteryState(subject.id);
+  const attemptsLogged = masteryState.history.length;
+  const activeMistakes = Object.values(masteryState.questions).filter(
+    (q) => q.inMistakeLog && q.mastery !== "mastered"
+  ).length;
 
   const filterOptions = useMemo(
     () => [
@@ -87,59 +93,59 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* 4-Metric Subject KPI Strip */}
+      {/* 4-Metric Subject KPI Strip (1:1 Prototype Parity) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="surface-card rounded-2xl p-5">
-          <p className="text-[12.5px] text-[var(--text-secondary)]">
+        <div className="surface-card rounded-[18px] p-5">
+          <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.mastery}
           </p>
           <p
             dir="ltr"
-            className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
           >
             {masteryPercent}%
           </p>
         </div>
 
-        <div className="surface-card rounded-2xl p-5">
-          <p className="text-[12.5px] text-[var(--text-secondary)]">
+        <div className="surface-card rounded-[18px] p-5">
+          <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.lessonsRead}
           </p>
           <p
             dir="ltr"
-            className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
           >
             {readCount} / {allLessonIds.length}
           </p>
         </div>
 
-        <div className="surface-card rounded-2xl p-5">
-          <p className="text-[12.5px] text-[var(--text-secondary)]">
-            {copy.workspace.overview.verifiedMcq}
+        <div className="surface-card rounded-[18px] p-5">
+          <p className="text-[12px] text-[var(--text-secondary)]">
+            {copy.workspace.overview.attemptsLogged}
           </p>
           <p
             dir="ltr"
-            className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
           >
-            {subject.mcqCount}
+            {attemptsLogged}
           </p>
         </div>
 
-        <div className="surface-card rounded-2xl p-5">
-          <p className="text-[12.5px] text-[var(--text-secondary)]">
-            {copy.workspace.overview.verifiedTf}
+        <div className="surface-card rounded-[18px] p-5">
+          <p className="text-[12px] text-[var(--text-secondary)]">
+            {copy.workspace.overview.activeMistakes}
           </p>
           <p
             dir="ltr"
-            className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--status-wrong)]"
           >
-            {subject.tfCount}
+            {activeMistakes}
           </p>
         </div>
       </div>
 
       {/* Organized PDF & Materials Vault */}
-      <SpecularCard as="section" className="rounded-2xl p-6 sm:p-8">
+      <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6 border-b border-[var(--border-hairline)]">
           <div>
             <h2 className="text-[19px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">

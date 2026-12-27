@@ -74,175 +74,192 @@ export function HomeClient() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-14 sm:pt-20 pb-8 space-y-14 sm:space-y-16">
+    <div className="w-full">
       {/* Centered, Spacious Apple-Keynote Hero */}
-      <section className="mx-auto max-w-3xl text-center flex flex-col items-center">
-        <p
-          className={`inline-flex items-center rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-3.5 py-1.5 text-[11.5px] font-medium text-[var(--text-secondary)] ${
-            uiLang === "ar"
-              ? "tracking-normal"
-              : "font-mono uppercase tracking-[0.16em]"
-          }`}
-        >
-          {copy.hero.eyebrow}
-        </p>
-
-        <h1 className="hero-headline mt-6 text-[34px] sm:text-[52px] font-semibold leading-[1.08] ltr:tracking-[-0.03em] rtl:tracking-normal">
-          {copy.hero.title}
-        </h1>
-
-        <p className="mt-5 text-[16px] sm:text-[17.5px] leading-[1.7] text-[var(--text-secondary)] max-w-[60ch]">
-          {copy.hero.subtitle}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href={resumeHref}
-            onClick={() =>
-              recordVisit(
-                resumeSubject.id,
-                lastVisited.tab ?? "overview",
-                lastVisited.lessonId
-              )
-            }
-            className="inline-flex h-11 items-center gap-2.5 rounded-full bg-[var(--btn-primary-bg)] px-6 text-[14px] font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+      <section className="pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
+        <div className="mx-auto max-w-[900px] text-center flex flex-col items-center">
+          <div
+            className={`px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] mb-6 ${
+              uiLang === "ar"
+                ? "text-[12px] font-medium tracking-normal"
+                : "font-mono text-[11px] uppercase tracking-[0.18em]"
+            }`}
           >
-            <span>{copy.hero.continueLearning}</span>
-            <span aria-hidden="true" className="opacity-45">
-              ·
-            </span>
-            <span dir="ltr" className="font-mono text-[13px] tabular-nums">
-              {resumeSubject.code}
-            </span>
-            <ArrowRight
-              className="h-4 w-4 rtl:rotate-180"
-              strokeWidth={1.6}
-            />
-          </Link>
+            {copy.hero.eyebrow}
+          </div>
 
-          <a
-            href="#curriculum"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] px-6 text-[14px] font-medium text-[var(--text-primary)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985]"
+          <h1
+            className={`hero-headline font-semibold mb-5 ${
+              uiLang === "ar"
+                ? "text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.22] tracking-normal"
+                : "text-[clamp(2.4rem,5.6vw,4.3rem)] leading-[1.06] tracking-[-0.03em]"
+            }`}
           >
-            <span>{copy.hero.exploreCourses}</span>
-          </a>
-        </div>
+            {copy.hero.title}
+          </h1>
 
-        {/* Centered 4-Metric KPI Strip */}
-        <div className="mt-12 w-full max-w-3xl pt-7 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:divide-x rtl:sm:divide-x-reverse divide-[var(--border-hairline)]">
-          <div className="px-4">
-            <div
-              dir="ltr"
-              className="inline-block font-mono tabular-nums text-[20px] font-semibold text-[var(--text-primary)]"
+          <p className="text-[16px] sm:text-[18px] leading-[1.6] text-[var(--text-secondary)] max-w-[600px] mb-9">
+            {copy.hero.subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+            <Link
+              href={resumeHref}
+              onClick={() =>
+                recordVisit(
+                  resumeSubject.id,
+                  lastVisited.tab ?? "overview",
+                  lastVisited.lessonId
+                )
+              }
+              className="h-11 px-6 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
             >
-              {totalVerifiedQuestions}+
-            </div>
-            <div className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-              {copy.hero.statQuestionsLabel}
-            </div>
+              <span>{copy.hero.continueLearning}</span>
+              <span aria-hidden="true" className="opacity-45">
+                ·
+              </span>
+              <span dir="ltr" className="font-mono text-[13px] tabular-nums">
+                {resumeSubject.code}
+              </span>
+              <ArrowRight
+                className="h-4 w-4 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+            </Link>
+
+            <a
+              href="#curriculum"
+              className="h-11 px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium"
+            >
+              <span>{copy.hero.exploreCourses}</span>
+            </a>
           </div>
-          <div className="px-4">
-            <div
-              className={`text-[20px] font-semibold text-[var(--text-primary)] tabular-nums ${
-                uiLang === "ar" ? "" : "font-mono"
-              }`}
-            >
-              {copy.hero.statYearsValue}
+
+          {/* 4-Column Centered KPI Strip */}
+          <div className="w-full max-w-[820px] pt-7 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:divide-x rtl:sm:divide-x-reverse divide-[var(--border-hairline)]">
+            <div className="px-4">
+              <div
+                dir="ltr"
+                className="inline-block font-mono tabular-nums text-[20px] font-semibold text-[var(--text-primary)]"
+              >
+                {totalVerifiedQuestions}+
+              </div>
+              <div className="text-[12px] text-[var(--text-secondary)] mt-0.5">
+                {copy.hero.statQuestionsLabel}
+              </div>
             </div>
-            <div className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-              {copy.hero.statYearsLabel}
+            <div className="px-4">
+              <div
+                className={`tabular-nums text-[20px] font-semibold text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "" : "font-mono"
+                }`}
+              >
+                {copy.hero.statYearsValue}
+              </div>
+              <div className="text-[12px] text-[var(--text-secondary)] mt-0.5">
+                {copy.hero.statYearsLabel}
+              </div>
             </div>
-          </div>
-          <div className="px-4">
-            <div
-              className={`text-[20px] font-semibold text-[var(--text-primary)] ${
-                uiLang === "ar" ? "" : "font-mono"
-              }`}
-            >
-              {copy.hero.statAccessValue}
+            <div className="px-4">
+              <div
+                className={`text-[20px] font-semibold text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "" : "font-mono"
+                }`}
+              >
+                {copy.hero.statAccessValue}
+              </div>
+              <div className="text-[12px] text-[var(--text-secondary)] mt-0.5">
+                {copy.hero.statAccessLabel}
+              </div>
             </div>
-            <div className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-              {copy.hero.statAccessLabel}
-            </div>
-          </div>
-          <div className="px-4">
-            <div
-              className={`text-[20px] font-semibold text-[var(--text-primary)] ${
-                uiLang === "ar" ? "" : "font-mono"
-              }`}
-            >
-              {copy.hero.statStorageValue}
-            </div>
-            <div className="mt-0.5 text-[12.5px] text-[var(--text-secondary)]">
-              {copy.hero.statStorageLabel}
+            <div className="px-4">
+              <div
+                className={`text-[20px] font-semibold text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "" : "font-mono"
+                }`}
+              >
+                {copy.hero.statStorageValue}
+              </div>
+              <div className="text-[12px] text-[var(--text-secondary)] mt-0.5">
+                {copy.hero.statStorageLabel}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Latest Drops & Dropping Next Strip */}
-      <UpdatesStrip />
+      {/* Latest Drops & Dropping Next */}
+      <div className="px-5 pb-16">
+        <div className="mx-auto max-w-[1100px]">
+          <UpdatesStrip />
+        </div>
+      </div>
 
       {/* 4-Year Curriculum Grid */}
-      <section id="curriculum" className="space-y-6 scroll-mt-20">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p
-              className={`text-[11.5px] font-medium text-[var(--text-tertiary)] ${
-                uiLang === "ar"
-                  ? "tracking-normal"
-                  : "font-mono uppercase tracking-[0.14em]"
-              }`}
-            >
-              {copy.curriculum.sectionEyebrow}
-            </p>
-            <h2 className="mt-1.5 text-[24px] sm:text-[28px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.025em] rtl:tracking-normal">
-              {copy.curriculum.sectionTitle}
-            </h2>
-            <p className="mt-1 text-[14px] text-[var(--text-secondary)]">
-              {copy.curriculum.sectionSubtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <SegmentedControl<AcademicLevel>
-              options={levelOptions}
-              value={selectedLevel}
-              onChange={setSelectedLevel}
-              ariaLabel={copy.curriculum.levelLabel}
-            />
-            <SegmentedControl<AcademicSemester>
-              options={semesterOptions}
-              value={selectedSemester}
-              onChange={setSelectedSemester}
-              ariaLabel={copy.curriculum.semesterLabel}
-            />
-          </div>
-        </div>
-
-        {filteredSubjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredSubjects.map((subject) => (
-              <SubjectCard key={subject.id} subject={subject} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl surface-card p-8 sm:p-10 text-center">
-            <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
-              <BookMarked className="h-5 w-5" strokeWidth={1.6} />
+      <section id="curriculum" className="px-5 pb-20 scroll-mt-20">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+            <div>
+              <div
+                className={`mb-1.5 text-[11px] font-medium text-[var(--text-tertiary)] ${
+                  uiLang === "ar"
+                    ? "tracking-normal"
+                    : "font-mono uppercase tracking-[0.16em]"
+                }`}
+              >
+                {copy.curriculum.sectionEyebrow}
+              </div>
+              <h2 className="text-[26px] sm:text-[32px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.03em] rtl:tracking-normal">
+                {copy.curriculum.sectionTitle}
+              </h2>
             </div>
-            <h3 className="mt-4 text-[16px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
-              {copy.curriculum.emptyTermTitle}
-            </h3>
-            <p className="mx-auto mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-[var(--text-secondary)]">
-              {copy.curriculum.emptyTermBody}
-            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <SegmentedControl<AcademicLevel>
+                options={levelOptions}
+                value={selectedLevel}
+                onChange={setSelectedLevel}
+                ariaLabel={copy.curriculum.levelLabel}
+                size="sm"
+              />
+              <SegmentedControl<AcademicSemester>
+                options={semesterOptions}
+                value={selectedSemester}
+                onChange={setSelectedSemester}
+                ariaLabel={copy.curriculum.semesterLabel}
+                size="sm"
+              />
+            </div>
           </div>
-        )}
+
+          {filteredSubjects.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredSubjects.map((subject) => (
+                <SubjectCard key={subject.id} subject={subject} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[20px] surface-card p-10 text-center">
+              <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
+                <BookMarked className="h-5 w-5" strokeWidth={1.6} />
+              </div>
+              <h3 className="mt-4 text-[16px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
+                {copy.curriculum.emptyTermTitle}
+              </h3>
+              <p className="mx-auto mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                {copy.curriculum.emptyTermBody}
+              </p>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Founder Colophon Band */}
-      <FounderColophon />
+      <div className="px-5 pb-20">
+        <div className="mx-auto max-w-[1100px]">
+          <FounderColophon />
+        </div>
+      </div>
     </div>
   );
 }

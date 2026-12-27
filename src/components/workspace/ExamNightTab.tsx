@@ -36,7 +36,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
   return (
     <div className="space-y-8">
       {/* Header & Print Trigger */}
-      <div className="surface-card rounded-2xl p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="surface-card rounded-[22px] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
             {copy.workspace.examNight.title}
@@ -49,7 +49,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex h-10 shrink-0 self-start sm:self-center items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
+          className="inline-flex h-10 shrink-0 self-start sm:self-center items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
         >
           <Printer className="h-4 w-4" strokeWidth={1.6} />
           <span>{copy.workspace.examNight.printButton}</span>

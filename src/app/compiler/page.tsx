@@ -94,7 +94,7 @@ export default function CompilerPage() {
   const lineCount = Math.max(16, code.split("\n").length);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-6">
+    <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       {/* Header Row */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
@@ -145,7 +145,7 @@ export default function CompilerPage() {
       {/* Main Split Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 items-start">
         {/* Code Editor Card */}
-        <SpecularCard className="rounded-2xl p-5 space-y-3.5">
+        <SpecularCard className="rounded-[22px] p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <span
               dir="ltr"

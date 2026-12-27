@@ -315,13 +315,13 @@ export function LearnTab({
       )}
 
       {/* Desktop 2-Column Reader Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
-        <aside className="hidden lg:block sticky top-20 surface-card rounded-2xl p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-6 items-start">
+        <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
           {chapterSidebarContent}
         </aside>
 
         {/* Documentation-Grade Reading Pane */}
-        <SpecularCard as="article" className="rounded-2xl p-6 sm:p-8">
+        <SpecularCard as="article" className="rounded-[22px] p-6 sm:p-8">
           {/* Top Chrome Row: Breadcrumb, Updated Date, Report Link */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)] text-[12px] text-[var(--text-tertiary)]">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -531,15 +531,15 @@ export function LearnTab({
             </div>
           </div>
 
-          {/* Bottom Controls: Mark as Read + Previous / Next Navigation */}
+          {/* Bottom Controls: Mark as Read + Previous / Next Pill Buttons */}
           <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => handleToggleRead(activeLesson.id)}
-              className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[13px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
+              className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[12.5px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
                 activeIsRead
-                  ? "bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] text-[var(--status-correct)]"
-                  : "bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--text-primary)]"
+                  ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
+                  : "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--text-primary)]"
               }`}
             >
               {activeIsRead ? (
@@ -561,7 +561,7 @@ export function LearnTab({
                 onClick={() =>
                   prevEntry && onSelectLesson(prevEntry.lesson.id)
                 }
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[12.5px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
               >
                 <ArrowLeft
                   className="h-3.5 w-3.5 rtl:rotate-180"
@@ -576,7 +576,7 @@ export function LearnTab({
                 onClick={() =>
                   nextEntry && onSelectLesson(nextEntry.lesson.id)
                 }
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[13px] font-medium text-[var(--btn-primary-fg)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-200 active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[12.5px] font-medium text-[var(--btn-primary-fg)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
               >
                 <span>{copy.workspace.learn.nextLesson}</span>
                 <ArrowRight

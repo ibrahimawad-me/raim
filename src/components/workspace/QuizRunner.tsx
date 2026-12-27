@@ -929,7 +929,7 @@ export function QuizRunner({
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={goPrev}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
               >
                 <ArrowLeft
                   className="h-3.5 w-3.5 rtl:rotate-180"
@@ -942,7 +942,7 @@ export function QuizRunner({
                 <button
                   type="button"
                   onClick={requestFinish}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
                 >
                   <span>{copy.workspace.banks.runner.finishAndView}</span>
                   <ArrowRight
@@ -954,7 +954,7 @@ export function QuizRunner({
                 <button
                   type="button"
                   onClick={goNext}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
                 >
                   <span>{copy.workspace.banks.runner.next}</span>
                   <ArrowRight

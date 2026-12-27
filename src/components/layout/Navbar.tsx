@@ -79,9 +79,9 @@ export function Navbar() {
   };
 
   const navItemClass = (isActive: boolean) =>
-    `inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer whitespace-nowrap ${
+    `inline-flex items-center gap-1 rounded-[9px] px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer whitespace-nowrap ${
       isActive
-        ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs border border-[var(--border-hairline)]"
+        ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-[0_1px_3px_rgba(0,0,0,0.14)] border border-[var(--border-hairline)]"
         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
     }`;
 
@@ -91,32 +91,30 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-14 bg-white/75 dark:bg-[#09090B]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-[var(--border-hairline)] no-print">
-        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
-          {/* Start: Minimal Wordmark */}
+      <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print">
+        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
+          {/* Start: Minimal Wordmark + v1.0 pill */}
           <Link
             href="/"
             dir="ltr"
             lang="en"
-            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md px-1 -mx-1 shrink-0"
+            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md shrink-0"
           >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[var(--text-primary)]"
-            />
             <span>Raim</span>
+            <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] text-[var(--text-secondary)] tracking-normal tabular-nums">
+              v1.0
+            </span>
           </Link>
 
           {/* Center: 4-Tab Apple-Keynote Navigation (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-0.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-1"
+            className="hidden md:flex items-center gap-0.5 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px]"
           >
             <Link href="/" className={navItemClass(activeRoute === "home")}>
               {copy.nav.home}
             </Link>
 
-            {/* Subjects Dropdown Trigger */}
             <div ref={dropdownRef} className="relative">
               <button
                 type="button"
@@ -138,7 +136,7 @@ export function Navbar() {
                 <div
                   role="menu"
                   aria-label={copy.nav.selectSubject}
-                  className="absolute start-0 mt-2.5 w-76 rounded-2xl surface-card shadow-lg shadow-black/[0.06] dark:shadow-black/45 p-1.5 z-50"
+                  className="absolute start-0 mt-2.5 w-76 rounded-[20px] surface-card shadow-xl shadow-black/15 dark:shadow-black/60 p-1.5 z-50"
                 >
                   <div className="px-3 py-2 text-[11px] font-medium text-[var(--text-tertiary)] flex items-center justify-between">
                     <span>{copy.nav.allSubjects}</span>
@@ -221,8 +219,8 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* End: EN/AR Toggle, Theme, Data & Backup, Intro Replay */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* End: EN/AR Toggle + Hairline Bordered Hardware Utility Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div dir="ltr">
               <SegmentedControl<UiLanguage>
                 options={LANG_OPTIONS}
@@ -246,7 +244,7 @@ export function Navbar() {
                   ? copy.nav.switchThemeToLight
                   : copy.nav.switchThemeToDark
               }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4" strokeWidth={1.6} />
@@ -260,7 +258,7 @@ export function Navbar() {
               onClick={openBackupModal}
               aria-label={copy.nav.dataAndBackup}
               title={copy.nav.dataAndBackup}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
             >
               <HardDrive className="h-4 w-4" strokeWidth={1.6} />
             </button>
@@ -270,7 +268,7 @@ export function Navbar() {
               onClick={replayIntro}
               aria-label={copy.nav.replayIntro}
               title={copy.nav.replayIntro}
-              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span>{copy.nav.intro}</span>
@@ -282,12 +280,12 @@ export function Navbar() {
       {/* Mobile Secondary Navigation Strip */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden sticky top-14 z-30 bg-white/75 dark:bg-[#09090B]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-[var(--border-hairline)] px-4 py-2 no-print"
+        className="md:hidden sticky top-[56px] z-30 apple-glass px-4 py-2 no-print"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-xl bg-[var(--surface-subtle)] p-1 text-center">
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px] text-center">
           <Link
             href="/"
-            className={`rounded-lg py-1.5 text-[12px] font-medium transition-colors ${
+            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
               activeRoute === "home"
                 ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
                 : "text-[var(--text-secondary)]"
@@ -297,7 +295,7 @@ export function Navbar() {
           </Link>
           <Link
             href={defaultSubjectHref}
-            className={`rounded-lg py-1.5 text-[12px] font-medium transition-colors ${
+            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
               activeRoute === "subjects"
                 ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
                 : "text-[var(--text-secondary)]"
@@ -307,7 +305,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/compiler"
-            className={`rounded-lg py-1.5 text-[12px] font-medium transition-colors ${
+            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
               activeRoute === "compiler"
                 ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
                 : "text-[var(--text-secondary)]"
@@ -317,7 +315,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/leaderboard"
-            className={`rounded-lg py-1.5 text-[12px] font-medium transition-colors ${
+            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
               activeRoute === "leaderboard"
                 ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
                 : "text-[var(--text-secondary)]"

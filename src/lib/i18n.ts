@@ -152,6 +152,7 @@ export interface UiCopy {
   footer: {
     credit: string;
     reportMistake: string;
+    shortcuts: string;
     aboutRaim: string;
   };
   shortcuts: {
@@ -183,6 +184,8 @@ export interface UiCopy {
     overview: {
       mastery: string;
       lessonsRead: string;
+      attemptsLogged: string;
+      activeMistakes: string;
       verifiedMcq: string;
       verifiedTf: string;
       vaultTitle: string;
@@ -514,19 +517,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       skip: "Skip",
     },
     hero: {
-      eyebrow: "Computer Science · Levels 1 – 4",
-      title: "Structured notes and verified question banks.",
+      eyebrow: "Computer Science · Level 1 – 4",
+      title: "Every lecture, bank, and lab. One quiet home.",
       subtitle:
-        "Lectures, exam-night summaries, and doctor-checked practice organized by academic level and semester.",
+        "Structured notes, verified exam banks, mistake mastery, and a live C++ sandbox — built for four years of Computer Science.",
       continueLearning: "Continue Learning",
       exploreCourses: "Explore Courses",
-      statQuestionsLabel: "Verified questions",
+      statQuestionsLabel: "Verified Questions",
       statYearsValue: "4-Year",
-      statYearsLabel: "Curriculum structure",
+      statYearsLabel: "Architecture",
       statAccessValue: "Zero",
-      statAccessLabel: "Account wall",
+      statAccessLabel: "Login Wall",
       statStorageValue: "Local",
-      statStorageLabel: "Browser persistence",
+      statStorageLabel: "Offline-First Sync",
     },
     updates: {
       latestDrops: "Latest drops",
@@ -541,7 +544,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       sectionSubtitle: "Filter subjects by academic level and semester.",
       levelLabel: "Academic level",
       semesterLabel: "Academic semester",
-      levelShort: (level) => `Level ${level}`,
+      levelShort: (level) => `L${level}`,
       semesterShort: (semester) => `Sem ${semester}`,
       questionsUnit: "questions",
       lecturesUnit: "lectures",
@@ -654,8 +657,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       defaultLocalName: "Your Local Progress",
     },
     footer: {
-      credit: "Designed & engineered by Ibrahim Awad — Computer Science, NMU.",
+      credit: "Designed & Built by Ibrahim Awad — Computer Science, NMU",
       reportMistake: "Report a mistake",
+      shortcuts: "Shortcuts (?)",
       aboutRaim: "About Raim",
     },
     shortcuts: {
@@ -697,6 +701,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       overview: {
         mastery: "Subject Mastery",
         lessonsRead: "Lessons Read",
+        attemptsLogged: "Attempts Logged",
+        activeMistakes: "Active Mistakes",
         verifiedMcq: "Verified MCQs",
         verifiedTf: "Verified True / False",
         vaultTitle: "Organized PDF & Materials Vault",
@@ -1043,19 +1049,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       skip: "تخطي",
     },
     hero: {
-      eyebrow: "علوم الحاسب · الفرق من 1 إلى 4",
-      title: "ملخصات منظّمة وبنوك أسئلة مراجَعة.",
+      eyebrow: "علوم الحاسب · الفرق 1 – 4",
+      title: "كل محاضرة وبنك ومعمل. في مكان واحد هادئ.",
       subtitle:
-        "محاضرات وملخصات ليلة الامتحان وتدريبات مطابقة للمنهج مرتّبة حسب الفرقة والفصل الدراسي.",
+        "شرح منظّم، بنوك أسئلة موثّقة، خزنة أخطاء ذكية، ومعمل C++ مباشر — لأربع سنوات من علوم الحاسب.",
       continueLearning: "متابعة المذاكرة",
       exploreCourses: "استكشف المواد",
-      statQuestionsLabel: "سؤال مراجَع",
+      statQuestionsLabel: "سؤال موثّق",
       statYearsValue: "4 سنوات",
       statYearsLabel: "هيكلة المنهج",
       statAccessValue: "دون",
       statAccessLabel: "تسجيل دخول",
       statStorageValue: "محلي",
-      statStorageLabel: "حفظ داخل المتصفح",
+      statStorageLabel: "حفظ دون اتصال",
     },
     updates: {
       latestDrops: "أحدث الإضافات",
@@ -1070,7 +1076,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       sectionSubtitle: "صفّي المواد حسب الفرقة والفصل الدراسي.",
       levelLabel: "الفرقة الدراسية",
       semesterLabel: "الفصل الدراسي",
-      levelShort: (level) => `الفرقة ${level}`,
+      levelShort: (level) => `ف${level}`,
       semesterShort: (semester) => `الفصل ${semester}`,
       questionsUnit: "سؤال",
       lecturesUnit: "محاضرة",
@@ -1182,8 +1188,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       defaultLocalName: "تقدمك المحلي",
     },
     footer: {
-      credit: "تصميم وهندسة إبراهيم عوض — علوم الحاسب، جامعة المنصورة الجديدة.",
+      credit: "تصميم وهندسة إبراهيم عوض — علوم الحاسب، جامعة المنصورة الجديدة",
       reportMistake: "الإبلاغ عن خطأ",
+      shortcuts: "الاختصارات (؟)",
       aboutRaim: "عن ريم",
     },
     shortcuts: {
@@ -1222,6 +1229,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       overview: {
         mastery: "إتقان المادة",
         lessonsRead: "الدروس المقروءة",
+        attemptsLogged: "المحاولات المسجّلة",
+        activeMistakes: "الأخطاء النشطة",
         verifiedMcq: "أسئلة اختيار من متعدد",
         verifiedTf: "أسئلة صح وخطأ",
         vaultTitle: "خزنة الملفات والمحاضرات",

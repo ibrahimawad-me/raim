@@ -434,7 +434,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
           {/* Mastery Donut + 2-Streak Lifecycle + 4 Drill Launchers */}
           <SpecularCard
             as="section"
-            className="rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[210px_1fr] gap-8 items-center"
+            className="rounded-[22px] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-[210px_1fr] gap-8 items-center"
           >
             {/* Animated SVG Mastery Donut Ring */}
             <div className="flex flex-col items-center text-center">
@@ -480,12 +480,18 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
 
             <div className="space-y-5">
               {/* Soft-Edged 2-Streak Mastery Lifecycle */}
-              <div className="rounded-2xl bg-[var(--surface-subtle)]/55 p-4 sm:p-5 space-y-3.5">
-                <p className="text-[12px] font-semibold text-[var(--text-secondary)]">
+              <div className="rounded-[18px] bg-[var(--surface-subtle)]/55 border border-[var(--border-hairline)] p-4 space-y-3.5">
+                <p
+                  className={`text-[11px] font-medium text-[var(--text-tertiary)] ${
+                    uiLang === "ar"
+                      ? "tracking-normal"
+                      : "font-mono text-[10.5px] uppercase tracking-[0.14em]"
+                  }`}
+                >
                   {copy.workspace.mistakes.lifecycleTitle}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="rounded-xl bg-[var(--status-wrong-bg)] border border-[var(--status-wrong-border)] p-3.5">
+                  <div className="rounded-[16px] bg-[var(--status-wrong-bg)] border border-[var(--status-wrong-border)] p-3.5">
                     <div className="flex items-center justify-between">
                       <span
                         dir="ltr"
@@ -505,7 +511,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] p-3.5">
+                  <div className="rounded-[16px] bg-[var(--accent-soft)] border border-[var(--accent-border)] p-3.5">
                     <div className="flex items-center justify-between">
                       <span
                         dir="ltr"
@@ -525,7 +531,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] p-3.5">
+                  <div className="rounded-[16px] bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] p-3.5">
                     <div className="flex items-center justify-between">
                       <span
                         dir="ltr"
@@ -564,7 +570,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           .filter((q): q is Question => Boolean(q))
                       )
                     }
-                    className="rounded-xl bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                    className="rounded-[16px] bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div
                       dir="ltr"
@@ -588,7 +594,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           .filter((q): q is Question => Boolean(q))
                       )
                     }
-                    className="rounded-xl bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                    className="rounded-[16px] bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div
                       dir="ltr"
@@ -612,7 +618,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           .filter((q): q is Question => Boolean(q))
                       )
                     }
-                    className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-3.5 text-start transition-opacity hover:opacity-90 active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                    className="rounded-[16px] bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-3.5 text-start transition-opacity hover:opacity-90 active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div
                       dir="ltr"
@@ -634,7 +640,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                         shuffleArray(questions).slice(0, 15)
                       )
                     }
-                    className="rounded-xl bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                    className="rounded-[16px] bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3.5 text-start transition-colors active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div className="flex items-center gap-1.5 text-[var(--text-primary)]">
                       <Shuffle className="h-4 w-4" strokeWidth={1.6} />
@@ -652,7 +658,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
           </SpecularCard>
 
           {/* Per-Lecture Accuracy Bars & Strongest/Weakest Insights */}
-          <section className="surface-card rounded-2xl p-6 sm:p-7 space-y-4">
+          <section className="surface-card rounded-[22px] p-6 sm:p-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-[16px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
                 {copy.workspace.mistakes.lectureInsightsTitle}

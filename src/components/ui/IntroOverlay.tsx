@@ -40,10 +40,10 @@ export function IntroOverlay() {
     setCycleId((c) => c + 1);
     setVisible(true);
 
-    // Begin fade-out at 2.68s so total optical reveal + fade completes cleanly at 3.2s
+    // Begin fade-out at 2.7s so total optical reveal + 500ms exit completes at 3.2s
     const fadeId = window.setTimeout(() => {
       dismiss();
-    }, 2680);
+    }, 2700);
     timersRef.current.push(fadeId);
   }, [clearTimers, dismiss]);
 
