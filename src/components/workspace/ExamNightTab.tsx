@@ -36,7 +36,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
   return (
     <div className="space-y-8">
       {/* Header & Print Trigger */}
-      <div className="surface-card rounded-[22px] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <SpecularCard className="rounded-[22px] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between print-card">
         <div>
           <h2 className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
             {copy.workspace.examNight.title}
@@ -54,7 +54,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
           <Printer className="h-4 w-4" strokeWidth={1.6} />
           <span>{copy.workspace.examNight.printButton}</span>
         </button>
-      </div>
+      </SpecularCard>
 
       {/* Section 1: Key Numbers & Rules */}
       <section className="space-y-4">
@@ -68,12 +68,12 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {examNightSheet.keyNumbers.map((item, idx) => (
-            <div key={idx} className="surface-card rounded-2xl p-5 text-start">
+            <SpecularCard key={idx} className="rounded-2xl p-5 text-start print-card">
               <div
                 dir={item.isNumeric ? "ltr" : contentDir}
                 className={`text-[22px] font-semibold text-[var(--text-primary)] leading-tight ${
                   item.isNumeric
-                    ? "inline-block font-mono tabular-nums"
+                    ? "inline-block font-sans tracking-tight tabular-nums"
                     : "tracking-normal"
                 }`}
               >
@@ -87,7 +87,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
                   {item.note}
                 </p>
               )}
-            </div>
+            </SpecularCard>
           ))}
         </div>
       </section>

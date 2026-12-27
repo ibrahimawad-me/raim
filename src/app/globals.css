@@ -14,7 +14,7 @@
   --surface-segment-active: #FFFFFF;
   --surface-nav: rgba(245, 245, 247, 0.78);
   --glass-lip: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --rim-light: rgba(0, 0, 0, 0.18);
+  --rim-light: rgba(0, 0, 0, 0.16);
 
   /* Hairline Borders */
   --border-hairline: rgba(0, 0, 0, 0.08);
@@ -202,9 +202,9 @@
   opacity: 0;
   transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   background: radial-gradient(
-    200px circle at var(--mx, 50%) var(--my, 50%),
+    280px circle at var(--mx, 50%) var(--my, 50%),
     var(--rim-light),
-    transparent 72%
+    transparent 65%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -225,32 +225,29 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.22) 20%,
+    rgba(255, 255, 255, 0.25) 18%,
     rgba(255, 255, 255, 0.95) 50%,
-    rgba(255, 255, 255, 0.22) 80%,
+    rgba(255, 255, 255, 0.25) 82%,
     transparent 100%
   );
-  opacity: 0;
-  transform: scaleX(0.02);
-  animation: raimApertureDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  opacity: 0.9;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: raimApertureDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
 }
 
 @keyframes raimApertureDraw {
   0% {
-    opacity: 0;
-    transform: scaleX(0.02);
+    opacity: 0.85;
+    transform: scaleX(0);
   }
-  35% {
+  60% {
     opacity: 1;
-    transform: scaleX(0.85);
-  }
-  80% {
-    opacity: 0.6;
-    transform: scaleX(1.04);
+    transform: scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: scaleX(1.2);
+    transform: scaleX(1.12);
   }
 }
 
@@ -258,7 +255,7 @@
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(3.2rem, 8vw, 5.4rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.08em;
   line-height: 1;
   color: transparent;
   background-image: linear-gradient(
@@ -277,18 +274,20 @@
   filter: blur(8px);
   transform: scale(0.96);
   animation:
-    raimWordmarkFocus 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards,
-    raimWordmarkSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+    raimWordmarkFocus 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards,
+    raimWordmarkSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
 }
 
 @keyframes raimWordmarkFocus {
   0% {
     opacity: 0;
+    letter-spacing: 0.08em;
     filter: blur(8px);
     transform: scale(0.96);
   }
   100% {
     opacity: 1;
+    letter-spacing: -0.04em;
     filter: blur(0px);
     transform: scale(1);
   }
@@ -306,7 +305,7 @@
 .intro-caption {
   opacity: 0;
   transform: translateY(6px);
-  animation: raimFadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+  animation: raimFadeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
 }
 
 .intro-rule {
@@ -319,7 +318,7 @@
     transparent
   );
   opacity: 0;
-  animation: raimRuleGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+  animation: raimRuleGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
 }
 
 @keyframes raimRuleGrow {
@@ -336,7 +335,7 @@
 .intro-founder {
   opacity: 0;
   transform: translateY(6px);
-  animation: raimFadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
+  animation: raimFadeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
 }
 
 @keyframes raimFadeRise {
@@ -400,8 +399,39 @@
 }
 
 @media print {
+  :root,
+  .dark,
+  html,
+  html.dark,
+  body {
+    --bg-canvas: #FFFFFF !important;
+    --surface-elevated: #FFFFFF !important;
+    --surface-subtle: #F9FAFB !important;
+    --surface-hover: #F3F4F6 !important;
+    --border-hairline: #D1D5DB !important;
+    --border-strong: #9CA3AF !important;
+    --text-primary: #000000 !important;
+    --text-secondary: #374151 !important;
+    --text-tertiary: #4B5563 !important;
+    --accent: #1D4ED8 !important;
+    --accent-soft: #EFF6FF !important;
+    --accent-border: #BFDBFE !important;
+    --status-correct: #166534 !important;
+    --status-correct-bg: #F0FDF4 !important;
+    --status-correct-border: #BBF7D0 !important;
+    --status-wrong: #991B1B !important;
+    --status-wrong-bg: #FEF2F2 !important;
+    --status-wrong-border: #FECACA !important;
+    --status-warning: #92400E !important;
+    --status-warning-bg: #FFFBEB !important;
+    --status-warning-border: #FDE68A !important;
+    color-scheme: light !important;
+  }
+
   header,
+  nav,
   footer,
+  button,
   .no-print {
     display: none !important;
   }
@@ -409,18 +439,62 @@
   html,
   body {
     background: #FFFFFF !important;
-    color: #111111 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body,
+  main,
+  section,
+  article,
+  div {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #D1D5DB !important;
+  }
+
+  p,
+  li,
+  span,
+  td,
+  th {
+    color: #374151 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  code,
+  pre {
+    color: #000000 !important;
+  }
+
+  pre,
+  code {
+    background-color: #F9FAFB !important;
+    border-color: #D1D5DB !important;
   }
 
   .surface-card,
-  .specular-card {
+  .specular-card,
+  .print-card {
     background: #FFFFFF !important;
-    border-color: #D1D1D6 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #D1D5DB !important;
     box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .specular-card::before {

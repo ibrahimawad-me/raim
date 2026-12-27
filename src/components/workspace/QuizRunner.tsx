@@ -26,6 +26,7 @@ import {
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
+import { hasArabic } from "@/lib/text";
 
 export interface ActiveQuizSession {
   subjectId: string;
@@ -765,12 +766,12 @@ export function QuizRunner({
               </div>
             )}
 
-            {/* Collapsible Arabic Hint Box (Always Proportional Arabic) */}
+            {/* Collapsible Arabic Hint Box (Always Proportional Arabic, Flush Right) */}
             {showHint && currentQuestion.hintAr && (
               <div
                 dir="rtl"
                 lang="ar"
-                className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 text-[13.5px] leading-[1.7] text-[var(--text-primary)] text-start"
+                className="w-full rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 text-[13.5px] leading-[1.7] text-[var(--text-primary)] text-right tracking-normal"
               >
                 <span className="font-semibold text-[var(--status-warning)] me-1.5">
                   {copy.workspace.banks.runner.hintLabel}:
@@ -900,13 +901,22 @@ export function QuizRunner({
                       : copy.workspace.banks.runner.wrongFeedback}
                   </span>
                 </div>
-                <p
-                  dir={/[\u0600-\u06FF]/.test(currentQuestion.explanation) ? "rtl" : contentDir}
-                  lang={/[\u0600-\u06FF]/.test(currentQuestion.explanation) ? "ar" : subject.lang}
-                  className="text-[13.5px] leading-[1.7] text-[var(--text-primary)] max-w-[68ch] text-start"
-                >
-                  <RichText text={currentQuestion.explanation} />
-                </p>
+                {(() => {
+                  const explIsAr = hasArabic(currentQuestion.explanation);
+                  return (
+                    <p
+                      dir={explIsAr ? "rtl" : contentDir}
+                      lang={explIsAr ? "ar" : subject.lang}
+                      className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-primary)] ${
+                        explIsAr
+                          ? "text-right tracking-normal"
+                          : "text-start max-w-[68ch]"
+                      }`}
+                    >
+                      <RichText text={currentQuestion.explanation} />
+                    </p>
+                  );
+                })()}
               </div>
             )}
           </div>

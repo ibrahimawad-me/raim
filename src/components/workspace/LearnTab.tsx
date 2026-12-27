@@ -175,9 +175,7 @@ export function LearnTab({
                 type="button"
                 onClick={() => toggleChapter(chapter.id)}
                 aria-expanded={!isCollapsed}
-                dir={contentDir}
-                lang={subject.lang}
-                className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[12.5px] font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 cursor-pointer"
+                className="flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[12.5px] font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 cursor-pointer"
               >
                 <span className="flex items-baseline gap-2 min-w-0">
                   <span
@@ -186,10 +184,14 @@ export function LearnTab({
                   >
                     {String(chapter.number).padStart(2, "0")}
                   </span>
-                  <span className="truncate">{chapter.title}</span>
+                  <span className="line-clamp-2 leading-[1.35]">
+                    <bdi dir={contentDir} lang={subject.lang}>
+                      {chapter.title}
+                    </bdi>
+                  </span>
                 </span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)] transition-transform duration-200 ${
+                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)] transition-transform duration-200 ${
                     isCollapsed ? "-rotate-90 rtl:rotate-90" : ""
                   }`}
                   strokeWidth={1.6}
@@ -209,9 +211,7 @@ export function LearnTab({
                           onSelectLesson(section.id);
                           setDrawerOpen(false);
                         }}
-                        dir={contentDir}
-                        lang={subject.lang}
-                        className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[13px] transition-colors duration-200 active:scale-[0.99] cursor-pointer ${
+                        className={`flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[13px] transition-colors duration-200 active:scale-[0.99] cursor-pointer ${
                           selected
                             ? "bg-[var(--surface-subtle)] text-[var(--text-primary)] font-medium"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/55"
@@ -224,12 +224,14 @@ export function LearnTab({
                           >
                             {section.number}
                           </span>
-                          <span className="truncate">
-                            {section.title.replace(/`/g, "")}
+                          <span className="line-clamp-2 leading-[1.4]">
+                            <bdi dir={contentDir} lang={subject.lang}>
+                              {section.title.replace(/`/g, "")}
+                            </bdi>
                           </span>
                         </span>
 
-                        <span className="flex items-center gap-1.5 shrink-0">
+                        <span className="mt-0.5 flex items-center gap-1.5 shrink-0">
                           {section.isExamFocused && (
                             <span
                               className={`rounded-full bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)] ${
@@ -315,7 +317,7 @@ export function LearnTab({
       )}
 
       {/* Desktop 2-Column Reader Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[304px_1fr] gap-6 items-start">
         <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
           {chapterSidebarContent}
         </aside>

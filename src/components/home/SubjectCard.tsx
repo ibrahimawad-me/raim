@@ -57,16 +57,20 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           </span>
         </div>
 
-        <div dir={contentDir} lang={subject.lang} className="text-start">
+        <div className="text-start">
           <h3
             className={`text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
-              isNativeAr ? "tracking-normal" : "tracking-[-0.02em]"
+              isNativeAr ? "tracking-normal" : "ltr:tracking-[-0.02em] rtl:tracking-normal"
             }`}
           >
-            {nativeTitle}
+            <bdi dir={contentDir} lang={subject.lang}>
+              {nativeTitle}
+            </bdi>
           </h3>
           <p className="text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
-            {nativeDescription}
+            <bdi dir={contentDir} lang={subject.lang}>
+              {nativeDescription}
+            </bdi>
           </p>
         </div>
       </div>

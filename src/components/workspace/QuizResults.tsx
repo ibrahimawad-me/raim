@@ -16,6 +16,7 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
+import { hasArabic } from "@/lib/text";
 
 type ReviewFilter = "all" | "wrong" | "correct" | "bookmarked";
 
@@ -507,13 +508,22 @@ export function QuizResults({
                       </div>
                     </div>
 
-                    <p
-                      dir={/[\u0600-\u06FF]/.test(question.explanation) ? "rtl" : contentDir}
-                      lang={/[\u0600-\u06FF]/.test(question.explanation) ? "ar" : subject.lang}
-                      className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)] max-w-[68ch] text-start"
-                    >
-                      <RichText text={question.explanation} />
-                    </p>
+                    {(() => {
+                      const explIsAr = hasArabic(question.explanation);
+                      return (
+                        <p
+                          dir={explIsAr ? "rtl" : contentDir}
+                          lang={explIsAr ? "ar" : subject.lang}
+                          className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
+                            explIsAr
+                              ? "text-right tracking-normal"
+                              : "text-start max-w-[68ch]"
+                          }`}
+                        >
+                          <RichText text={question.explanation} />
+                        </p>
+                      );
+                    })()}
                   </div>
                 </article>
               );

@@ -10,23 +10,23 @@ interface SpecularCardProps extends React.HTMLAttributes<HTMLElement> {
 export function SpecularCard({
   as = "div",
   className = "",
-  onMouseMove,
+  onPointerMove,
   children,
   ...rest
 }: SpecularCardProps) {
   const ref = useRef<HTMLElement | null>(null);
 
-  const handleMouseMove = useCallback(
-    (event: React.MouseEvent<HTMLElement>) => {
+  const handlePointerMove = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
       const el = ref.current;
       if (el) {
         const rect = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
         el.style.setProperty("--my", `${event.clientY - rect.top}px`);
       }
-      onMouseMove?.(event);
+      onPointerMove?.(event);
     },
-    [onMouseMove]
+    [onPointerMove]
   );
 
   const Tag = as;
@@ -34,7 +34,7 @@ export function SpecularCard({
   return (
     <Tag
       ref={ref as never}
-      onMouseMove={handleMouseMove}
+      onPointerMove={handlePointerMove}
       className={`specular-card surface-card ${className}`}
       {...rest}
     >

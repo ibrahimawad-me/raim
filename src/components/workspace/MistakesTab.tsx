@@ -31,6 +31,7 @@ import {
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
+import { hasArabic } from "@/lib/text";
 
 type MistakesSubView = "analytics" | "flashcards" | "bookmarks" | "history";
 type FlashcardScope = "all" | "mistakes" | "bookmarked" | `lec:${string}`;
@@ -170,23 +171,44 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
   }, [lectures, questions, masteryState.questions]);
 
   const attemptedLectures = useMemo(
-    () => lectureAnalytics.filter((item) => item.accuracy !== null),
+    () =>
+      lectureAnalytics.filter(
+        (item) => item.attempted > 0 && item.accuracy !== null
+      ),
     [lectureAnalytics]
   );
 
+  // Strongest: strictly highest accuracy %, tie-broken by most solved, then most correct
   const strongestLecture = useMemo(() => {
     if (!attemptedLectures.length) return null;
-    return [...attemptedLectures].sort(
-      (a, b) => (b.accuracy ?? 0) - (a.accuracy ?? 0)
-    )[0];
+    return [...attemptedLectures].sort((a, b) => {
+      const accDiff = (b.accuracy ?? -1) - (a.accuracy ?? -1);
+      if (accDiff !== 0) return accDiff;
+      const attDiff = b.attempted - a.attempted;
+      if (attDiff !== 0) return attDiff;
+      return b.correct - a.correct;
+    })[0];
   }, [attemptedLectures]);
 
+  // Needs Focus: strictly lowest accuracy % among remaining attempted lectures (never higher than Strongest)
   const weakestLecture = useMemo(() => {
-    if (attemptedLectures.length < 2) return null;
-    return [...attemptedLectures].sort(
-      (a, b) => (a.accuracy ?? 0) - (b.accuracy ?? 0)
-    )[0];
-  }, [attemptedLectures]);
+    if (attemptedLectures.length < 2 || !strongestLecture) return null;
+    const candidates = attemptedLectures.filter(
+      (item) => item.lecture.id !== strongestLecture.lecture.id
+    );
+    if (!candidates.length) return null;
+    const lowest = [...candidates].sort((a, b) => {
+      const accDiff = (a.accuracy ?? 101) - (b.accuracy ?? 101);
+      if (accDiff !== 0) return accDiff;
+      const attDiff = b.attempted - a.attempted;
+      if (attDiff !== 0) return attDiff;
+      return a.correct - b.correct;
+    })[0];
+    if ((lowest.accuracy ?? 100) >= (strongestLecture.accuracy ?? 0)) {
+      return null;
+    }
+    return lowest;
+  }, [attemptedLectures, strongestLecture]);
 
   // Flashcards filtered deck
   const flashcardDeck = useMemo(() => {
@@ -378,49 +400,49 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
         <div className="space-y-6">
           {/* 4 KPI Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="surface-card rounded-2xl p-5">
+            <SpecularCard className="rounded-[18px] p-5">
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiSolved}
               </p>
               <p
                 dir="ltr"
-                className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
               >
                 {totalSolved} / {questions.length}
               </p>
-            </div>
+            </SpecularCard>
 
-            <div className="surface-card rounded-2xl p-5">
+            <SpecularCard className="rounded-[18px] p-5">
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiAccuracy}
               </p>
               <p
                 dir="ltr"
-                className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
               >
                 {currentAccuracy}%
               </p>
-            </div>
+            </SpecularCard>
 
-            <div className="surface-card rounded-2xl p-5">
+            <SpecularCard className="rounded-[18px] p-5">
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiHistoricalMistakes}
               </p>
               <p
                 dir="ltr"
-                className="mt-1.5 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--status-wrong)]"
+                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--status-wrong)]"
               >
                 {mistakeRecords.length}
               </p>
-            </div>
+            </SpecularCard>
 
-            <div className="surface-card rounded-2xl p-5">
+            <SpecularCard className="rounded-[18px] p-5">
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiBestStreak}
               </p>
               <p
                 dir="ltr"
-                className="mt-1.5 inline-flex items-center gap-1.5 font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+                className="mt-1.5 inline-flex items-center gap-1.5 font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
               >
                 <Flame
                   className="h-5 w-5 text-[var(--status-warning)]"
@@ -428,7 +450,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                 />
                 <span>{masteryState.bestStreak}</span>
               </p>
-            </div>
+            </SpecularCard>
           </div>
 
           {/* Mastery Donut + 2-Streak Lifecycle + 4 Drill Launchers */}
@@ -847,13 +869,22 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           </div>
                         </div>
 
-                        <p
-                          dir={/[\u0600-\u06FF]/.test(q.explanation) ? "rtl" : contentDir}
-                          lang={/[\u0600-\u06FF]/.test(q.explanation) ? "ar" : subject.lang}
-                          className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)] max-w-[68ch] text-start"
-                        >
-                          <RichText text={q.explanation} />
-                        </p>
+                        {(() => {
+                          const explIsAr = hasArabic(q.explanation);
+                          return (
+                            <p
+                              dir={explIsAr ? "rtl" : contentDir}
+                              lang={explIsAr ? "ar" : subject.lang}
+                              className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
+                                explIsAr
+                                  ? "text-right tracking-normal"
+                                  : "text-start max-w-[68ch]"
+                              }`}
+                            >
+                              <RichText text={q.explanation} />
+                            </p>
+                          );
+                        })()}
                       </div>
                     </SpecularCard>
                   );
@@ -1028,9 +1059,22 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                       <p className="text-[18px] font-semibold leading-snug text-[var(--status-correct)]">
                         <RichText text={activeCard.correctAnswerText} />
                       </p>
-                      <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
-                        <RichText text={activeCard.explanation} />
-                      </p>
+                      {(() => {
+                        const explIsAr = hasArabic(activeCard.explanation);
+                        return (
+                          <p
+                            dir={explIsAr ? "rtl" : contentDir}
+                            lang={explIsAr ? "ar" : subject.lang}
+                            className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
+                              explIsAr
+                                ? "text-right tracking-normal"
+                                : "text-start"
+                            }`}
+                          >
+                            <RichText text={activeCard.explanation} />
+                          </p>
+                        );
+                      })()}
                     </div>
 
                     <p
@@ -1183,9 +1227,22 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                     <p className="text-[13px] font-medium text-[var(--status-correct)]">
                       <RichText text={q.correctAnswerText} />
                     </p>
-                    <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)] max-w-[68ch]">
-                      <RichText text={q.explanation} />
-                    </p>
+                    {(() => {
+                      const explIsAr = hasArabic(q.explanation);
+                      return (
+                        <p
+                          dir={explIsAr ? "rtl" : contentDir}
+                          lang={explIsAr ? "ar" : subject.lang}
+                          className={`w-full text-[13px] leading-[1.65] text-[var(--text-secondary)] ${
+                            explIsAr
+                              ? "text-right tracking-normal"
+                              : "text-start max-w-[68ch]"
+                          }`}
+                        >
+                          <RichText text={q.explanation} />
+                        </p>
+                      );
+                    })()}
                   </div>
                 </SpecularCard>
               ))}

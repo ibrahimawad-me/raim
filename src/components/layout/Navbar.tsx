@@ -176,15 +176,18 @@ export function Navbar() {
                               {subject.code}
                             </span>
                             <p
-                              dir={subject.lang === "ar" ? "rtl" : "ltr"}
-                              lang={subject.lang}
                               className={`text-[13px] font-medium truncate mt-0.5 text-start ${
                                 subject.lang === "ar"
                                   ? "tracking-normal"
-                                  : "tracking-[-0.01em]"
+                                  : "ltr:tracking-[-0.01em] rtl:tracking-normal"
                               }`}
                             >
-                              {nativeTitle}
+                              <bdi
+                                dir={subject.lang === "ar" ? "rtl" : "ltr"}
+                                lang={subject.lang}
+                              >
+                                {nativeTitle}
+                              </bdi>
                             </p>
                           </div>
                           <span

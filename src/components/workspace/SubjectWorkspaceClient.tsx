@@ -194,7 +194,7 @@ export function SubjectWorkspaceClient({
   }));
 
   return (
-    <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       {/* Unified Subject Switcher & Header Card (1:1 Prototype Parity) */}
       <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
@@ -255,13 +255,9 @@ export function SubjectWorkspaceClient({
           </div>
         </div>
 
-        {/* Native-Direction Title + Action Row */}
+        {/* Symmetric UI-Direction Header + Native-Script <bdi> Title + Action Row */}
         <div className="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div
-            dir={contentDir}
-            lang={subject.lang}
-            className="min-w-0 flex-1 text-start"
-          >
+          <div className="min-w-0 flex-1 text-start">
             <div className="mb-1 text-[11.5px] text-[var(--text-tertiary)]">
               <span dir="ltr" className="font-mono tabular-nums">
                 {subject.code}
@@ -284,13 +280,17 @@ export function SubjectWorkspaceClient({
 
             <h1
               className={`text-[24px] sm:text-[28px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
-                isNativeAr ? "tracking-normal" : "tracking-[-0.025em]"
+                isNativeAr ? "tracking-normal" : "ltr:tracking-[-0.025em] rtl:tracking-normal"
               }`}
             >
-              {nativeTitle}
+              <bdi dir={contentDir} lang={subject.lang}>
+                {nativeTitle}
+              </bdi>
             </h1>
             <p className="mt-1 text-[13.5px] leading-[1.65] text-[var(--text-secondary)] max-w-[68ch]">
-              {nativeDescription}
+              <bdi dir={contentDir} lang={subject.lang}>
+                {nativeDescription}
+              </bdi>
             </p>
           </div>
 

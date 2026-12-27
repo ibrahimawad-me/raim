@@ -95,53 +95,53 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
     <div className="space-y-6">
       {/* 4-Metric Subject KPI Strip (1:1 Prototype Parity) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="surface-card rounded-[18px] p-5">
+        <SpecularCard className="rounded-[18px] p-5">
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.mastery}
           </p>
           <p
             dir="ltr"
-            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
           >
             {masteryPercent}%
           </p>
-        </div>
+        </SpecularCard>
 
-        <div className="surface-card rounded-[18px] p-5">
+        <SpecularCard className="rounded-[18px] p-5">
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.lessonsRead}
           </p>
           <p
             dir="ltr"
-            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
           >
             {readCount} / {allLessonIds.length}
           </p>
-        </div>
+        </SpecularCard>
 
-        <div className="surface-card rounded-[18px] p-5">
+        <SpecularCard className="rounded-[18px] p-5">
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.attemptsLogged}
           </p>
           <p
             dir="ltr"
-            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--text-primary)]"
+            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
           >
             {attemptsLogged}
           </p>
-        </div>
+        </SpecularCard>
 
-        <div className="surface-card rounded-[18px] p-5">
+        <SpecularCard className="rounded-[18px] p-5">
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.activeMistakes}
           </p>
           <p
             dir="ltr"
-            className="mt-1 inline-block font-mono tabular-nums text-[26px] font-semibold text-[var(--status-wrong)]"
+            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--status-wrong)]"
           >
             {activeMistakes}
           </p>
-        </div>
+        </SpecularCard>
       </div>
 
       {/* Organized PDF & Materials Vault */}

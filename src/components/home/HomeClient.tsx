@@ -140,7 +140,7 @@ export function HomeClient() {
             <div className="px-4">
               <div
                 dir="ltr"
-                className="inline-block font-mono tabular-nums text-[20px] font-semibold text-[var(--text-primary)]"
+                className="inline-block font-sans font-semibold tracking-tight tabular-nums text-[22px] text-[var(--text-primary)]"
               >
                 {totalVerifiedQuestions}+
               </div>
@@ -150,8 +150,8 @@ export function HomeClient() {
             </div>
             <div className="px-4">
               <div
-                className={`tabular-nums text-[20px] font-semibold text-[var(--text-primary)] ${
-                  uiLang === "ar" ? "" : "font-mono"
+                className={`font-sans font-semibold tabular-nums text-[22px] text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "tracking-normal" : "tracking-tight"
                 }`}
               >
                 {copy.hero.statYearsValue}
@@ -162,8 +162,8 @@ export function HomeClient() {
             </div>
             <div className="px-4">
               <div
-                className={`text-[20px] font-semibold text-[var(--text-primary)] ${
-                  uiLang === "ar" ? "" : "font-mono"
+                className={`font-sans font-semibold tabular-nums text-[22px] text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "tracking-normal" : "tracking-tight"
                 }`}
               >
                 {copy.hero.statAccessValue}
@@ -174,8 +174,8 @@ export function HomeClient() {
             </div>
             <div className="px-4">
               <div
-                className={`text-[20px] font-semibold text-[var(--text-primary)] ${
-                  uiLang === "ar" ? "" : "font-mono"
+                className={`font-sans font-semibold tabular-nums text-[22px] text-[var(--text-primary)] ${
+                  uiLang === "ar" ? "tracking-normal" : "tracking-tight"
                 }`}
               >
                 {copy.hero.statStorageValue}

@@ -142,11 +142,11 @@ export default function CompilerPage() {
         </div>
       </div>
 
-      {/* Main Split Workbench */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 items-start">
+      {/* Main Split Workbench (Bottom-Aligned via items-stretch) */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 items-stretch lg:min-h-[480px]">
         {/* Code Editor Card */}
-        <SpecularCard className="rounded-[22px] p-5 space-y-3.5">
-          <div className="flex items-center justify-between gap-2">
+        <SpecularCard className="rounded-[22px] p-5 h-full flex flex-col gap-3.5">
+          <div className="flex items-center justify-between gap-2 shrink-0">
             <span
               dir="ltr"
               className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[var(--text-primary)]"
@@ -187,7 +187,7 @@ export default function CompilerPage() {
 
           <div
             dir="ltr"
-            className="grid grid-cols-[44px_1fr] overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-left"
+            className="flex-1 min-h-[380px] grid grid-cols-[44px_1fr] overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-left"
           >
             <div
               aria-hidden="true"
@@ -202,14 +202,14 @@ export default function CompilerPage() {
               onChange={(e) => setCode(e.target.value)}
               spellCheck={false}
               aria-label="Source code editor"
-              className="min-h-[340px] w-full resize-y bg-transparent py-3.5 px-4 font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] focus:outline-none whitespace-pre overflow-x-auto"
+              className="h-full min-h-[380px] w-full resize-none bg-transparent py-3.5 px-4 font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] focus:outline-none whitespace-pre overflow-x-auto"
             />
           </div>
         </SpecularCard>
 
-        {/* Right/End Column: stdin + Run + stdout */}
-        <div className="space-y-4">
-          <div className="surface-card rounded-2xl p-5 space-y-3">
+        {/* Right/End Column: stdin + Run + stdout (Full-height match) */}
+        <div className="h-full flex flex-col gap-4">
+          <SpecularCard className="rounded-[22px] p-5 space-y-3 shrink-0">
             <div className="flex items-center justify-between gap-2 text-[12.5px]">
               <span className="font-medium text-[var(--text-secondary)]">
                 {copy.compilerPage.stdinTitle}
@@ -231,15 +231,15 @@ export default function CompilerPage() {
             <button
               type="button"
               onClick={handleRun}
-              className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[13.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer"
+              className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[13.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer"
             >
               <Play className="h-4 w-4" strokeWidth={1.6} />
               <span>{copy.compilerPage.runCode}</span>
             </button>
-          </div>
+          </SpecularCard>
 
-          <div className="surface-card rounded-2xl p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 text-[12.5px]">
+          <SpecularCard className="rounded-[22px] p-5 flex-1 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2 text-[12.5px] shrink-0">
               <span className="font-medium text-[var(--text-secondary)]">
                 {copy.compilerPage.stdoutTitle}
               </span>
@@ -262,7 +262,7 @@ export default function CompilerPage() {
 
             <pre
               dir="ltr"
-              className={`min-h-[124px] overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
+              className={`flex-1 min-h-[140px] overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
                 result?.status === "compile_error"
                   ? "text-[var(--status-wrong)]"
                   : "text-[var(--text-primary)]"
@@ -275,10 +275,10 @@ export default function CompilerPage() {
                 : copy.compilerPage.emptyPrompt}
             </pre>
 
-            <p className="text-[12px] leading-[1.6] text-[var(--text-tertiary)]">
+            <p className="text-[12px] leading-[1.6] text-[var(--text-tertiary)] shrink-0">
               {copy.compilerPage.phase2Note}
             </p>
-          </div>
+          </SpecularCard>
         </div>
       </div>
     </div>

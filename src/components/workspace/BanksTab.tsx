@@ -36,6 +36,7 @@ import {
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
+import { hasArabic } from "@/lib/text";
 
 type StudioSubView = "models" | "builder" | "browser";
 type BuilderScope =
@@ -418,11 +419,12 @@ export function BanksTab({ bundle }: BanksTabProps) {
             value={subView}
             onChange={setSubView}
             ariaLabel={copy.workspace.tabs.banks}
+            size="sm"
           />
         </div>
 
         {subView === "models" && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <SegmentedControl<QuizSessionMode>
               options={modelModeOptions}
               value={modelMode}
@@ -433,7 +435,7 @@ export function BanksTab({ bundle }: BanksTabProps) {
             <button
               type="button"
               onClick={() => setShowMatrix((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <Table2 className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span>
@@ -525,8 +527,16 @@ export function BanksTab({ bundle }: BanksTabProps) {
             </div>
           )}
 
-          {/* Balanced Exam Model Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Balanced Exam Model Cards (Dynamic Symmetric Grid) */}
+          <div
+            className={`grid gap-5 ${
+              models.length === 1
+                ? "grid-cols-1 max-w-xl"
+                : models.length === 2 || models.length === 4
+                  ? "grid-cols-1 md:grid-cols-2"
+                  : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
             {models.map((model) => {
               const saved = masteryState.quizProgress[model.id];
               const lastAttempt = masteryState.history.find(
@@ -1177,21 +1187,28 @@ export function BanksTab({ bundle }: BanksTabProps) {
                         })}
                       </ul>
 
-                      {showExplanations && (
-                        <div
-                          dir={/[\u0600-\u06FF]/.test(q.explanation) ? "rtl" : contentDir}
-                          lang={/[\u0600-\u06FF]/.test(q.explanation) ? "ar" : subject.lang}
-                          className="rounded-xl bg-[var(--surface-subtle)]/65 p-3.5 text-[13.5px] leading-[1.7] text-[var(--text-secondary)] max-w-[68ch] text-start"
-                        >
-                          <span
-                            dir={uiLang === "ar" ? "rtl" : "ltr"}
-                            className="font-semibold text-[var(--text-primary)] me-1.5"
+                      {showExplanations && (() => {
+                        const explIsAr = hasArabic(q.explanation);
+                        return (
+                          <div
+                            dir={explIsAr ? "rtl" : contentDir}
+                            lang={explIsAr ? "ar" : subject.lang}
+                            className={`w-full rounded-xl bg-[var(--surface-subtle)]/65 p-3.5 text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
+                              explIsAr
+                                ? "text-right tracking-normal"
+                                : "text-start max-w-[68ch]"
+                            }`}
                           >
-                            {copy.workspace.banks.browser.explanationLabel}:
-                          </span>
-                          <RichText text={q.explanation} />
-                        </div>
-                      )}
+                            <span
+                              dir={uiLang === "ar" ? "rtl" : "ltr"}
+                              className="font-semibold text-[var(--text-primary)] me-1.5"
+                            >
+                              {copy.workspace.banks.browser.explanationLabel}:
+                            </span>
+                            <RichText text={q.explanation} />
+                          </div>
+                        );
+                      })()}
                     </div>
                   </SpecularCard>
                 );
