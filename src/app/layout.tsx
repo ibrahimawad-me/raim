@@ -35,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://raim.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://raimcs.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     siteName: "Raim",
     title: "Raim — 4-Year Computer Science Study Platform",
     description:
-      "Every lecture, verified exam bank, mistake vault, and live C++ sandbox in one quiet academic home.",
+      "Every lecture, verified exam bank, mistake vault, and live code sandbox in one quiet academic home.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Raim — 4-Year Computer Science Study Platform",
     description:
-      "Every lecture, verified exam bank, mistake vault, and live C++ sandbox in one quiet academic home.",
+      "Every lecture, verified exam bank, mistake vault, and live code sandbox in one quiet academic home.",
   },
 };
 
