@@ -5,6 +5,8 @@ import { Download, Eye, FileText, X } from "lucide-react";
 import type { PdfCategory, PdfResource, SubjectContentBundle } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { OdometerNumber } from "@/components/ui/OdometerNumber";
+import { StudyPulse } from "@/components/ui/StudyPulse";
 import { useRaim } from "@/lib/providers";
 
 type PdfFilter = "all" | PdfCategory;
@@ -93,17 +95,14 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* 4-Metric Subject KPI Strip (1:1 Prototype Parity) */}
+      {/* 4-Metric Subject KPI Strip (Rolling Odometers) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <SpecularCard className="rounded-[18px] p-5">
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.mastery}
           </p>
-          <p
-            dir="ltr"
-            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
-          >
-            {masteryPercent}%
+          <p className="mt-1 text-[28px] tracking-tight text-[var(--text-primary)]">
+            <OdometerNumber value={masteryPercent} suffix="%" />
           </p>
         </SpecularCard>
 
@@ -113,9 +112,11 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
           </p>
           <p
             dir="ltr"
-            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
+            className="mt-1 inline-flex items-baseline gap-1 font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
           >
-            {readCount} / {allLessonIds.length}
+            <OdometerNumber value={readCount} />
+            <span className="text-[var(--text-tertiary)] font-normal">/</span>
+            <span>{allLessonIds.length}</span>
           </p>
         </SpecularCard>
 
@@ -123,11 +124,8 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.attemptsLogged}
           </p>
-          <p
-            dir="ltr"
-            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
-          >
-            {attemptsLogged}
+          <p className="mt-1 text-[28px] tracking-tight text-[var(--text-primary)]">
+            <OdometerNumber value={attemptsLogged} />
           </p>
         </SpecularCard>
 
@@ -135,14 +133,14 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
           <p className="text-[12px] text-[var(--text-secondary)]">
             {copy.workspace.overview.activeMistakes}
           </p>
-          <p
-            dir="ltr"
-            className="mt-1 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--status-wrong)]"
-          >
-            {activeMistakes}
+          <p className="mt-1 text-[28px] tracking-tight text-[var(--status-wrong)]">
+            <OdometerNumber value={activeMistakes} />
           </p>
         </SpecularCard>
       </div>
+
+      {/* 14-Day Study Pulse */}
+      <StudyPulse />
 
       {/* Organized PDF & Materials Vault */}
       <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-7">

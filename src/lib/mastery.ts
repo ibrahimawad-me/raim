@@ -62,6 +62,7 @@ export interface SubjectMasteryData {
 export interface RaimMasteryStore {
   version: 1;
   subjects: Record<string, SubjectMasteryData>;
+  dailyActivity: Record<string, number>;
 }
 
 export const MASTERY_STORAGE_KEY = "raim:mastery:v1";
@@ -79,7 +80,69 @@ export const EMPTY_SUBJECT_MASTERY: SubjectMasteryData = {
 export const DEFAULT_MASTERY_STORE: RaimMasteryStore = {
   version: 1,
   subjects: {},
+  dailyActivity: {},
 };
+
+/**
+ * Formats a Date into local YYYY-MM-DD key so Study Pulse aligns to local midnight.
+ */
+export function getLocalDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function incrementDailyActivity(
+  store: RaimMasteryStore,
+  delta = 1,
+  date: Date = new Date()
+): RaimMasteryStore {
+  if (delta <= 0) return store;
+  const key = getLocalDateKey(date);
+  const prevMap = store.dailyActivity ?? {};
+  const nextCount = (prevMap[key] ?? 0) + delta;
+  return {
+    ...store,
+    dailyActivity: {
+      ...prevMap,
+      [key]: nextCount,
+    },
+  };
+}
+
+/**
+ * Counts consecutive local days with >= 1 answered question ending today
+ * (or yesterday if today hasn't logged activity yet).
+ */
+export function computeStudyDayStreak(
+  dailyActivity: Record<string, number>,
+  today: Date = new Date()
+): number {
+  const cursor = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+  const todayCount = dailyActivity[getLocalDateKey(cursor)] ?? 0;
+  if (todayCount === 0) {
+    cursor.setDate(cursor.getDate() - 1);
+    if ((dailyActivity[getLocalDateKey(cursor)] ?? 0) === 0) {
+      return 0;
+    }
+  }
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const key = getLocalDateKey(cursor);
+    if ((dailyActivity[key] ?? 0) > 0) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
 
 function isBrowser(): boolean {
   return (
@@ -254,7 +317,20 @@ export function sanitizeMasteryStore(raw: unknown): RaimMasteryStore {
       subjects[subjectId] = sanitizeSubjectMastery(data);
     }
   }
-  return { version: 1, subjects };
+  const dailyActivity: Record<string, number> = {};
+  if (parsed.dailyActivity && typeof parsed.dailyActivity === "object") {
+    for (const [dateKey, count] of Object.entries(parsed.dailyActivity)) {
+      if (
+        /^\d{4}-\d{2}-\d{2}$/.test(dateKey) &&
+        typeof count === "number" &&
+        Number.isFinite(count) &&
+        count > 0
+      ) {
+        dailyActivity[dateKey] = Math.floor(count);
+      }
+    }
+  }
+  return { version: 1, subjects, dailyActivity };
 }
 
 export function readMasteryStore(): RaimMasteryStore {
@@ -286,7 +362,7 @@ export function applyFlashcardFeedback(
   const nextStreak = gotIt ? prevSubject.streak + 1 : 0;
   const nextBest = Math.max(prevSubject.bestStreak, nextStreak);
 
-  return {
+  const updatedStore: RaimMasteryStore = {
     ...store,
     subjects: {
       ...store.subjects,
@@ -301,6 +377,7 @@ export function applyFlashcardFeedback(
       },
     },
   };
+  return incrementDailyActivity(updatedStore, 1);
 }
 
 export function setPracticalSolvedState(

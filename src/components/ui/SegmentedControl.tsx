@@ -124,7 +124,7 @@ export function SegmentedControl<T extends string | number>({
           aria-hidden="true"
           className={`pointer-events-none absolute top-[3px] bottom-[3px] left-0 z-0 rounded-[9px] bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-[0_1px_3px_rgba(0,0,0,0.14)] ${
             pillStyle.animate
-              ? "transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              ? "transition-[transform,width] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "transition-none"
           }`}
           style={{

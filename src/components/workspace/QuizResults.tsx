@@ -15,6 +15,7 @@ import { gradeAnswer, type AttemptHistoryRecord } from "@/lib/mastery";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
+import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -195,11 +196,8 @@ export function QuizResults({
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span
-                  dir="ltr"
-                  className="font-mono tabular-nums text-[24px] font-semibold text-[var(--text-primary)]"
-                >
-                  {record.accuracy}%
+                <span className="text-[24px] tracking-tight text-[var(--text-primary)]">
+                  <OdometerNumber value={record.accuracy} suffix="%" />
                 </span>
                 <span className="text-[11px] text-[var(--text-tertiary)]">
                   {copy.workspace.banks.results.accuracyStat}

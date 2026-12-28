@@ -81,6 +81,7 @@ export function QuizRunner({
     commandPaletteOpen,
     getSubjectMasteryState,
     toggleBookmark,
+    recordDailyPulse,
     saveQuizProgress,
     finishQuizSession,
     openReportModal,
@@ -101,12 +102,17 @@ export function QuizRunner({
   const [fontScale, setFontScale] = useState(1);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
+  const [lockedInIds, setLockedInIds] = useState<Record<string, boolean>>({});
+  const [sweepKey, setSweepKey] = useState<string | null>(null);
   const [timerRemaining, setTimerRemaining] = useState(
     session.timerRemainingSec
   );
   const [elapsedSec, setElapsedSec] = useState(session.initialElapsedSec ?? 0);
 
   const submittedRef = useRef(false);
+  const pulsedIdsRef = useRef<Set<string>>(
+    new Set(Object.keys(session.initialAnswers ?? {}))
+  );
   const answersRef = useRef(answers);
   const elapsedRef = useRef(elapsedSec);
   answersRef.current = answers;
@@ -248,9 +254,25 @@ export function QuizRunner({
         return;
       }
       setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionText }));
+      if (!pulsedIdsRef.current.has(currentQuestion.id)) {
+        pulsedIdsRef.current.add(currentQuestion.id);
+        recordDailyPulse(1);
+      }
       if (session.mode === "practice") {
         if (gradeAnswer(optionText, currentQuestion)) {
           sound.confirm();
+          const prevRec = masteryState.questions[currentQuestion.id];
+          if (
+            prevRec?.inMistakeLog &&
+            prevRec.mastery !== "mastered" &&
+            prevRec.correctStreak === 1
+          ) {
+            setLockedInIds((prev) => ({
+              ...prev,
+              [currentQuestion.id]: true,
+            }));
+            setSweepKey(`${currentQuestion.id}-${Date.now()}`);
+          }
         } else {
           sound.softError();
         }
@@ -258,7 +280,13 @@ export function QuizRunner({
         sound.tick();
       }
     },
-    [currentQuestion, session.mode, answers]
+    [
+      currentQuestion,
+      session.mode,
+      answers,
+      recordDailyPulse,
+      masteryState.questions,
+    ]
   );
 
   const handleToggleBookmark = useCallback(() => {
@@ -645,7 +673,17 @@ export function QuizRunner({
       {/* Desktop 2-Column Active Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_270px] gap-6 items-start">
         {/* Main Question Card */}
-        <SpecularCard as="section" className="rounded-2xl p-6 sm:p-8">
+        <SpecularCard
+          key={
+            lockedInIds[currentQuestion.id] && sweepKey
+              ? sweepKey
+              : currentQuestion.id
+          }
+          as="section"
+          className={`rounded-2xl p-6 sm:p-8 ${
+            lockedInIds[currentQuestion.id] ? "mastery-lockin-card" : ""
+          }`}
+        >
           {/* Badges & Action Bar (UI Language) */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)]">
             <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
@@ -941,22 +979,39 @@ export function QuizRunner({
               >
                 <div
                   dir={uiLang === "ar" ? "rtl" : "ltr"}
-                  className={`flex items-center gap-2 text-[13px] font-semibold ${
-                    isRight
-                      ? "text-[var(--status-correct)]"
-                      : "text-[var(--status-wrong)]"
-                  }`}
+                  className="flex flex-wrap items-center justify-between gap-2"
                 >
-                  {isRight ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-                  ) : (
-                    <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                  <div
+                    className={`flex items-center gap-2 text-[13px] font-semibold ${
+                      isRight
+                        ? "text-[var(--status-correct)]"
+                        : "text-[var(--status-wrong)]"
+                    }`}
+                  >
+                    {isRight ? (
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.8}
+                      />
+                    ) : (
+                      <XCircle
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.8}
+                      />
+                    )}
+                    <span>
+                      {isRight
+                        ? copy.workspace.banks.runner.correctFeedback
+                        : copy.workspace.banks.runner.wrongFeedback}
+                    </span>
+                  </div>
+
+                  {isRight && lockedInIds[currentQuestion.id] && (
+                    <span className="lockin-pill-enter inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--status-correct-border)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--status-correct)]">
+                      <CheckCircle2 className="h-3 w-3" strokeWidth={1.8} />
+                      <span>{copy.lockIn.pillText}</span>
+                    </span>
                   )}
-                  <span>
-                    {isRight
-                      ? copy.workspace.banks.runner.correctFeedback
-                      : copy.workspace.banks.runner.wrongFeedback}
-                  </span>
                 </div>
                 {(() => {
                   const explIsAr = hasArabic(currentQuestion.explanation);

@@ -16,6 +16,8 @@ import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { Reveal } from "@/components/ui/Reveal";
+import { OdometerNumber } from "@/components/ui/OdometerNumber";
+import { StudyPulse } from "@/components/ui/StudyPulse";
 import { UpdatesStrip } from "@/components/home/UpdatesStrip";
 import { SubjectCard } from "@/components/home/SubjectCard";
 import { FounderColophon } from "@/components/home/FounderColophon";
@@ -174,11 +176,8 @@ export function HomeClient() {
           {/* 4-Column Centered KPI Strip */}
           <div className="w-full max-w-[820px] pt-7 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-4 gap-y-5 sm:divide-x rtl:sm:divide-x-reverse divide-[var(--border-hairline)]">
             <div className="px-4">
-              <div
-                dir="ltr"
-                className="inline-block font-sans font-semibold tracking-tight tabular-nums text-[22px] text-[var(--text-primary)]"
-              >
-                {totalVerifiedQuestions}+
+              <div className="text-[22px] tracking-tight text-[var(--text-primary)]">
+                <OdometerNumber value={totalVerifiedQuestions} suffix="+" />
               </div>
               <div className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                 {copy.hero.statQuestionsLabel}
@@ -221,6 +220,9 @@ export function HomeClient() {
               </div>
             </div>
           </div>
+
+          {/* Minimal 14-Day Study Pulse */}
+          <StudyPulse compact className="mt-7" />
         </div>
       </section>
 

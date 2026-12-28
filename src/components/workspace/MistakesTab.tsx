@@ -25,6 +25,8 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
+import { OdometerNumber } from "@/components/ui/OdometerNumber";
+import { StudyPulse } from "@/components/ui/StudyPulse";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -85,6 +87,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
   const [fcIndex, setFcIndex] = useState(0);
   const [fcFlipped, setFcFlipped] = useState(false);
   const [fcShowOptions, setFcShowOptions] = useState(false);
+  const [fcLockInPulse, setFcLockInPulse] = useState(0);
 
   const masteryState = getSubjectMasteryState(subject.id);
   const questionMap = useMemo(
@@ -401,7 +404,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
          =================================================================== */}
       {subView === "analytics" && (
         <div className="space-y-6">
-          {/* 4 KPI Cards */}
+          {/* 4 KPI Cards (Rolling Odometers) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <SpecularCard className="rounded-[18px] p-5">
               <p className="text-[12.5px] text-[var(--text-secondary)]">
@@ -409,9 +412,11 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
               </p>
               <p
                 dir="ltr"
-                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
+                className="mt-1.5 inline-flex items-baseline gap-1 font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
               >
-                {totalSolved} / {questions.length}
+                <OdometerNumber value={totalSolved} />
+                <span className="text-[var(--text-tertiary)] font-normal">/</span>
+                <span>{questions.length}</span>
               </p>
             </SpecularCard>
 
@@ -419,11 +424,8 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiAccuracy}
               </p>
-              <p
-                dir="ltr"
-                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--text-primary)]"
-              >
-                {currentAccuracy}%
+              <p className="mt-1.5 text-[28px] tracking-tight text-[var(--text-primary)]">
+                <OdometerNumber value={currentAccuracy} suffix="%" />
               </p>
             </SpecularCard>
 
@@ -431,11 +433,8 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
               <p className="text-[12.5px] text-[var(--text-secondary)]">
                 {copy.workspace.mistakes.kpiHistoricalMistakes}
               </p>
-              <p
-                dir="ltr"
-                className="mt-1.5 inline-block font-sans font-semibold tracking-tight tabular-nums text-[28px] text-[var(--status-wrong)]"
-              >
-                {mistakeRecords.length}
+              <p className="mt-1.5 text-[28px] tracking-tight text-[var(--status-wrong)]">
+                <OdometerNumber value={mistakeRecords.length} />
               </p>
             </SpecularCard>
 
@@ -451,10 +450,13 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   className="h-5 w-5 text-[var(--status-warning)]"
                   strokeWidth={1.6}
                 />
-                <span>{masteryState.bestStreak}</span>
+                <OdometerNumber value={masteryState.bestStreak} />
               </p>
             </SpecularCard>
           </div>
+
+          {/* 14-Day Study Pulse */}
+          <StudyPulse />
 
           {/* Mastery Donut + 2-Streak Lifecycle + 4 Drill Launchers */}
           <SpecularCard
@@ -493,11 +495,8 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span
-                    dir="ltr"
-                    className="font-mono tabular-nums text-[28px] font-semibold text-[var(--text-primary)]"
-                  >
-                    {masteryPct}%
+                  <span className="text-[28px] tracking-tight text-[var(--text-primary)]">
+                    <OdometerNumber value={masteryPct} suffix="%" />
                   </span>
                   <span className="text-[11.5px] text-[var(--text-secondary)]">
                     {copy.workspace.mistakes.masteryRingLabel}
@@ -983,9 +982,25 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
 
           {activeCard ? (
             <>
+              {/* 2-Streak Mastery Lock-In Inline Pill for Flashcards */}
+              {fcLockInPulse > 0 && (
+                <div
+                  key={fcLockInPulse}
+                  className="lockin-pill-enter flex items-center justify-center"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] px-3 py-1 text-[12px] font-medium text-[var(--status-correct)]">
+                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <span>{copy.lockIn.pillText}</span>
+                  </span>
+                </div>
+              )}
+
               {/* 3D Flip Card */}
               <div
-                className="flash-scene cursor-pointer"
+                key={`fc-wrap-${fcLockInPulse}`}
+                className={`flash-scene rounded-[20px] cursor-pointer ${
+                  fcLockInPulse > 0 ? "mastery-lockin-card" : ""
+                }`}
                 onClick={() => {
                   sound.flip();
                   setFcFlipped((f) => !f);
@@ -1144,9 +1159,20 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      const prevRec = masteryState.questions[activeCard.id];
+                      const isMasteryLockIn = Boolean(
+                        prevRec?.inMistakeLog &&
+                          prevRec.mastery !== "mastered" &&
+                          prevRec.correctStreak === 1
+                      );
                       sound.confirm();
                       recordFlashcardReview(subject.id, activeCard, true);
-                      showToast(copy.workspace.mistakes.flashcards.gotItToast);
+                      if (isMasteryLockIn) {
+                        setFcLockInPulse((n) => n + 1);
+                        showToast(copy.lockIn.pillText);
+                      } else {
+                        showToast(copy.workspace.mistakes.flashcards.gotItToast);
+                      }
                       goNextCard();
                     }}
                     className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] px-4 text-[13px] font-medium text-[var(--status-correct)] active:scale-[0.985] cursor-pointer"

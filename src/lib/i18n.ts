@@ -199,6 +199,18 @@ export interface UiCopy {
     exit: string;
     pillText: string;
   };
+  pulse: {
+    title: string;
+    streakLabel: (days: number) => string;
+    todayCount: (count: number) => string;
+    goalMet: string;
+    tooltip: (dateLabel: string, count: number) => string;
+    less: string;
+    more: string;
+  };
+  lockIn: {
+    pillText: string;
+  };
   workspace: {
     backToCurriculum: string;
     switchSubject: string;
@@ -737,6 +749,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       enter: "Focus Mode",
       exit: "Exit Focus",
       pillText: "Focus Mode · Press Esc or Z to exit",
+    },
+    pulse: {
+      title: "14-Day Study Pulse",
+      streakLabel: (days) => `${days}-day streak`,
+      todayCount: (count) => `Today: ${count}`,
+      goalMet: "5+ goal",
+      tooltip: (dateLabel, count) =>
+        `${dateLabel} · ${count} ${count === 1 ? "question" : "questions"}`,
+      less: "0",
+      more: "5+",
+    },
+    lockIn: {
+      pillText: "Mastered · Cleared from Mistake Vault",
     },
     workspace: {
       backToCurriculum: "All subjects",
@@ -1298,6 +1323,18 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       enter: "وضع التركيز",
       exit: "إنهاء التركيز",
       pillText: "وضع التركيز · اضغط Esc أو Z للخروج",
+    },
+    pulse: {
+      title: "نبض المذاكرة · 14 يومًا",
+      streakLabel: (days) => `${days} أيام متتالية`,
+      todayCount: (count) => `اليوم: ${count}`,
+      goalMet: "الهدف +5",
+      tooltip: (dateLabel, count) => `${dateLabel} · ${count} سؤال`,
+      less: "0",
+      more: "+5",
+    },
+    lockIn: {
+      pillText: "تم الإتقان · أُزيلت من الأخطاء النشطة",
     },
     workspace: {
       backToCurriculum: "جميع المواد",

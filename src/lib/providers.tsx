@@ -28,6 +28,7 @@ import {
   commitCompletedSession,
   computeSubjectMasteryPercent,
   getSubjectMasteryData,
+  incrementDailyActivity,
   readMasteryStore,
   sanitizeMasteryStore,
   setPracticalSolvedState,
@@ -52,6 +53,7 @@ interface RaimContextValue {
   lastVisited: LastVisitedState;
   state: RaimStoredState;
   masteryStore: RaimMasteryStore;
+  dailyActivity: Record<string, number>;
   backupModalOpen: boolean;
   aboutModalOpen: boolean;
   shortcutsModalOpen: boolean;
@@ -85,6 +87,7 @@ interface RaimContextValue {
     question: Question,
     gotIt: boolean
   ) => void;
+  recordDailyPulse: (delta?: number) => void;
   markPracticalSolved: (
     subjectId: string,
     problemId: string,
@@ -451,6 +454,13 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     [updateMastery]
   );
 
+  const recordDailyPulse = useCallback(
+    (delta = 1) => {
+      updateMastery((prev) => incrementDailyActivity(prev, delta));
+    },
+    [updateMastery]
+  );
+
   const markPracticalSolved = useCallback(
     (subjectId: string, problemId: string, solved: boolean) => {
       updateMastery((prev) =>
@@ -644,6 +654,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       lastVisited: state.lastVisited,
       state,
       masteryStore,
+      dailyActivity: masteryStore.dailyActivity ?? {},
       backupModalOpen,
       aboutModalOpen,
       shortcutsModalOpen,
@@ -669,6 +680,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       getSubjectMasteryState,
       toggleBookmark,
       recordFlashcardReview,
+      recordDailyPulse,
       markPracticalSolved,
       saveQuizProgress,
       clearQuizProgress,
@@ -717,6 +729,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       getSubjectMasteryState,
       toggleBookmark,
       recordFlashcardReview,
+      recordDailyPulse,
       markPracticalSolved,
       saveQuizProgress,
       clearQuizProgress,
