@@ -81,12 +81,58 @@ export interface LearnTrapsBlock {
   items: string[];
 }
 
+export interface LearnIntuitionBlock {
+  type: "intuition";
+  title: string;
+  body: string;
+  keyTakeaway?: string;
+}
+
+export interface LearnDecisionMatrixBlock {
+  type: "decisionMatrix";
+  title: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface LearnWorkedExampleTraceTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface LearnWorkedExampleBlock {
+  type: "workedExample";
+  title: string;
+  problem: string;
+  code?: string;
+  steps: string[];
+  traceTable?: LearnWorkedExampleTraceTable;
+  finalAnswer: string;
+}
+
+export interface LearnSelfCheckItem {
+  question: string;
+  code?: string;
+  answer: string;
+  explanation?: string;
+}
+
+export interface LearnSelfCheckBlock {
+  type: "selfCheck";
+  title?: string;
+  items: LearnSelfCheckItem[];
+}
+
 export type LearnBlock =
   | LearnBulletsBlock
   | LearnCompareBlock
   | LearnCodeBlock
   | LearnFormulaBlock
-  | LearnTrapsBlock;
+  | LearnTrapsBlock
+  | LearnIntuitionBlock
+  | LearnDecisionMatrixBlock
+  | LearnWorkedExampleBlock
+  | LearnSelfCheckBlock;
 
 export interface LessonSection {
   id: string;
@@ -115,6 +161,8 @@ export interface Lecture {
   title: string;
   summary: string;
   updatedAt: string;
+  estimatedMinutes?: number;
+  relatedDeck?: string;
   sections: LessonSection[];
 }
 

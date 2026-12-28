@@ -1,1 +1,1388 @@
-[]
+[
+  {
+    "id": "cse014-d1-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the value of result?",
+    "code": "int a = 8;\nint b = 3;\nbool result = a > 5 && b < 2 || a == 8;",
+    "options": [
+      "Runtime error",
+      "Compilation error",
+      "true",
+      "false"
+    ],
+    "correctAnswerText": "true",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q1] Operator precedence evaluates relational operators first, then &&, then ||: a > 5 is true, b < 2 is false, a == 8 is true. So (true && false) || true = false || true = true."
+  },
+  {
+    "id": "cse014-d1-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which expression evaluates to 2.5 as a double in C#?",
+    "options": [
+      "(double)(5 / 2)",
+      "(int)(5.0 / 2)",
+      "5 / 2.0",
+      "5 / 2"
+    ],
+    "correctAnswerText": "5 / 2.0",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q2] In 5 / 2.0, the double literal 2.0 promotes 5 to double before division, producing 2.5. By contrast, (double)(5 / 2) does integer division first (2) then casts to 2.0; (int)(5.0 / 2) truncates to 2; 5 / 2 is integer 2."
+  },
+  {
+    "id": "cse014-d1-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Consider the following declarations. Which expression evaluates to true?",
+    "code": "int a = 9;\nint b = 4;",
+    "options": [
+      "a / (double)b == 2",
+      "a % b == 1",
+      "a % b == 2",
+      "a / b == 2.25"
+    ],
+    "correctAnswerText": "a % b == 1",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q3] 9 divided by 4 is 2 with remainder 1, so a % b == 1 is true. Meanwhile a / (double)b is 2.25 (not 2) and integer division a / b is 2 (not 2.25)."
+  },
+  {
+    "id": "cse014-d1-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which assignment compiles without an explicit cast in C#?",
+    "options": [
+      "double x = 3;",
+      "int x = 3.0;",
+      "int x = 3.5;",
+      "bool x = 1;"
+    ],
+    "correctAnswerText": "double x = 3;",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q4] Assigning int 3 to double x is an implicit widening conversion (no data loss). Narrowing double to int (3.0 or 3.5) requires an explicit cast (int), and C# never implicitly converts int to bool."
+  },
+  {
+    "id": "cse014-d1-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is printed by the following code?",
+    "code": "int x = 6;\nint y = x++;\nConsole.WriteLine(x - y);",
+    "options": [
+      "6",
+      "1",
+      "0",
+      "7"
+    ],
+    "correctAnswerText": "1",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q5] Trace: Line 1 -> x = 6. Line 2 (postfix x++) -> y gets old value 6, then x increments to 7. Line 3 -> x - y = 7 - 6 = 1."
+  },
+  {
+    "id": "cse014-d1-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "int[] a = { 2, 4, 6, 8 };\nint sum = 0;\nfor (int i = 0; i < a.Length; i += 2)\n{\n    sum += a[i];\n}\nConsole.WriteLine(sum);",
+    "options": [
+      "6",
+      "20",
+      "12",
+      "8"
+    ],
+    "correctAnswerText": "8",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q6] Trace (a.Length = 4): i = 0 -> sum = 0 + a[0] = 2; i = 2 -> sum = 2 + a[2] = 2 + 6 = 8; i = 4 -> loop terminates (4 < 4 is false). Prints 8."
+  },
+  {
+    "id": "cse014-d1-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "After executing the following statements, the output will be ........",
+    "code": "int[] x = { 1, 2, 3, 4, 5 };\nConsole.WriteLine(x[1]);",
+    "options": [
+      "5",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswerText": "2",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q7] C# arrays are 0-indexed: x[0] = 1, x[1] = 2, x[2] = 3, x[3] = 4, x[4] = 5. Therefore x[1] prints 2."
+  },
+  {
+    "id": "cse014-d1-08",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "After executing the following statements, the output will be ........",
+    "code": "int[,] x = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };\nConsole.WriteLine(x[1, 3]);",
+    "options": [
+      "8",
+      "an error",
+      "7",
+      "3"
+    ],
+    "correctAnswerText": "8",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q8] Row 0 is {1,2,3,4}, row 1 is {5,6,7,8}, row 2 is {9,10,11,12}. In row 1, column 3 (0-based: 5->0, 6->1, 7->2, 8->3) is 8."
+  },
+  {
+    "id": "cse014-d1-09",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following correctly declares an array of five integers in C#?",
+    "options": [
+      "int[] array = new int[5];",
+      "int array[5];",
+      "int array = new int[5];",
+      "int[5] array = new int[];"
+    ],
+    "correctAnswerText": "int[] array = new int[5];",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q9] In C#, the square brackets belong on the type (`int[]`), and the size belongs inside `new int[5]`. Placing `[5]` after the variable name or on the left type is invalid syntax in C#."
+  },
+  {
+    "id": "cse014-d1-10",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "After executing the following statements, the output will be ........",
+    "code": "int[] x = { 1, 2, 3, 4, 5 };\nConsole.WriteLine(x[5]);",
+    "options": [
+      "an error",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctAnswerText": "an error",
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q10] An array of length 5 has valid indices 0, 1, 2, 3, and 4. Accessing x[5] throws a runtime IndexOutOfRangeException (an error)."
+  },
+  {
+    "id": "cse014-d2-e1-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a component of a computer system?",
+    "options": [
+      "Hardware",
+      "Algorithm",
+      "Pseudocode",
+      "Flowchart"
+    ],
+    "correctAnswerText": "Hardware",
+    "explanation": "[Deck 2 · Exercise 1 · Q1] The four main components of a computer system (CSE014 Ch. 1.1) are Hardware, Operating System, Application Programs, and Users."
+  },
+  {
+    "id": "cse014-d2-e1-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What does hardware provide to a computer system?",
+    "options": [
+      "Basic computing resources",
+      "Different programming languages",
+      "Various algorithmic solutions",
+      "Several software instructions"
+    ],
+    "correctAnswerText": "Basic computing resources",
+    "explanation": "[Deck 2 · Exercise 1 · Q2] Hardware (CPU, memory, and I/O devices) provides the basic computing resources of the system."
+  },
+  {
+    "id": "cse014-d2-e1-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is an example of hardware?",
+    "options": [
+      "Central Processing Unit",
+      "Microsoft Windows",
+      "Google Android",
+      "Web Browser"
+    ],
+    "correctAnswerText": "Central Processing Unit",
+    "explanation": "[Deck 2 · Exercise 1 · Q3] The Central Processing Unit (CPU) is physical hardware; Windows and Android are operating systems, and a web browser is an application program."
+  },
+  {
+    "id": "cse014-d2-e1-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the main role of application programs?",
+    "options": [
+      "Define resource usage",
+      "Control computer hardware",
+      "Connect shared memory",
+      "Translate source code"
+    ],
+    "correctAnswerText": "Define resource usage",
+    "explanation": "[Deck 2 · Exercise 1 · Q4] Application programs define the ways in which system resources are used to solve the computing problems of the users (while the OS controls the hardware)."
+  },
+  {
+    "id": "cse014-d2-e1-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is an application program?",
+    "options": [
+      "Word Processor",
+      "Central Processing Unit",
+      "Computer Memory",
+      "Input Device"
+    ],
+    "correctAnswerText": "Word Processor",
+    "explanation": "[Deck 2 · Exercise 1 · Q5] A word processor is user-facing application software; CPU, memory, and input devices are hardware components."
+  },
+  {
+    "id": "cse014-d2-e1-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the main role of an operating system?",
+    "options": [
+      "Control hardware usage",
+      "Create programming languages",
+      "Design algorithmic steps",
+      "Draw graphical symbols"
+    ],
+    "correctAnswerText": "Control hardware usage",
+    "explanation": "[Deck 2 · Exercise 1 · Q6] The operating system controls and coordinates the use of hardware among various application programs and users."
+  },
+  {
+    "id": "cse014-d2-e1-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is an operating system?",
+    "options": [
+      "Microsoft Windows",
+      "Microsoft Word",
+      "Google Chrome",
+      "Visual Studio"
+    ],
+    "correctAnswerText": "Microsoft Windows",
+    "explanation": "[Deck 2 · Exercise 1 · Q7] Microsoft Windows is an operating system; Word, Chrome, and Visual Studio are application programs / IDEs."
+  },
+  {
+    "id": "cse014-d2-e1-08",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Who can be considered a user of a computer system?",
+    "options": [
+      "Humans or machines",
+      "Programs or compilers",
+      "Processors or memories",
+      "Browsers or spreadsheets"
+    ],
+    "correctAnswerText": "Humans or machines",
+    "explanation": "[Deck 2 · Exercise 1 · Q8] In computer system architecture (Ch. 1.1), users include people (humans), other machines, or connected computers."
+  },
+  {
+    "id": "cse014-d2-e1-09",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A modern computer system consists of one or more:",
+    "options": [
+      "CPUs or processors",
+      "Algorithms or programs",
+      "Compilers or browsers",
+      "Functions or modules"
+    ],
+    "correctAnswerText": "CPUs or processors",
+    "explanation": "[Deck 2 · Exercise 1 · Q9] A modern general-purpose computer system consists of one or more CPUs (processors) and device controllers connected through a common bus."
+  },
+  {
+    "id": "cse014-d2-e1-10",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What connects I/O devices in a computer system?",
+    "options": [
+      "A common bus",
+      "A programming language",
+      "A structured module",
+      "A compiler program"
+    ],
+    "correctAnswerText": "A common bus",
+    "explanation": "[Deck 2 · Exercise 1 · Q10] CPUs and device controllers for I/O devices connect via a common bus that provides access to shared memory."
+  },
+  {
+    "id": "cse014-d2-e1-11",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is computer software?",
+    "options": [
+      "Data or computer instructions",
+      "Physical computer components",
+      "Input and output devices",
+      "Processing and memory units"
+    ],
+    "correctAnswerText": "Data or computer instructions",
+    "explanation": "[Deck 2 · Exercise 1 · Q11] Software is a collection of data or computer instructions that tell the computer how to work, in contrast to physical hardware."
+  },
+  {
+    "id": "cse014-d2-e1-12",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is a program?",
+    "options": [
+      "A collection of instructions",
+      "A collection of hardware",
+      "A collection of devices",
+      "A collection of processors"
+    ],
+    "correctAnswerText": "A collection of instructions",
+    "explanation": "[Deck 2 · Exercise 1 · Q12] A computer program is a collection of instructions executed by a computer to perform a specific task."
+  },
+  {
+    "id": "cse014-d2-e1-13",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What does source code represent?",
+    "options": [
+      "Program instructions",
+      "Hardware components",
+      "Flowchart symbols",
+      "Computer resources"
+    ],
+    "correctAnswerText": "Program instructions",
+    "explanation": "[Deck 2 · Exercise 1 · Q13] Source code is the human-readable list of program instructions written in a programming language before compilation."
+  },
+  {
+    "id": "cse014-d2-e1-14",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What converts source code into an executable program?",
+    "options": [
+      "Compiler",
+      "Browser",
+      "Processor",
+      "Operating system"
+    ],
+    "correctAnswerText": "Compiler",
+    "explanation": "[Deck 2 · Exercise 1 · Q14] A compiler translates high-level source code (such as C#) into executable machine/intermediate code."
+  },
+  {
+    "id": "cse014-d2-e1-15",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What must a programmer follow when using a programming language?",
+    "options": [
+      "Language rules",
+      "Hardware rules",
+      "Flowchart shapes",
+      "Memory locations"
+    ],
+    "correctAnswerText": "Language rules",
+    "explanation": "[Deck 2 · Exercise 1 · Q15] Every programming language has strict syntax and grammar rules that the programmer must follow so the code compiles."
+  },
+  {
+    "id": "cse014-d2-e1-16",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which statement about programming languages is correct?",
+    "options": [
+      "Each has different features",
+      "All have identical purposes",
+      "One language fits every case",
+      "All have identical syntax"
+    ],
+    "correctAnswerText": "Each has different features",
+    "explanation": "[Deck 2 · Exercise 1 · Q16] Programming languages differ in syntax, features, and strengths; developers choose a language suited to the problem domain."
+  },
+  {
+    "id": "cse014-d2-e1-17",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is C#?",
+    "options": [
+      "A general-purpose language",
+      "A computer hardware device",
+      "A graphical flowchart symbol",
+      "A computer memory component"
+    ],
+    "correctAnswerText": "A general-purpose language",
+    "explanation": "[Deck 2 · Exercise 1 · Q17] C# is a modern, general-purpose, structured & object-oriented programming language running on the .NET platform."
+  },
+  {
+    "id": "cse014-d2-e1-18",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which platform is strongly associated with C# development?",
+    "options": [
+      "Microsoft platform",
+      "Android platform",
+      "Linux platform",
+      "Apple platform"
+    ],
+    "correctAnswerText": "Microsoft platform",
+    "explanation": "[Deck 2 · Exercise 1 · Q18] C# was created by Microsoft for the .NET platform (Visual Studio / .NET SDK)."
+  },
+  {
+    "id": "cse014-d2-e1-19",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which game engine commonly uses C#?",
+    "options": [
+      "Unity Game Engine",
+      "Android Game Engine",
+      "Windows Game Engine",
+      "Browser Game Engine"
+    ],
+    "correctAnswerText": "Unity Game Engine",
+    "explanation": "[Deck 2 · Exercise 1 · Q19] Unity Game Engine uses C# as its primary scripting language for 2D, 3D, and VR games."
+  },
+  {
+    "id": "cse014-d2-e1-20",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What does IDE stand for?",
+    "options": [
+      "Integrated Development Environment",
+      "Internal Development Engine",
+      "Integrated Design Environment",
+      "Internal Design Engine"
+    ],
+    "correctAnswerText": "Integrated Development Environment",
+    "explanation": "[Deck 2 · Exercise 1 · Q20] IDE stands for Integrated Development Environment (such as Visual Studio), combining a code editor, compiler, and debugger."
+  },
+  {
+    "id": "cse014-d2-e1-21",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is one function of an IDE?",
+    "options": [
+      "Help write computer code",
+      "Provide physical memory",
+      "Connect computer devices",
+      "Replace computer hardware"
+    ],
+    "correctAnswerText": "Help write computer code",
+    "explanation": "[Deck 2 · Exercise 1 · Q21] An IDE helps programmers write, edit, compile, and debug computer code efficiently."
+  },
+  {
+    "id": "cse014-d2-e1-22",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is structured programming also known as?",
+    "options": [
+      "Modular programming",
+      "Linear programming",
+      "Hardware programming",
+      "Visual programming"
+    ],
+    "correctAnswerText": "Modular programming",
+    "explanation": "[Deck 2 · Exercise 1 · Q22] Structured programming is also known as modular programming because it breaks programs into well-defined modules/functions."
+  },
+  {
+    "id": "cse014-d2-e1-23",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In structured programming, code is divided into:",
+    "options": [
+      "Functions or modules",
+      "Devices or processors",
+      "Programs or browsers",
+      "Inputs or outputs"
+    ],
+    "correctAnswerText": "Functions or modules",
+    "explanation": "[Deck 2 · Exercise 1 · Q23] Structured programming divides a large program into smaller, manageable functions or modules, each performing a specific subtask."
+  },
+  {
+    "id": "cse014-d2-e1-24",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Why is structured programming easier to debug?",
+    "options": [
+      "Tasks use separate modules",
+      "Programs use single blocks",
+      "Programs use fewer instructions",
+      "Tasks avoid computer memory"
+    ],
+    "correctAnswerText": "Tasks use separate modules",
+    "explanation": "[Deck 2 · Exercise 1 · Q24] Because each task lives in its own separate module/method, bugs can be isolated, tested, and fixed independently without disturbing the entire codebase."
+  },
+  {
+    "id": "cse014-d2-e1-25",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "How is unstructured programming organized?",
+    "options": [
+      "One single block",
+      "Several separate modules",
+      "Multiple independent functions",
+      "Different reusable components"
+    ],
+    "correctAnswerText": "One single block",
+    "explanation": "[Deck 2 · Exercise 1 · Q25] Unstructured programming writes the entire program linearly in one single continuous block (often relying on jumps like goto)."
+  },
+  {
+    "id": "cse014-d2-e1-26",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which programming paradigm can have code duplication?",
+    "options": [
+      "Unstructured programming",
+      "Structured programming",
+      "Modular programming",
+      "Object-oriented programming"
+    ],
+    "correctAnswerText": "Unstructured programming",
+    "explanation": "[Deck 2 · Exercise 1 · Q26] Without reusable modules/functions, unstructured programming repeats identical sequences of statements throughout the single block."
+  },
+  {
+    "id": "cse014-d2-e1-27",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is an algorithm?",
+    "options": [
+      "A set of specific steps",
+      "A set of computer devices",
+      "A set of programming languages",
+      "A set of graphical symbols"
+    ],
+    "correctAnswerText": "A set of specific steps",
+    "explanation": "[Deck 2 · Exercise 1 · Q27] An algorithm is a finite, well-defined set of specific step-by-step instructions to solve a problem."
+  },
+  {
+    "id": "cse014-d2-e1-28",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is pseudocode mainly intended for?",
+    "options": [
+      "Human reading",
+      "Machine reading",
+      "Program compilation",
+      "Hardware execution"
+    ],
+    "correctAnswerText": "Human reading",
+    "explanation": "[Deck 2 · Exercise 1 · Q28] Pseudocode is structured, English-like logic designed for human reading and planning—it cannot be directly compiled or executed by a machine."
+  },
+  {
+    "id": "cse014-d2-e1-29",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which flowchart symbol represents a decision?",
+    "options": [
+      "Diamond",
+      "Rectangle",
+      "Terminator",
+      "Arrow"
+    ],
+    "correctAnswerText": "Diamond",
+    "explanation": "[Deck 2 · Exercise 1 · Q29] Flowchart symbols: Oval/Terminator = Start/End, Parallelogram = Input/Output, Rectangle = Process, Diamond = Decision (Yes/No branch), Arrow = Flow direction."
+  },
+  {
+    "id": "cse014-d2-e1-30",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What do arrows represent in a flowchart?",
+    "options": [
+      "Process flow direction",
+      "Program starting point",
+      "Decision branching point",
+      "Input and output data"
+    ],
+    "correctAnswerText": "Process flow direction",
+    "explanation": "[Deck 2 · Exercise 1 · Q30] Arrows (flowlines) connect flowchart shapes and indicate the sequence and direction of execution."
+  },
+  {
+    "id": "cse014-d2-e2-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Based on the following C# program, Console is a ______.",
+    "code": "using System;\n\nnamespace Section1\n{\n    class Program\n    {\n        static void Main(string[] args)\n        {\n            Console.WriteLine(\"***\");   // Line 9\n            Console.Write(\"***\");       // Line 10\n\n            Console.ReadKey();          // Line 12\n        }\n    }\n}",
+    "options": [
+      "Class",
+      "Method",
+      "Namespace"
+    ],
+    "correctAnswerText": "Class",
+    "explanation": "[Deck 2 · Exercise 2 · Q1] `Console` is a built-in class inside the `System` namespace that provides standard input/output methods."
+  },
+  {
+    "id": "cse014-d2-e2-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Based on the C# program structure (`Console.WriteLine(\"***\");` and `Console.Write(\"***\");`), WriteLine() & Write() are a ______.",
+    "options": [
+      "Class",
+      "Method",
+      "Namespace"
+    ],
+    "correctAnswerText": "Method",
+    "explanation": "[Deck 2 · Exercise 2 · Q2] `WriteLine()` and `Write()` are methods belonging to the `Console` class (recognizable by their parentheses `()`)."
+  },
+  {
+    "id": "cse014-d2-e2-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In the C# program (`using System; namespace Section1 { ... }`), System or Section1 is a ______.",
+    "options": [
+      "Class",
+      "Method",
+      "Namespace"
+    ],
+    "correctAnswerText": "Namespace",
+    "explanation": "[Deck 2 · Exercise 2 · Q3] Both `System` (built-in) and `Section1` (user-defined) are namespaces used to organize classes."
+  },
+  {
+    "id": "cse014-d2-e2-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "The using keyword is used to include a namespace in the program.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswerText": "True",
+    "explanation": "[Deck 2 · Exercise 2 · Q4] True. Writing `using System;` lets you access `Console.WriteLine(...)` directly without prefixing `System.Console.WriteLine(...)` every time."
+  },
+  {
+    "id": "cse014-d2-e2-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "In the program below, the output of Line 9 is the same as Line 10.",
+    "code": "Console.WriteLine(\"***\");   // Line 9\nConsole.Write(\"***\");       // Line 10",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswerText": "False",
+    "explanation": "[Deck 2 · Exercise 2 · Q5] False. Line 9 (`WriteLine`) prints `***` followed by a newline, moving the cursor to the next line; Line 10 (`Write`) prints `***` and keeps the cursor on the same line."
+  },
+  {
+    "id": "cse014-d2-e2-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "______ inserts a new line at the end of the statement.",
+    "options": [
+      "WriteLine()",
+      "Write()",
+      "Both",
+      "None"
+    ],
+    "correctAnswerText": "WriteLine()",
+    "explanation": "[Deck 2 · Exercise 2 · Q6] `Console.WriteLine()` automatically appends a line terminator at the end of the output, whereas `Console.Write()` does not."
+  },
+  {
+    "id": "cse014-d2-e2-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "______ inserts a new line at the end of the statement.",
+    "options": [
+      "WriteLine()",
+      "Write(\"\\n\")",
+      "Both",
+      "None"
+    ],
+    "correctAnswerText": "Both",
+    "explanation": "[Deck 2 · Exercise 2 · Q7] Both insert a newline: `WriteLine()` adds a newline automatically, and `Write(\"\\n\")` explicitly outputs the newline escape sequence `\\n`."
+  },
+  {
+    "id": "cse014-d2-e2-08",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "______ is the entry point for all C# programs. All programs must have that method.",
+    "options": [
+      "HelloWorld()",
+      "Main()",
+      "Program",
+      "None"
+    ],
+    "correctAnswerText": "Main()",
+    "explanation": "[Deck 2 · Exercise 2 · Q8] Execution of a standard C# console program always begins at `static void Main(string[] args)`."
+  },
+  {
+    "id": "cse014-d2-e2-09",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "______ makes the program wait for a key press and prevents the screen from running and closing quickly.",
+    "options": [
+      "Console.ReadKey()",
+      "Console.WriteLine();",
+      "Console.Write();"
+    ],
+    "correctAnswerText": "Console.ReadKey()",
+    "explanation": "[Deck 2 · Exercise 2 · Q9] `Console.ReadKey()` pauses execution until the user presses any key on the keyboard."
+  },
+  {
+    "id": "cse014-d2-e2-10",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "int x = 5;\nx = 10;\nConsole.WriteLine(\"x\");",
+    "options": [
+      "5",
+      "10",
+      "x",
+      "Error"
+    ],
+    "correctAnswerText": "x",
+    "explanation": "[Deck 2 · Exercise 2 · Q10] String literal trap: `\"x\"` is enclosed in double quotes, so C# prints the literal character `x` instead of the value of variable `x` (10)."
+  },
+  {
+    "id": "cse014-d2-e2-11",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "int x = 5;\nx = 10;\nConsole.WriteLine(\"x = \" + x);",
+    "options": [
+      "x = 10",
+      "x = 5",
+      "x = 15",
+      "error"
+    ],
+    "correctAnswerText": "x = 10",
+    "explanation": "[Deck 2 · Exercise 2 · Q11] Trace: `x` starts at 5, then `x = 10` overwrites it to 10. Concatenating `\"x = \" + x` prints `x = 10`."
+  },
+  {
+    "id": "cse014-d2-e2-12",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "int x;\nConsole.WriteLine(\"x = \" + x);",
+    "options": [
+      "x",
+      "x = x",
+      "Error",
+      "none of the mentioned"
+    ],
+    "correctAnswerText": "Error",
+    "explanation": "[Deck 2 · Exercise 2 · Q12] Compile-time error (CS0165): In C#, a local variable (`int x;`) MUST be assigned a value before it can be read or printed."
+  },
+  {
+    "id": "cse014-d2-e2-13",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "const float PI;\nPI = 3.14f;\nConsole.WriteLine(PI);",
+    "options": [
+      "3.14",
+      "PI = 3.14",
+      "Error",
+      "none of the mentioned"
+    ],
+    "correctAnswerText": "Error",
+    "explanation": "[Deck 2 · Exercise 2 · Q13] Compile-time error (CS0145): In C#, a `const` variable MUST be initialized on the exact same line it is declared (`const float PI = 3.14f;`)."
+  },
+  {
+    "id": "cse014-d2-e2-14",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "const float PI = 3.14f;\nConsole.WriteLine(PI);",
+    "options": [
+      "3.14",
+      "PI = 3.14",
+      "Error",
+      "none of the mentioned"
+    ],
+    "correctAnswerText": "3.14",
+    "explanation": "[Deck 2 · Exercise 2 · Q14] Valid declaration: `const float PI = 3.14f;` initializes the float constant with the `f` suffix on declaration, so `Console.WriteLine(PI)` prints `3.14`."
+  },
+  {
+    "id": "cse014-d2-e2-15",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the output of the following code?",
+    "code": "const float PI = 3.14f;\nPI = 3.144;\nConsole.WriteLine(PI);",
+    "options": [
+      "3.14",
+      "3.144",
+      "Error",
+      "none of the mentioned"
+    ],
+    "correctAnswerText": "Error",
+    "explanation": "[Deck 2 · Exercise 2 · Q15] Compile-time error: A `const` variable is read-only and cannot be reassigned (`PI = 3.144;` fails). Additionally, `3.144` is a double literal missing the `f` suffix."
+  },
+  {
+    "id": "cse014-d2-e2-16",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following is a valid variable name in C#?",
+    "options": [
+      "123Name",
+      "_name",
+      "My name",
+      "My-name",
+      "int"
+    ],
+    "correctAnswerText": "_name",
+    "explanation": "[Deck 2 · Exercise 2 · Q16] C# identifiers must start with a letter or underscore (`_`), contain no spaces or hyphens, and cannot be reserved keywords. Only `_name` satisfies all rules."
+  },
+  {
+    "id": "cse014-d2-e2-17",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In the C# snippet below, the error in line 1 is because:",
+    "code": "// Line 1: uint x = -5;\n// Line 2: float xy = 5.2;\n// Line 3: byte xyx = 150000;\n// Line 4: bool xyc = True;\n// Line 5: int aa = 5.5;",
+    "options": [
+      "uint is not a datatype",
+      "uint is unsigned int and the value is signed",
+      "we can't declare a variable named x",
+      "None of the mentioned"
+    ],
+    "correctAnswerText": "uint is unsigned int and the value is signed",
+    "explanation": "[Deck 2 · Exercise 2 · Q17] `uint` is an unsigned 32-bit integer (range `0` to `4,294,967,295`) and cannot store a negative (signed) value like `-5`."
+  },
+  {
+    "id": "cse014-d2-e2-18",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In the C# snippet below, the error in line 2 (`float xy = 5.2;`) is because:",
+    "code": "// Line 1: uint x = -5;\n// Line 2: float xy = 5.2;\n// Line 3: byte xyx = 150000;\n// Line 4: bool xyc = True;\n// Line 5: int aa = 5.5;",
+    "options": [
+      "The value must be identified as float by f suffix",
+      "Value represents double-precision number",
+      "The value is too large",
+      "Both a and b"
+    ],
+    "correctAnswerText": "Both a and b",
+    "explanation": "[Deck 2 · Exercise 2 · Q18] In C#, decimal literals like `5.2` default to `double` (double-precision) and cannot be implicitly narrowed to `float`—you must append the `f` suffix (`5.2f`). So both (a) and (b) are true."
+  },
+  {
+    "id": "cse014-d2-e2-19",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "In `byte xyx = 150000;`, the error in line 3 is because the value is too large for the byte data type.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswerText": "True",
+    "explanation": "[Deck 2 · Exercise 2 · Q19] True. The C# `byte` type is an unsigned 8-bit integer with valid range `0` to `255`, so `150000` overflows `byte` at compile time."
+  },
+  {
+    "id": "cse014-d2-e2-20",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "In `bool xyc = True;`, the error in line 4 is because True does not exist as a valid Boolean literal in C#.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswerText": "True",
+    "explanation": "[Deck 2 · Exercise 2 · Q20] True. C# is strictly case-sensitive: Boolean literals MUST be lowercase `true` or `false` (`True` is treated as an undeclared identifier)."
+  },
+  {
+    "id": "cse014-d2-e2-21",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "tf",
+    "sourceBadge": "doctor",
+    "question": "In `int aa = 5.5;`, the error in line 5 is because int only stores integer numbers.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswerText": "True",
+    "explanation": "[Deck 2 · Exercise 2 · Q21] True. `int` stores whole numbers only, and C# forbids implicit conversion from `double` (`5.5`) to `int`."
+  },
+  {
+    "id": "cse014-d3-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Why does the following C# code fail to compile (Lab 2 — User Input)?",
+    "code": "Console.Write(\"Enter your age: \");\nint age = Console.ReadLine();",
+    "options": [
+      "Console.ReadLine() returns a string and must be converted with Convert.ToInt32() or int.Parse()",
+      "Console.Write() cannot be used before Console.ReadLine()",
+      "int variables cannot store user input",
+      "Console.ReadLine() only reads a single character"
+    ],
+    "correctAnswerText": "Console.ReadLine() returns a string and must be converted with Convert.ToInt32() or int.Parse()",
+    "explanation": "[Deck 3 · Lab 2 Tracing · Q1] `Console.ReadLine()` always returns a `string`. To store an integer, you must explicitly convert it using `Convert.ToInt32(Console.ReadLine())` or `int.Parse(Console.ReadLine())`."
+  },
+  {
+    "id": "cse014-d3-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Which declaration is INVALID in C# (Lab 2 — Data Types)?",
+    "options": [
+      "char letter = 'A';",
+      "string word = \"A\";",
+      "char letter = \"A\";",
+      "bool isReady = false;"
+    ],
+    "correctAnswerText": "char letter = \"A\";",
+    "explanation": "[Deck 3 · Lab 2 Concept · Q2] In C#, `char` literals MUST use single quotes (`'A'`), while `string` literals MUST use double quotes (`\"A\"`). Assigning `\"A\"` to `char` causes a compile-time type mismatch."
+  },
+  {
+    "id": "cse014-d3-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 3 — Explicit Casting)?",
+    "code": "double myDouble = 9.78;\nint myInt = (int)myDouble;\nConsole.WriteLine(myInt);",
+    "options": [
+      "10",
+      "9.78",
+      "9",
+      "Compilation error"
+    ],
+    "correctAnswerText": "9",
+    "explanation": "[Deck 3 · Lab 3 Tracing · Q3] Explicit casting `(int)myDouble` TRUNCATES the fractional part toward zero—it does NOT round. So `9.78` becomes `9`."
+  },
+  {
+    "id": "cse014-d3-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 3 & Ch. 4 — Pre/Post Increment)?",
+    "code": "int a = 5;\nint b = ++a + a++;\nConsole.WriteLine(b + \" \" + a);",
+    "options": [
+      "11 7",
+      "12 7",
+      "12 6",
+      "10 7"
+    ],
+    "correctAnswerText": "12 7",
+    "explanation": "[Deck 3 · Lab 3 Tracing · Q4] C# evaluates operands strictly left-to-right (Ch. 4.13): Start a = 5. Left operand `++a` increments a to 6 and yields 6. Right operand `a++` yields current value 6, then increments a to 7. So b = 6 + 6 = 12 and final a = 7 -> prints `12 7`."
+  },
+  {
+    "id": "cse014-d3-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# statements (Ch. 4.9 — String Concatenation)?",
+    "code": "Console.WriteLine(\"Result: \" + 3 + 4);\nConsole.WriteLine(3 + 4 + \" :Result\");",
+    "options": [
+      "Result: 7 and 7 :Result",
+      "Result: 34 and 7 :Result",
+      "Result: 34 and 34 :Result",
+      "Result: 7 and 34 :Result"
+    ],
+    "correctAnswerText": "Result: 34 and 7 :Result",
+    "explanation": "[Deck 3 · Ch. 4 Tracing · Q5] `+` is left-associative. Line 1: `(\"Result: \" + 3)` becomes string `\"Result: 3\"`, then `+ 4` concatenates to `\"Result: 34\"`. Line 2: `(3 + 4)` adds ints first to `7`, then `+ \" :Result\"` gives `\"7 :Result\"`."
+  },
+  {
+    "id": "cse014-d3-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 3 — C# Math Class)?",
+    "code": "double x = Math.Sqrt(16) + Math.Abs(-3);\nConsole.WriteLine(Math.Min(x, 10));",
+    "options": [
+      "1",
+      "7",
+      "10",
+      "13"
+    ],
+    "correctAnswerText": "7",
+    "explanation": "[Deck 3 · Lab 3 Tracing · Q6] `Math.Sqrt(16)` = 4.0 and `Math.Abs(-3)` = 3, so `x = 7.0`. Then `Math.Min(7.0, 10)` returns `7`."
+  },
+  {
+    "id": "cse014-d3-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 3 — Compound Assignment)?",
+    "code": "int x = 10;\nx += 5;\nx /= 4;\nx %= 2;\nConsole.WriteLine(x);",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "3.75"
+    ],
+    "correctAnswerText": "1",
+    "explanation": "[Deck 3 · Lab 3 Tracing · Q7] Trace: Start x = 10. `x += 5` -> x = 15. `x /= 4` -> integer division 15 / 4 = 3. `x %= 2` -> 3 % 2 = 1. Prints `1`."
+  },
+  {
+    "id": "cse014-d3-08",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-5",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the output of the following C# code (Lab 5 — Divisibility Condition)?",
+    "code": "int n = 12;\nif (n % 2 == 0 && n % 3 == 0)\n    Console.WriteLine(\"Both\");\nelse if (n % 2 == 0)\n    Console.WriteLine(\"Only 2\");\nelse\n    Console.WriteLine(\"Neither\");",
+    "options": [
+      "Both",
+      "Only 2",
+      "Both followed by Only 2",
+      "Neither"
+    ],
+    "correctAnswerText": "Both",
+    "explanation": "[Deck 3 · Lab 5 Tracing · Q8] `12 % 2 == 0` is true AND `12 % 3 == 0` is true, so the first `if` executes and prints `Both`. In an `if / else if / else` chain, remaining branches are skipped once a match runs."
+  },
+  {
+    "id": "cse014-d3-09",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-5",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What happens in C# if a non-empty `case` block inside a `switch` statement omits `break;` (Lab 4 & Ch. 5.4)?",
+    "code": "int day = 1;\nswitch (day)\n{\n    case 1:\n        Console.WriteLine(\"Mon\");\n    case 2:\n        Console.WriteLine(\"Tue\");\n        break;\n}",
+    "options": [
+      "It prints Mon then Tue (automatic fall-through)",
+      "It causes a compilation error",
+      "It prints Mon only",
+      "It skips to default"
+    ],
+    "correctAnswerText": "It causes a compilation error",
+    "explanation": "[Deck 3 · Lab 4 Concept · Q9] Unlike older C-family languages, C# strictly forbids implicit fall-through from a non-empty `case` section (CS0163: Control cannot fall through from one case label to another). Every non-empty `case` must end with `break;`, `return;`, or `goto`."
+  },
+  {
+    "id": "cse014-d3-10",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-5",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the result of compiling the following C# code (Ch. 5.5 — Variable Scope)?",
+    "code": "int x = 10;\nif (x > 5)\n{\n    int y = 20;\n}\nConsole.WriteLine(y);",
+    "options": [
+      "Prints 20",
+      "Prints 0",
+      "Compilation error",
+      "Prints 10"
+    ],
+    "correctAnswerText": "Compilation error",
+    "explanation": "[Deck 3 · Ch. 5 Concept · Q10] Variable `y` is declared inside the `if` block `{ ... }`, so its scope ends at the closing brace `}`. Referencing `y` outside that block produces a compile-time error (CS0103: `y` does not exist in the current context)."
+  },
+  {
+    "id": "cse014-d3-11",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 4 — `while` vs `do-while`)?",
+    "code": "int i = 5;\nwhile (i < 5)\n{\n    Console.Write(\"W\");\n}\ndo\n{\n    Console.Write(\"D\");\n} while (i < 5);",
+    "options": [
+      "WD",
+      "W",
+      "D",
+      "Nothing is printed"
+    ],
+    "correctAnswerText": "D",
+    "explanation": "[Deck 3 · Lab 4 Tracing · Q11] `while (5 < 5)` checks the condition first (false), so its body executes 0 times. `do-while` executes its body ONCE before checking `5 < 5` (false), printing `D`."
+  },
+  {
+    "id": "cse014-d3-12",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# `for` loop (Lab 4, p. 15)?",
+    "code": "for (int i = 0; i <= 5; i = i + 2)\n{\n    Console.Write(i + \" \");\n}",
+    "options": [
+      "0 2 4 ",
+      "0 1 2 3 4 5 ",
+      "2 4 6 ",
+      "0 2 4 5 "
+    ],
+    "correctAnswerText": "0 2 4 ",
+    "explanation": "[Deck 3 · Lab 4 Tracing · Q12] Trace: i = 0 (<= 5) prints `0 `; i = 2 (<= 5) prints `2 `; i = 4 (<= 5) prints `4 `; i = 6 (6 <= 5 is false) stops. Output: `0 2 4 `."
+  },
+  {
+    "id": "cse014-d3-13",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 4 — `break` keyword)?",
+    "code": "for (int i = 0; i < 6; i++)\n{\n    if (i == 3)\n        break;\n    Console.Write(i + \" \");\n}",
+    "options": [
+      "0 1 2 ",
+      "0 1 2 3 ",
+      "0 1 2 4 5 ",
+      "1 2 3 "
+    ],
+    "correctAnswerText": "0 1 2 ",
+    "explanation": "[Deck 3 · Lab 4 Tracing · Q13] Trace: i = 0 -> prints `0 `; i = 1 -> prints `1 `; i = 2 -> prints `2 `; i = 3 -> `break` exits the entire loop immediately before printing 3. Output: `0 1 2 `."
+  },
+  {
+    "id": "cse014-d3-14",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 4 — `continue` keyword)?",
+    "code": "for (int i = 0; i < 6; i++)\n{\n    if (i == 3)\n        continue;\n    Console.Write(i + \" \");\n}",
+    "options": [
+      "0 1 2 ",
+      "0 1 2 4 5 ",
+      "0 1 2 3 4 5 ",
+      "3 "
+    ],
+    "correctAnswerText": "0 1 2 4 5 ",
+    "explanation": "[Deck 3 · Lab 4 Tracing · Q14] `continue` skips ONLY the current iteration (`i == 3`) and jumps directly to `i++` for the next iteration. So 0, 1, 2, 4, and 5 are printed."
+  },
+  {
+    "id": "cse014-d3-15",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "How many `*` characters are printed by the following nested loop (Lab 6 Ex. 4)?",
+    "code": "for (int i = 1; i <= 4; i++)\n{\n    for (int j = 1; j <= i; j++)\n    {\n        Console.Write(\"* \");\n    }\n    Console.WriteLine();\n}",
+    "options": [
+      "4",
+      "16",
+      "10",
+      "12"
+    ],
+    "correctAnswerText": "10",
+    "explanation": "[Deck 3 · Lab 6 Tracing · Q15] Row i = 1 prints 1 star; i = 2 prints 2 stars; i = 3 prints 3 stars; i = 4 prints 4 stars. Total stars = 1 + 2 + 3 + 4 = 10."
+  },
+  {
+    "id": "cse014-d3-16",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the output of the following C# array snippet (Lab 7 — `Length` Property)?",
+    "code": "string[] cars = { \"Volvo\", \"BMW\", \"Ford\", \"Mazda\" };\nConsole.WriteLine(cars.Length + \" \" + cars[cars.Length - 1]);",
+    "options": [
+      "4 Mazda",
+      "3 Mazda",
+      "4 Ford",
+      "IndexOutOfRangeException"
+    ],
+    "correctAnswerText": "4 Mazda",
+    "explanation": "[Deck 3 · Lab 7 Tracing · Q16] `cars.Length` is 4 (total elements). Because indices start at 0, the last element is at index `cars.Length - 1 = 3`, which is `\"Mazda\"`. Output: `4 Mazda`."
+  },
+  {
+    "id": "cse014-d3-17",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following `foreach` loop (Lab 7 Ex. 2 — Even Elements)?",
+    "code": "int[] nums = { 3, 6, 1, 8, 9, 3 };\nint sum = 0;\nforeach (int n in nums)\n{\n    if (n % 2 == 0)\n        sum += n;\n}\nConsole.WriteLine(sum);",
+    "options": [
+      "30",
+      "14",
+      "16",
+      "2"
+    ],
+    "correctAnswerText": "14",
+    "explanation": "[Deck 3 · Lab 7 Tracing · Q17] Trace: 3 (odd), 6 (even -> sum = 6), 1 (odd), 8 (even -> sum = 6 + 8 = 14), 9 (odd), 3 (odd). Prints `14`."
+  },
+  {
+    "id": "cse014-d3-18",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 8 — Descending Sort)?",
+    "code": "int[] nums = { 5, 1, 8, 9 };\nArray.Sort(nums);\nArray.Reverse(nums);\nConsole.WriteLine(nums[0] + \" \" + nums[3]);",
+    "options": [
+      "1 9",
+      "9 1",
+      "5 9",
+      "9 5"
+    ],
+    "correctAnswerText": "9 1",
+    "explanation": "[Deck 3 · Lab 8 Tracing · Q18] `Array.Sort(nums)` sorts ascending to `{1, 5, 8, 9}`. `Array.Reverse(nums)` reverses it to descending `{9, 8, 5, 1}`. So `nums[0] = 9` and `nums[3] = 1` -> `9 1`."
+  },
+  {
+    "id": "cse014-d3-19",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Ch. 7.6 & Lab 8 — Copying Arrays)?",
+    "code": "int[] a = { 10, 20, 30 };\nint[] b = a;\nb[1] = 99;\nConsole.WriteLine(a[1]);",
+    "options": [
+      "20",
+      "99",
+      "10",
+      "Compilation error"
+    ],
+    "correctAnswerText": "99",
+    "explanation": "[Deck 3 · Ch. 7 & Lab 8 Tracing · Q19] Arrays are reference types! Writing `int[] b = a;` copies ONLY the reference, so `a` and `b` point to the exact same array in memory. Changing `b[1] = 99` changes `a[1]` to `99`. (Use `a.CopyTo(b, 0)` for an independent copy.)"
+  },
+  {
+    "id": "cse014-d3-20",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the output of the following 2D array code (Lab 8 & Lab 9 — Multidimensional Arrays)?",
+    "code": "int[,] grid = { { 1, 4, 2 }, { 3, 6, 8 } };\nConsole.WriteLine(grid.GetLength(0) + \" \" + grid.GetLength(1) + \" \" + grid[0, 2]);",
+    "options": [
+      "2 3 2",
+      "3 2 2",
+      "2 3 4",
+      "6 3 2"
+    ],
+    "correctAnswerText": "2 3 2",
+    "explanation": "[Deck 3 · Lab 8 Tracing · Q20] `grid` has 2 rows (`GetLength(0) == 2`) and 3 columns (`GetLength(1) == 3`). `grid[0, 2]` is row 0, col 2 = `2`. Output: `2 3 2`."
+  },
+  {
+    "id": "cse014-d3-21",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Lab 10 — Default Parameters & Named Arguments)?",
+    "code": "static void Greet(string name = \"Nada\", int age = 20)\n{\n    Console.WriteLine(name + \":\" + age);\n}\n// Inside Main:\nGreet(age: 25);",
+    "options": [
+      "Nada:25",
+      "25:20",
+      "Nada:20",
+      "Compilation error"
+    ],
+    "correctAnswerText": "Nada:25",
+    "explanation": "[Deck 3 · Lab 10 Tracing · Q21] Calling `Greet(age: 25)` uses a named argument for `age` (25) while omitting `name`, so `name` falls back to its default value `\"Nada\"`. Output: `Nada:25`."
+  },
+  {
+    "id": "cse014-d3-22",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Which condition allows two methods in the same C# class to share the same name (Method Overloading — Lab 10)?",
+    "options": [
+      "They have different return types only, with identical parameter lists",
+      "They have different numbers and/or types of parameters",
+      "One method is static and the other is void with identical parameters",
+      "They have different parameter names only"
+    ],
+    "correctAnswerText": "They have different numbers and/or types of parameters",
+    "explanation": "[Deck 3 · Lab 10 Concept · Q22] Method overloading distinguishes methods strictly by their parameter list (different number of parameters and/or different parameter types). Changing only return type or parameter names causes a compile error."
+  },
+  {
+    "id": "cse014-d3-23",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Ch. 8.9 — Pass by Value vs `ref`)?",
+    "code": "static void IncVal(int a) { a++; }\nstatic void IncRef(ref int b) { b++; }\n// Inside Main:\nint x = 5, y = 10;\nIncVal(x);\nIncRef(ref y);\nConsole.WriteLine(x + \" \" + y);",
+    "options": [
+      "6 11",
+      "5 10",
+      "5 11",
+      "6 10"
+    ],
+    "correctAnswerText": "5 11",
+    "explanation": "[Deck 3 · Ch. 8.9 Tracing · Q23] `IncVal(x)` passes a copy of `x` by value, so incrementing `a` leaves `x = 5` unchanged. `IncRef(ref y)` passes `y` by reference, so `b++` modifies `y` directly to `11`. Output: `5 11`."
+  },
+  {
+    "id": "cse014-d3-24",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the exact output of the following C# code (Ch. 8.10 — Passing an Array by Value)?",
+    "code": "static void Modify(int[] a)\n{\n    for (int i = 0; i < a.Length; i++)\n        a[i]++;\n    a = new int[5];\n}\n// Inside Main:\nint[] x = { 1, 2, 3 };\nModify(x);\nConsole.WriteLine(x.Length + \":\" + x[0]);",
+    "options": [
+      "5:0",
+      "3:1",
+      "3:2",
+      "5:2"
+    ],
+    "correctAnswerText": "3:2",
+    "explanation": "[Deck 3 · Ch. 8.10 Tracing · Q24] Passing `x` by value copies the reference: the loop mutates the shared array elements `{1,2,3}` -> `{2,3,4}` (so `x[0]` becomes 2). Then `a = new int[5]` only reassigns the local copy `a`—`x` still points to the 3-element array. Output: `3:2`."
+  }
+]

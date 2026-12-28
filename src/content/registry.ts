@@ -50,9 +50,9 @@ function hydrateSubjectCounts(seed: SubjectSeed): Subject {
 /**
  * Official NMU Fall 2026–2027 Level 1 · Semester 1 Curriculum Registry.
  * Ordered for maximum exam-week utility:
- *  1–2: Upcoming active exams (PSC101, PHY211)
- *  3–4: Completed exam archives open for revision (LAN011, MGT101)
- *  5–6: Coming soon (CSE014, MAT114)
+ *  1–3: Upcoming active exams (PSC101, PHY211, CSE014)
+ *  4–5: Completed exam archives open for revision (LAN011, MGT101)
+ *  6:   Coming soon (MAT114)
  */
 const SUBJECT_SEEDS: SubjectSeed[] = [
   {
@@ -92,6 +92,25 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
       "الكهرباء الساكنة وقانون جاوس والجهد والمكثفات ودوائر التيار المستمر والمتردد والمغناطيسية والبصريات الهندسية.",
   },
   {
+    id: "cse014",
+    code: "CSE014",
+    title: "Structured Programming (C#)",
+    titleAr: "البرمجة الهيكلية (C#)",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2026-12-28",
+    verificationBadge: "C# bank, exercises & 10 labs verified",
+    verificationBadgeAr: "بنك C# والتمارين و 10 معامل مراجَعة",
+    status: "active",
+    examDate: "2027-01-04T13:00:00+02:00",
+    description:
+      "Pure C# (.NET): syntax, types & casting, operators, branching, loops, 1D/2D arrays, methods, and output tracing.",
+    descriptionAr:
+      "البرمجة بلغة C# (.NET): الأساسيات وأنواع البيانات والتحويل والعوامل والشروط والحلقات والمصفوفات والدوال وتتبع المخرجات.",
+    hasPracticalLab: false,
+  },
+  {
     id: "lan011",
     code: "LAN011",
     title: "Arabic Language",
@@ -128,24 +147,6 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
       "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
   },
   {
-    id: "cse014",
-    code: "CSE014",
-    title: "Structured Programming (C#)",
-    titleAr: "البرمجة الهيكلية (C#)",
-    level: 1,
-    semester: 1,
-    lang: "en",
-    updatedAt: "2026-12-28",
-    verificationBadge: "Coming Soon · C#",
-    verificationBadgeAr: "قريبًا · C#",
-    status: "coming_soon",
-    examDate: "2027-01-04T13:00:00+02:00",
-    description:
-      "Coming Soon — Structured Programming (C#): control flow, value types, methods, arrays, and exam drills.",
-    descriptionAr:
-      "قريبًا — البرمجة الهيكلية (C#): التحكم في التدفق والأنواع والدوال والمصفوفات وتدريبات الامتحان.",
-  },
-  {
     id: "mat114",
     code: "MAT114",
     title: "Analytical Geometry & Calculus I",
@@ -178,6 +179,19 @@ export function isSubjectOpen(status: SubjectStatus): boolean {
 
 export const LATEST_DROPS: UpdateDropItem[] = [
   {
+    id: "drop-cse014-wave3",
+    subjectId: "cse014",
+    tab: "banks",
+    courseCode: "CSE014",
+    title: `${RAW_BUNDLES.cse014.questions.length} verified C# questions, ${RAW_BUNDLES.cse014.lectures.length} modules & ${RAW_BUNDLES.cse014.pdfs.length} PDFs`,
+    titleAr: `${RAW_BUNDLES.cse014.questions.length} سؤال C# مراجَع و ${RAW_BUNDLES.cse014.lectures.length} وحدات شرح و ${RAW_BUNDLES.cse014.pdfs.length} ملف PDF`,
+    detail: "Official Test Bank, Exercises 1 & 2, Labs 1–10 trace drills, and Exam Night C# sheet",
+    detailAr: "بنك الأسئلة الرسمي والتمارين 1 و 2 وتدريبات تتبع المعامل 1–10 وورقة ليلة الامتحان",
+    date: "Dec 28",
+    dateAr: "28 ديسمبر",
+    isNew: true,
+  },
+  {
     id: "drop-phy211-wave2",
     subjectId: "phy211",
     tab: "banks",
@@ -201,34 +215,10 @@ export const LATEST_DROPS: UpdateDropItem[] = [
     detailAr: "بنك د. محمد عبد اللطيف الكامل واختبارات المحاضرات والمصطلحات القانونية وورقة ليلة الامتحان",
     date: "Dec 28",
     dateAr: "28 ديسمبر",
-    isNew: true,
-  },
-  {
-    id: "drop-lan011-bank",
-    subjectId: "lan011",
-    tab: "banks",
-    courseCode: "LAN011",
-    title: `${RAW_BUNDLES.lan011.questions.length} verified questions across ${RAW_BUNDLES.lan011.lectures.length} lectures`,
-    titleAr: `${RAW_BUNDLES.lan011.questions.length} سؤالًا مراجَعًا عبر ${RAW_BUNDLES.lan011.lectures.length} محاضرات كاملة`,
-    detail: "9 balanced exam models, coverage matrix, and Exam Night PDF sheet",
-    detailAr: "9 نماذج امتحانات متوازنة ومصفوفة تغطية وورقة ليلة الامتحان",
-    date: "Dec 27",
-    dateAr: "27 ديسمبر",
   },
 ];
 
 export const DROPPING_NEXT: UpdateDropItem[] = [
-  {
-    id: "next-cse014-wave3",
-    subjectId: "cse014",
-    courseCode: "CSE014",
-    title: "Coming Soon — Structured Programming (C#)",
-    titleAr: "قريبًا — البرمجة الهيكلية (C#)",
-    detail: "Exam Jan 4 · 1:00 PM — C# lectures, verified question bank & exam drills",
-    detailAr: "امتحان 4 يناير · 1:00 م — محاضرات C# وبنك الأسئلة المراجَع وتدريبات الامتحان",
-    date: "Jan 4",
-    dateAr: "4 يناير",
-  },
   {
     id: "next-mat114-wave4",
     subjectId: "mat114",

@@ -1,5 +1,145 @@
 [
   {
+    "id": "cse014-pdf-lec-00-cse014-main",
+    "subjectId": "cse014",
+    "title": "Lecture 00 — cse014 main",
+    "category": "lecture",
+    "url": "/pdfs/cse014/lec-00-cse014-main.pdf",
+    "fileName": "lec-00-cse014-main.pdf",
+    "sizeLabel": "1.1 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-bank-01-test-bank",
+    "subjectId": "cse014",
+    "title": "Test Bank 01 — test bank",
+    "category": "bank",
+    "url": "/pdfs/cse014/bank-01-test-bank.pdf",
+    "fileName": "bank-01-test-bank.pdf",
+    "sizeLabel": "118 KB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-01",
+    "subjectId": "cse014",
+    "title": "Lab 01",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-01.pdf",
+    "fileName": "lab-01.pdf",
+    "sizeLabel": "2.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-02",
+    "subjectId": "cse014",
+    "title": "Lab 02",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-02.pdf",
+    "fileName": "lab-02.pdf",
+    "sizeLabel": "1.6 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-03",
+    "subjectId": "cse014",
+    "title": "Lab 03",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-03.pdf",
+    "fileName": "lab-03.pdf",
+    "sizeLabel": "2.0 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-04",
+    "subjectId": "cse014",
+    "title": "Lab 04",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-04.pdf",
+    "fileName": "lab-04.pdf",
+    "sizeLabel": "1.9 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-05",
+    "subjectId": "cse014",
+    "title": "Lab 05",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-05.pdf",
+    "fileName": "lab-05.pdf",
+    "sizeLabel": "755 KB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-06",
+    "subjectId": "cse014",
+    "title": "Lab 06",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-06.pdf",
+    "fileName": "lab-06.pdf",
+    "sizeLabel": "792 KB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-07",
+    "subjectId": "cse014",
+    "title": "Lab 07",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-07.pdf",
+    "fileName": "lab-07.pdf",
+    "sizeLabel": "1.7 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-08",
+    "subjectId": "cse014",
+    "title": "Lab 08",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-08.pdf",
+    "fileName": "lab-08.pdf",
+    "sizeLabel": "1.5 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-09",
+    "subjectId": "cse014",
+    "title": "Lab 09",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-09.pdf",
+    "fileName": "lab-09.pdf",
+    "sizeLabel": "1.8 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-lab-10",
+    "subjectId": "cse014",
+    "title": "Lab 10",
+    "category": "sheet",
+    "url": "/pdfs/cse014/lab-10.pdf",
+    "fileName": "lab-10.pdf",
+    "sizeLabel": "1.5 MB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-sheet-01-exercise-1",
+    "subjectId": "cse014",
+    "title": "Sheet 01 — exercise 1",
+    "category": "sheet",
+    "url": "/pdfs/cse014/sheet-01-exercise-1.pdf",
+    "fileName": "sheet-01-exercise-1.pdf",
+    "sizeLabel": "253 KB",
+    "isExternal": false
+  },
+  {
+    "id": "cse014-pdf-sheet-02-exercise-2",
+    "subjectId": "cse014",
+    "title": "Sheet 02 — exercise 2",
+    "category": "sheet",
+    "url": "/pdfs/cse014/sheet-02-exercise-2.pdf",
+    "fileName": "sheet-02-exercise-2.pdf",
+    "sizeLabel": "423 KB",
+    "isExternal": false
+  },
+  {
     "id": "phy211-pdf-lec-01",
     "subjectId": "phy211",
     "title": "Lecture 01",

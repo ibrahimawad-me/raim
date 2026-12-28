@@ -303,10 +303,179 @@ function validateLearnBlock(block, blockRef) {
       break;
     }
 
+    case "intuition": {
+      if (!isNonEmptyString(block.title)) {
+        addError(blockRef, "`intuition` block requires non-empty `title` string.");
+      }
+      if (!isNonEmptyString(block.body)) {
+        addError(blockRef, "`intuition` block requires non-empty `body` string.");
+      }
+      if (
+        block.keyTakeaway !== undefined &&
+        !isNonEmptyString(block.keyTakeaway)
+      ) {
+        addError(
+          blockRef,
+          "`intuition.keyTakeaway` must be a non-empty string when present."
+        );
+      }
+      break;
+    }
+
+    case "decisionMatrix": {
+      if (!isNonEmptyString(block.title)) {
+        addError(
+          blockRef,
+          "`decisionMatrix` block requires non-empty `title` string."
+        );
+      }
+      if (!Array.isArray(block.headers) || block.headers.length < 2) {
+        addError(
+          blockRef,
+          "`decisionMatrix` block requires `headers` array with at least 2 columns."
+        );
+        return;
+      }
+      if (!Array.isArray(block.rows) || block.rows.length === 0) {
+        addError(
+          blockRef,
+          "`decisionMatrix` block requires a non-empty `rows` 2D array."
+        );
+        return;
+      }
+      block.rows.forEach((row, rIdx) => {
+        if (!Array.isArray(row) || row.length !== block.headers.length) {
+          addError(
+            blockRef,
+            `\`decisionMatrix.rows[${rIdx}]\` length (${
+              Array.isArray(row) ? row.length : "non-array"
+            }) must match headers length (${block.headers.length}).`
+          );
+        }
+      });
+      break;
+    }
+
+    case "workedExample": {
+      if (!isNonEmptyString(block.title)) {
+        addError(
+          blockRef,
+          "`workedExample` block requires non-empty `title` string."
+        );
+      }
+      if (!isNonEmptyString(block.problem)) {
+        addError(
+          blockRef,
+          "`workedExample` block requires non-empty `problem` string."
+        );
+      }
+      if (block.code !== undefined && !isNonEmptyString(block.code)) {
+        addError(
+          blockRef,
+          "`workedExample.code` must be a non-empty string when present."
+        );
+      }
+      if (!Array.isArray(block.steps) || block.steps.length === 0) {
+        addError(
+          blockRef,
+          "`workedExample` block requires a non-empty `steps` string array."
+        );
+      } else {
+        block.steps.forEach((step, sIdx) => {
+          if (!isNonEmptyString(step)) {
+            addError(
+              blockRef,
+              `\`workedExample.steps[${sIdx}]\` must be a non-empty string.`
+            );
+          }
+        });
+      }
+      if (block.traceTable !== undefined) {
+        const tt = block.traceTable;
+        if (
+          !tt ||
+          typeof tt !== "object" ||
+          !Array.isArray(tt.headers) ||
+          tt.headers.length < 1 ||
+          !Array.isArray(tt.rows) ||
+          tt.rows.length === 0
+        ) {
+          addError(
+            blockRef,
+            "`workedExample.traceTable` requires non-empty `headers` and `rows` arrays."
+          );
+        } else {
+          tt.rows.forEach((row, rIdx) => {
+            if (!Array.isArray(row) || row.length !== tt.headers.length) {
+              addError(
+                blockRef,
+                `\`workedExample.traceTable.rows[${rIdx}]\` length (${
+                  Array.isArray(row) ? row.length : "non-array"
+                }) must match headers length (${tt.headers.length}).`
+              );
+            }
+          });
+        }
+      }
+      if (!isNonEmptyString(block.finalAnswer)) {
+        addError(
+          blockRef,
+          "`workedExample` block requires non-empty `finalAnswer` string."
+        );
+      }
+      break;
+    }
+
+    case "selfCheck": {
+      if (block.title !== undefined && !isNonEmptyString(block.title)) {
+        addError(
+          blockRef,
+          "`selfCheck.title` must be a non-empty string when present."
+        );
+      }
+      if (!Array.isArray(block.items) || block.items.length === 0) {
+        addError(
+          blockRef,
+          "`selfCheck` block requires a non-empty `items` array."
+        );
+      } else {
+        block.items.forEach((item, iIdx) => {
+          if (
+            !item ||
+            typeof item !== "object" ||
+            !isNonEmptyString(item.question) ||
+            !isNonEmptyString(item.answer)
+          ) {
+            addError(
+              blockRef,
+              `\`selfCheck.items[${iIdx}]\` requires non-empty \`question\` and \`answer\`.`
+            );
+          } else {
+            if (item.code !== undefined && !isNonEmptyString(item.code)) {
+              addError(
+                blockRef,
+                `\`selfCheck.items[${iIdx}].code\` must be a non-empty string when present.`
+              );
+            }
+            if (
+              item.explanation !== undefined &&
+              !isNonEmptyString(item.explanation)
+            ) {
+              addError(
+                blockRef,
+                `\`selfCheck.items[${iIdx}].explanation\` must be a non-empty string when present.`
+              );
+            }
+          }
+        });
+      }
+      break;
+    }
+
     default:
       addError(
         blockRef,
-        `Unknown Learn block type "${String(block.type)}". Expected bullets | compare | code | formula | traps.`
+        `Unknown Learn block type "${String(block.type)}". Expected bullets | compare | code | formula | traps | intuition | decisionMatrix | workedExample | selfCheck.`
       );
   }
 }
@@ -330,6 +499,23 @@ function validateLectures(lectures, sourceLabel) {
     }
     if (!isNonEmptyString(lec.id) || !isNonEmptyString(lec.title)) {
       addError(lRef, "Lecture requires non-empty `id` and `title`.");
+    }
+    if (
+      lec.estimatedMinutes !== undefined &&
+      (typeof lec.estimatedMinutes !== "number" ||
+        !Number.isFinite(lec.estimatedMinutes) ||
+        lec.estimatedMinutes <= 0)
+    ) {
+      addError(
+        lRef,
+        "`estimatedMinutes` must be a positive number when present."
+      );
+    }
+    if (
+      lec.relatedDeck !== undefined &&
+      !isNonEmptyString(lec.relatedDeck)
+    ) {
+      addError(lRef, "`relatedDeck` must be a non-empty string when present.");
     }
     if (!Array.isArray(lec.sections)) {
       addError(lRef, "Lecture requires `sections` array.");

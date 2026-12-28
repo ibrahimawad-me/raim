@@ -322,9 +322,14 @@ export function SubjectWorkspaceClient({
         focusMode ? "py-14 sm:py-16" : "py-8 sm:py-10"
       }`}
     >
-      {/* Unified Subject Switcher & Header Card (Hidden in Studio Focus Mode) */}
+      {/* Unified Subject Switcher & Header Card (Hidden in Studio Focus Mode & Learn Print) */}
       {!focusMode && (
-        <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
+        <SpecularCard
+          as="section"
+          className={`rounded-[22px] p-5 sm:p-6 ${
+            activeTab === "learn" ? "no-print" : ""
+          }`}
+        >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
             {isOpen && (
               <div dir="ltr" className="overflow-x-auto max-w-full no-print">
@@ -487,6 +492,7 @@ export function SubjectWorkspaceClient({
                 activeLessonId={activeLessonId}
                 onSelectLesson={handleSelectLesson}
                 onPracticeLecture={handlePracticeLecture}
+                onOpenBanks={() => handleSelectTab("banks")}
               />
             )}
 

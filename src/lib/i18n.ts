@@ -319,6 +319,26 @@ export interface UiCopy {
       markedAsRead: string;
       markedToast: string;
       unmarkedToast: string;
+      masteredProgress: (done: number, total: number) => string;
+      markAsMastered: string;
+      masteredLabel: string;
+      masteredToast: string;
+      unmasteredToast: string;
+      practiceInBanks: string;
+      saveLecturePdf: string;
+      expandAllSolutions: string;
+      collapseAllSolutions: string;
+      showSolution: string;
+      hideSolution: string;
+      revealAnswer: string;
+      hideAnswer: string;
+      finalAnswerLabel: string;
+      traceTableTitle: string;
+      selfCheckTitle: string;
+      keyTakeawayLabel: string;
+      minutesRead: (min: number) => string;
+      previousLecture: string;
+      nextLecture: string;
       previousLesson: string;
       nextLesson: string;
       emptyTitle: string;
@@ -956,6 +976,26 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         markedAsRead: "Marked as Read",
         markedToast: "Lesson marked as read",
         unmarkedToast: "Read mark cleared",
+        masteredProgress: (done, total) => `${done} / ${total} mastered`,
+        markAsMastered: "Mark as Mastered",
+        masteredLabel: "Mastered",
+        masteredToast: "Lecture marked as mastered",
+        unmasteredToast: "Lecture mastery cleared",
+        practiceInBanks: "Practice in Banks",
+        saveLecturePdf: "Save as PDF",
+        expandAllSolutions: "Expand All Solutions",
+        collapseAllSolutions: "Collapse All",
+        showSolution: "Show Step-by-Step Solution",
+        hideSolution: "Hide Solution",
+        revealAnswer: "Reveal Answer",
+        hideAnswer: "Hide Answer",
+        finalAnswerLabel: "Final Answer",
+        traceTableTitle: "Variable Trace Table",
+        selfCheckTitle: "Self-Check",
+        keyTakeawayLabel: "Key Takeaway",
+        minutesRead: (min) => `${min} min read`,
+        previousLecture: "Previous Lecture",
+        nextLecture: "Next Lecture",
         previousLesson: "Previous",
         nextLesson: "Next",
         emptyTitle: "No lessons published yet",
@@ -1603,6 +1643,26 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         markedAsRead: "تمت القراءة",
         markedToast: "تم تحديد الدرس كمقروء",
         unmarkedToast: "تم إلغاء علامة القراءة",
+        masteredProgress: (done, total) => `أُتقِن ${done} / ${total}`,
+        markAsMastered: "تحديد كمُتقَن",
+        masteredLabel: "تم الإتقان",
+        masteredToast: "تم تحديد المحاضرة كمُتقَنة",
+        unmasteredToast: "تم إلغاء علامة الإتقان",
+        practiceInBanks: "تدرّب في بنك الأسئلة",
+        saveLecturePdf: "حفظ كـ PDF",
+        expandAllSolutions: "إظهار كل الحلول",
+        collapseAllSolutions: "إخفاء الكل",
+        showSolution: "عرض الحل خطوة بخطوة",
+        hideSolution: "إخفاء الحل",
+        revealAnswer: "إظهار الإجابة",
+        hideAnswer: "إخفاء الإجابة",
+        finalAnswerLabel: "الإجابة النهائية",
+        traceTableTitle: "جدول تتبّع المتغيرات",
+        selfCheckTitle: "اختبر فهمك",
+        keyTakeawayLabel: "الخلاصة",
+        minutesRead: (min) => `${min} دقيقة قراءة`,
+        previousLecture: "المحاضرة السابقة",
+        nextLecture: "المحاضرة التالية",
         previousLesson: "السابق",
         nextLesson: "التالي",
         emptyTitle: "لا توجد دروس منشورة بعد",

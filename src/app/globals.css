@@ -633,6 +633,15 @@
   border-radius: 99px;
 }
 
+/* Interactive Learn collapsible solutions & self-checks (auto-expanded in print) */
+.learn-collapsible-body[data-expanded="false"] {
+  display: none;
+}
+
+.learn-print-only {
+  display: none;
+}
+
 @media print {
   :root,
   .dark,
@@ -732,6 +741,41 @@
     box-shadow: none !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  /* Learn Editorial Reader: flow cleanly across A4 pages while keeping blocks intact */
+  .learn-print-article {
+    border: none !important;
+    padding: 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .learn-print-only {
+    display: block !important;
+  }
+
+  .learn-collapsible-body,
+  .learn-collapsible-body[data-expanded="false"] {
+    display: block !important;
+  }
+
+  .learn-block-card,
+  .learn-print-article table,
+  .learn-print-article pre,
+  .learn-print-article .katex-display {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .learn-print-article pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: visible !important;
+  }
+
+  .learn-print-article .overflow-x-auto {
+    overflow-x: visible !important;
   }
 }
 

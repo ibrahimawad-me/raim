@@ -84,6 +84,12 @@ interface RaimContextValue {
   toggleLessonRead: (subjectId: string, lessonId: string) => boolean;
   isLessonRead: (subjectId: string, lessonId: string) => boolean;
   getReadLessonCount: (subjectId: string, validLessonIds?: string[]) => number;
+  toggleLectureMastered: (subjectId: string, lectureId: string) => boolean;
+  isLectureMastered: (subjectId: string, lectureId: string) => boolean;
+  getMasteredLectureCount: (
+    subjectId: string,
+    validLectureIds?: string[]
+  ) => number;
   getSubjectMastery: (subjectId: string, totalQuestions: number) => number;
   getSubjectMasteryState: (subjectId: string) => SubjectMasteryData;
   toggleBookmark: (subjectId: string, questionId: string) => boolean;
@@ -452,6 +458,61 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     [state.progress]
   );
 
+  const toggleLectureMastered = useCallback(
+    (rawSubjectId: string, lectureId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
+      let nowMastered = false;
+      updateState((prev) => {
+        const current = prev.progress[subjectId] ?? {
+          masteredQuestionIds: [],
+          answeredQuestionIds: [],
+          completedLectureIds: [],
+          completedLessonIds: [],
+        };
+        const exists = current.completedLectureIds.includes(lectureId);
+        nowMastered = !exists;
+        const nextLectureIds = exists
+          ? current.completedLectureIds.filter((id) => id !== lectureId)
+          : [...current.completedLectureIds, lectureId];
+
+        return {
+          ...prev,
+          progress: {
+            ...prev.progress,
+            [subjectId]: {
+              ...current,
+              completedLectureIds: nextLectureIds,
+            },
+          },
+        };
+      });
+      return nowMastered;
+    },
+    [updateState]
+  );
+
+  const isLectureMastered = useCallback(
+    (rawSubjectId: string, lectureId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
+      return (
+        state.progress[subjectId]?.completedLectureIds.includes(lectureId) ??
+        false
+      );
+    },
+    [state.progress]
+  );
+
+  const getMasteredLectureCount = useCallback(
+    (rawSubjectId: string, validLectureIds?: string[]): number => {
+      const subjectId = resolveSubjectId(rawSubjectId);
+      const masteredIds = state.progress[subjectId]?.completedLectureIds ?? [];
+      if (!validLectureIds) return masteredIds.length;
+      const validSet = new Set(validLectureIds);
+      return masteredIds.filter((id) => validSet.has(id)).length;
+    },
+    [state.progress]
+  );
+
   const getSubjectMastery = useCallback(
     (subjectId: string, totalQuestions: number) => {
       const fromEngine = computeSubjectMasteryPercent(
@@ -752,6 +813,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       toggleLessonRead,
       isLessonRead,
       getReadLessonCount,
+      toggleLectureMastered,
+      isLectureMastered,
+      getMasteredLectureCount,
       getSubjectMastery,
       getSubjectMasteryState,
       toggleBookmark,
@@ -801,6 +865,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       toggleLessonRead,
       isLessonRead,
       getReadLessonCount,
+      toggleLectureMastered,
+      isLectureMastered,
+      getMasteredLectureCount,
       getSubjectMastery,
       getSubjectMasteryState,
       toggleBookmark,

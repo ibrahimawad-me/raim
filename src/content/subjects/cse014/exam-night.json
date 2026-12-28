@@ -1,5 +1,102 @@
 {
-  "keyNumbers": [],
-  "distinctions": [],
-  "keyFormulasOrProofs": []
+  "keyNumbers": [
+    {
+      "label": "C# Entry Point & Output",
+      "value": "Main() · WriteLine()",
+      "isNumeric": false,
+      "note": "Every C# program starts in static void Main(string[] args). Console.WriteLine() appends a newline; Console.Write() stays on the same line."
+    },
+    {
+      "label": "Common Value Type Sizes",
+      "value": "int 4B · double 8B · char 2B",
+      "isNumeric": false,
+      "note": "int (4 bytes), float (4B, needs f suffix), double (8B, default decimal), char (2B, 'a'), byte (1B, 0–255), bool (true/false lowercase)."
+    },
+    {
+      "label": "Array Indexing Rule",
+      "value": "0 to Length − 1",
+      "isNumeric": false,
+      "note": "0-based indexing: first element is arr[0], last is arr[arr.Length - 1]. Accessing arr[arr.Length] throws IndexOutOfRangeException."
+    },
+    {
+      "label": "2D Array Dimensions",
+      "value": "GetLength(0) · GetLength(1)",
+      "isNumeric": false,
+      "note": "For int[,] m = new int[rows, cols]: GetLength(0) = row count, GetLength(1) = column count, Length = rows × cols."
+    },
+    {
+      "label": "Flowchart Symbols",
+      "value": "5 Core Shapes",
+      "isNumeric": true,
+      "note": "Oval (Start/End) · Parallelogram (Input/Output) · Rectangle (Process) · Diamond (Decision) · Arrow (Flow Direction)."
+    },
+    {
+      "label": "C# Operator Precedence (High → Low)",
+      "value": "() → ++/-- → */% → +- → < > → == != → && → || → =",
+      "isNumeric": false,
+      "note": "Remember: && ALWAYS binds tighter than || (e.g. true && false || true evaluates as (true && false) || true = true)."
+    }
+  ],
+  "distinctions": [
+    {
+      "leftLabel": "C# Rapid Syntax · Input, Types & Conditionals",
+      "rightLabel": "C# Rapid Syntax · Loops, Arrays & Methods",
+      "leftDetail": "INPUT: string s = Console.ReadLine(); int n = int.Parse(Console.ReadLine()); double d = Convert.ToDouble(Console.ReadLine()); || CONDITIONALS: if (cond) { ... } else if (cond2) { ... } else { ... } || SWITCH: switch (val) { case 1: ... break; default: ... break; }",
+      "rightDetail": "LOOPS: for (int i = 0; i < n; i++) | while (cond) { ... } | do { ... } while (cond); | foreach (int x in arr) || ARRAYS: int[] a = new int[5]; int[,] m = new int[3, 4]; Array.Sort(a); Array.Reverse(a); || METHODS: static int Add(int a, int b = 0) { return a + b; }",
+      "examTrap": "C# is strictly case-sensitive: `Main`, `Console.WriteLine`, `string`, `int`, `true`, `false`, `Length`, `GetLength(0)`."
+    },
+    {
+      "leftLabel": "Trace-the-Output Survival Rules (Traps 1–4)",
+      "rightLabel": "Trace-the-Output Survival Rules (Traps 5–8)",
+      "leftDetail": "1. INT DIVISION: 5 / 2 == 2 (truncates); need 5 / 2.0 or (double)5 / 2 for 2.5. (double)(5 / 2) is STILL 2.0! || 2. PRE vs POST: y = x++ assigns old x then increments x; y = ++x increments x first then assigns. || 3. WRITE vs WRITELINE: WriteLine adds \\n; Write(\"x\") prints literal x, NOT variable x. || 4. STRING + INT: \"A\" + 3 + 4 -> \"A34\" (left-to-right!).",
+      "rightDetail": "5. BREAK vs CONTINUE: break exits the whole loop; continue skips only the current iteration. || 6. WHILE vs DO-WHILE: do-while ALWAYS runs at least once even if condition starts false. || 7. CHAR vs STRING: 'a' is char (single quotes); \"a\" is string (double quotes). || 8. CONST & UNASSIGNED: const MUST be initialized at declaration and cannot change; local variables MUST be assigned before reading.",
+      "examTrap": "Watch `float x = 5.2;` (compile error — missing `f` suffix), `bool b = True;` (compile error — must be lowercase `true`), and `switch` cases missing `break;` (compile error in C#)."
+    },
+    {
+      "leftLabel": "Pass by Value (`int a`) & Array Reference Copy",
+      "rightLabel": "Pass by Reference (`ref int b`) & `ref int[]`",
+      "leftDetail": "VALUE PARAMETER (`static void F(int a)`): Receives a copy — changing `a` does NOT change caller's `x`. || ARRAY BY VALUE (`static void F(int[] a)`): Copies the array reference — mutating elements `a[i]++` DOES modify caller's array, but reassigning `a = new int[5]` does NOT replace caller's array.",
+      "rightDetail": "REF PARAMETER (`static void F(ref int b)`): Caller must write `F(ref y)` — modifying `b` directly modifies `y`. || ARRAY BY REF (`static void F(ref int[] a)`): Both element mutations AND `a = new int[5]` replace caller's original array variable.",
+      "examTrap": "Writing `int[] b = a;` does NOT copy array elements — both point to the same array! Use `a.CopyTo(b, 0)` to copy elements independently."
+    },
+    {
+      "leftLabel": "Structured vs. Unstructured Programming",
+      "rightLabel": "Implicit vs. Explicit Type Casting",
+      "leftDetail": "STRUCTURED (Modular): Divides code into functions/modules using if/else and loops; avoids goto; easy to read, test, and debug; eliminates code duplication.",
+      "rightDetail": "IMPLICIT (Automatic, safe widening): char -> int -> long -> float -> double (`double x = 3;` compiles). EXPLICIT (Manual narrowing): `(int)9.78` truncates to `9` (does NOT round!).",
+      "examTrap": "In C#, `bool x = 1;` and `int x = 3.0;` NEVER compile without valid types/casts."
+    }
+  ],
+  "keyFormulasOrProofs": [
+    {
+      "title": "Template 1 · Right-Triangle & Number Patterns (Labs 6 & 9)",
+      "expression": "for (int i = 1; i <= 4; i++) { for (int j = 1; j <= i; j++) Console.Write(j + \" \"); Console.WriteLine(); }",
+      "isCode": true,
+      "note": "Swap `j` with `\"*\"` for star triangle (Lab 6 Ex. 4), `i` for repeated row numbers `1 / 2 2 / 3 3 3` (Lab 9 Ex. 4), or `count++` for sequential `1 / 2 3 / 4 5 6` (Lab 9 Ex. 5)."
+    },
+    {
+      "title": "Template 2 · Sentinel Loop (Stop on Zero or Negative — Lab 9 Ex. 2)",
+      "expression": "int n; do { n = Convert.ToInt32(Console.ReadLine()); } while (n > 0);",
+      "isCode": true,
+      "note": "Use `do-while` whenever you must prompt/read at least once before checking the stopping condition."
+    },
+    {
+      "title": "Template 3 · 1D Array Input, Sum, Even Filter & Min/Max (Labs 7 & 8)",
+      "expression": "int sum = 0, max = arr[0], min = arr[0]; foreach (int x in arr) { sum += x; if (x > max) max = x; if (x < min) min = x; }",
+      "isCode": true,
+      "note": "Always initialize `max` and `min` to `arr[0]` (NOT `0`, which breaks when all numbers are negative!). For descending sort: `Array.Sort(arr); Array.Reverse(arr);`."
+    },
+    {
+      "title": "Template 4 · 2D Array Even/Odd Value & Index Sums (Lab 9 Ex. 11–12)",
+      "expression": "for (int r = 0; r < a.GetLength(0); r++) for (int c = 0; c < a.GetLength(1); c++) { if (a[r, c] % 2 == 0) evenSum += a[r, c]; else oddSum += a[r, c]; }",
+      "isCode": true,
+      "note": "For even/odd index sums (Lab 9 Ex. 12), test `(r + c) % 2 == 0` (or row/col index parity) using `a.GetLength(0)` and `a.GetLength(1)`."
+    },
+    {
+      "title": "Template 5 · Reusable Methods, Default Params & Overloading (Lab 10)",
+      "expression": "static double Calc(double a, double b, char op) { switch (op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b != 0 ? a / b : 0; default: return 0; } }",
+      "isCode": true,
+      "note": "Overloading requires different parameter counts or types (`static int Add(int a, int b)` vs `static double Add(double a, double b)`)."
+    }
+  ]
 }

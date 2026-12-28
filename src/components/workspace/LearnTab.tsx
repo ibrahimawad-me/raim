@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import katex from "katex";
 import {
@@ -11,16 +11,22 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronsUpDown,
   Circle,
+  Clock,
+  Compass,
   Copy,
+  FileDown,
   Flag,
   FunctionSquare,
+  HelpCircle,
   Info,
+  Lightbulb,
   ListChecks,
   Maximize2,
   Minimize2,
   PanelLeft,
-  Play,
+  PenTool,
   Table2,
   Terminal,
   X,
@@ -43,11 +49,7 @@ interface LearnTabProps {
   activeLessonId: string | null;
   onSelectLesson: (lessonId: string) => void;
   onPracticeLecture?: (lectureId: string) => void;
-}
-
-interface FlatLesson {
-  chapter: Lecture;
-  lesson: LessonSection;
+  onOpenBanks?: () => void;
 }
 
 function renderKatexHtml(latex: string, displayMode: boolean): string {
@@ -67,6 +69,7 @@ export function LearnTab({
   activeLessonId,
   onSelectLesson,
   onPracticeLecture,
+  onOpenBanks,
 }: LearnTabProps) {
   const router = useRouter();
   const { subject, lectures, questions } = bundle;
@@ -81,54 +84,114 @@ export function LearnTab({
     aboutModalOpen,
     backupModalOpen,
     reportContext,
-    isLessonRead,
-    toggleLessonRead,
-    getReadLessonCount,
+    isLectureMastered,
+    toggleLectureMastered,
+    getMasteredLectureCount,
     openReportModal,
     showToast,
   } = useRaim();
 
-  const [collapsedChapters, setCollapsedChapters] = useState<
-    Record<string, boolean>
-  >({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const flatLessons = useMemo<FlatLesson[]>(
-    () =>
-      lectures.flatMap((chapter) =>
-        chapter.sections.map((lesson) => ({ chapter, lesson }))
-      ),
-    [lectures]
+  const [expandedSolutions, setExpandedSolutions] = useState<
+    Record<string, boolean>
+  >({});
+  const [revealedChecks, setRevealedChecks] = useState<Record<string, boolean>>(
+    {}
   );
+  const mobileRailRef = useRef<HTMLDivElement | null>(null);
 
-  const currentIndex = useMemo(() => {
-    if (!flatLessons.length) return -1;
+  // Determine the active lecture from activeLessonId (falls back cleanly to lecture 0)
+  const activeLectureIndex = useMemo(() => {
+    if (!lectures.length) return -1;
     if (!activeLessonId) return 0;
-    const found = flatLessons.findIndex(
-      (item) => item.lesson.id === activeLessonId
+    const bySection = lectures.findIndex((lec) =>
+      lec.sections.some((sec) => sec.id === activeLessonId)
     );
-    return found >= 0 ? found : 0;
-  }, [flatLessons, activeLessonId]);
+    if (bySection >= 0) return bySection;
+    const byLecture = lectures.findIndex((lec) => lec.id === activeLessonId);
+    return byLecture >= 0 ? byLecture : 0;
+  }, [lectures, activeLessonId]);
 
-  const currentEntry = currentIndex >= 0 ? flatLessons[currentIndex] : null;
-  const prevEntry = currentIndex > 0 ? flatLessons[currentIndex - 1] : null;
-  const nextEntry =
-    currentIndex >= 0 && currentIndex < flatLessons.length - 1
-      ? flatLessons[currentIndex + 1]
+  const activeLecture: Lecture | null =
+    activeLectureIndex >= 0 ? lectures[activeLectureIndex] : null;
+  const prevLecture: Lecture | null =
+    activeLectureIndex > 0 ? lectures[activeLectureIndex - 1] : null;
+  const nextLecture: Lecture | null =
+    activeLectureIndex >= 0 && activeLectureIndex < lectures.length - 1
+      ? lectures[activeLectureIndex + 1]
       : null;
 
-  const allLessonIds = useMemo(
-    () => flatLessons.map((item) => item.lesson.id),
-    [flatLessons]
+  const allLectureIds = useMemo(
+    () => lectures.map((lec) => lec.id),
+    [lectures]
   );
-  const readCount = getReadLessonCount(subject.id, allLessonIds);
+  const masteredCount = getMasteredLectureCount(subject.id, allLectureIds);
+  const masteryPercent = lectures.length
+    ? Math.round((masteredCount / lectures.length) * 100)
+    : 0;
 
-  const activeChapterId = currentEntry?.chapter.id ?? null;
+  // Collect all collapsible workedExample and selfCheck keys in the active lecture
+  const collapsibleKeys = useMemo(() => {
+    const workedKeys: string[] = [];
+    const checkKeys: string[] = [];
+    if (!activeLecture) return { workedKeys, checkKeys };
+
+    activeLecture.sections.forEach((sec) => {
+      sec.blocks?.forEach((block, bIdx) => {
+        const keyId = `${sec.id}-blk-${bIdx}`;
+        if (block.type === "workedExample") {
+          workedKeys.push(keyId);
+        } else if (block.type === "selfCheck") {
+          block.items.forEach((_, iIdx) => {
+            checkKeys.push(`${keyId}-chk-${iIdx}`);
+          });
+        }
+      });
+    });
+
+    return { workedKeys, checkKeys };
+  }, [activeLecture]);
+
+  const hasInteractiveSolutions =
+    collapsibleKeys.workedKeys.length > 0 ||
+    collapsibleKeys.checkKeys.length > 0;
+
+  const allSolutionsExpanded = useMemo(() => {
+    if (!hasInteractiveSolutions) return false;
+    const allWorked = collapsibleKeys.workedKeys.every(
+      (k) => Boolean(expandedSolutions[k])
+    );
+    const allChecks = collapsibleKeys.checkKeys.every(
+      (k) => Boolean(revealedChecks[k])
+    );
+    return allWorked && allChecks;
+  }, [
+    hasInteractiveSolutions,
+    collapsibleKeys,
+    expandedSolutions,
+    revealedChecks,
+  ]);
+
   const lectureQuestionCount = useMemo(() => {
-    if (!activeChapterId) return 0;
-    return questions.filter((q) => q.lectureId === activeChapterId).length;
-  }, [questions, activeChapterId]);
+    if (!activeLecture) return 0;
+    return questions.filter((q) => q.lectureId === activeLecture.id).length;
+  }, [questions, activeLecture]);
+
+  // Keep active mobile lecture pill scrolled into view gently
+  useEffect(() => {
+    if (!activeLecture || !mobileRailRef.current) return;
+    const activeBtn = mobileRailRef.current.querySelector<HTMLElement>(
+      `[data-lecture-pill="${activeLecture.id}"]`
+    );
+    if (activeBtn) {
+      activeBtn.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  }, [activeLecture]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -193,8 +256,77 @@ export function LearnTab({
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
 
-  const toggleChapter = (chapterId: string) => {
-    setCollapsedChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
+  const handleSelectLecture = (lecture: Lecture, scrollTop = true) => {
+    sound.tick();
+    const firstSectionId = lecture.sections[0]?.id ?? lecture.id;
+    onSelectLesson(firstSectionId);
+    setDrawerOpen(false);
+    if (scrollTop && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSelectSection = (lecture: Lecture, section: LessonSection) => {
+    sound.tick();
+    const sameLecture = activeLecture?.id === lecture.id;
+    onSelectLesson(section.id);
+    setDrawerOpen(false);
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(`sec-${section.id}`);
+        if (el) {
+          el.scrollIntoView({
+            behavior: sameLecture ? "smooth" : "auto",
+            block: "start",
+          });
+        }
+      });
+    }
+  };
+
+  const handleToggleAllSolutions = () => {
+    sound.tick();
+    const target = !allSolutionsExpanded;
+    setExpandedSolutions((prev) => {
+      const next = { ...prev };
+      for (const k of collapsibleKeys.workedKeys) next[k] = target;
+      return next;
+    });
+    setRevealedChecks((prev) => {
+      const next = { ...prev };
+      for (const k of collapsibleKeys.checkKeys) next[k] = target;
+      return next;
+    });
+  };
+
+  const handleToggleMastered = (lectureId: string) => {
+    const nowMastered = toggleLectureMastered(subject.id, lectureId);
+    if (nowMastered) sound.confirm();
+    else sound.tick();
+    showToast(
+      nowMastered
+        ? copy.workspace.learn.masteredToast
+        : copy.workspace.learn.unmasteredToast
+    );
+  };
+
+  const handlePracticeInBanks = () => {
+    if (!activeLecture) return;
+    sound.thock();
+    if (onPracticeLecture && lectureQuestionCount > 0) {
+      onPracticeLecture(activeLecture.id);
+    } else if (onOpenBanks) {
+      onOpenBanks();
+    } else if (onPracticeLecture) {
+      onPracticeLecture(activeLecture.id);
+    }
+  };
+
+  const handlePrintLecture = () => {
+    sound.tick();
+    if (typeof window !== "undefined") {
+      window.print();
+    }
   };
 
   const handleCopyCode = async (code: string, copyKey: string) => {
@@ -235,21 +367,13 @@ export function LearnTab({
     router.push("/compiler?from=learn");
   };
 
-  const handleToggleRead = (lessonId: string) => {
-    const nowRead = toggleLessonRead(subject.id, lessonId);
-    showToast(
-      nowRead
-        ? copy.workspace.learn.markedToast
-        : copy.workspace.learn.unmarkedToast
-    );
-  };
-
   const renderCodeCard = (params: {
     keyId: string;
     language: string;
     filename?: string;
     code: string;
     caption?: string;
+    compact?: boolean;
   }) => {
     const defaultFilename =
       params.language.toLowerCase() === "cpp" ? "main.cpp" : "Program.cs";
@@ -258,14 +382,16 @@ export function LearnTab({
         key={params.keyId}
         dir="ltr"
         lang="en"
-        className="mt-6 overflow-hidden rounded-[14px] recessed-well text-left"
+        className={`${
+          params.compact ? "mt-3.5" : "mt-6"
+        } max-w-full overflow-hidden rounded-[14px] recessed-well text-left learn-block-card`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 px-4 py-2">
           <span className="font-mono text-[11.5px] font-medium text-[var(--text-secondary)]">
             {params.filename ?? defaultFilename}
           </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 no-print">
             <button
               type="button"
               onClick={() => handleCopyCode(params.code, params.keyId)}
@@ -308,7 +434,7 @@ export function LearnTab({
           </div>
         </div>
 
-        <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)]">
+        <pre className="max-w-full overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)]">
           <HighlightedCode code={params.code} />
         </pre>
 
@@ -329,27 +455,356 @@ export function LearnTab({
     const keyId = `${lessonId}-blk-${idx}`;
 
     switch (block.type) {
+      case "intuition": {
+        const paragraphs = block.body
+          .split(/\n{2,}/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+        return (
+          <div
+            key={keyId}
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 p-5 sm:p-6 learn-block-card"
+          >
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] rtl:tracking-normal">
+              <Lightbulb className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+              <span>{block.title}</span>
+            </div>
+
+            <div className="mt-3 space-y-3 border-s-2 border-[var(--border-strong)] ps-4 text-[14.5px] leading-[1.78] text-[var(--text-primary)]">
+              {paragraphs.map((para, pIdx) => (
+                <p key={pIdx}>
+                  <RichText text={para} />
+                </p>
+              ))}
+            </div>
+
+            {block.keyTakeaway && (
+              <div className="mt-4 pt-3.5 border-t border-[var(--border-hairline)] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
+                <span className="font-semibold text-[var(--text-primary)] me-1.5">
+                  {copy.workspace.learn.keyTakeawayLabel}:
+                </span>
+                <RichText text={block.keyTakeaway} />
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      case "decisionMatrix":
+        return (
+          <div
+            key={keyId}
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+          >
+            <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
+              <Compass
+                className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                strokeWidth={1.6}
+              />
+              <span>{block.title}</span>
+            </div>
+            <div className="max-w-full overflow-x-auto">
+              <table className="w-full border-collapse text-start text-[13.5px]">
+                <thead>
+                  <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/65">
+                    {block.headers.map((header, hIdx) => (
+                      <th
+                        key={hIdx}
+                        scope="col"
+                        className="px-4 py-2.5 text-start text-[12px] font-semibold text-[var(--text-secondary)] whitespace-nowrap"
+                      >
+                        <RichText text={header} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-hairline)]">
+                  {block.rows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className="hover:bg-[var(--surface-subtle)]/30 transition-colors"
+                    >
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`px-4 py-3 align-top leading-[1.65] ${
+                            cIdx === 0
+                              ? "font-medium text-[var(--text-primary)]"
+                              : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          <RichText text={cell} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+
+      case "workedExample": {
+        const isExpanded = Boolean(expandedSolutions[keyId]);
+        return (
+          <div
+            key={keyId}
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3">
+              <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)] min-w-0">
+                <PenTool
+                  className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                  strokeWidth={1.6}
+                />
+                <span className="truncate">{block.title}</span>
+              </div>
+              <span className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-tertiary)]">
+                {copy.workspace.learn.workedExampleTitle}
+              </span>
+            </div>
+
+            <div className="p-4 sm:p-5">
+              <p className="text-[14.5px] leading-[1.72] text-[var(--text-primary)]">
+                <RichText text={block.problem} />
+              </p>
+
+              {block.code &&
+                renderCodeCard({
+                  keyId: `${keyId}-code`,
+                  language: "csharp",
+                  filename: "Example.cs",
+                  code: block.code,
+                  compact: true,
+                })}
+
+              <div className="mt-4 no-print">
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => {
+                    sound.tick();
+                    setExpandedSolutions((prev) => ({
+                      ...prev,
+                      [keyId]: !prev[keyId],
+                    }));
+                  }}
+                  className="inline-flex h-8.5 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)]/70 hover:bg-[var(--surface-subtle)] px-3.5 text-[12.5px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 text-[var(--text-secondary)] transition-transform duration-200 ${
+                      isExpanded ? "rotate-180" : ""
+                    }`}
+                    strokeWidth={1.6}
+                  />
+                  <span>
+                    {isExpanded
+                      ? copy.workspace.learn.hideSolution
+                      : copy.workspace.learn.showSolution}
+                  </span>
+                </button>
+              </div>
+
+              <div
+                data-expanded={isExpanded ? "true" : "false"}
+                className="learn-collapsible-body mt-4 pt-4 border-t border-[var(--border-hairline)] space-y-4"
+              >
+                <ol className="space-y-2.5 text-[14px] text-[var(--text-secondary)]">
+                  {block.steps.map((step, stIdx) => (
+                    <li key={stIdx} className="flex items-start gap-3">
+                      <span
+                        dir="ltr"
+                        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] font-mono text-[11px] font-medium tabular-nums text-[var(--text-primary)]"
+                      >
+                        {stIdx + 1}
+                      </span>
+                      <span className="leading-[1.7] text-[var(--text-primary)]">
+                        <RichText text={step} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+
+                {block.traceTable && (
+                  <div className="rounded-xl border border-[var(--border-hairline)] overflow-hidden">
+                    <div className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 px-3.5 py-2 text-[11.5px] font-semibold text-[var(--text-secondary)]">
+                      {copy.workspace.learn.traceTableTitle}
+                    </div>
+                    <div className="max-w-full overflow-x-auto">
+                      <table
+                        dir="ltr"
+                        className="w-full border-collapse text-left font-mono text-[12px] tabular-nums"
+                      >
+                        <thead>
+                          <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40">
+                            {block.traceTable.headers.map((h, hIdx) => (
+                              <th
+                                key={hIdx}
+                                scope="col"
+                                className="px-3.5 py-2 font-semibold text-[var(--text-secondary)] whitespace-nowrap"
+                              >
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border-hairline)]">
+                          {block.traceTable.rows.map((row, rIdx) => (
+                            <tr key={rIdx}>
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className="px-3.5 py-2 text-[var(--text-primary)] whitespace-nowrap"
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)]/55 px-4 py-3 text-[14px]">
+                  <span className="font-semibold text-[var(--text-secondary)] me-2">
+                    {copy.workspace.learn.finalAnswerLabel}:
+                  </span>
+                  <span className="font-semibold text-[var(--text-primary)]">
+                    <RichText text={block.finalAnswer} />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      case "selfCheck":
+        return (
+          <div
+            key={keyId}
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3">
+              <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)]">
+                <HelpCircle
+                  className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                  strokeWidth={1.6}
+                />
+                <span>{block.title ?? copy.workspace.learn.selfCheckTitle}</span>
+              </div>
+              <span
+                dir="ltr"
+                className="font-mono text-[11px] tabular-nums text-[var(--text-tertiary)]"
+              >
+                {block.items.length}
+              </span>
+            </div>
+
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {block.items.map((item, iIdx) => {
+                const itemKey = `${keyId}-chk-${iIdx}`;
+                const isRevealed = Boolean(revealedChecks[itemKey]);
+                return (
+                  <div key={itemKey} className="p-4 sm:p-5">
+                    <div className="flex items-start gap-3">
+                      <span
+                        dir="ltr"
+                        className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]"
+                      >
+                        {iIdx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[14px] font-medium leading-[1.68] text-[var(--text-primary)]">
+                          <RichText text={item.question} />
+                        </p>
+
+                        {item.code && (
+                          <div
+                            dir="ltr"
+                            lang="en"
+                            className="mt-3 max-w-full overflow-hidden rounded-xl recessed-well text-left"
+                          >
+                            <pre className="max-w-full overflow-x-auto p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)]">
+                              <HighlightedCode code={item.code} />
+                            </pre>
+                          </div>
+                        )}
+
+                        <div className="mt-3 no-print">
+                          <button
+                            type="button"
+                            aria-expanded={isRevealed}
+                            onClick={() => {
+                              sound.tick();
+                              setRevealedChecks((prev) => ({
+                                ...prev,
+                                [itemKey]: !prev[itemKey],
+                              }));
+                            }}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-subtle)]/65 px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+                          >
+                            <ChevronDown
+                              className={`h-3.5 w-3.5 text-[var(--text-secondary)] transition-transform duration-200 ${
+                                isRevealed ? "rotate-180" : ""
+                              }`}
+                              strokeWidth={1.6}
+                            />
+                            <span>
+                              {isRevealed
+                                ? copy.workspace.learn.hideAnswer
+                                : copy.workspace.learn.revealAnswer}
+                            </span>
+                          </button>
+                        </div>
+
+                        <div
+                          data-expanded={isRevealed ? "true" : "false"}
+                          className="learn-collapsible-body mt-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-3.5 py-3 text-[13.5px] leading-[1.65]"
+                        >
+                          <div className="font-semibold text-[var(--text-primary)]">
+                            <RichText text={item.answer} />
+                          </div>
+                          {item.explanation && (
+                            <p className="mt-1.5 text-[var(--text-secondary)]">
+                              <RichText text={item.explanation} />
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+
       case "bullets":
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 overflow-hidden"
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 overflow-hidden learn-block-card"
           >
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
               <ListChecks
                 className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                 strokeWidth={1.6}
               />
-              <span>{block.title ?? copy.workspace.learn.keyTakeawaysTitle}</span>
+              <span>
+                {block.title ?? copy.workspace.learn.keyTakeawaysTitle}
+              </span>
             </div>
-            <ul className="divide-y divide-[var(--border-hairline)] px-4 text-[14px] leading-[1.7] text-[var(--text-primary)]">
+            <ul className="divide-y divide-[var(--border-hairline)] px-4 text-[14px] leading-[1.72] text-[var(--text-primary)]">
               {block.items.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 py-3">
                   <span
                     aria-hidden="true"
                     className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-secondary)]"
                   />
-                  <span>
+                  <span className="min-w-0">
                     <RichText text={item} />
                   </span>
                 </li>
@@ -362,7 +817,7 @@ export function LearnTab({
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden"
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
           >
             {block.title && (
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
@@ -373,7 +828,7 @@ export function LearnTab({
                 <span>{block.title}</span>
               </div>
             )}
-            <div className="overflow-x-auto">
+            <div className="max-w-full overflow-x-auto">
               <table className="w-full border-collapse text-start text-[13.5px]">
                 <thead>
                   <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/65">
@@ -427,7 +882,7 @@ export function LearnTab({
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden"
+            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
           >
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
               <FunctionSquare
@@ -444,7 +899,7 @@ export function LearnTab({
               <div
                 dir="ltr"
                 lang="en"
-                className="overflow-x-auto rounded-[12px] recessed-well px-4 py-4 text-center text-[var(--text-primary)]"
+                className="max-w-full overflow-x-auto rounded-[12px] recessed-well px-4 py-4 text-center text-[var(--text-primary)]"
                 dangerouslySetInnerHTML={{
                   __html: renderKatexHtml(block.latex, true),
                 }}
@@ -489,7 +944,7 @@ export function LearnTab({
                 </div>
               )}
 
-              {/* Optional Compact 3-Step Worked Example */}
+              {/* Optional Compact Worked Example attached to Formula */}
               {block.workedExample && (
                 <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 p-3.5 sm:p-4 space-y-2.5 text-[13.5px]">
                   <div className="text-[12px] font-semibold text-[var(--text-primary)]">
@@ -532,7 +987,7 @@ export function LearnTab({
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-4 sm:p-5"
+            className="mt-6 rounded-[16px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-4 sm:p-5 learn-block-card"
           >
             <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--status-warning)]">
               <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.6} />
@@ -545,7 +1000,7 @@ export function LearnTab({
                     aria-hidden="true"
                     className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-warning)]"
                   />
-                  <span>
+                  <span className="min-w-0">
                     <RichText text={trap} />
                   </span>
                 </li>
@@ -556,7 +1011,7 @@ export function LearnTab({
     }
   };
 
-  if (!currentEntry) {
+  if (!activeLecture) {
     return (
       <div className="surface-card rounded-2xl p-8 sm:p-10 text-center">
         <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
@@ -572,108 +1027,104 @@ export function LearnTab({
     );
   }
 
-  const { chapter: activeChapter, lesson: activeLesson } = currentEntry;
-  const activeIsRead = isLessonRead(subject.id, activeLesson.id);
+  const activeIsMastered = isLectureMastered(subject.id, activeLecture.id);
 
   const chapterSidebarContent = (
     <div className="space-y-3">
-      <div className="flex items-center justify-between px-2 pt-1">
-        <span className="text-[12px] font-semibold text-[var(--text-secondary)]">
-          {copy.workspace.learn.chaptersHeading}
-        </span>
-        <span className="text-[11.5px] text-[var(--text-tertiary)] tabular-nums">
-          {copy.workspace.learn.readProgress(readCount, flatLessons.length)}
-        </span>
+      <div className="px-2 pt-1 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[12px] font-semibold text-[var(--text-secondary)]">
+            {copy.workspace.learn.chaptersHeading}
+          </span>
+          <span className="text-[11.5px] text-[var(--text-tertiary)] tabular-nums">
+            {copy.workspace.learn.masteredProgress(
+              masteredCount,
+              lectures.length
+            )}
+          </span>
+        </div>
+
+        {/* Hairline Monochrome Mastery Bar */}
+        <div className="h-1 w-full rounded-full recessed-well overflow-hidden">
+          <div
+            className="h-full rounded-full bg-[var(--text-primary)] transition-all duration-300"
+            style={{ width: `${masteryPercent}%` }}
+          />
+        </div>
       </div>
 
-      <div className="space-y-2">
-        {lectures.map((chapter) => {
-          const isCollapsed = !!collapsedChapters[chapter.id];
+      <div className="space-y-1.5">
+        {lectures.map((lecture) => {
+          const isActiveLecture = lecture.id === activeLecture.id;
+          const mastered = isLectureMastered(subject.id, lecture.id);
+
           return (
-            <div key={chapter.id} className="space-y-1">
+            <div key={lecture.id} className="space-y-0.5">
               <button
                 type="button"
-                onClick={() => toggleChapter(chapter.id)}
-                aria-expanded={!isCollapsed}
-                className="flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[12.5px] font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 cursor-pointer"
+                onClick={() => handleSelectLecture(lecture)}
+                aria-current={isActiveLecture ? "page" : undefined}
+                className={`flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[12.5px] transition-colors duration-200 cursor-pointer ${
+                  isActiveLecture
+                    ? "bg-[var(--surface-subtle)] text-[var(--text-primary)] font-semibold"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/55 font-medium"
+                }`}
               >
                 <span className="flex items-baseline gap-2 min-w-0">
                   <span
                     dir="ltr"
                     className="shrink-0 font-mono text-[11px] text-[var(--text-tertiary)] tabular-nums"
                   >
-                    {String(chapter.number).padStart(2, "0")}
+                    {String(lecture.number).padStart(2, "0")}
                   </span>
-                  <span className="line-clamp-2 leading-[1.35]">
+                  <span className="line-clamp-2 leading-[1.38]">
                     <bdi dir={contentDir} lang={subject.lang}>
-                      {chapter.title}
+                      {lecture.title}
                     </bdi>
                   </span>
                 </span>
-                <ChevronDown
-                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)] transition-transform duration-200 ${
-                    isCollapsed ? "-rotate-90 rtl:rotate-90" : ""
-                  }`}
-                  strokeWidth={1.6}
-                />
+
+                <span className="mt-0.5 flex items-center gap-1.5 shrink-0">
+                  {mastered ? (
+                    <CheckCircle2
+                      className="h-3.5 w-3.5 text-[var(--status-correct)]"
+                      strokeWidth={1.8}
+                    />
+                  ) : (
+                    <Circle
+                      className="h-3.5 w-3.5 text-[var(--border-strong)]"
+                      strokeWidth={1.6}
+                    />
+                  )}
+                </span>
               </button>
 
-              {!isCollapsed && (
-                <div className="space-y-0.5 ps-2">
-                  {chapter.sections.map((section) => {
-                    const selected = section.id === activeLesson.id;
-                    const read = isLessonRead(subject.id, section.id);
+              {/* In-chapter section quick-jump links for the active lecture */}
+              {isActiveLecture && lecture.sections.length > 1 && (
+                <div className="space-y-0.5 ps-5 pt-0.5 pb-1">
+                  {lecture.sections.map((section) => {
+                    const isFocusedSection = section.id === activeLessonId;
                     return (
                       <button
                         key={section.id}
                         type="button"
-                        onClick={() => {
-                          onSelectLesson(section.id);
-                          setDrawerOpen(false);
-                        }}
-                        className={`flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[13px] transition-colors duration-200 active:scale-[0.99] cursor-pointer ${
-                          selected
-                            ? "bg-[var(--surface-subtle)] text-[var(--text-primary)] font-medium"
-                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/55"
+                        onClick={() => handleSelectSection(lecture, section)}
+                        className={`flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-start text-[12px] transition-colors cursor-pointer ${
+                          isFocusedSection
+                            ? "text-[var(--text-primary)] font-medium bg-[var(--surface-subtle)]/65"
+                            : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/40"
                         }`}
                       >
-                        <span className="flex items-baseline gap-2 min-w-0">
-                          <span
-                            dir="ltr"
-                            className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--text-tertiary)]"
-                          >
-                            {section.number}
-                          </span>
-                          <span className="line-clamp-2 leading-[1.4]">
-                            <bdi dir={contentDir} lang={subject.lang}>
-                              {section.title.replace(/`/g, "")}
-                            </bdi>
-                          </span>
+                        <span
+                          dir="ltr"
+                          className="shrink-0 font-mono text-[10.5px] tabular-nums"
+                        >
+                          {section.number}
                         </span>
-
-                        <span className="mt-0.5 flex items-center gap-1.5 shrink-0">
-                          {section.isExamFocused && (
-                            <span
-                              className={`rounded-full bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)] ${
-                                uiLang === "ar"
-                                  ? "tracking-normal"
-                                  : "font-mono"
-                              }`}
-                            >
-                              {copy.workspace.learn.examPill}
-                            </span>
-                          )}
-                          {read ? (
-                            <CheckCircle2
-                              className="h-3.5 w-3.5 text-[var(--status-correct)]"
-                              strokeWidth={1.8}
-                            />
-                          ) : (
-                            <Circle
-                              className="h-3.5 w-3.5 text-[var(--border-strong)]"
-                              strokeWidth={1.6}
-                            />
-                          )}
+                        <span className="line-clamp-1">
+                          <bdi dir={contentDir} lang={subject.lang}>
+                            {section.title.replace(/`/g, "")}
+                          </bdi>
                         </span>
                       </button>
                     );
@@ -688,32 +1139,84 @@ export function LearnTab({
   );
 
   return (
-    <div className="space-y-4">
-      {/* Mobile Chapters Trigger Bar (Hidden in Studio Focus Mode) */}
+    <div className="space-y-4 min-w-0">
+      {/* Mobile Sticky Horizontal Lecture Rail + Mastery Counter (Hidden in Focus Mode & Print) */}
       {!focusMode && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl surface-card px-4 py-3 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-[13px] font-medium text-[var(--text-primary)] active:scale-[0.985] cursor-pointer"
-          >
-            <PanelLeft className="h-4 w-4" strokeWidth={1.6} />
-            <span>{copy.workspace.learn.mobileMenuButton}</span>
-          </button>
+        <div className="sticky top-[57px] z-20 lg:hidden -mx-4 px-4 py-2.5 bg-[var(--surface-nav)] backdrop-blur-xl border-y border-[var(--border-hairline)] space-y-2 no-print">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sound.tick();
+                setDrawerOpen(true);
+              }}
+              className="inline-flex h-7.5 items-center gap-1.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-2.5 text-[12px] font-medium text-[var(--text-primary)] active:scale-[0.985] cursor-pointer"
+            >
+              <PanelLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <span>{copy.workspace.learn.mobileMenuButton}</span>
+            </button>
 
-          <span className="text-[12px] text-[var(--text-secondary)] tabular-nums truncate">
-            {copy.workspace.learn.readProgress(readCount, flatLessons.length)}
-          </span>
+            <span className="text-[11.5px] font-medium text-[var(--text-secondary)] tabular-nums">
+              {copy.workspace.learn.masteredProgress(
+                masteredCount,
+                lectures.length
+              )}
+            </span>
+          </div>
+
+          <div
+            ref={mobileRailRef}
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+          >
+            {lectures.map((lecture) => {
+              const selected = lecture.id === activeLecture.id;
+              const mastered = isLectureMastered(subject.id, lecture.id);
+              return (
+                <button
+                  key={lecture.id}
+                  type="button"
+                  data-lecture-pill={lecture.id}
+                  onClick={() => handleSelectLecture(lecture)}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] transition-colors cursor-pointer ${
+                    selected
+                      ? "bg-[var(--btn-primary-bg)] border-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium"
+                      : "bg-[var(--surface-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span dir="ltr" className="font-mono text-[11px] tabular-nums">
+                    {String(lecture.number).padStart(2, "0")}
+                  </span>
+                  <span className="max-w-[120px] truncate">
+                    <bdi dir={contentDir} lang={subject.lang}>
+                      {lecture.title
+                        .replace(/^Lecture\s+\d+\s*[·:\-—]\s*/i, "")
+                        .replace(/^Module\s+\d+\s*[·:\-—]\s*/i, "")}
+                    </bdi>
+                  </span>
+                  {mastered && (
+                    <Check
+                      className={`h-3 w-3 shrink-0 ${
+                        selected
+                          ? "text-[var(--btn-primary-fg)]"
+                          : "text-[var(--status-correct)]"
+                      }`}
+                      strokeWidth={2}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile Slide-Over Outline Drawer */}
       {drawerOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={copy.workspace.learn.chaptersHeading}
-          className="fixed inset-0 z-50 flex lg:hidden bg-black/40 dark:bg-black/65 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex lg:hidden bg-black/40 dark:bg-black/65 backdrop-blur-xs no-print"
           onClick={() => setDrawerOpen(false)}
         >
           <div
@@ -738,52 +1241,100 @@ export function LearnTab({
         </div>
       )}
 
-      {/* Desktop 2-Column Reader Layout (Centered Single Stage in Focus Mode) */}
+      {/* Desktop 2-Column Editorial Reader Layout */}
       <div
         className={
           focusMode
-            ? "mx-auto max-w-[780px]"
-            : "grid grid-cols-1 lg:grid-cols-[304px_1fr] gap-6 items-start"
+            ? "mx-auto max-w-[780px] min-w-0"
+            : "grid grid-cols-1 lg:grid-cols-[296px_minmax(0,1fr)] gap-6 items-start min-w-0"
         }
       >
         {!focusMode && (
-          <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
+          <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto no-print">
             {chapterSidebarContent}
           </aside>
         )}
 
-        {/* Documentation-Grade Reading Pane */}
-        <SpecularCard as="article" className="rounded-[22px] p-6 sm:p-8">
-          {/* Top Chrome Row: Breadcrumb, Updated Date, Report Link */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)] text-[12px] text-[var(--text-tertiary)]">
-            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-              <span dir="ltr" className="font-mono font-medium tabular-nums">
-                {subject.code}
+        {/* Editorial Textbook Reading Pane */}
+        <SpecularCard
+          as="article"
+          className="rounded-[22px] p-5 sm:p-8 lg:p-10 min-w-0 learn-print-article"
+        >
+          {/* Dedicated Monochrome Print Header (Hidden on screen, shown in PDF/Print) */}
+          <div
+            dir={contentDir}
+            lang={subject.lang}
+            className="learn-print-only pb-4 mb-6 border-b border-[#D1D5DB]"
+          >
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#4B5563]">
+              <span>
+                Raim · {subject.code} · {subject.title}
               </span>
-              <span aria-hidden="true">/</span>
-              <span
-                dir={contentDir}
-                lang={subject.lang}
-                className="truncate max-w-[220px] sm:max-w-[280px] text-[var(--text-secondary)]"
-              >
-                {activeChapter.title}
+              <span>
+                Lecture {activeLecture.number} · {activeLecture.updatedAt}
               </span>
-              <span aria-hidden="true">/</span>
+            </div>
+          </div>
+
+          {/* Top Chrome Row: Lecture Metadata + Study Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border-hairline)] text-[12px] text-[var(--text-tertiary)] no-print">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <span
                 dir="ltr"
                 className="font-mono font-medium text-[var(--text-primary)] tabular-nums"
               >
-                {activeLesson.number}
+                {subject.code}
               </span>
+              <span aria-hidden="true">/</span>
+              <span dir="ltr" className="font-mono tabular-nums">
+                {String(activeLecture.number).padStart(2, "0")} /{" "}
+                {String(lectures.length).padStart(2, "0")}
+              </span>
+              {activeLecture.estimatedMinutes && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 tabular-nums text-[var(--text-secondary)]">
+                    <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    <span>
+                      {copy.workspace.learn.minutesRead(
+                        activeLecture.estimatedMinutes
+                      )}
+                    </span>
+                  </span>
+                </>
+              )}
+              {activeIsMastered && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-correct-bg)] border border-[var(--status-correct-border)] px-2 py-0.5 text-[11px] font-medium text-[var(--status-correct)]">
+                  <Check className="h-3 w-3" strokeWidth={2} />
+                  <span>{copy.workspace.learn.masteredLabel}</span>
+                </span>
+              )}
             </div>
 
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-              <span>
-                {copy.workspace.learn.updatedLabel}{" "}
-                <span dir="ltr" className="font-mono tabular-nums">
-                  {activeLesson.updatedAt ?? activeChapter.updatedAt}
-                </span>
-              </span>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {hasInteractiveSolutions && (
+                <button
+                  type="button"
+                  onClick={handleToggleAllSolutions}
+                  className="inline-flex h-7.5 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[11.5px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <ChevronsUpDown className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>
+                    {allSolutionsExpanded
+                      ? copy.workspace.learn.collapseAllSolutions
+                      : copy.workspace.learn.expandAllSolutions}
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handlePrintLecture}
+                className="inline-flex h-7.5 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+              >
+                <FileDown className="h-3.5 w-3.5" strokeWidth={1.6} />
+                <span>{copy.workspace.learn.saveLecturePdf}</span>
+              </button>
 
               <button
                 type="button"
@@ -793,9 +1344,9 @@ export function LearnTab({
                 }}
                 aria-pressed={focusMode}
                 title={`${focusMode ? copy.focus.exit : copy.focus.enter} (Z)`}
-                className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer no-print ${
+                className={`inline-flex h-7.5 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
                   focusMode
-                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    ? "border-[var(--border-strong)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]"
                     : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -804,230 +1355,277 @@ export function LearnTab({
                 ) : (
                   <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                 )}
-                <span>{focusMode ? copy.focus.exit : copy.focus.enter}</span>
+                <span className="hidden sm:inline">
+                  {focusMode ? copy.focus.exit : copy.focus.enter}
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() =>
-                  openReportModal(`${subject.code} · ${activeLesson.number}`)
+                  openReportModal(`${subject.code} · ${activeLecture.title}`)
                 }
-                className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                aria-label={copy.workspace.learn.reportMistake}
+                title={copy.workspace.learn.reportMistake}
+                className="inline-flex h-7.5 items-center gap-1 rounded-lg px-2 text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Flag className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>{copy.workspace.learn.reportMistake}</span>
               </button>
             </div>
           </div>
 
-          {/* Native-Direction Lesson Body (max-w-[68ch]) */}
+          {/* Native-Direction Full Lecture Body (Editorial ~70ch Measure) */}
           <div
             dir={contentDir}
             lang={subject.lang}
-            className="mt-6 max-w-[68ch] text-start"
+            className="mt-6 max-w-[70ch] text-start min-w-0"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                dir="ltr"
-                className="inline-flex items-center rounded-lg bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[12px] font-medium tabular-nums text-[var(--text-secondary)]"
-              >
-                {activeLesson.number}
-              </span>
-              {activeLesson.isExamFocused && (
+            {/* Chapter Title & Abstract */}
+            <header className="pb-6 border-b border-[var(--border-hairline)]">
+              <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--text-tertiary)]">
                 <span
-                  className={`inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)] ${
-                    uiLang === "ar" ? "tracking-normal" : "font-mono"
+                  dir="ltr"
+                  className="inline-flex items-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono font-medium tabular-nums text-[var(--text-secondary)]"
+                >
+                  {String(activeLecture.number).padStart(2, "0")}
+                </span>
+                <span>
+                  {copy.workspace.learn.updatedLabel}{" "}
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {activeLecture.updatedAt}
+                  </span>
+                </span>
+              </div>
+
+              <h2
+                className={`mt-3 text-[24px] sm:text-[30px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
+                  isNativeAr ? "tracking-normal" : "tracking-[-0.025em]"
+                }`}
+              >
+                <RichText text={activeLecture.title} />
+              </h2>
+
+              {activeLecture.summary && (
+                <p className="mt-2.5 text-[15px] leading-[1.72] text-[var(--text-secondary)]">
+                  <RichText text={activeLecture.summary} />
+                </p>
+              )}
+            </header>
+
+            {/* All Sections of the Active Lecture in Calm Editorial Sequence */}
+            <div className="divide-y divide-[var(--border-hairline)]">
+              {activeLecture.sections.map((section) => (
+                <section
+                  key={section.id}
+                  id={`sec-${section.id}`}
+                  className="py-7 first:pt-7 last:pb-2 scroll-mt-28 min-w-0"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      dir="ltr"
+                      className="inline-flex items-center rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-2 py-0.5 font-mono text-[11.5px] font-medium tabular-nums text-[var(--text-secondary)]"
+                    >
+                      {section.number}
+                    </span>
+                    {section.isExamFocused && (
+                      <span
+                        className={`inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-primary)] ${
+                          uiLang === "ar" ? "tracking-normal" : "font-mono"
+                        }`}
+                      >
+                        {copy.workspace.learn.examPill}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3
+                    className={`mt-2.5 text-[20px] sm:text-[22px] font-semibold leading-[1.28] text-[var(--text-primary)] ${
+                      isNativeAr ? "tracking-normal" : "tracking-[-0.02em]"
+                    }`}
+                  >
+                    <RichText text={section.title} />
+                  </h3>
+
+                  {/* Editorial Guiding Question */}
+                  {section.guidingQuestion && (
+                    <p className="mt-3 border-s-2 border-[var(--border-strong)] ps-3.5 text-[14.5px] font-medium leading-[1.65] text-[var(--text-secondary)]">
+                      <RichText text={section.guidingQuestion} />
+                    </p>
+                  )}
+
+                  {/* Main Prose */}
+                  {section.content && (
+                    <p className="mt-4 text-[15px] leading-[1.78] text-[var(--text-primary)]/90">
+                      <RichText text={section.content} />
+                    </p>
+                  )}
+
+                  {/* Legacy Single Code Block */}
+                  {section.codeSnippet &&
+                    renderCodeCard({
+                      keyId: section.id,
+                      language: section.codeSnippet.language,
+                      filename: section.codeSnippet.filename,
+                      code: section.codeSnippet.code,
+                      caption: section.codeSnippet.caption,
+                    })}
+
+                  {/* Modular Learn Blocks (Existing + New Self-Study Blocks) */}
+                  {section.blocks &&
+                    section.blocks.length > 0 &&
+                    section.blocks.map((block, bIdx) =>
+                      renderModularBlock(block, bIdx, section.id)
+                    )}
+
+                  {/* Optional Callout Boxes (examNote, rememberBox, quickSummary) */}
+                  {(section.examNote ||
+                    section.rememberBox ||
+                    (section.quickSummary && section.quickSummary.length > 0)) && (
+                    <div className="mt-6 space-y-3.5">
+                      {section.examNote && (
+                        <div className="rounded-[14px] bg-[var(--surface-subtle)]/60 border border-[var(--border-strong)] p-4 sm:p-5 learn-block-card">
+                          <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-primary)]">
+                            <Info
+                              className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                              strokeWidth={1.6}
+                            />
+                            <span>{copy.workspace.learn.examNoteTitle}</span>
+                          </div>
+                          <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+                            <RichText text={section.examNote} />
+                          </p>
+                        </div>
+                      )}
+
+                      {section.rememberBox && (
+                        <div className="rounded-[14px] bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 sm:p-5 learn-block-card">
+                          <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--status-warning)]">
+                            <AlertTriangle
+                              className="h-4 w-4 shrink-0"
+                              strokeWidth={1.6}
+                            />
+                            <span>{copy.workspace.learn.rememberTitle}</span>
+                          </div>
+                          <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-primary)]">
+                            <RichText text={section.rememberBox} />
+                          </p>
+                        </div>
+                      )}
+
+                      {section.quickSummary &&
+                        section.quickSummary.length > 0 && (
+                          <div className="rounded-[14px] bg-[var(--surface-subtle)]/50 border border-[var(--border-hairline)] p-4 sm:p-5 learn-block-card">
+                            <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
+                              <ListChecks
+                                className="h-4 w-4 shrink-0"
+                                strokeWidth={1.6}
+                              />
+                              <span>
+                                {copy.workspace.learn.quickSummaryTitle}
+                              </span>
+                            </div>
+                            <ul className="mt-2.5 space-y-2 text-[14px] leading-[1.68] text-[var(--text-primary)]">
+                              {section.quickSummary.map((point, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex items-start gap-2.5"
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-tertiary)]"
+                                  />
+                                  <span className="min-w-0">
+                                    <RichText text={point} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+          </div>
+
+          {/* Lecture Footer Flow: Mark as Mastered + Practice in Banks + Prev/Next Lecture */}
+          <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] space-y-4 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleToggleMastered(activeLecture.id)}
+                  aria-pressed={activeIsMastered}
+                  className={`inline-flex h-10 items-center gap-2 rounded-full border px-4.5 text-[13px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
+                    activeIsMastered
+                      ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
+                      : "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                   }`}
                 >
-                  {copy.workspace.learn.examPill}
-                </span>
-              )}
-            </div>
-
-            <h2
-              className={`mt-3 text-[24px] sm:text-[28px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
-                isNativeAr ? "tracking-normal" : "tracking-[-0.025em]"
-              }`}
-            >
-              <RichText text={activeLesson.title} />
-            </h2>
-
-            {/* Apple-blue Guiding Question */}
-            <p className="mt-3 text-[15.5px] font-medium leading-[1.6] text-[var(--accent)]">
-              <RichText text={activeLesson.guidingQuestion} />
-            </p>
-
-            {/* Main Prose */}
-            {activeLesson.content && (
-              <p className="mt-5 text-[15px] leading-[1.75] text-[var(--text-secondary)]">
-                <RichText text={activeLesson.content} />
-              </p>
-            )}
-
-            {/* Legacy Single Code Block (Always LTR, upgraded with Open in Compiler ->) */}
-            {activeLesson.codeSnippet &&
-              renderCodeCard({
-                keyId: activeLesson.id,
-                language: activeLesson.codeSnippet.language,
-                filename: activeLesson.codeSnippet.filename,
-                code: activeLesson.codeSnippet.code,
-                caption: activeLesson.codeSnippet.caption,
-              })}
-
-            {/* Modular High-Yield Learn Blocks (bullets, compare, code, formula, traps) */}
-            {activeLesson.blocks &&
-              activeLesson.blocks.length > 0 &&
-              activeLesson.blocks.map((block, bIdx) =>
-                renderModularBlock(block, bIdx, activeLesson.id)
-              )}
-
-            {/* Subtle Tinted Callout Boxes */}
-            <div className="mt-6 space-y-3.5">
-              {activeLesson.examNote && (
-                <div className="rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--accent)]">
-                    <Info className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-                    <span>{copy.workspace.learn.examNoteTitle}</span>
-                  </div>
-                  <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-primary)]">
-                    <RichText text={activeLesson.examNote} />
-                  </p>
-                </div>
-              )}
-
-              {activeLesson.rememberBox && (
-                <div className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--status-warning)]">
-                    <AlertTriangle
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.6}
-                    />
-                    <span>{copy.workspace.learn.rememberTitle}</span>
-                  </div>
-                  <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-primary)]">
-                    <RichText text={activeLesson.rememberBox} />
-                  </p>
-                </div>
-              )}
-
-              {activeLesson.quickSummary &&
-                activeLesson.quickSummary.length > 0 && (
-                  <div className="rounded-xl bg-[var(--surface-subtle)] p-4 sm:p-5">
-                    <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
-                      <ListChecks
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.6}
-                      />
-                      <span>{copy.workspace.learn.quickSummaryTitle}</span>
-                    </div>
-                    <ul className="mt-2.5 space-y-2 text-[14px] leading-[1.65] text-[var(--text-primary)]">
-                      {activeLesson.quickSummary.map((point, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-tertiary)]"
-                          />
-                          <span>
-                            <RichText text={point} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-            </div>
-
-            {/* Direct Lecture Drill CTA (Gracefully hidden when lecture has 0 questions) */}
-            {onPracticeLecture && lectureQuestionCount > 0 && (
-              <div
-                dir={uiLang === "ar" ? "rtl" : "ltr"}
-                lang={uiLang}
-                className="mt-7 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print"
-              >
-                <div className="text-[13px] text-[var(--text-secondary)]">
-                  <span
-                    dir="ltr"
-                    className="font-mono font-medium tabular-nums text-[var(--text-primary)]"
-                  >
-                    {subject.code}
+                  {activeIsMastered ? (
+                    <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} />
+                  ) : (
+                    <Circle className="h-4 w-4" strokeWidth={1.6} />
+                  )}
+                  <span>
+                    {activeIsMastered
+                      ? copy.workspace.learn.masteredLabel
+                      : copy.workspace.learn.markAsMastered}
                   </span>
-                  {" · "}
-                  <bdi dir={contentDir} lang={subject.lang}>
-                    {activeChapter.title}
-                  </bdi>
-                </div>
+                </button>
 
                 <button
                   type="button"
-                  onClick={() => onPracticeLecture(activeChapter.id)}
-                  className={`inline-flex h-9 shrink-0 self-start sm:self-center items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[12.5px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer tabular-nums ${
+                  onClick={handlePracticeInBanks}
+                  className={`inline-flex h-10 items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer tabular-nums ${
                     uiLang === "ar" ? "tracking-normal" : ""
                   }`}
                 >
-                  <Play className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
                   <span>
-                    {copy.workspace.learn.practiceLectureCta(
-                      lectureQuestionCount
-                    )}
+                    {copy.workspace.learn.practiceInBanks}
+                    {lectureQuestionCount > 0
+                      ? ` (${lectureQuestionCount})`
+                      : ""}
                   </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
                 </button>
               </div>
-            )}
-          </div>
 
-          {/* Bottom Controls: Mark as Read + Previous / Next Pill Buttons */}
-          <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => handleToggleRead(activeLesson.id)}
-              className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[12.5px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
-                activeIsRead
-                  ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
-                  : "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--text-primary)]"
-              }`}
-            >
-              {activeIsRead ? (
-                <CheckCircle2 className="h-4 w-4" strokeWidth={1.6} />
-              ) : (
-                <Circle className="h-4 w-4" strokeWidth={1.6} />
-              )}
-              <span>
-                {activeIsRead
-                  ? copy.workspace.learn.markedAsRead
-                  : copy.workspace.learn.markAsRead}
-              </span>
-            </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={!prevLecture}
+                  onClick={() =>
+                    prevLecture && handleSelectLecture(prevLecture)
+                  }
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3.5 text-[12.5px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <ArrowLeft
+                    className="h-3.5 w-3.5 rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
+                  <span>{copy.workspace.learn.previousLesson}</span>
+                </button>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={!prevEntry}
-                onClick={() =>
-                  prevEntry && onSelectLesson(prevEntry.lesson.id)
-                }
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-4 text-[12.5px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
-              >
-                <ArrowLeft
-                  className="h-3.5 w-3.5 rtl:rotate-180"
-                  strokeWidth={1.6}
-                />
-                <span>{copy.workspace.learn.previousLesson}</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={!nextEntry}
-                onClick={() =>
-                  nextEntry && onSelectLesson(nextEntry.lesson.id)
-                }
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[12.5px] font-medium text-[var(--btn-primary-fg)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
-              >
-                <span>{copy.workspace.learn.nextLesson}</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 rtl:rotate-180"
-                  strokeWidth={1.6}
-                />
-              </button>
+                <button
+                  type="button"
+                  disabled={!nextLecture}
+                  onClick={() =>
+                    nextLecture && handleSelectLecture(nextLecture)
+                  }
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3.5 text-[12.5px] font-medium text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  <span>{copy.workspace.learn.nextLesson}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </SpecularCard>

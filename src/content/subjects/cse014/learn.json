@@ -1,1 +1,388 @@
-[]
+[
+  {
+    "id": "cse014-lec-1",
+    "subjectId": "cse014",
+    "number": 1,
+    "title": "Module 1 · Computer Systems, Structured Programming & Flowcharts",
+    "summary": "Computer system components, hardware vs. software, compilers & IDEs, structured vs. unstructured programming, algorithms, pseudocode, and flowchart symbols (Ch. 1 & Labs 1–2).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-1-1",
+        "number": "1.1",
+        "title": "Computer System Components, Software & Structured Paradigm",
+        "guidingQuestion": "How do hardware, operating systems, applications, and structured modules fit together?",
+        "content": "A modern computer system integrates physical hardware (one or more CPUs, memory, and I/O devices connected by a common bus), an operating system that coordinates hardware usage, application programs that define how resources solve user problems, and users (humans or machines).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Structured vs. Unstructured Programming (Ch. 1 & Lab 1)",
+            "headers": ["Dimension", "Structured (Modular) Programming", "Unstructured Programming"],
+            "rows": [
+              ["Organization", "Divided into small, reusable functions/modules", "Written linearly in one single continuous block"],
+              ["Control Flow", "Uses structured if/else, switch, for, while (avoids goto)", "Often relies on unpredictable jumps like goto"],
+              ["Debugging & Reuse", "Easy to isolate bugs in separate modules; avoids duplication", "Hard to maintain; prone to code duplication"],
+              ["Examples", "C#, Java, Pascal, C", "Early BASIC, Assembly, unmodular scripts"]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Core Definitions Tested in Exercise 1",
+            "items": [
+              "Software: data or computer instructions; a Program is a collection of instructions; Source Code represents those human-readable instructions.",
+              "Compiler: translates source code into an executable program. IDE (Integrated Development Environment, e.g., Visual Studio) helps write, compile, and debug code.",
+              "C# is a general-purpose, structured & object-oriented language created by Microsoft (.NET platform) and widely used in Unity Game Engine, desktop, web, and mobile apps.",
+              "CPU units: ALU (arithmetic/logic), CU (control unit), Registers, and Cache. RAM is volatile primary memory; ROM is non-volatile permanent memory (stores BIOS)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cse014-1-2",
+        "number": "1.2",
+        "title": "Algorithms, Pseudocode & Flowchart Symbols",
+        "guidingQuestion": "How do programmers plan logic before writing C# syntax?",
+        "content": "An algorithm is a finite set of specific steps to solve a problem. Before coding, programmers plan logic using pseudocode (structured English intended for human reading) and flowcharts (visual diagrams using standard shapes).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Standard Flowchart Symbols (Ch. 1.11 & Lab 1)",
+            "headers": ["Symbol", "Purpose", "Example"],
+            "rows": [
+              ["Oval (Terminator)", "Start or End of the program", "Start / End"],
+              ["Parallelogram", "Input or Output data", "Read N1, N2 / Print Sum"],
+              ["Rectangle", "Processing / calculation", "Sum = N1 + N2"],
+              ["Diamond", "Decision / branching condition (Yes/No)", "Num % 2 == 0"],
+              ["Arrow", "Process flow sequence and direction", "Connects shapes top-to-bottom"]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Pseudocode Guidelines (Lab 2)",
+            "items": [
+              "Intended strictly for human reading—never compiled or executed directly by a machine.",
+              "Avoid language-specific syntax, write one task per line, and capitalize action keywords (READ, COMPUTE, SET, PRINT, IF/THEN/ELSE, END)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-2",
+    "subjectId": "cse014",
+    "number": 2,
+    "title": "Module 2 · C# Program Structure, Console I/O, Variables & Constants",
+    "summary": "Namespaces, classes, Main() entry point, Write vs. WriteLine, ReadKey(), comments, identifier rules, and const initialization (Ch. 2, Lab 2 & Exercise 2).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-2-1",
+        "number": "2.1",
+        "title": "Anatomy of a C# Console Program & Console Output",
+        "guidingQuestion": "What role do `using`, `namespace`, `class`, `Main()`, `WriteLine()`, and `ReadKey()` play?",
+        "content": "Every standard C# console application organizes code inside a namespace and class, beginning execution at `static void Main(string[] args)`. Understanding which tokens are namespaces, classes, and methods is directly tested in Exercise 2.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "ProgramStructure.cs",
+            "code": "using System;\n\nnamespace Section1\n{\n    class Program\n    {\n        static void Main(string[] args)\n        {\n            Console.WriteLine(\"***\"); // Prints *** and moves to a new line\n            Console.Write(\"***\");     // Prints *** and stays on the same line\n            Console.Write(\"\\n\");      // Explicitly inserts a newline\n        }\n    }\n}",
+            "caption": "System & Section1 = Namespaces · Console & Program = Classes · Main(), WriteLine(), Write(), ReadKey() = Methods."
+          },
+          {
+            "type": "bullets",
+            "title": "Exercise 2 Essentials",
+            "items": [
+              "`using System;` imports the `System` namespace so you can write `Console.WriteLine(...)` directly.",
+              "`Main()` is the mandatory entry point for all standard C# programs.",
+              "`Console.WriteLine()` and `Console.Write(\"\\n\")` BOTH insert a newline at the end of output; plain `Console.Write(\"***\")` does NOT.",
+              "`Console.ReadKey()` waits for a key press so the console window does not close immediately.",
+              "Comments: `//` for single-line comments and `/* ... */` for multi-line comments."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cse014-2-2",
+        "number": "2.2",
+        "title": "Variables, Constants (`const`) & Identifier Rules",
+        "guidingQuestion": "Why do unassigned variables, late-assigned constants, and invalid names cause compile errors?",
+        "content": "Variables store values in memory, while `const` creates a compile-time read-only constant. C# strictly enforces definite assignment and naming rules before code will compile.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "VariablesAndConst.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int x = 5;\n        x = 10;\n        Console.WriteLine(\"x\");        // Prints literal: x\n        Console.WriteLine(\"x = \" + x); // Prints: x = 10\n\n        const float PI = 3.14f;        // Must initialize on declaration!\n        Console.WriteLine(PI);         // Prints: 3.14\n    }\n}",
+            "caption": "Output: x, then x = 10, then 3.14"
+          },
+          {
+            "type": "traps",
+            "title": "Top Exercise 2 Compile-Error Traps",
+            "items": [
+              "`Console.WriteLine(\"x\");` prints the literal letter `x`, NOT the value of variable `x`!",
+              "`int x; Console.WriteLine(x);` -> COMPILE ERROR (local variables must be assigned before reading).",
+              "`const float PI; PI = 3.14f;` -> COMPILE ERROR (`const` must be initialized on the same line, and cannot be reassigned later).",
+              "Valid identifiers start with a letter or `_` (e.g., `_name`), have NO spaces (`My name`), NO hyphens (`My-name`), cannot start with a digit (`123Name`), and cannot be keywords (`int`)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-3",
+    "subjectId": "cse014",
+    "number": 3,
+    "title": "Module 3 · Data Types, Type Casting & User Input Conversion",
+    "summary": "C# built-in value/reference types, literal suffixes, implicit vs. explicit casting, and converting Console.ReadLine() strings to numbers (Ch. 3 & Labs 2–3).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-3-1",
+        "number": "3.1",
+        "title": "Built-In Data Types & Literal Rules",
+        "guidingQuestion": "Why do `float xy = 5.2;`, `uint x = -5;`, `byte b = 150000;`, and `bool ok = True;` fail to compile?",
+        "content": "Every C# variable has a strict type defining its memory size and legal values. C# does not perform silent narrowing conversions or accept capitalized Boolean literals.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Essential C# Data Types (Ch. 3 & Lab 2)",
+            "headers": ["Type", "Size", "Valid Example", "Common Compile Error"],
+            "rows": [
+              ["int", "4 bytes", "int a = -42;", "int aa = 5.5; (decimal not allowed)"],
+              ["uint", "4 bytes", "uint u = 42;", "uint x = -5; (unsigned cannot be negative)"],
+              ["byte", "1 byte", "byte b = 255;", "byte xyx = 150000; (range is 0 to 255)"],
+              ["float", "4 bytes", "float f = 5.2f;", "float xy = 5.2; (missing f suffix)"],
+              ["double", "8 bytes", "double d = 5.2;", "Default decimal literal type (15 digits)"],
+              ["char", "2 bytes", "char c = 'A';", "char c = \"A\"; (must use single quotes)"],
+              ["string", "2B/char", "string s = \"Hi\";", "string s = 'H'; (must use double quotes)"],
+              ["bool", "1 bit", "bool ok = true;", "bool ok = True; or bool ok = 1; (must be lowercase true/false)"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cse014-3-2",
+        "number": "3.2",
+        "title": "Implicit vs. Explicit Casting & `Console.ReadLine()` Conversion",
+        "guidingQuestion": "When does C# convert types automatically, and how do you safely read numbers from the keyboard?",
+        "content": "Implicit casting automatically widens a smaller type into a larger compatible type (`char -> int -> long -> float -> double`). Explicit casting manually narrows a larger type using `(type)` and truncates decimals toward zero.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "CastingAndInput.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        double w = 3;                 // Implicit widening: int 3 -> 3.0\n        double d = 9.78;\n        int truncated = (int)d;       // Explicit cast: truncates to 9 (NOT 10)\n\n        double wrong = (double)(5 / 2); // 2.0 (int division happens first!)\n        double right = 5 / 2.0;         // 2.5 (double literal promotes 5)\n\n        // Reading numeric input from Console.ReadLine() (returns string):\n        // int age = Convert.ToInt32(Console.ReadLine());\n        // double gpa = Convert.ToDouble(Console.ReadLine());\n        Console.WriteLine($\"{w} | {truncated} | {wrong} | {right}\");\n    }\n}",
+            "caption": "Output: 3 | 9 | 2 | 2.5"
+          },
+          {
+            "type": "traps",
+            "title": "Test Bank Casting & Input Traps",
+            "items": [
+              "`(double)(5 / 2)` evaluates to `2.0` because `5 / 2` executes first as integer division (`2`). Use `5 / 2.0` or `(double)5 / 2` to get `2.5`.",
+              "`Console.ReadLine()` ALWAYS returns `string`. Assigning it directly to `int` is a compile error—wrap it in `Convert.ToInt32(...)` or `int.Parse(...)`.",
+              "`(int)9.78` truncates to `9` (it does NOT round up to `10`)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-4",
+    "subjectId": "cse014",
+    "number": 4,
+    "title": "Module 4 · Operators, Precedence, Expressions & C# Math",
+    "summary": "Arithmetic, modulus, prefix/postfix increment, compound assignment, relational/logical precedence, string concatenation, and Math methods (Ch. 4 & Lab 3).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-4-1",
+        "number": "4.1",
+        "title": "Prefix vs. Postfix Increment, Modulus & Operator Precedence",
+        "guidingQuestion": "In what exact order does C# evaluate mixed arithmetic, increment, and logical expressions?",
+        "content": "C# evaluates expressions using strict operator precedence and left-to-right operand evaluation. Mastering `++x` vs `x++`, `%`, and `&&` before `||` guarantees accuracy on trace MCQs.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "OperatorTrace.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int x = 6;\n        int y = x++;                      // y gets 6, then x becomes 7\n        Console.WriteLine(x - y);         // 1\n\n        int a = 8, b = 3;\n        bool res = a > 5 && b < 2 || a == 8; // (true && false) || true -> true\n        Console.WriteLine(res);\n\n        Console.WriteLine(\"Sum=\" + 3 + 4); // Sum=34 (left-to-right string concat!)\n        Console.WriteLine(3 + 4 + \"=Sum\"); // 7=Sum  (int addition first!)\n    }\n}",
+            "caption": "Output: 1, True, Sum=34, 7=Sum"
+          },
+          {
+            "type": "compare",
+            "title": "C# Operator Precedence & Useful Math Methods (Ch. 4.11 & Lab 3)",
+            "headers": ["Priority / Method", "Operators / Purpose", "Trace Example"],
+            "rows": [
+              ["1 (Highest)", "Parentheses `()`, Postfix `x++`, `x--`", "`(2 + 2) * 2` = `8`"],
+              ["2 (Unary)", "Prefix `++x`, `--x`, `+x`, `-x`, `!x`", "`!false` = `true`"],
+              ["3 (Multiplicative)", "`*`, `/`, `%` (left-to-right)", "`9 % 4` = `1`, `9 / 4` = `2`"],
+              ["4 (Additive)", "`+`, `-` (left-to-right)", "`2 + 2 * 2` = `6`"],
+              ["5 (Relational & Eq)", "`<`, `>`, `<=`, `>=`, then `==`, `!=`", "`a > 5` yields `bool`"],
+              ["6 (Logical)", "`&&` BEFORE `||`", "`true && false || true` = `true`"],
+              ["7 (Assignment)", "`=`, `+=`, `-=`, `*=`, `/=`, `%=` (right-to-left)", "`x = y = 5`"],
+              ["C# `Math` Class", "`Math.Max`, `Min`, `Sqrt`, `Abs`, `Round`", "`Math.Sqrt(16) + Math.Abs(-3)` = `7`"]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-5",
+    "subjectId": "cse014",
+    "number": 5,
+    "title": "Module 5 · Conditionals (`if`/`else`, `switch`) & Variable Scope",
+    "summary": "Branching with if/else if/else, C# switch & mandatory break rules, nested conditions, and block variable scope (Ch. 5 & Labs 4–5).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-5-1",
+        "number": "5.1",
+        "title": "`if / else if / else`, `switch` & Block Scope Rules",
+        "guidingQuestion": "How do C# `if` chains, `switch` statements, and `{}` variable scopes behave?",
+        "content": "Conditional statements steer execution based on Boolean expressions. In C#, `if` conditions must evaluate strictly to `bool`, every non-empty `switch` case must end with `break;`, and variables live only inside the `{ }` block where they are declared.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "BranchingAndSwitch.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int n = 12;\n        if (n % 2 == 0 && n % 3 == 0)\n            Console.WriteLine(\"Divisible by both 2 and 3\");\n        else\n            Console.WriteLine(\"Not divisible by both\");\n\n        string color = \"blue\";\n        switch (color)\n        {\n            case \"red\":\n                Console.WriteLine(\"Stop\");\n                break;\n            case \"green\":\n                Console.WriteLine(\"Go\");\n                break;\n            default:\n                Console.WriteLine(\"Invalid color\");\n                break;\n        }\n    }\n}",
+            "caption": "Output: Divisible by both 2 and 3, then Invalid color"
+          },
+          {
+            "type": "traps",
+            "title": "Branching & Scope Exam Traps",
+            "items": [
+              "C# FORBIDS fall-through in non-empty `switch` cases: forgetting `break;` inside a case with code is a compile-time error.",
+              "A variable declared inside `if (...) { int y = 20; }` is out of scope after `}`—using `y` outside fails to compile.",
+              "Use `==` for comparison, never `=` (assignment)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-6",
+    "subjectId": "cse014",
+    "number": 6,
+    "title": "Module 6 · Loops (`while`, `do-while`, `for`), `break`/`continue` & Nested Patterns",
+    "summary": "Entry-controlled vs. exit-controlled loops, counting loops, break vs. continue behavior, and nested-loop star/number patterns from Labs 4, 6 & 9 (Ch. 6).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-6-1",
+        "number": "6.1",
+        "title": "`while`, `do-while`, `for`, `break` & `continue`",
+        "guidingQuestion": "When should you use each loop, and how do `break` and `continue` change loop execution?",
+        "content": "Use `for` when the iteration count is known, `while` when repeating while a condition holds (0 or more times), and `do-while` when the body must execute at least once (e.g., Lab 9 Ex. 2 sentinel input loop).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Loop & Control Keyword Comparison (Ch. 6 & Lab 4)",
+            "headers": ["Construct", "Condition Checked", "Minimum Runs", "Best Use Case"],
+            "rows": [
+              ["`for (init; cond; step)`", "Before each iteration", "0 times", "Known count / array indexing / patterns"],
+              ["`while (cond)`", "Before each iteration", "0 times", "Unknown count; may skip completely"],
+              ["`do { ... } while (cond);`", "AFTER each iteration", "1 time (always!)", "Input validation / sentinel loops (stop on <= 0)"],
+              ["`break;`", "Immediately exits loop", "—", "Stop searching / exit early on trigger"],
+              ["`continue;`", "Skips rest of current body", "—", "Skip one iteration and proceed to next step"]
+            ]
+          },
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "NestedPatterns.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // Lab 6 Ex. 4 & Lab 9 Ex. 3–5 pattern skeleton:\n        int num = 1;\n        for (int row = 1; row <= 4; row++)\n        {\n            for (int col = 1; col <= row; col++)\n            {\n                Console.Write(num + \" \");\n                num++;\n            }\n            Console.WriteLine();\n        }\n    }\n}",
+            "caption": "Lab 9 Ex. 5 output: 1 / 2 3 / 4 5 6 / 7 8 9 10 (10 total numbers printed)"
+          },
+          {
+            "type": "traps",
+            "title": "Loop Tracing Traps",
+            "items": [
+              "Always check `<` vs `<=` in loop bounds: `for (int i = 0; i < 5; i++)` runs 5 times (`0..4`), whereas `i <= 5` runs 6 times (`0..5`).",
+              "Forgetting to update the counter inside a `while` loop creates an infinite loop.",
+              "Remember the semicolon at the end of `do { ... } while (cond);`."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cse014-lec-7",
+    "subjectId": "cse014",
+    "number": 7,
+    "title": "Module 7 · 1D/2D Arrays, `foreach`, Methods, Overloading & `ref` Parameters",
+    "summary": "Declaring and iterating 1D & 2D arrays, Array.Sort/Reverse/CopyTo, defining methods, default/named arguments, overloading, and pass-by-value vs. ref (Ch. 7–8 & Labs 7–10).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "cse014-7-1",
+        "number": "7.1",
+        "title": "1D & 2D Arrays, `foreach`, Sorting & Reference Copying",
+        "guidingQuestion": "How do C# 1D/2D arrays index memory, and why does `b = a` share changes?",
+        "content": "Arrays store fixed-size collections of elements of the same type using 0-based indices (`0` to `Length - 1`). Two-dimensional arrays use a comma inside brackets (`int[,]`), with `GetLength(0)` for rows and `GetLength(1)` for columns.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "ArraysDemo.cs",
+            "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int[] arr = new int[5];               // Valid C# declaration (5 zeros)\n        int[] nums = { 5, 1, 8, 9 };\n        Array.Sort(nums);                     // { 1, 5, 8, 9 }\n        Array.Reverse(nums);                  // { 9, 8, 5, 1 } (descending)\n\n        // Independent copy using CopyTo (NOT `int[] copy = nums;`!):\n        int[] copy = new int[nums.Length];\n        nums.CopyTo(copy, 0);\n\n        // 2D Array (3 rows x 4 columns):\n        int[,] grid = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };\n        Console.WriteLine(grid[1, 3]);        // Row 1, Col 3 -> 8\n        Console.WriteLine(grid.GetLength(0) + \"x\" + grid.GetLength(1)); // 3x4\n    }\n}",
+            "caption": "Output: 8, then 3x4"
+          },
+          {
+            "type": "traps",
+            "title": "Array Traps (Heavily Tested in CSE014 Test Bank!)",
+            "items": [
+              "Valid C# syntax is `int[] array = new int[5];` — NEVER `int array[5];` or `int[5] array = new int[];`.",
+              "Accessing `x[x.Length]` (e.g., `x[5]` on a 5-element array) throws `IndexOutOfRangeException` at runtime.",
+              "`int[] b = a;` copies the REFERENCE only, so editing `b[0]` also changes `a[0]`. Use `a.CopyTo(b, 0)` for a true copy."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cse014-7-2",
+        "number": "7.2",
+        "title": "Methods, Default/Named Arguments, Overloading & `ref` Parameters",
+        "guidingQuestion": "How do C# methods return values, overload signatures, and pass variables by value vs. `ref`?",
+        "content": "Methods encapsulate reusable logic (`static ReturnType Name(params)`). Passing by value copies the argument, while `ref` aliases the caller's original variable in memory.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "csharp",
+            "filename": "MethodsAndRef.cs",
+            "code": "using System;\n\nclass Program\n{\n    static int Add(int a, int b) { return a + b; }\n    static double Add(double a, double b) { return a + b; } // Valid overload\n\n    static void Greet(string name = \"Nada\", int age = 20)\n    {\n        Console.WriteLine($\"{name} is {age}\");\n    }\n\n    static void IncVal(int a) { a++; }\n    static void IncRef(ref int b) { b++; }\n\n    static void Main()\n    {\n        int x = 5, y = 10;\n        IncVal(x);           // x stays 5\n        IncRef(ref y);       // y becomes 11\n        Console.WriteLine(x + \" \" + y); // 5 11\n        Greet(age: 25);                 // Nada is 25\n    }\n}",
+            "caption": "Output: 5 11, then Nada is 25"
+          },
+          {
+            "type": "bullets",
+            "title": "Ch. 8 & Lab 10 Method Rules",
+            "items": [
+              "Parameters are variables declared in the method header; Arguments are the actual values passed at the call site.",
+              "Method overloading requires different parameter COUNT and/or TYPES—changing only the return type is a compile error.",
+              "Named arguments (`Greet(age: 25)`) let you pass arguments in any order and skip optional parameters that have default values (`=`).",
+              "Passing an array by value (`static void F(int[] a)`) allows mutating elements (`a[i]++`), but reassigning `a = new int[5]` affects the caller ONLY when declared with `ref int[] a`."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
