@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DROPPING_NEXT, LATEST_DROPS } from "@/content/registry";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 
 export function UpdatesStrip() {
   const { uiLang, copy, recordVisit } = useRaim();
@@ -76,7 +77,10 @@ export function UpdatesStrip() {
               <Link
                 key={item.id}
                 href={href}
-                onClick={() => recordVisit(item.subjectId!, item.tab)}
+                onClick={() => {
+                  sound.tick();
+                  recordVisit(item.subjectId!, item.tab);
+                }}
                 className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 {rowContent}

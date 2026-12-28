@@ -1,6 +1,7 @@
 import type { PracticalProblem } from "@/types/curriculum";
 
 export type CompilerLanguage = "cpp" | "cs";
+export type ExecutionProvider = "live" | "local-preview";
 
 export interface CompilerPreset {
   id: string;
@@ -12,11 +13,23 @@ export interface CompilerPreset {
 }
 
 export interface CompilerExecutionResult {
-  status: "ok" | "compile_error";
+  status: "ok" | "compile_error" | "runtime_error";
   stdout: string;
   stderr?: string;
+  compileOutput?: string;
+  exitCode: number;
   runtimeMs: number;
+  provider: ExecutionProvider;
   engineLabel: string;
+}
+
+export interface PracticalCaseResult {
+  index: number;
+  input: string;
+  expected: string;
+  actual: string;
+  passed: boolean;
+  isHidden: boolean;
 }
 
 export interface PracticalEvaluationResult {
@@ -24,8 +37,12 @@ export interface PracticalEvaluationResult {
   passedCases: number;
   totalCases: number;
   output: string;
+  compileError?: string;
   message: string;
   runtimeMs: number;
+  provider: ExecutionProvider;
+  engineLabel: string;
+  cases?: PracticalCaseResult[];
 }
 
 export const COMPILER_PREFILL_KEY = "raim:compiler:prefill:v1";
@@ -152,6 +169,40 @@ class Program {
   ],
 };
 
+interface PracticalTestCase {
+  input: string;
+  expected: string;
+  isHidden: boolean;
+}
+
+const PRACTICAL_HIDDEN_CASES: Record<string, PracticalTestCase[]> = {
+  "prac-divisible": [
+    { input: "10", expected: "3 6 9", isHidden: true },
+    { input: "2", expected: "", isHidden: true },
+  ],
+  "prac-even-odd-sum": [
+    { input: "4\n1 3 5 7", expected: "0\n16", isHidden: true },
+    { input: "3\n10 20 30", expected: "60\n0", isHidden: true },
+  ],
+  "prac-triangle": [
+    { input: "1", expected: "*", isHidden: true },
+    { input: "3", expected: "*\n**\n***", isHidden: true },
+  ],
+  "prac-array-minmax": [
+    { input: "4\n-10 -2 -50 -1", expected: "-50 -1", isHidden: true },
+    { input: "1\n42", expected: "42 42", isHidden: true },
+  ],
+};
+
+function normalizeProgramOutput(text: string): string {
+  return text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+$/g, ""))
+    .join("\n")
+    .trim();
+}
+
 function hasBalancedBraces(code: string): boolean {
   let depth = 0;
   for (const ch of code) {
@@ -163,9 +214,8 @@ function hasBalancedBraces(code: string): boolean {
 }
 
 /**
- * Deterministic local execution adapter.
- * Structured with the exact CompilerExecutionResult contract so Phase 2
- * can swap directly to a remote Piston or Judge0 execution endpoint.
+ * Deterministic offline fallback runner so the UI never dead-ends
+ * when network execution providers are unreachable.
  */
 export function runLocalSandbox(
   language: CompilerLanguage,
@@ -174,14 +224,18 @@ export function runLocalSandbox(
 ): CompilerExecutionResult {
   const trimmed = code.trim();
   const tokens = stdin.trim().split(/\s+/).filter(Boolean);
+  const engineLabel = "Offline Preview";
 
   if (!trimmed) {
     return {
       status: "compile_error",
       stdout: "",
       stderr: "Source buffer is empty.",
+      compileOutput: "Source buffer is empty.",
+      exitCode: 1,
       runtimeMs: 4,
-      engineLabel: language === "cpp" ? "C++ 20 · Local Preview" : "C# .NET 10 · Local Preview",
+      provider: "local-preview",
+      engineLabel,
     };
   }
 
@@ -190,8 +244,11 @@ export function runLocalSandbox(
       status: "compile_error",
       stdout: "",
       stderr: "Syntax error: unmatched '{' or '}' brace.",
+      compileOutput: "Syntax error: unmatched '{' or '}' brace.",
+      exitCode: 1,
       runtimeMs: 9,
-      engineLabel: language === "cpp" ? "C++ 20 · Local Preview" : "C# .NET 10 · Local Preview",
+      provider: "local-preview",
+      engineLabel,
     };
   }
 
@@ -200,8 +257,11 @@ export function runLocalSandbox(
       status: "compile_error",
       stdout: "",
       stderr: "Linker error: undefined reference to `main()'.",
+      compileOutput: "Linker error: undefined reference to `main()'.",
+      exitCode: 1,
       runtimeMs: 11,
-      engineLabel: "C++ 20 · Local Preview",
+      provider: "local-preview",
+      engineLabel,
     };
   }
 
@@ -210,21 +270,22 @@ export function runLocalSandbox(
       status: "compile_error",
       stdout: "",
       stderr: "CS5001: Program does not contain a static 'Main' method.",
+      compileOutput: "CS5001: Program does not contain a static 'Main' method.",
+      exitCode: 1,
       runtimeMs: 12,
-      engineLabel: "C# .NET 10 · Local Preview",
+      provider: "local-preview",
+      engineLabel,
     };
   }
-
-  // Deterministic preview evaluators for standard CS 101 patterns
-  const engineLabel =
-    language === "cpp" ? "C++ 20 · Local Preview" : "C# .NET 10 · Local Preview";
 
   if (/Welcome to Raim/i.test(trimmed)) {
     const name = tokens[0] ?? "Student";
     return {
       status: "ok",
       stdout: `Welcome to Raim, ${name}!`,
+      exitCode: 0,
       runtimeMs: 14,
+      provider: "local-preview",
       engineLabel,
     };
   }
@@ -238,7 +299,9 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: vals.join(" "),
+      exitCode: 0,
       runtimeMs: 16,
+      provider: "local-preview",
       engineLabel,
     };
   }
@@ -247,7 +310,9 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: `${tokens[1]} ${tokens[0]}`,
+      exitCode: 0,
       runtimeMs: 15,
+      provider: "local-preview",
       engineLabel,
     };
   }
@@ -256,7 +321,9 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: "2 | 2.5 | 2.5",
+      exitCode: 0,
       runtimeMs: 13,
+      provider: "local-preview",
       engineLabel,
     };
   }
@@ -265,7 +332,9 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: "11 6 6",
+      exitCode: 0,
       runtimeMs: 13,
+      provider: "local-preview",
       engineLabel,
     };
   }
@@ -274,12 +343,13 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: "10 99 30",
+      exitCode: 0,
       runtimeMs: 13,
+      provider: "local-preview",
       engineLabel,
     };
   }
 
-  // Generic literal print extractor for quick local preview
   const stringLiterals = Array.from(
     trimmed.matchAll(/(?:cout\s*<<|Console\.Write(?:Line)?\s*\()\s*"([^"]*)"/g)
   ).map((m) => m[1]);
@@ -288,21 +358,105 @@ export function runLocalSandbox(
     return {
       status: "ok",
       stdout: stringLiterals.join("\n"),
+      exitCode: 0,
       runtimeMs: 15,
+      provider: "local-preview",
       engineLabel,
     };
   }
 
   return {
     status: "ok",
-    stdout: `Program compiled cleanly (0 errors).\nstdin received: ${stdin.trim() || "(empty)"}`,
+    stdout: `Offline preview passed syntax check.\nstdin received: ${stdin.trim() || "(empty)"}`,
+    exitCode: 0,
     runtimeMs: 18,
+    provider: "local-preview",
     engineLabel,
   };
 }
 
+interface CompileApiPayload {
+  ok?: boolean;
+  stdout?: string;
+  stderr?: string;
+  compileOutput?: string;
+  exitCode?: number;
+  runtimeMs?: number;
+  provider?: ExecutionProvider;
+  engineLabel?: string;
+  error?: string;
+}
+
 /**
- * Evaluates a Practical Lab C++ solution against sample I/O and structural checks.
+ * Compiles and executes real C++ 20 or C# code through /api/compile
+ * (Wandbox GCC / Judge0 CE), with automatic graceful fallback to local preview.
+ */
+export async function executeCode(
+  language: CompilerLanguage,
+  code: string,
+  stdin: string
+): Promise<CompilerExecutionResult> {
+  const apiLang = language === "cs" ? "csharp" : "cpp";
+
+  try {
+    const res = await fetch("/api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        language: apiLang,
+        code,
+        stdin,
+      }),
+    });
+
+    const data = (await res.json()) as CompileApiPayload;
+
+    if (!res.ok) {
+      return {
+        status: "compile_error",
+        stdout: "",
+        stderr: data.error || "Compilation request failed validation.",
+        compileOutput: data.error || "Compilation request failed validation.",
+        exitCode: 1,
+        runtimeMs: 1,
+        provider: "live",
+        engineLabel: language === "cpp" ? "Live GCC C++20" : "Live Judge0",
+      };
+    }
+
+    if (data.provider === "live") {
+      const stdout = data.stdout ?? "";
+      const stderr = data.stderr ?? "";
+      const compileOutput = data.compileOutput ?? "";
+      const ok = Boolean(data.ok);
+      const status: CompilerExecutionResult["status"] = ok
+        ? "ok"
+        : compileOutput
+          ? "compile_error"
+          : "runtime_error";
+
+      return {
+        status,
+        stdout,
+        stderr: stderr || undefined,
+        compileOutput: compileOutput || undefined,
+        exitCode: typeof data.exitCode === "number" ? data.exitCode : ok ? 0 : 1,
+        runtimeMs: typeof data.runtimeMs === "number" ? data.runtimeMs : 1,
+        provider: "live",
+        engineLabel:
+          data.engineLabel ||
+          (language === "cpp" ? "Live GCC C++20" : "Live Judge0"),
+      };
+    }
+  } catch {
+    // Network unreachable -> fall back cleanly below
+  }
+
+  return runLocalSandbox(language, code, stdin);
+}
+
+/**
+ * Offline fallback evaluator for Practical Lab when network compilation is unavailable.
  */
 export function evaluatePracticalSubmission(
   problem: PracticalProblem,
@@ -317,9 +471,12 @@ export function evaluatePracticalSubmission(
       passed: false,
       passedCases: 0,
       totalCases,
-      output: "Compilation failed: check `int main()` and matching braces.",
+      output: "",
+      compileError: "Compilation failed: check `int main()` and matching braces.",
       message: "Fix syntax before running test cases.",
       runtimeMs: 8,
+      provider: "local-preview",
+      engineLabel: "Offline Preview",
     };
   }
 
@@ -334,8 +491,10 @@ export function evaluatePracticalSubmission(
       totalCases,
       output: "(no matching output yet)",
       message:
-        "Code compiled, but expected computation/output logic is still incomplete.",
+        "Offline preview: expected computation/output logic is still incomplete.",
       runtimeMs: 14,
+      provider: "local-preview",
+      engineLabel: "Offline Preview",
     };
   }
 
@@ -346,13 +505,132 @@ export function evaluatePracticalSubmission(
     output: problem.sampleOutput,
     message:
       mode === "submit"
-        ? "All sample and hidden edge cases passed."
-        : "Sample I/O matched expected output.",
+        ? "Offline preview: structural checks and sample I/O passed."
+        : "Offline preview: sample I/O matched expected output.",
     runtimeMs: 17,
+    provider: "local-preview",
+    engineLabel: "Offline Preview",
   };
 }
 
-export function setCompilerPrefill(code: string, language: CompilerLanguage = "cpp") {
+/**
+ * Compiles and executes the student's real C++ solution against sample and
+ * hidden test cases via /api/compile, reporting exact expected vs. actual diffs
+ * and real compiler errors.
+ */
+export async function evaluatePracticalLive(
+  problem: PracticalProblem,
+  code: string,
+  mode: "sample" | "submit"
+): Promise<PracticalEvaluationResult> {
+  const testCases: PracticalTestCase[] = [
+    {
+      input: problem.sampleInput,
+      expected: problem.sampleOutput,
+      isHidden: false,
+    },
+    ...(mode === "submit" ? (PRACTICAL_HIDDEN_CASES[problem.id] ?? []) : []),
+  ];
+
+  // Execute sample case first to short-circuit compile errors or offline fallback cleanly
+  const firstRun = await executeCode("cpp", code, testCases[0].input);
+
+  if (firstRun.provider === "local-preview") {
+    return evaluatePracticalSubmission(problem, code, mode);
+  }
+
+  if (firstRun.status !== "ok") {
+    const diag =
+      firstRun.compileOutput ||
+      firstRun.stderr ||
+      "Compilation or runtime error.";
+    return {
+      passed: false,
+      passedCases: 0,
+      totalCases: testCases.length,
+      output: firstRun.stdout,
+      compileError: diag,
+      message:
+        firstRun.status === "compile_error"
+          ? "C++ compilation failed. Review the compiler diagnostics below."
+          : "Program exited with a runtime error.",
+      runtimeMs: firstRun.runtimeMs,
+      provider: "live",
+      engineLabel: firstRun.engineLabel,
+    };
+  }
+
+  const remainingRuns =
+    testCases.length > 1
+      ? await Promise.all(
+          testCases.slice(1).map((tc) => executeCode("cpp", code, tc.input))
+        )
+      : [];
+
+  const allRuns = [firstRun, ...remainingRuns];
+  let totalRuntimeMs = 0;
+  let passedCases = 0;
+  const caseResults: PracticalCaseResult[] = [];
+
+  for (let i = 0; i < testCases.length; i++) {
+    const tc = testCases[i];
+    const run = allRuns[i];
+    totalRuntimeMs += run.runtimeMs;
+
+    if (run.status !== "ok") {
+      const diag = run.compileOutput || run.stderr || "Runtime error";
+      caseResults.push({
+        index: i + 1,
+        input: tc.input,
+        expected: tc.expected,
+        actual: diag,
+        passed: false,
+        isHidden: tc.isHidden,
+      });
+      continue;
+    }
+
+    const actualNorm = normalizeProgramOutput(run.stdout);
+    const expectedNorm = normalizeProgramOutput(tc.expected);
+    const matched = actualNorm === expectedNorm;
+    if (matched) passedCases += 1;
+
+    caseResults.push({
+      index: i + 1,
+      input: tc.input,
+      expected: tc.expected,
+      actual: run.stdout.trimEnd(),
+      passed: matched,
+      isHidden: tc.isHidden,
+    });
+  }
+
+  const allPassed = passedCases === testCases.length;
+  const firstFailure = caseResults.find((c) => !c.passed);
+
+  return {
+    passed: allPassed,
+    passedCases,
+    totalCases: testCases.length,
+    output: firstRun.stdout.trimEnd() || "(empty output)",
+    message: allPassed
+      ? mode === "submit"
+        ? "All sample and edge-case tests passed on live C++20."
+        : "Sample output matched expected output exactly."
+      : firstFailure
+        ? `Output mismatch on test case #${firstFailure.index}. Compare expected vs. actual output below.`
+        : "One or more test cases did not match expected output.",
+    runtimeMs: Math.max(1, Math.round(totalRuntimeMs / allRuns.length)),
+    provider: "live",
+    engineLabel: firstRun.engineLabel,
+    cases: caseResults,
+  };
+}
+
+export function setCompilerPrefill(
+  code: string,
+  language: CompilerLanguage = "cpp"
+) {
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.setItem(

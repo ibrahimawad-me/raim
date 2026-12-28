@@ -8,6 +8,7 @@ import { getLiveSubjects } from "@/content/registry";
 import { getSubjectContent } from "@/content/subjects";
 import type { WorkspaceTab } from "@/types/curriculum";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { OverviewTab } from "@/components/workspace/OverviewTab";
@@ -94,6 +95,7 @@ export function SubjectWorkspaceClient({
   const [activeLessonId, setActiveLessonId] = useState<string | null>(
     initialLessonId
   );
+  const [smartLaunchNonce, setSmartLaunchNonce] = useState(0);
 
   // Sync tab/lesson when navigating between subjects or query params change
   useEffect(() => {
@@ -132,6 +134,7 @@ export function SubjectWorkspaceClient({
 
   const handleContinueLearning = useCallback(() => {
     if (!bundle) return;
+    sound.tick();
     // Pick last visited lesson for this subject, else first unread, else first lesson
     const firstUnread = allLessons.find(
       (lesson) => !isLessonRead(bundle.subject.id, lesson.id)
@@ -144,6 +147,13 @@ export function SubjectWorkspaceClient({
     setActiveTab("learn");
     recordVisit(bundle.subject.id, "learn", targetLessonId ?? undefined);
   }, [bundle, allLessons, activeLessonId, isLessonRead, recordVisit]);
+
+  const handleStartSmartSession = useCallback(() => {
+    if (!bundle) return;
+    setActiveTab("banks");
+    setSmartLaunchNonce((n) => n + 1);
+    recordVisit(bundle.subject.id, "banks", activeLessonId ?? undefined);
+  }, [bundle, activeLessonId, recordVisit]);
 
   if (!bundle) {
     return (
@@ -343,7 +353,12 @@ export function SubjectWorkspaceClient({
 
           {/* Active Tab Panel (Optical 160ms Settle) */}
           <div key={activeTab} className="route-settle">
-            {activeTab === "overview" && <OverviewTab bundle={bundle} />}
+            {activeTab === "overview" && (
+              <OverviewTab
+                bundle={bundle}
+                onStartSmartSession={handleStartSmartSession}
+              />
+            )}
 
             {activeTab === "learn" && (
               <LearnTab
@@ -355,7 +370,9 @@ export function SubjectWorkspaceClient({
 
             {activeTab === "exam-night" && <ExamNightTab bundle={bundle} />}
 
-            {activeTab === "banks" && <BanksTab bundle={bundle} />}
+            {activeTab === "banks" && (
+              <BanksTab bundle={bundle} smartLaunchNonce={smartLaunchNonce} />
+            )}
 
             {activeTab === "mistakes" && <MistakesTab bundle={bundle} />}
 

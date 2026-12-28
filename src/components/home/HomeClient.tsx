@@ -2,28 +2,34 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookMarked } from "lucide-react";
+import { ArrowRight, BookMarked, Calendar, Zap } from "lucide-react";
 import {
   ACADEMIC_LEVELS,
   ACADEMIC_SEMESTERS,
   DEFAULT_SUBJECT_ID,
   SUBJECTS,
+  getDaysUntilExam,
   getSubjectById,
   getSubjectsByTerm,
 } from "@/content/registry";
+import { getSubjectContent } from "@/content/subjects";
 import type { AcademicLevel, AcademicSemester } from "@/types/curriculum";
+import { buildSmartSession } from "@/lib/mastery";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { Reveal } from "@/components/ui/Reveal";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
+import { formatSmartBreakdown } from "@/components/ui/SmartSessionBanner";
 import { UpdatesStrip } from "@/components/home/UpdatesStrip";
 import { SubjectCard } from "@/components/home/SubjectCard";
 import { FounderColophon } from "@/components/home/FounderColophon";
 
 export function HomeClient() {
-  const { uiLang, copy, lastVisited, recordVisit } = useRaim();
+  const { uiLang, copy, lastVisited, recordVisit, getSubjectMasteryState } =
+    useRaim();
   const heroRecedeRef = useRef<HTMLDivElement>(null);
 
   // Scroll-Driven Hero Recede (0..320px -> scale 1.0..0.965, opacity 1.0..0.45 on GPU)
@@ -78,6 +84,33 @@ export function HomeClient() {
       ? `/subjects/${resumeSubject.id}?${qs}`
       : `/subjects/${resumeSubject.id}`;
   }, [lastVisited.tab, lastVisited.lessonId, resumeSubject.id]);
+
+  const resumeBundle = useMemo(
+    () => getSubjectContent(resumeSubject.id),
+    [resumeSubject.id]
+  );
+
+  const resumeMasteryState = getSubjectMasteryState(resumeSubject.id);
+
+  const smartPlan = useMemo(() => {
+    if (!resumeBundle) return null;
+    return buildSmartSession(
+      resumeSubject.id,
+      resumeBundle.questions,
+      resumeMasteryState,
+      12
+    );
+  }, [resumeBundle, resumeSubject.id, resumeMasteryState]);
+
+  const resumeDaysToExam = useMemo(
+    () => getDaysUntilExam(resumeSubject.examDate),
+    [resumeSubject.examDate]
+  );
+
+  const smartSessionCaption = useMemo(() => {
+    if (!smartPlan || smartPlan.breakdown.total === 0) return null;
+    return formatSmartBreakdown(smartPlan.breakdown, copy);
+  }, [smartPlan, copy]);
 
   const totalVerifiedQuestions = useMemo(
     () => SUBJECTS.reduce((sum, s) => sum + s.questionCount, 0),
@@ -140,37 +173,84 @@ export function HomeClient() {
             {copy.hero.subtitle}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
-            <Link
-              href={resumeHref}
-              onClick={() =>
-                recordVisit(
-                  resumeSubject.id,
-                  lastVisited.tab ?? "overview",
-                  lastVisited.lessonId
-                )
-              }
-              className="h-11 px-6 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
-            >
-              <span>{copy.hero.continueLearning}</span>
-              <span aria-hidden="true" className="opacity-45">
-                ·
-              </span>
-              <span dir="ltr" className="font-mono text-[13px] tabular-nums">
-                {resumeSubject.code}
-              </span>
-              <ArrowRight
-                className="h-4 w-4 rtl:rotate-180"
-                strokeWidth={1.6}
-              />
-            </Link>
+          <div className="flex flex-col items-center gap-3.5 mb-14">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href={resumeHref}
+                onClick={() => {
+                  sound.tick();
+                  recordVisit(
+                    resumeSubject.id,
+                    lastVisited.tab ?? "overview",
+                    lastVisited.lessonId
+                  );
+                }}
+                className="h-11 px-6 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+              >
+                <span>{copy.hero.continueLearning}</span>
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+                <span dir="ltr" className="font-mono text-[13px] tabular-nums">
+                  {resumeSubject.code}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </Link>
 
-            <a
-              href="#curriculum"
-              className="h-11 px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium"
-            >
-              <span>{copy.hero.exploreCourses}</span>
-            </a>
+              <a
+                href="#curriculum"
+                onClick={() => sound.tick()}
+                className="h-11 px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium"
+              >
+                <span>{copy.hero.exploreCourses}</span>
+              </a>
+            </div>
+
+            {/* One-Tap 10-Min Smart Session Quick Launch */}
+            {smartSessionCaption && (
+              <Link
+                href={`/subjects/${resumeSubject.id}?tab=banks&smart=1`}
+                onClick={() => {
+                  sound.tick();
+                  recordVisit(resumeSubject.id, "banks");
+                }}
+                className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/85 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] px-4 py-2 text-[12.5px] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+                  <Zap
+                    className="h-3.5 w-3.5 text-[var(--accent)]"
+                    strokeWidth={1.6}
+                  />
+                  <span>{copy.smartSession.shortTitle}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-[var(--text-tertiary)]"
+                >
+                  ·
+                </span>
+                <span className="text-[var(--text-secondary)] tabular-nums">
+                  {smartSessionCaption}
+                </span>
+                {resumeDaysToExam !== null && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] px-2 py-0.5 text-[11px] font-medium text-[var(--status-warning)] tabular-nums">
+                    <Calendar className="h-3 w-3" strokeWidth={1.6} />
+                    <span>
+                      {resumeDaysToExam === 0
+                        ? copy.smartSession.examToday
+                        : copy.smartSession.daysToExam(resumeDaysToExam)}
+                    </span>
+                  </span>
+                )}
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </Link>
+            )}
           </div>
 
           {/* 4-Column Centered KPI Strip */}

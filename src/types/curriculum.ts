@@ -30,6 +30,8 @@ export interface Subject {
   tfCount: number;
   lectureCount: number;
   hasPracticalLab?: boolean;
+  /** Optional ISO date string (e.g. "2027-01-12"); countdown hides cleanly when unset. */
+  examDate?: string;
 }
 
 export interface LessonSection {

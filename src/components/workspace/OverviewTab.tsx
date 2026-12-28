@@ -7,17 +7,20 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
+import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { ModalPortal } from "@/components/ui/ModalPortal";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 
 type PdfFilter = "all" | PdfCategory;
 
 interface OverviewTabProps {
   bundle: SubjectContentBundle;
+  onStartSmartSession?: () => void;
 }
 
-export function OverviewTab({ bundle }: OverviewTabProps) {
-  const { subject, lectures, pdfs } = bundle;
+export function OverviewTab({ bundle, onStartSmartSession }: OverviewTabProps) {
+  const { subject, lectures, pdfs, questions } = bundle;
   const {
     uiLang,
     copy,
@@ -140,6 +143,15 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
         </SpecularCard>
       </div>
 
+      {/* 10-Min Smart Session Quick Launch */}
+      {onStartSmartSession && questions.length > 0 && (
+        <SmartSessionBanner
+          subject={subject}
+          questions={questions}
+          onStart={onStartSmartSession}
+        />
+      )}
+
       {/* 14-Day Study Pulse */}
       <StudyPulse />
 
@@ -230,7 +242,10 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
                       <div className="flex items-center gap-2 shrink-0 ps-12 sm:ps-0">
                         <button
                           type="button"
-                          onClick={() => setPreviewPdf(pdf)}
+                          onClick={() => {
+                            sound.tick();
+                            setPreviewPdf(pdf);
+                          }}
                           className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors duration-200 active:scale-[0.985] cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" strokeWidth={1.6} />

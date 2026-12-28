@@ -6,6 +6,7 @@ import type { Subject } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { CourseMotif } from "@/components/ui/CourseMotif";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 
 interface SubjectCardProps {
   subject: Subject;
@@ -58,9 +59,9 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           </span>
         </div>
 
-        <div className="relative text-start">
+        <div className="relative text-start min-h-[68px]">
           <h3
-            className={`pe-24 text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
+            className={`relative z-10 pe-24 text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
               isNativeAr ? "tracking-normal" : "ltr:tracking-[-0.02em] rtl:tracking-normal"
             }`}
           >
@@ -68,17 +69,17 @@ export function SubjectCard({ subject }: SubjectCardProps) {
               {nativeTitle}
             </bdi>
           </h3>
-          <p className="pe-24 text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
+          <p className="relative z-10 pe-28 text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
             <bdi dir={contentDir} lang={subject.lang}>
               {nativeDescription}
             </bdi>
           </p>
-        </div>
 
-        <CourseMotif
-          subjectId={subject.id}
-          className="absolute -bottom-1 end-0 z-0"
-        />
+          <CourseMotif
+            subjectId={subject.id}
+            className="absolute bottom-0 end-0 z-0"
+          />
+        </div>
       </div>
 
       <div className="relative z-10 pt-4 border-t border-[var(--border-hairline)]">
@@ -131,7 +132,10 @@ export function SubjectCard({ subject }: SubjectCardProps) {
   return (
     <Link
       href={`/subjects/${subject.id}`}
-      onClick={() => recordVisit(subject.id, "overview")}
+      onClick={() => {
+        sound.tick();
+        recordVisit(subject.id, "overview");
+      }}
       className="block h-full rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
     >
       {cardBody}

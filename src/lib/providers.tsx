@@ -40,7 +40,11 @@ import {
   type SubjectMasteryData,
 } from "@/lib/mastery";
 import { UI_COPY, type UiCopy } from "@/lib/i18n";
-import { playTick, setSoundEnabledState } from "@/lib/sound";
+import {
+  installAudioUnlockListeners,
+  playTick,
+  setSoundEnabledState,
+} from "@/lib/sound";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
 interface RaimContextValue {
@@ -136,6 +140,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     DEFAULT_MASTERY_STORE
   );
   const masteryRef = useRef<RaimMasteryStore>(DEFAULT_MASTERY_STORE);
+  const stateRef = useRef<RaimStoredState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
   const [backupModalOpen, setBackupModalOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
@@ -150,13 +155,20 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const stored = readStoredState();
     const storedMastery = readMasteryStore();
+    stateRef.current = stored;
     setState(stored);
     setSoundEnabledState(stored.soundEnabled);
     masteryRef.current = storedMastery;
     setMasteryStore(storedMastery);
     applyDocumentAttributes(stored.theme, stored.uiLang);
     setHydrated(true);
+    return installAudioUnlockListeners();
   }, []);
+
+  useEffect(() => {
+    stateRef.current = state;
+    setSoundEnabledState(state.soundEnabled);
+  }, [state]);
 
   // Global Cmd+K / Ctrl+K / '/' Spotlight Command Palette shortcut
   useEffect(() => {
@@ -230,6 +242,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     (updater: (prev: RaimStoredState) => RaimStoredState) => {
       setState((prev) => {
         const next = updater(prev);
+        stateRef.current = next;
+        setSoundEnabledState(next.soundEnabled);
         writeStoredState(next);
         applyDocumentAttributes(next.theme, next.uiLang);
         return next;
@@ -256,6 +270,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleTheme = useCallback(() => {
+    playTick();
     updateState((prev) => ({
       ...prev,
       theme: prev.theme === "dark" ? "light" : "dark",
@@ -270,17 +285,17 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleSound = useCallback(() => {
-    let nextEnabled = false;
-    let langForToast: UiLanguage = "en";
-    updateState((prev) => {
-      nextEnabled = !prev.soundEnabled;
-      langForToast = prev.uiLang;
-      setSoundEnabledState(nextEnabled);
-      return { ...prev, soundEnabled: nextEnabled };
-    });
+    const current = stateRef.current;
+    const nextEnabled = !current.soundEnabled;
+    const langForToast = current.uiLang;
+
+    setSoundEnabledState(nextEnabled);
     if (nextEnabled) {
+      installAudioUnlockListeners();
       playTick(true);
     }
+
+    updateState((prev) => ({ ...prev, soundEnabled: nextEnabled }));
     showToast(
       nextEnabled
         ? UI_COPY[langForToast].nav.soundOnToast
@@ -293,14 +308,18 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleFocusMode = useCallback(() => {
+    playTick();
     setFocusModeState((prev) => !prev);
   }, []);
 
-  const openCommandPalette = useCallback(() => setCommandPaletteOpen(true), []);
-  const closeCommandPalette = useCallback(
-    () => setCommandPaletteOpen(false),
-    []
-  );
+  const openCommandPalette = useCallback(() => {
+    playTick();
+    setCommandPaletteOpen(true);
+  }, []);
+  const closeCommandPalette = useCallback(() => {
+    playTick();
+    setCommandPaletteOpen(false);
+  }, []);
 
   const setDisplayName = useCallback(
     (name: string) => {
@@ -500,6 +519,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       const nextMastery = sanitizeMasteryStore(parsed.mastery);
 
       writeStoredState(nextState);
+      stateRef.current = nextState;
+      setSoundEnabledState(nextState.soundEnabled);
       applyDocumentAttributes(nextState.theme, nextState.uiLang);
       setState(nextState);
 
@@ -531,6 +552,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     }
 
     writeStoredState(freshState);
+    stateRef.current = freshState;
+    setSoundEnabledState(freshState.soundEnabled);
     applyDocumentAttributes(freshState.theme, freshState.uiLang);
     setState(freshState);
 
@@ -605,19 +628,38 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const openBackupModal = useCallback(() => setBackupModalOpen(true), []);
-  const closeBackupModal = useCallback(() => setBackupModalOpen(false), []);
-  const openAboutModal = useCallback(() => setAboutModalOpen(true), []);
-  const closeAboutModal = useCallback(() => setAboutModalOpen(false), []);
-  const openShortcutsModal = useCallback(() => setShortcutsModalOpen(true), []);
-  const closeShortcutsModal = useCallback(
-    () => setShortcutsModalOpen(false),
-    []
-  );
+  const openBackupModal = useCallback(() => {
+    playTick();
+    setBackupModalOpen(true);
+  }, []);
+  const closeBackupModal = useCallback(() => {
+    playTick();
+    setBackupModalOpen(false);
+  }, []);
+  const openAboutModal = useCallback(() => {
+    playTick();
+    setAboutModalOpen(true);
+  }, []);
+  const closeAboutModal = useCallback(() => {
+    playTick();
+    setAboutModalOpen(false);
+  }, []);
+  const openShortcutsModal = useCallback(() => {
+    playTick();
+    setShortcutsModalOpen(true);
+  }, []);
+  const closeShortcutsModal = useCallback(() => {
+    playTick();
+    setShortcutsModalOpen(false);
+  }, []);
   const openReportModal = useCallback((context: string) => {
+    playTick();
     setReportContext(context);
   }, []);
-  const closeReportModal = useCallback(() => setReportContext(null), []);
+  const closeReportModal = useCallback(() => {
+    playTick();
+    setReportContext(null);
+  }, []);
 
   const submitReport = useCallback(
     (context: string, message: string) => {
@@ -640,6 +682,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const replayIntro = useCallback(() => {
+    playTick();
     setIntroReplayNonce((n) => n + 1);
   }, []);
 

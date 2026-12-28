@@ -20,6 +20,7 @@ import {
 import { DEFAULT_SUBJECT_ID, SUBJECTS } from "@/content/registry";
 import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { sound } from "@/lib/sound";
 import type { UiLanguage } from "@/lib/storage";
 
 const LANG_OPTIONS = [
@@ -113,6 +114,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleSelectSubject = (subjectId: string) => {
+    sound.tick();
     recordVisit(subjectId, "overview");
     setMenuOpen(false);
     router.push(`/subjects/${subjectId}`);
@@ -138,6 +140,7 @@ export function Navbar() {
           {/* Start: Minimal Wordmark + v1.0 pill */}
           <Link
             href="/"
+            onClick={() => sound.tick()}
             dir="ltr"
             lang="en"
             className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md shrink-0"
@@ -153,14 +156,21 @@ export function Navbar() {
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-0.5 rounded-[12px] recessed-well p-[3px]"
           >
-            <Link href="/" className={navItemClass(activeRoute === "home")}>
+            <Link
+              href="/"
+              onClick={() => sound.tick()}
+              className={navItemClass(activeRoute === "home")}
+            >
               {copy.nav.home}
             </Link>
 
             <div ref={dropdownRef} className="relative">
               <button
                 type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  sound.tick();
+                  setMenuOpen((prev) => !prev);
+                }}
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
                 className={navItemClass(activeRoute === "subjects")}
@@ -251,6 +261,7 @@ export function Navbar() {
 
             <Link
               href="/compiler"
+              onClick={() => sound.tick()}
               className={navItemClass(activeRoute === "compiler")}
             >
               {copy.nav.compiler}
@@ -258,6 +269,7 @@ export function Navbar() {
 
             <Link
               href="/leaderboard"
+              onClick={() => sound.tick()}
               className={navItemClass(activeRoute === "leaderboard")}
             >
               {copy.nav.leaderboard}
@@ -397,6 +409,7 @@ export function Navbar() {
 
             <Link
               href="/"
+              onClick={() => sound.tick()}
               className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
                 activeRoute === "home"
                   ? "text-[var(--text-primary)]"
@@ -411,6 +424,7 @@ export function Navbar() {
 
             <Link
               href={defaultSubjectHref}
+              onClick={() => sound.tick()}
               className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
                 activeRoute === "subjects"
                   ? "text-[var(--text-primary)]"
@@ -425,6 +439,7 @@ export function Navbar() {
 
             <Link
               href="/compiler"
+              onClick={() => sound.tick()}
               className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
                 activeRoute === "compiler"
                   ? "text-[var(--text-primary)]"
@@ -439,6 +454,7 @@ export function Navbar() {
 
             <Link
               href="/leaderboard"
+              onClick={() => sound.tick()}
               className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
                 activeRoute === "leaderboard"
                   ? "text-[var(--text-primary)]"

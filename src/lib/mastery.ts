@@ -639,3 +639,183 @@ export function buildBalancedModels(
       };
     });
 }
+
+export interface SmartSessionBreakdown {
+  mistakes: number;
+  difficult: number;
+  unseenDoctor: number;
+  weakestLecture: number;
+  total: number;
+}
+
+export interface SmartSessionPlan {
+  subjectId: string;
+  questions: Question[];
+  breakdown: SmartSessionBreakdown;
+}
+
+function interleaveByLecture(pool: Question[]): Question[] {
+  const byLecture = new Map<string, Question[]>();
+  for (const q of pool) {
+    const arr = byLecture.get(q.lectureId);
+    if (arr) arr.push(q);
+    else byLecture.set(q.lectureId, [q]);
+  }
+  const buckets = Array.from(byLecture.values());
+  const result: Question[] = [];
+  let cursor = 0;
+  let added = true;
+  while (added) {
+    added = false;
+    for (const bucket of buckets) {
+      if (cursor < bucket.length) {
+        result.push(bucket[cursor]);
+        added = true;
+      }
+    }
+    cursor += 1;
+  }
+  return result;
+}
+
+/**
+ * Builds a prioritized 10-Min Smart Session (default 12 questions):
+ *  1. Unmastered mistakes (`needs_practice` then `improving`)
+ *  2. Auto-flagged difficult questions (`wrongCount >= 2`)
+ *  3. Unsolved Doctor's Bank questions (balanced across lectures)
+ *  4. Balanced mix from weakest lecture (then remaining bank)
+ */
+export function buildSmartSession(
+  subjectId: string,
+  questions: Question[],
+  masteryState: SubjectMasteryData,
+  count = 12
+): SmartSessionPlan {
+  const target = Math.min(Math.max(0, count), questions.length);
+  const picked: Question[] = [];
+  const pickedIds = new Set<string>();
+  const breakdown: SmartSessionBreakdown = {
+    mistakes: 0,
+    difficult: 0,
+    unseenDoctor: 0,
+    weakestLecture: 0,
+    total: 0,
+  };
+
+  const addFrom = (
+    candidates: Question[],
+    bucketKey: keyof Omit<SmartSessionBreakdown, "total">
+  ) => {
+    for (const q of candidates) {
+      if (picked.length >= target) break;
+      if (pickedIds.has(q.id)) continue;
+      picked.push(q);
+      pickedIds.add(q.id);
+      breakdown[bucketKey] += 1;
+    }
+  };
+
+  // 1. Unmastered mistakes (needs_practice first, then improving, higher wrongCount first)
+  const unmasteredMistakes = questions
+    .filter((q) => {
+      const rec = masteryState.questions[q.id];
+      return Boolean(rec && rec.inMistakeLog && rec.mastery !== "mastered");
+    })
+    .sort((a, b) => {
+      const ra = masteryState.questions[a.id]!;
+      const rb = masteryState.questions[b.id]!;
+      if (ra.mastery !== rb.mastery) {
+        return ra.mastery === "needs_practice" ? -1 : 1;
+      }
+      if (rb.wrongCount !== ra.wrongCount) return rb.wrongCount - ra.wrongCount;
+      return rb.lastAttemptDate.localeCompare(ra.lastAttemptDate);
+    });
+  addFrom(unmasteredMistakes, "mistakes");
+
+  // 2. Auto-flagged difficult questions (wrongCount >= 2)
+  const difficultPool = questions
+    .filter((q) => {
+      if (pickedIds.has(q.id)) return false;
+      const rec = masteryState.questions[q.id];
+      return Boolean(rec && (rec.isDifficult || rec.wrongCount >= 2));
+    })
+    .sort((a, b) => {
+      const ra = masteryState.questions[a.id]!;
+      const rb = masteryState.questions[b.id]!;
+      return rb.wrongCount - ra.wrongCount;
+    });
+  addFrom(difficultPool, "difficult");
+
+  // 3. Unsolved Doctor's Bank questions (interleaved across lectures)
+  const unseenDoctor = interleaveByLecture(
+    questions.filter(
+      (q) =>
+        !pickedIds.has(q.id) &&
+        !masteryState.questions[q.id] &&
+        q.sourceBadge === "doctor"
+    )
+  );
+  addFrom(unseenDoctor, "unseenDoctor");
+
+  // 4. Balanced mix from weakest lecture, then remaining unseen, then remaining bank
+  if (picked.length < target) {
+    const lectureStats = new Map<
+      string,
+      { attempted: number; correct: number; wrong: number }
+    >();
+    for (const q of questions) {
+      const rec = masteryState.questions[q.id];
+      if (!rec) continue;
+      const cur = lectureStats.get(q.lectureId) ?? {
+        attempted: 0,
+        correct: 0,
+        wrong: 0,
+      };
+      cur.attempted += 1;
+      if (rec.isCorrect) cur.correct += 1;
+      else cur.wrong += 1;
+      lectureStats.set(q.lectureId, cur);
+    }
+
+    const weakestLectures = Array.from(lectureStats.entries())
+      .filter(([, s]) => s.attempted > 0)
+      .sort((a, b) => {
+        const accA = a[1].correct / a[1].attempted;
+        const accB = b[1].correct / b[1].attempted;
+        if (accA !== accB) return accA - accB;
+        return b[1].wrong - a[1].wrong;
+      })
+      .map(([lecId]) => lecId);
+
+    for (const lecId of weakestLectures) {
+      if (picked.length >= target) break;
+      const lecPool = questions.filter(
+        (q) => !pickedIds.has(q.id) && q.lectureId === lecId
+      );
+      addFrom(lecPool, "weakestLecture");
+    }
+  }
+
+  if (picked.length < target) {
+    const remainingUnsolved = interleaveByLecture(
+      questions.filter(
+        (q) => !pickedIds.has(q.id) && !masteryState.questions[q.id]
+      )
+    );
+    addFrom(remainingUnsolved, "unseenDoctor");
+  }
+
+  if (picked.length < target) {
+    const remainingAll = interleaveByLecture(
+      questions.filter((q) => !pickedIds.has(q.id))
+    );
+    addFrom(remainingAll, "weakestLecture");
+  }
+
+  breakdown.total = picked.length;
+  return {
+    subjectId,
+    questions: picked,
+    breakdown,
+  };
+}

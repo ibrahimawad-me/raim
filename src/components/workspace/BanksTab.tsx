@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   Bookmark,
@@ -22,6 +22,7 @@ import type {
 } from "@/types/curriculum";
 import {
   buildBalancedModels,
+  buildSmartSession,
   shuffleArray,
   type AttemptHistoryRecord,
   type BalancedExamModel,
@@ -30,6 +31,7 @@ import {
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
+import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -37,6 +39,7 @@ import {
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
+import { sound } from "@/lib/sound";
 import { hasArabic } from "@/lib/text";
 import { normalizeSearchText } from "@/lib/search";
 
@@ -62,10 +65,12 @@ type BrowserMasteryFilter =
 
 interface BanksTabProps {
   bundle: SubjectContentBundle;
+  smartLaunchNonce?: number;
 }
 
-export function BanksTab({ bundle }: BanksTabProps) {
+export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
   const { subject, lectures, questions } = bundle;
+  const router = useRouter();
   const searchParams = useSearchParams();
   const {
     uiLang,
@@ -79,6 +84,9 @@ export function BanksTab({ bundle }: BanksTabProps) {
 
   const paramSub = searchParams.get("sub");
   const paramQuery = searchParams.get("q");
+  const paramSmart = searchParams.get("smart");
+  const lastHandledSmartNonceRef = useRef(0);
+  const handledSmartParamRef = useRef(false);
 
   const [subView, setSubView] = useState<StudioSubView>(
     paramSub === "browser" || paramQuery ? "browser" : "models"
@@ -171,51 +179,97 @@ export function BanksTab({ bundle }: BanksTabProps) {
     [copy]
   );
 
-  const buildOptionOrders = (
-    qs: Question[],
-    shouldShuffle: boolean
-  ): Record<string, string[]> => {
-    const orders: Record<string, string[]> = {};
-    for (const q of qs) {
-      // Keep True/False in natural order (True, False / صواب, خطأ); shuffle MCQs when requested
-      orders[q.id] =
-        shouldShuffle && q.type === "mcq"
-          ? shuffleArray(q.options)
-          : [...q.options];
-    }
-    return orders;
-  };
+  const buildOptionOrders = useCallback(
+    (qs: Question[], shouldShuffle: boolean): Record<string, string[]> => {
+      const orders: Record<string, string[]> = {};
+      for (const q of qs) {
+        // Keep True/False in natural order (True, False / صواب, خطأ); shuffle MCQs when requested
+        orders[q.id] =
+          shouldShuffle && q.type === "mcq"
+            ? shuffleArray(q.options)
+            : [...q.options];
+      }
+      return orders;
+    },
+    []
+  );
 
-  const launchNewSession = (params: {
-    modelId?: string;
-    title: string;
-    mode: QuizSessionMode;
-    qs: Question[];
-    timerMinutes: number;
-    shuffleQuestions: boolean;
-    shuffleOptions: boolean;
-  }) => {
-    if (!params.qs.length) return;
-    const orderedQs = params.shuffleQuestions
-      ? shuffleArray(params.qs)
-      : [...params.qs];
-    const timerSec = params.timerMinutes * 60;
-    const session: ActiveQuizSession = {
-      subjectId: subject.id,
-      modelId: params.modelId,
-      title: params.title,
-      mode: params.mode,
-      questions: orderedQs,
-      optionOrders: buildOptionOrders(orderedQs, params.shuffleOptions),
-      timerInitialSec: timerSec,
-      timerRemainingSec: timerSec,
-      startedAt: new Date().toISOString(),
-    };
-    setCompletedResult(null);
-    setActiveSession(session);
-  };
+  const launchNewSession = useCallback(
+    (params: {
+      modelId?: string;
+      title: string;
+      mode: QuizSessionMode;
+      qs: Question[];
+      timerMinutes: number;
+      shuffleQuestions: boolean;
+      shuffleOptions: boolean;
+    }) => {
+      if (!params.qs.length) return;
+      const orderedQs = params.shuffleQuestions
+        ? shuffleArray(params.qs)
+        : [...params.qs];
+      const timerSec = params.timerMinutes * 60;
+      const session: ActiveQuizSession = {
+        subjectId: subject.id,
+        modelId: params.modelId,
+        title: params.title,
+        mode: params.mode,
+        questions: orderedQs,
+        optionOrders: buildOptionOrders(orderedQs, params.shuffleOptions),
+        timerInitialSec: timerSec,
+        timerRemainingSec: timerSec,
+        startedAt: new Date().toISOString(),
+      };
+      setCompletedResult(null);
+      setActiveSession(session);
+    },
+    [subject.id, buildOptionOrders]
+  );
+
+  const handleLaunchSmartSession = useCallback(() => {
+    const plan = buildSmartSession(subject.id, questions, masteryState, 12);
+    if (!plan.questions.length) return;
+    launchNewSession({
+      title: copy.smartSession.sessionTitle(subject.code),
+      mode: "practice",
+      qs: plan.questions,
+      timerMinutes: 10,
+      shuffleQuestions: false,
+      shuffleOptions: true,
+    });
+  }, [
+    subject.id,
+    subject.code,
+    questions,
+    masteryState,
+    launchNewSession,
+    copy.smartSession,
+  ]);
+
+  // Launch Smart Session when triggered from OverviewTab
+  useEffect(() => {
+    if (
+      smartLaunchNonce > 0 &&
+      smartLaunchNonce !== lastHandledSmartNonceRef.current
+    ) {
+      lastHandledSmartNonceRef.current = smartLaunchNonce;
+      handleLaunchSmartSession();
+    }
+  }, [smartLaunchNonce, handleLaunchSmartSession]);
+
+  // Launch Smart Session when navigated via ?tab=banks&smart=1 (e.g. from Home)
+  useEffect(() => {
+    if (paramSmart === "1" && !handledSmartParamRef.current) {
+      handledSmartParamRef.current = true;
+      handleLaunchSmartSession();
+      router.replace(`/subjects/${subject.id}?tab=banks`, { scroll: false });
+    } else if (paramSmart !== "1") {
+      handledSmartParamRef.current = false;
+    }
+  }, [paramSmart, handleLaunchSmartSession, router, subject.id]);
 
   const handleStartModel = (model: BalancedExamModel, forceFresh = false) => {
+    sound.tick();
     const saved = masteryState.quizProgress[model.id];
     if (saved && !forceFresh) {
       const qMap = new Map(questions.map((q) => [q.id, q]));
@@ -281,6 +335,7 @@ export function BanksTab({ bundle }: BanksTabProps) {
 
   const handleStartCustomSession = () => {
     if (!builderPool.length) return;
+    sound.tick();
     const ordered = shuffleQ ? shuffleArray(builderPool) : [...builderPool];
     const sliced =
       builderCount === "all" ? ordered : ordered.slice(0, builderCount);
@@ -431,6 +486,16 @@ export function BanksTab({ bundle }: BanksTabProps) {
 
   return (
     <div className="space-y-6">
+      {/* 10-Min Smart Session One-Tap Header Banner */}
+      <div className="no-print">
+        <SmartSessionBanner
+          subject={subject}
+          questions={questions}
+          onStart={handleLaunchSmartSession}
+          compact
+        />
+      </div>
+
       {/* Studio Sub-Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="overflow-x-auto max-w-full">
@@ -454,7 +519,10 @@ export function BanksTab({ bundle }: BanksTabProps) {
             />
             <button
               type="button"
-              onClick={() => setShowMatrix((v) => !v)}
+              onClick={() => {
+                sound.tick();
+                setShowMatrix((v) => !v);
+              }}
               className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <Table2 className="h-3.5 w-3.5" strokeWidth={1.6} />

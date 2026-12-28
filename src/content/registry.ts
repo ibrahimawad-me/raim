@@ -172,3 +172,27 @@ export function getSubjectsByTerm(
     (subject) => subject.level === level && subject.semester === semester
   );
 }
+
+/**
+ * Returns non-negative days remaining until an optional ISO examDate (YYYY-MM-DD).
+ * Returns null cleanly when examDate is unset, invalid, or already passed.
+ */
+export function getDaysUntilExam(
+  examDate?: string,
+  now: Date = new Date()
+): number | null {
+  if (!examDate) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(examDate.trim());
+  if (!match) return null;
+  const target = new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3])
+  );
+  if (Number.isNaN(target.getTime())) return null;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffMs = target.getTime() - today.getTime();
+  const days = Math.round(diffMs / 86_400_000);
+  if (days < 0) return null;
+  return days;
+}

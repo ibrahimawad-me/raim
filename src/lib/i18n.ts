@@ -128,11 +128,15 @@ export interface UiCopy {
     stdinTitle: string;
     stdoutTitle: string;
     runCode: string;
+    running: string;
     ready: string;
     compiledOk: string;
     compileError: string;
+    runtimeError: string;
     emptyPrompt: string;
     phase2Note: string;
+    offlineFallbackNote: string;
+    offlinePreviewBadge: string;
   };
   leaderboardPage: {
     eyebrow: string;
@@ -210,6 +214,19 @@ export interface UiCopy {
   };
   lockIn: {
     pillText: string;
+  };
+  smartSession: {
+    title: string;
+    shortTitle: string;
+    durationBadge: string;
+    startBtn: string;
+    sessionTitle: (code: string) => string;
+    mistakesUnit: (n: number) => string;
+    difficultUnit: (n: number) => string;
+    unseenUnit: (n: number) => string;
+    reviewUnit: (n: number) => string;
+    daysToExam: (days: number) => string;
+    examToday: string;
   };
   workspace: {
     backToCurriculum: string;
@@ -517,8 +534,13 @@ export interface UiCopy {
       resetCode: string;
       runSample: string;
       submitSolution: string;
+      running: string;
       passedBanner: string;
       failedBanner: string;
+      compilerErrorLabel: string;
+      testCaseLabel: (index: number) => string;
+      hiddenCaseLabel: string;
+      actualOutput: string;
       casesSummary: (passed: number, total: number, ms: number) => string;
       solvedToast: string;
       emptyFiltered: string;
@@ -665,7 +687,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "Sandbox Workbench",
       title: "Interactive Compiler",
       subtitle:
-        "Test C++ 20 and C# .NET 10 snippets with custom stdin input and deterministic local preview.",
+        "Compile and execute real C++ 20 and C# code with custom stdin input, compiler diagnostics, and automatic offline fallback.",
       presetLabel: "Preset",
       copy: "Copy",
       copied: "Copied",
@@ -673,12 +695,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       stdinTitle: "Custom Input (stdin)",
       stdoutTitle: "Output (stdout)",
       runCode: "Run Code",
+      running: "Compiling & Running...",
       ready: "Ready",
       compiledOk: "Executed",
       compileError: "Compile Error",
-      emptyPrompt: "Click Run Code to execute your snippet.",
+      runtimeError: "Runtime Error",
+      emptyPrompt: "Click Run Code to compile and execute your snippet.",
       phase2Note:
-        "Local deterministic preview active. Remote Piston / Judge0 container execution connects in Phase 2.",
+        "Live sandbox execution via Wandbox GCC C++20 and Judge0 CE, with automatic offline preview fallback.",
+      offlineFallbackNote:
+        "Live compiler is temporarily unreachable — showing deterministic offline preview.",
+      offlinePreviewBadge: "Offline Preview",
     },
     leaderboardPage: {
       eyebrow: "Optional Rankings",
@@ -762,6 +789,20 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     },
     lockIn: {
       pillText: "Mastered · Cleared from Mistake Vault",
+    },
+    smartSession: {
+      title: "10-Min Smart Session",
+      shortTitle: "10-Min Smart Session",
+      durationBadge: "10 min · 12 Qs",
+      startBtn: "Start",
+      sessionTitle: (code) => `10-Min Smart Session · ${code}`,
+      mistakesUnit: (n) => `${n} ${n === 1 ? "mistake" : "mistakes"}`,
+      difficultUnit: (n) => `${n} difficult`,
+      unseenUnit: (n) => `${n} unseen`,
+      reviewUnit: (n) => `${n} review`,
+      daysToExam: (days) =>
+        days === 1 ? "1 day to exam" : `${days} days to exam`,
+      examToday: "Exam today",
     },
     workspace: {
       backToCurriculum: "All subjects",
@@ -1091,8 +1132,13 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         resetCode: "Reset Code",
         runSample: "Run Sample",
         submitSolution: "Submit Solution",
+        running: "Running...",
         passedBanner: "Accepted",
         failedBanner: "Check Solution",
+        compilerErrorLabel: "Compiler Diagnostics",
+        testCaseLabel: (index) => `Case #${index}`,
+        hiddenCaseLabel: "Edge Case",
+        actualOutput: "Actual Output",
         casesSummary: (passed, total, ms) =>
           `${passed}/${total} cases passed · ${ms} ms`,
         solvedToast: "Problem marked as solved",
@@ -1241,7 +1287,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "بيئة التجربة البرمجية",
       title: "المترجم التفاعلي",
       subtitle:
-        "جرّب أكواد C++ 20 و C# .NET 10 مع مدخلات مخصصة ومعاينة محلية فورية.",
+        "ترجمة وتشغيل حقيقي لأكواد C++ 20 و C# مع مدخلات مخصصة وتشخيص أخطاء المترجم ووضع احتياطي دون اتصال.",
       presetLabel: "مثال جاهز",
       copy: "نسخ",
       copied: "تم النسخ",
@@ -1249,12 +1295,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       stdinTitle: "المدخلات المخصصة (stdin)",
       stdoutTitle: "المخرجات (stdout)",
       runCode: "تشغيل الكود",
+      running: "جارٍ الترجمة والتشغيل...",
       ready: "جاهز",
       compiledOk: "تم التنفيذ",
       compileError: "خطأ في الترجمة",
-      emptyPrompt: "اضغط تشغيل الكود لمعاينة المخرجات.",
+      runtimeError: "خطأ أثناء التشغيل",
+      emptyPrompt: "اضغط تشغيل الكود لترجمة وتنفيذ البرنامج.",
       phase2Note:
-        "المعاينة المحلية السريعة نشطة حاليًا، وسيتم ربط خوادم التنفيذ السحابي في المرحلة الثانية.",
+        "تنفيذ سحابي مباشر عبر Wandbox GCC C++20 و Judge0 CE مع وضع معاينة احتياطي عند انقطاع الاتصال.",
+      offlineFallbackNote:
+        "تعذّر الوصول لخادم الترجمة المباشر حاليًا — يتم عرض المعاينة المحلية الاحتياطية.",
+      offlinePreviewBadge: "معاينة دون اتصال",
     },
     leaderboardPage: {
       eyebrow: "تصنيف اختياري",
@@ -1335,6 +1386,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     },
     lockIn: {
       pillText: "تم الإتقان · أُزيلت من الأخطاء النشطة",
+    },
+    smartSession: {
+      title: "جلسة ذكية · 10 دقائق",
+      shortTitle: "جلسة ذكية · 10 دقائق",
+      durationBadge: "10 دقائق · 12 سؤالًا",
+      startBtn: "ابدأ الآن",
+      sessionTitle: (code) => `جلسة ذكية (10 دقائق) · ${code}`,
+      mistakesUnit: (n) => `${n} أخطاء`,
+      difficultUnit: (n) => `${n} صعبة`,
+      unseenUnit: (n) => `${n} جديدة`,
+      reviewUnit: (n) => `${n} مراجعة`,
+      daysToExam: (days) => `متبقي ${days} يوم على الامتحان`,
+      examToday: "الامتحان اليوم",
     },
     workspace: {
       backToCurriculum: "جميع المواد",
@@ -1658,8 +1722,13 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         resetCode: "إعادة الكود",
         runSample: "تشغيل المثال",
         submitSolution: "تسليم الحل",
+        running: "جارٍ التشغيل...",
         passedBanner: "مقبول",
         failedBanner: "راجع الحل",
+        compilerErrorLabel: "رسالة المترجم",
+        testCaseLabel: (index) => `حالة #${index}`,
+        hiddenCaseLabel: "حالة إضافية",
+        actualOutput: "المخرجات الفعلية",
         casesSummary: (passed, total, ms) =>
           `اجتياز ${passed} من ${total} حالات · ${ms} مللي ثانية`,
         solvedToast: "تم اعتماد المسألة كمحلولة",

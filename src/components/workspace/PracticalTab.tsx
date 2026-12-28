@@ -11,6 +11,7 @@ import {
   Copy,
   Flag,
   Lightbulb,
+  Loader2,
   Play,
   RotateCcw,
   Send,
@@ -18,9 +19,10 @@ import {
 } from "lucide-react";
 import type { PracticalProblem, SubjectContentBundle } from "@/types/curriculum";
 import {
-  evaluatePracticalSubmission,
+  evaluatePracticalLive,
   type PracticalEvaluationResult,
 } from "@/lib/compiler";
+import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { CodeEditor } from "@/components/ui/CodeEditor";
@@ -37,6 +39,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   const { subject, practicalProblems = [] } = bundle;
   const searchParams = useSearchParams();
   const {
+    uiLang,
     copy,
     getSubjectMasteryState,
     markPracticalSolved,
@@ -52,6 +55,9 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   const [code, setCode] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [runningMode, setRunningMode] = useState<"sample" | "submit" | null>(
+    null
+  );
   const [evaluation, setEvaluation] =
     useState<PracticalEvaluationResult | null>(null);
 
@@ -111,6 +117,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   }, [practicalProblems, topicFilter, statusFilter, solvedSet]);
 
   const openProblem = (problem: PracticalProblem) => {
+    sound.tick();
     setActiveProblem(problem);
     setCode(problem.starterCode);
     setShowHint(false);
@@ -118,6 +125,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   };
 
   const handleCopy = async (text: string, key: string) => {
+    sound.tick();
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -135,13 +143,24 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
     }, 1600);
   };
 
-  const handleEvaluate = (mode: "sample" | "submit") => {
-    if (!activeProblem) return;
-    const res = evaluatePracticalSubmission(activeProblem, code, mode);
-    setEvaluation(res);
-    if (mode === "submit" && res.passed) {
-      markPracticalSolved(subject.id, activeProblem.id, true);
-      showToast(copy.workspace.practical.solvedToast);
+  const handleEvaluate = async (mode: "sample" | "submit") => {
+    if (!activeProblem || runningMode) return;
+    sound.tick();
+    setRunningMode(mode);
+    try {
+      const res = await evaluatePracticalLive(activeProblem, code, mode);
+      setEvaluation(res);
+      if (res.passed) {
+        sound.confirm();
+        if (mode === "submit") {
+          markPracticalSolved(subject.id, activeProblem.id, true);
+          showToast(copy.workspace.practical.solvedToast);
+        }
+      } else {
+        sound.softError();
+      }
+    } finally {
+      setRunningMode(null);
     }
   };
 
@@ -395,50 +414,87 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
+                disabled={Boolean(runningMode)}
                 onClick={() => handleEvaluate("sample")}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] transition-colors active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-strong)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] disabled:opacity-55 transition-colors active:scale-[0.985] cursor-pointer"
               >
-                <Play className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>{copy.workspace.practical.runSample}</span>
+                {runningMode === "sample" ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.6} />
+                ) : (
+                  <Play className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>
+                  {runningMode === "sample"
+                    ? copy.workspace.practical.running
+                    : copy.workspace.practical.runSample}
+                </span>
               </button>
 
               <button
                 type="button"
+                disabled={Boolean(runningMode)}
                 onClick={() => handleEvaluate("submit")}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-55 px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
               >
-                <Send className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>{copy.workspace.practical.submitSolution}</span>
+                {runningMode === "submit" ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.6} />
+                ) : (
+                  <Send className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>
+                  {runningMode === "submit"
+                    ? copy.workspace.practical.running
+                    : copy.workspace.practical.submitSolution}
+                </span>
               </button>
             </div>
 
             {evaluation && (
               <div
-                className={`rounded-xl border p-4 space-y-2 ${
+                className={`rounded-xl border p-4 space-y-3 ${
                   evaluation.passed
                     ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)]"
                     : "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)]"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold">
-                  <span
-                    className={`inline-flex items-center gap-1.5 ${
-                      evaluation.passed
-                        ? "text-[var(--status-correct)]"
-                        : "text-[var(--status-wrong)]"
-                    }`}
-                  >
-                    {evaluation.passed ? (
-                      <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} />
-                    ) : (
-                      <XCircle className="h-4 w-4" strokeWidth={1.8} />
-                    )}
-                    <span>
-                      {evaluation.passed
-                        ? copy.workspace.practical.passedBanner
-                        : copy.workspace.practical.failedBanner}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] font-semibold">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 ${
+                        evaluation.passed
+                          ? "text-[var(--status-correct)]"
+                          : "text-[var(--status-wrong)]"
+                      }`}
+                    >
+                      {evaluation.passed ? (
+                        <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} />
+                      ) : (
+                        <XCircle className="h-4 w-4" strokeWidth={1.8} />
+                      )}
+                      <span>
+                        {evaluation.passed
+                          ? copy.workspace.practical.passedBanner
+                          : copy.workspace.practical.failedBanner}
+                      </span>
                     </span>
-                  </span>
+
+                    <span
+                      dir={
+                        evaluation.provider === "local-preview" && uiLang === "ar"
+                          ? "rtl"
+                          : "ltr"
+                      }
+                      className={`rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-secondary)] ${
+                        evaluation.provider === "local-preview" && uiLang === "ar"
+                          ? "tracking-normal"
+                          : "font-mono"
+                      }`}
+                    >
+                      {evaluation.provider === "local-preview"
+                        ? copy.compilerPage.offlinePreviewBadge
+                        : evaluation.engineLabel}
+                    </span>
+                  </div>
 
                   <span className="text-[11.5px] font-normal text-[var(--text-secondary)] tabular-nums">
                     {copy.workspace.practical.casesSummary(
@@ -453,12 +509,84 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                   {evaluation.message}
                 </p>
 
-                <pre
-                  dir="ltr"
-                  className="overflow-x-auto rounded-lg bg-[var(--bg-canvas)]/70 p-3 font-mono text-[12px] text-[var(--text-primary)] text-left"
-                >
-                  {evaluation.output}
-                </pre>
+                {evaluation.compileError ? (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-semibold text-[var(--status-wrong)]">
+                      {copy.workspace.practical.compilerErrorLabel}
+                    </div>
+                    <pre
+                      dir="ltr"
+                      className="overflow-x-auto rounded-lg bg-[var(--bg-canvas)]/80 p-3 font-mono text-[12px] text-[var(--status-wrong)] text-left whitespace-pre-wrap"
+                    >
+                      {evaluation.compileError}
+                    </pre>
+                  </div>
+                ) : evaluation.cases && evaluation.cases.length > 0 ? (
+                  <div className="space-y-2">
+                    {evaluation.cases.map((tc) => (
+                      <div
+                        key={tc.index}
+                        className="rounded-lg bg-[var(--bg-canvas)]/75 border border-[var(--border-hairline)] p-3 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                          <span className="font-medium text-[var(--text-primary)] tabular-nums">
+                            {copy.workspace.practical.testCaseLabel(tc.index)}
+                            {tc.isHidden && (
+                              <span className="ms-1.5 text-[var(--text-tertiary)] font-normal">
+                                · {copy.workspace.practical.hiddenCaseLabel}
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            className={`font-medium ${
+                              tc.passed
+                                ? "text-[var(--status-correct)]"
+                                : "text-[var(--status-wrong)]"
+                            }`}
+                          >
+                            {tc.passed
+                              ? copy.workspace.practical.passedBanner
+                              : copy.workspace.practical.failedBanner}
+                          </span>
+                        </div>
+
+                        {!tc.passed && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
+                            <div className="rounded-md bg-[var(--surface-subtle)]/70 p-2">
+                              <div className="text-[10.5px] text-[var(--text-tertiary)] mb-1">
+                                {copy.workspace.practical.expectedOutput}
+                              </div>
+                              <pre
+                                dir="ltr"
+                                className="font-mono text-[11.5px] text-[var(--status-correct)] text-left whitespace-pre-wrap"
+                              >
+                                {tc.expected || "(empty)"}
+                              </pre>
+                            </div>
+                            <div className="rounded-md bg-[var(--surface-subtle)]/70 p-2">
+                              <div className="text-[10.5px] text-[var(--text-tertiary)] mb-1">
+                                {copy.workspace.practical.actualOutput}
+                              </div>
+                              <pre
+                                dir="ltr"
+                                className="font-mono text-[11.5px] text-[var(--status-wrong)] text-left whitespace-pre-wrap"
+                              >
+                                {tc.actual || "(empty)"}
+                              </pre>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <pre
+                    dir="ltr"
+                    className="overflow-x-auto rounded-lg bg-[var(--bg-canvas)]/70 p-3 font-mono text-[12px] text-[var(--text-primary)] text-left whitespace-pre-wrap"
+                  >
+                    {evaluation.output}
+                  </pre>
+                )}
               </div>
             )}
           </div>

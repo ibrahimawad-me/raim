@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Play, RotateCcw, Terminal } from "lucide-react";
+import { Check, Copy, Loader2, Play, RotateCcw, Terminal } from "lucide-react";
 import {
   COMPILER_PRESETS,
   consumeCompilerPrefill,
-  runLocalSandbox,
+  executeCode,
   type CompilerExecutionResult,
   type CompilerLanguage,
 } from "@/lib/compiler";
+import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { CodeEditor } from "@/components/ui/CodeEditor";
@@ -27,6 +28,7 @@ export default function CompilerPage() {
   const [code, setCode] = useState<string>(COMPILER_PRESETS.cpp[0].code);
   const [stdin, setStdin] = useState<string>(COMPILER_PRESETS.cpp[0].stdin);
   const [result, setResult] = useState<CompilerExecutionResult | null>(null);
+  const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const presets = COMPILER_PRESETS[language];
@@ -58,6 +60,7 @@ export default function CompilerPage() {
   };
 
   const handlePresetChange = (nextId: string) => {
+    sound.tick();
     setPresetId(nextId);
     const match = presets.find((p) => p.id === nextId) ?? presets[0];
     setCode(match.code);
@@ -66,12 +69,14 @@ export default function CompilerPage() {
   };
 
   const handleReset = () => {
+    sound.tick();
     setCode(currentPreset.code);
     setStdin(currentPreset.stdin);
     setResult(null);
   };
 
   const handleCopy = async () => {
+    sound.tick();
     try {
       await navigator.clipboard.writeText(code);
     } catch {
@@ -87,10 +92,48 @@ export default function CompilerPage() {
     window.setTimeout(() => setCopied(false), 1600);
   };
 
-  const handleRun = () => {
-    const output = runLocalSandbox(language, code, stdin);
-    setResult(output);
+  const handleRun = async () => {
+    if (running) return;
+    sound.tick();
+    setRunning(true);
+    try {
+      const output = await executeCode(language, code, stdin);
+      setResult(output);
+      if (output.status === "ok") {
+        sound.confirm();
+      } else {
+        sound.softError();
+      }
+    } finally {
+      setRunning(false);
+    }
   };
+
+  const outputText = useMemo(() => {
+    if (!result) return "";
+    if (result.status === "ok") {
+      const chunks = [result.stdout];
+      if (result.stderr) chunks.push(result.stderr);
+      const joined = chunks.filter(Boolean).join("\n");
+      return joined || "(no output)";
+    }
+    return (
+      result.compileOutput ||
+      result.stderr ||
+      result.stdout ||
+      "Execution failed."
+    );
+  }, [result]);
+
+  const providerBadgeText = useMemo(() => {
+    if (!result) {
+      return language === "cpp" ? "Live GCC C++20" : "Live Judge0";
+    }
+    if (result.provider === "local-preview") {
+      return copy.compilerPage.offlinePreviewBadge;
+    }
+    return result.engineLabel;
+  }, [result, language, copy.compilerPage.offlinePreviewBadge]);
 
   return (
     <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
@@ -150,7 +193,10 @@ export default function CompilerPage() {
               dir="ltr"
               className="inline-flex items-center gap-2 font-mono text-[12px] font-medium text-[var(--text-primary)]"
             >
-              <Terminal className="h-3.5 w-3.5 text-[var(--text-tertiary)]" strokeWidth={1.6} />
+              <Terminal
+                className="h-3.5 w-3.5 text-[var(--text-tertiary)]"
+                strokeWidth={1.6}
+              />
               <span>{currentPreset.filename}</span>
             </span>
 
@@ -200,7 +246,10 @@ export default function CompilerPage() {
               <span className="font-medium text-[var(--text-secondary)]">
                 {copy.compilerPage.stdinTitle}
               </span>
-              <span dir="ltr" className="font-mono text-[11px] text-[var(--text-tertiary)]">
+              <span
+                dir="ltr"
+                className="font-mono text-[11px] text-[var(--text-tertiary)]"
+              >
                 UTF-8
               </span>
             </div>
@@ -217,32 +266,75 @@ export default function CompilerPage() {
             <button
               type="button"
               onClick={handleRun}
-              className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[13.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer"
+              disabled={running}
+              className="w-full inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-60 text-[var(--btn-primary-fg)] text-[13.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer"
             >
-              <Play className="h-4 w-4" strokeWidth={1.6} />
-              <span>{copy.compilerPage.runCode}</span>
+              {running ? (
+                <Loader2
+                  className="h-4 w-4 animate-spin"
+                  strokeWidth={1.6}
+                />
+              ) : (
+                <Play className="h-4 w-4" strokeWidth={1.6} />
+              )}
+              <span>
+                {running
+                  ? copy.compilerPage.running
+                  : copy.compilerPage.runCode}
+              </span>
             </button>
           </SpecularCard>
 
           <SpecularCard className="rounded-[22px] p-5 flex-1 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 text-[12.5px] shrink-0">
-              <span className="font-medium text-[var(--text-secondary)]">
-                {copy.compilerPage.stdoutTitle}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="font-medium text-[var(--text-secondary)]">
+                  {copy.compilerPage.stdoutTitle}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
+                    result?.provider === "local-preview"
+                      ? "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning)]"
+                      : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                  } ${
+                    result?.provider === "local-preview" && uiLang === "ar"
+                      ? "tracking-normal"
+                      : "font-mono"
+                  }`}
+                  dir={
+                    result?.provider === "local-preview" && uiLang === "ar"
+                      ? "rtl"
+                      : "ltr"
+                  }
+                >
+                  {result?.provider !== "local-preview" && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--status-correct)]"
+                    />
+                  )}
+                  <span>{providerBadgeText}</span>
+                </span>
+              </div>
+
               <span
                 className={`text-[11.5px] font-medium tabular-nums ${
-                  !result
+                  running || !result
                     ? "text-[var(--text-tertiary)]"
                     : result.status === "ok"
                       ? "text-[var(--status-correct)]"
                       : "text-[var(--status-wrong)]"
                 }`}
               >
-                {!result
-                  ? copy.compilerPage.ready
-                  : result.status === "ok"
-                    ? `${copy.compilerPage.compiledOk} · ${result.runtimeMs} ms`
-                    : copy.compilerPage.compileError}
+                {running
+                  ? copy.compilerPage.running
+                  : !result
+                    ? copy.compilerPage.ready
+                    : result.status === "ok"
+                      ? `${copy.compilerPage.compiledOk} · ${result.runtimeMs} ms`
+                      : result.status === "compile_error"
+                        ? copy.compilerPage.compileError
+                        : copy.compilerPage.runtimeError}
               </span>
             </div>
 
@@ -250,12 +342,12 @@ export default function CompilerPage() {
               <pre
                 dir="ltr"
                 className={`flex-1 min-h-[140px] overflow-x-auto rounded-[12px] recessed-well p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
-                  result.status === "compile_error"
+                  result.status !== "ok"
                     ? "text-[var(--status-wrong)]"
                     : "text-[var(--text-primary)]"
                 }`}
               >
-                {result.status === "ok" ? result.stdout : result.stderr}
+                {outputText}
               </pre>
             ) : (
               <div
@@ -270,7 +362,9 @@ export default function CompilerPage() {
             )}
 
             <p className="text-[12px] leading-[1.6] text-[var(--text-tertiary)] shrink-0">
-              {copy.compilerPage.phase2Note}
+              {result?.provider === "local-preview"
+                ? copy.compilerPage.offlineFallbackNote
+                : copy.compilerPage.phase2Note}
             </p>
           </SpecularCard>
         </div>
