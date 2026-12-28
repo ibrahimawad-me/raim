@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ShieldCheck, UserPlus, X } from "lucide-react";
 import { SpecularCard } from "@/components/ui/SpecularCard";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { useRaim } from "@/lib/providers";
 
 interface LeaderboardEntry {
@@ -258,20 +259,21 @@ export default function LeaderboardPage() {
         </div>
       </SpecularCard>
 
-      {/* Join / Edit Display Name Modal */}
+      {/* Join / Edit Display Name Modal (Portaled to document.body) */}
       {joinOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="join-leaderboard-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 dark:bg-black/65 backdrop-blur-xs"
-          onClick={() => setJoinOpen(false)}
-        >
-          <form
-            onSubmit={handleSaveName}
-            className="w-full max-w-md rounded-2xl surface-card p-6 sm:p-7 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
+        <ModalPortal>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="join-leaderboard-title"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+            onClick={() => setJoinOpen(false)}
           >
+            <form
+              onSubmit={handleSaveName}
+              className="relative overflow-hidden w-full max-w-md rounded-[24px] surface-card anodized-grain p-6 sm:p-7 shadow-2xl shadow-black/25 dark:shadow-black/70"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="join-leaderboard-title"
@@ -322,7 +324,8 @@ export default function LeaderboardPage() {
               </button>
             </div>
           </form>
-        </div>
+          </div>
+        </ModalPortal>
       )}
     </div>
   );

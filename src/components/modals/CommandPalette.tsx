@@ -19,6 +19,7 @@ import {
 } from "@/lib/search";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 
 const CATEGORY_ORDER: readonly SearchCategory[] = [
   "courses",
@@ -211,17 +212,18 @@ export function CommandPalette() {
   let runningIndex = 0;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={copy.nav.search}
-      className="anodized-grain fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[10vh] sm:pt-[12vh] bg-black/45 dark:bg-black/70 backdrop-blur-md no-print"
-      onClick={closeCommandPalette}
-    >
+    <ModalPortal>
       <div
-        className="relative z-10 w-full max-w-[640px] overflow-hidden rounded-[22px] surface-card shadow-2xl shadow-black/25 dark:shadow-black/70 palette-enter"
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={copy.nav.search}
+        className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh] sm:pt-[14vh] bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+        onClick={closeCommandPalette}
       >
+        <div
+          className="relative z-10 w-full max-w-[640px] overflow-hidden rounded-[22px] surface-card anodized-grain shadow-2xl shadow-black/25 dark:shadow-black/70 palette-enter"
+          onClick={(e) => e.stopPropagation()}
+        >
         {/* Top Search Input Bar */}
         <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5">
           <Search
@@ -439,6 +441,7 @@ export function CommandPalette() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

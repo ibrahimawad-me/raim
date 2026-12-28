@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Download, HardDrive, Trash2, Upload, X } from "lucide-react";
 import { useRaim } from "@/lib/providers";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { getSubjectById } from "@/content/registry";
 
 export function BackupModal() {
@@ -89,17 +90,18 @@ export function BackupModal() {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="backup-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 dark:bg-black/65 backdrop-blur-xs no-print"
-      onClick={closeBackupModal}
-    >
+    <ModalPortal>
       <div
-        className="w-full max-w-md rounded-2xl surface-card p-6 sm:p-7 shadow-xl shadow-black/10 dark:shadow-black/50"
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="backup-modal-title"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+        onClick={closeBackupModal}
       >
+        <div
+          className="relative overflow-hidden w-full max-w-md rounded-[24px] surface-card anodized-grain p-6 sm:p-7 shadow-2xl shadow-black/25 dark:shadow-black/70"
+          onClick={(e) => e.stopPropagation()}
+        >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-primary)]">
@@ -243,6 +245,7 @@ export function BackupModal() {
           )}
         </div>
       </div>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

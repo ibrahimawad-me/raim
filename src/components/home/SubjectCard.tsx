@@ -33,18 +33,13 @@ export function SubjectCard({ subject }: SubjectCardProps) {
   const cardBody = (
     <SpecularCard
       as="article"
-      className={`group relative overflow-hidden flex h-full flex-col justify-between gap-5 rounded-[20px] p-6 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`group relative overflow-hidden anodized-grain flex h-full flex-col justify-between gap-5 rounded-[20px] p-6 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isLive
           ? "hover:border-[var(--border-strong)] active:scale-[0.992] cursor-pointer"
           : "opacity-60"
       }`}
     >
-      <CourseMotif
-        subjectId={subject.id}
-        className="absolute bottom-14 end-3 z-0"
-      />
-
-      <div className="relative z-10">
+      <div className="relative z-10 flex-1">
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <span
             dir="ltr"
@@ -63,9 +58,9 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           </span>
         </div>
 
-        <div className="text-start">
+        <div className="relative text-start">
           <h3
-            className={`text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
+            className={`pe-24 text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
               isNativeAr ? "tracking-normal" : "ltr:tracking-[-0.02em] rtl:tracking-normal"
             }`}
           >
@@ -73,12 +68,17 @@ export function SubjectCard({ subject }: SubjectCardProps) {
               {nativeTitle}
             </bdi>
           </h3>
-          <p className="text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
+          <p className="pe-24 text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
             <bdi dir={contentDir} lang={subject.lang}>
               {nativeDescription}
             </bdi>
           </p>
         </div>
+
+        <CourseMotif
+          subjectId={subject.id}
+          className="absolute -bottom-1 end-0 z-0"
+        />
       </div>
 
       <div className="relative z-10 pt-4 border-t border-[var(--border-hairline)]">

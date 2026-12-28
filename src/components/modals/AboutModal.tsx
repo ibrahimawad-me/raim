@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { useRaim } from "@/lib/providers";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/ibrahim-awad-cs";
 const FOUNDER_LINKEDIN_DISPLAY = "linkedin.com/in/ibrahim-awad-cs";
@@ -50,17 +51,18 @@ export function AboutModal() {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="about-modal-title"
-      className="anodized-grain fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs no-print"
-      onClick={closeAboutModal}
-    >
+    <ModalPortal>
       <div
-        className="relative z-10 w-full max-w-lg rounded-[24px] surface-card p-6 sm:p-7 shadow-xl shadow-black/10 dark:shadow-black/50"
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="about-modal-title"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+        onClick={closeAboutModal}
       >
+        <div
+          className="relative z-10 w-full max-w-lg overflow-hidden rounded-[24px] surface-card anodized-grain p-6 sm:p-7 shadow-2xl shadow-black/25 dark:shadow-black/70"
+          onClick={(e) => e.stopPropagation()}
+        >
         <div className="flex items-center justify-between gap-4">
           <span
             className={`text-[11.5px] font-medium text-[var(--text-tertiary)] ${
@@ -226,6 +228,7 @@ export function AboutModal() {
           </button>
         </div>
       </div>
-    </div>
+      </div>
+    </ModalPortal>
   );
 }

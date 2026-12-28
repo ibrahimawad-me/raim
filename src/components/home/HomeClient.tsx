@@ -109,8 +109,8 @@ export function HomeClient() {
 
   return (
     <div className="w-full">
-      {/* Centered, Spacious Apple-Keynote Hero */}
-      <section className="anodized-grain overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
+      {/* Centered, Spacious Apple-Keynote Hero with Overhead Metallic Studio Sheen */}
+      <section className="relative hero-studio-sheen anodized-grain overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
         <div
           ref={heroRecedeRef}
           className="relative z-10 mx-auto max-w-[900px] text-center flex flex-col items-center will-change-[transform,opacity] origin-top"

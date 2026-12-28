@@ -7,6 +7,7 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { useRaim } from "@/lib/providers";
 
 type PdfFilter = "all" | PdfCategory;
@@ -262,19 +263,20 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
         )}
       </SpecularCard>
 
-      {/* Inline PDF Preview Modal */}
+      {/* Inline PDF Preview Modal (Portaled to document.body) */}
       {previewPdf && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pdf-preview-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs no-print"
-          onClick={() => setPreviewPdf(null)}
-        >
+        <ModalPortal>
           <div
-            className="w-full max-w-lg rounded-2xl surface-card p-6 sm:p-7 shadow-xl shadow-black/10 dark:shadow-black/50"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pdf-preview-title"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+            onClick={() => setPreviewPdf(null)}
           >
+            <div
+              className="relative overflow-hidden w-full max-w-lg rounded-[24px] surface-card anodized-grain p-6 sm:p-7 shadow-2xl shadow-black/25 dark:shadow-black/70"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="flex items-center justify-between gap-3">
               <span className="text-[12px] font-medium text-[var(--text-tertiary)]">
                 {copy.workspace.overview.previewTitle}
@@ -345,7 +347,8 @@ export function OverviewTab({ bundle }: OverviewTabProps) {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </ModalPortal>
       )}
     </div>
   );

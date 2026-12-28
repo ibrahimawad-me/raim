@@ -10,7 +10,7 @@ export function FounderColophon() {
 
   return (
     <section aria-label={copy.colophon.eyebrow}>
-      <SpecularCard className="rounded-[24px] p-8 sm:p-10">
+      <SpecularCard className="relative overflow-hidden anodized-grain rounded-[24px] p-8 sm:p-10">
         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-5 max-w-[660px]">
             <div

@@ -13,7 +13,7 @@ export function UpdatesStrip() {
     <SpecularCard
       as="section"
       aria-label={copy.updates.latestDrops}
-      className="rounded-[20px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6"
+      className="relative overflow-hidden anodized-grain rounded-[20px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6"
     >
       {/* Latest Drops */}
       <div>
