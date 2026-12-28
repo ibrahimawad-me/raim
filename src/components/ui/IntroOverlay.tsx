@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { INTRO_SESSION_KEY } from "@/lib/storage";
 import { useRaim } from "@/lib/providers";
-import { RaimLogo } from "@/components/ui/RaimLogo";
 
 export function IntroOverlay() {
   const { introReplayNonce, copy, uiLang } = useRaim();
@@ -109,9 +108,6 @@ export function IntroOverlay() {
       <div className="intro-aperture pointer-events-none absolute" />
 
       <div className="relative z-10 flex flex-col items-center text-center px-6">
-        <div className="intro-logo mb-5">
-          <RaimLogo size={64} forceDark />
-        </div>
         <div dir="ltr" lang="en" className="intro-wordmark select-none">
           Raim
         </div>

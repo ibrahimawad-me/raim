@@ -420,7 +420,7 @@ export async function executeCode(
         exitCode: 1,
         runtimeMs: 1,
         provider: "live",
-        engineLabel: language === "cpp" ? "Live GCC C++20" : "Live Judge0",
+        engineLabel: language === "cpp" ? "Live GCC 14 C++20" : "Live .NET 10 C#",
       };
     }
 
@@ -445,7 +445,7 @@ export async function executeCode(
         provider: "live",
         engineLabel:
           data.engineLabel ||
-          (language === "cpp" ? "Live GCC C++20" : "Live Judge0"),
+          (language === "cpp" ? "Live GCC 14 C++20" : "Live .NET 10 C#"),
       };
     }
   } catch {

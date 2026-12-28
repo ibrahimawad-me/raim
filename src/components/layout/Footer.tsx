@@ -16,7 +16,7 @@ export function Footer() {
   if (focusMode) return null;
 
   return (
-    <footer className="pt-8 pb-28 md:pb-8 px-5 border-t border-[var(--border-hairline)] no-print">
+    <footer className="relative z-[2] pt-8 pb-28 md:pb-8 px-5 border-t border-[var(--border-hairline)] no-print">
       <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-3 text-[12px] text-[var(--text-secondary)] sm:flex-row">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
           <span

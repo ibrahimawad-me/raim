@@ -16,17 +16,17 @@ import { CodeEditor } from "@/components/ui/CodeEditor";
 import { useRaim } from "@/lib/providers";
 
 const LANG_OPTIONS = [
-  { value: "cpp" as const, label: "C++ 20" },
-  { value: "cs" as const, label: "C# .NET 10" },
+  { value: "cs" as const, label: "C#" },
+  { value: "cpp" as const, label: "C++" },
 ];
 
 export default function CompilerPage() {
   const { uiLang, copy, showToast } = useRaim();
 
-  const [language, setLanguage] = useState<CompilerLanguage>("cpp");
+  const [language, setLanguage] = useState<CompilerLanguage>("cs");
   const [presetId, setPresetId] = useState<string>("hello");
-  const [code, setCode] = useState<string>(COMPILER_PRESETS.cpp[0].code);
-  const [stdin, setStdin] = useState<string>(COMPILER_PRESETS.cpp[0].stdin);
+  const [code, setCode] = useState<string>(COMPILER_PRESETS.cs[0].code);
+  const [stdin, setStdin] = useState<string>(COMPILER_PRESETS.cs[0].stdin);
   const [result, setResult] = useState<CompilerExecutionResult | null>(null);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -127,7 +127,7 @@ export default function CompilerPage() {
 
   const providerBadgeText = useMemo(() => {
     if (!result) {
-      return language === "cpp" ? "Live GCC C++20" : "Live Judge0";
+      return language === "cs" ? "Live .NET 10 C#" : "Live GCC 14 C++20";
     }
     if (result.provider === "local-preview") {
       return copy.compilerPage.offlinePreviewBadge;

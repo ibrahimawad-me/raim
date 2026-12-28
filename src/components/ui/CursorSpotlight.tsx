@@ -144,5 +144,5 @@ export function CursorSpotlight() {
     };
   }, []);
 
-  return null;
+  return <div aria-hidden="true" className="ambient-cursor-light no-print" />;
 }

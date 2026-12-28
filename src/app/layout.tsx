@@ -114,7 +114,7 @@ export default function RootLayout({
           <FocusModePill />
           <OfflinePill />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="relative z-[2] flex-1">{children}</main>
           <Footer />
           <CommandPalette />
           <BackupModal />

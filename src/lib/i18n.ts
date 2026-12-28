@@ -706,7 +706,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "Sandbox Workbench",
       title: "Interactive Compiler",
       subtitle:
-        "Compile and execute real C++ 20 and C# code with custom stdin input, compiler diagnostics, and automatic offline fallback.",
+        "Compile and execute real C# (.NET 10) and C++ 20 code with custom stdin input, compiler diagnostics, and automatic offline fallback.",
       presetLabel: "Preset",
       copy: "Copy",
       copied: "Copied",
@@ -721,7 +721,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       runtimeError: "Runtime Error",
       emptyPrompt: "Click Run Code to compile and execute your snippet.",
       phase2Note:
-        "Live sandbox execution via Wandbox GCC C++20 and Judge0 CE, with automatic offline preview fallback.",
+        "Live execution via Compiler Explorer (.NET 10 & GCC 14), Wandbox, and Judge0 CE, with automatic offline fallback.",
       offlineFallbackNote:
         "Live compiler is temporarily unreachable — showing deterministic offline preview.",
       offlinePreviewBadge: "Offline Preview",
@@ -1325,7 +1325,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "بيئة التجربة البرمجية",
       title: "المترجم التفاعلي",
       subtitle:
-        "ترجمة وتشغيل حقيقي لأكواد C++ 20 و C# مع مدخلات مخصصة وتشخيص أخطاء المترجم ووضع احتياطي دون اتصال.",
+        "ترجمة وتشغيل حقيقي لأكواد C# (.NET 10) و C++ 20 مع مدخلات مخصصة وتشخيص أخطاء المترجم ووضع احتياطي دون اتصال.",
       presetLabel: "مثال جاهز",
       copy: "نسخ",
       copied: "تم النسخ",
@@ -1340,7 +1340,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       runtimeError: "خطأ أثناء التشغيل",
       emptyPrompt: "اضغط تشغيل الكود لترجمة وتنفيذ البرنامج.",
       phase2Note:
-        "تنفيذ سحابي مباشر عبر Wandbox GCC C++20 و Judge0 CE مع وضع معاينة احتياطي عند انقطاع الاتصال.",
+        "تنفيذ سحابي مباشر عبر Compiler Explorer (.NET 10 و GCC 14) و Wandbox و Judge0 CE مع معاينة احتياطية عند انقطاع الاتصال.",
       offlineFallbackNote:
         "تعذّر الوصول لخادم الترجمة المباشر حاليًا — يتم عرض المعاينة المحلية الاحتياطية.",
       offlinePreviewBadge: "معاينة دون اتصال",
