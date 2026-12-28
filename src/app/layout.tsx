@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { RaimProvider } from "@/lib/providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -124,6 +125,7 @@ export default function RootLayout({
           <ShortcutsModal />
           <ToastBar />
         </RaimProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
