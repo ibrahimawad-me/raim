@@ -5,17 +5,22 @@ import {
   ArrowLeft,
   Bookmark,
   CheckCircle2,
+  Download,
   Flag,
+  Loader2,
   RotateCcw,
   Target,
   XCircle,
 } from "lucide-react";
 import type { Lecture, Question, Subject } from "@/types/curriculum";
 import { gradeAnswer, type AttemptHistoryRecord } from "@/lib/mastery";
+import { saveOrShareResultCard } from "@/lib/resultCard";
+import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
+import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -57,6 +62,7 @@ export function QuizResults({
   } = useRaim();
 
   const [filter, setFilter] = useState<ReviewFilter>("all");
+  const [savingCard, setSavingCard] = useState(false);
   const masteryState = getSubjectMasteryState(subject.id);
   const bookmarkSet = useMemo(
     () => new Set(masteryState.bookmarks),
@@ -158,6 +164,51 @@ export function QuizResults({
 
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
+
+  const handleSaveResultCard = async () => {
+    if (savingCard) return;
+    sound.tick();
+    setSavingCard(true);
+    try {
+      const dateStr = new Intl.DateTimeFormat(
+        uiLang === "ar" ? "ar-EG" : "en-US",
+        { month: "short", day: "numeric", year: "numeric" }
+      ).format(new Date(record.date));
+
+      const method = await saveOrShareResultCard({
+        courseCode: subject.code,
+        sessionTitle: record.title,
+        modeLabel:
+          record.mode === "exam"
+            ? copy.workspace.banks.models.examModeShort
+            : copy.workspace.banks.models.practiceModeShort,
+        accuracy: record.accuracy,
+        gradeLabel: copy.workspace.banks.results.gradeLabel(gradeText),
+        correct: record.correct,
+        incorrect: record.incorrect,
+        total: record.total,
+        durationFormatted: formatDuration(record.timeTakenSec),
+        dateFormatted: dateStr,
+        uiLang,
+        labels: {
+          accuracy: copy.workspace.banks.results.accuracyStat,
+          correct: copy.workspace.banks.results.correctStat,
+          incorrect: copy.workspace.banks.results.incorrectStat,
+          time: copy.workspace.banks.results.timeStat,
+          footerCredit: copy.footer.credit,
+        },
+      });
+
+      sound.confirm();
+      showToast(
+        method === "shared"
+          ? copy.sharing.resultCardSharedToast
+          : copy.sharing.resultCardSavedToast
+      );
+    } finally {
+      setSavingCard(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -269,6 +320,24 @@ export function QuizResults({
                 </span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={handleSaveResultCard}
+              disabled={savingCard}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] disabled:opacity-55 px-4 text-[13px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+            >
+              {savingCard ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.6} />
+              ) : (
+                <Download className="h-3.5 w-3.5" strokeWidth={1.6} />
+              )}
+              <span>
+                {savingCard
+                  ? copy.sharing.savingResultCard
+                  : copy.sharing.saveResultCard}
+              </span>
+            </button>
 
             <button
               type="button"
@@ -415,6 +484,13 @@ export function QuizResults({
                     </div>
 
                     <div className="flex items-center gap-2 no-print">
+                      <ShareQuestionButton
+                        subjectId={subject.id}
+                        questionId={question.id}
+                        questionPreview={question.question}
+                        className="bg-[var(--surface-elevated)]"
+                      />
+
                       <button
                         type="button"
                         onClick={() => {

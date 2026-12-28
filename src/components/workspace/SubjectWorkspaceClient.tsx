@@ -17,6 +17,7 @@ import { BanksTab } from "@/components/workspace/BanksTab";
 import { MistakesTab } from "@/components/workspace/MistakesTab";
 import { ExamNightTab } from "@/components/workspace/ExamNightTab";
 import { PracticalTab } from "@/components/workspace/PracticalTab";
+import { SharedQuestionModal } from "@/components/modals/SharedQuestionModal";
 
 interface SubjectWorkspaceClientProps {
   subjectId: string;
@@ -96,6 +97,54 @@ export function SubjectWorkspaceClient({
     initialLessonId
   );
   const [smartLaunchNonce, setSmartLaunchNonce] = useState(0);
+  const [dismissedSharedQId, setDismissedSharedQId] = useState<string | null>(
+    null
+  );
+
+  const paramQuestionId = searchParams.get("q");
+
+  useEffect(() => {
+    if (!paramQuestionId) {
+      setDismissedSharedQId(null);
+    }
+  }, [paramQuestionId]);
+
+  const sharedQuestion = useMemo(() => {
+    if (!bundle || !paramQuestionId || paramQuestionId === dismissedSharedQId) {
+      return null;
+    }
+    return (
+      bundle.questions.find(
+        (q) => q.id.toLowerCase() === paramQuestionId.trim().toLowerCase()
+      ) ?? null
+    );
+  }, [bundle, paramQuestionId, dismissedSharedQId]);
+
+  const sharedQuestionLecture = useMemo(() => {
+    if (!bundle || !sharedQuestion) return undefined;
+    return bundle.lectures.find((l) => l.id === sharedQuestion.lectureId);
+  }, [bundle, sharedQuestion]);
+
+  const handleCloseSharedQuestion = useCallback(() => {
+    if (paramQuestionId) {
+      setDismissedSharedQId(paramQuestionId);
+    }
+    const nextParams = new URLSearchParams(searchParams.toString());
+    nextParams.delete("q");
+    const qs = nextParams.toString();
+    router.replace(
+      qs ? `/subjects/${subjectId}?${qs}` : `/subjects/${subjectId}`,
+      { scroll: false }
+    );
+  }, [paramQuestionId, searchParams, router, subjectId]);
+
+  const handlePracticeFullBankFromShared = useCallback(() => {
+    if (paramQuestionId) {
+      setDismissedSharedQId(paramQuestionId);
+    }
+    setActiveTab("banks");
+    router.replace(`/subjects/${subjectId}?tab=banks`, { scroll: false });
+  }, [paramQuestionId, router, subjectId]);
 
   // Sync tab/lesson when navigating between subjects or query params change
   useEffect(() => {
@@ -384,6 +433,15 @@ export function SubjectWorkspaceClient({
           {copy.workspace.comingSoonNotice}
         </div>
       )}
+
+      {/* Deep-Link Shared Question Preview Modal (?q=<questionId>) */}
+      <SharedQuestionModal
+        subject={subject}
+        question={sharedQuestion}
+        lecture={sharedQuestionLecture}
+        onClose={handleCloseSharedQuestion}
+        onPracticeFullBank={handlePracticeFullBankFromShared}
+      />
     </div>
   );
 }

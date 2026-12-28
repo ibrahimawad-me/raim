@@ -27,6 +27,7 @@ import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
+import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -832,12 +833,19 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                             </span>
                           )}
                         </div>
-                        <span
-                          dir="ltr"
-                          className="font-mono text-[11.5px] tabular-nums text-[var(--text-tertiary)]"
-                        >
-                          {q.id}
-                        </span>
+                        <div className="flex items-center gap-2 no-print">
+                          <span
+                            dir="ltr"
+                            className="font-mono text-[11.5px] tabular-nums text-[var(--text-tertiary)]"
+                          >
+                            {q.id}
+                          </span>
+                          <ShareQuestionButton
+                            subjectId={subject.id}
+                            questionId={q.id}
+                            questionPreview={q.question}
+                          />
+                        </div>
                       </div>
 
                       <div
@@ -1254,19 +1262,26 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        toggleBookmark(subject.id, q.id);
-                        showToast(
-                          copy.workspace.banks.runner.bookmarkRemovedToast
-                        );
-                      }}
-                      className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--surface-subtle)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--status-wrong)] transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
-                      <span>{copy.workspace.mistakes.bookmarks.removeBtn}</span>
-                    </button>
+                    <div className="flex items-center gap-1.5 no-print">
+                      <ShareQuestionButton
+                        subjectId={subject.id}
+                        questionId={q.id}
+                        questionPreview={q.question}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          toggleBookmark(subject.id, q.id);
+                          showToast(
+                            copy.workspace.banks.runner.bookmarkRemovedToast
+                          );
+                        }}
+                        className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--surface-subtle)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--status-wrong)] transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <span>{copy.workspace.mistakes.bookmarks.removeBtn}</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div dir={contentDir} lang={subject.lang} className="space-y-2.5 text-start">

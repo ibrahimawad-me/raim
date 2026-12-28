@@ -10,6 +10,7 @@ import { ShortcutsModal } from "@/components/modals/ShortcutsModal";
 import { CommandPalette } from "@/components/modals/CommandPalette";
 import { IntroOverlay } from "@/components/ui/IntroOverlay";
 import { FocusModePill } from "@/components/ui/FocusModePill";
+import { OfflinePill } from "@/components/ui/OfflinePill";
 import { ToastBar } from "@/components/ui/ToastBar";
 import "./globals.css";
 
@@ -33,10 +34,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://raim.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Raim — Computer Science Study Platform",
   description:
-    "Structured lecture notes, exam-night summaries, and verified question banks for a 4-year Computer Science curriculum.",
+    "Structured lecture notes, exam-night summaries, verified question banks, and a live C++ sandbox for a 4-year Computer Science curriculum.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icon.svg",
@@ -46,6 +50,20 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Raim",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Raim",
+    title: "Raim — 4-Year Computer Science Study Platform",
+    description:
+      "Every lecture, verified exam bank, mistake vault, and live C++ sandbox in one quiet academic home.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Raim — 4-Year Computer Science Study Platform",
+    description:
+      "Every lecture, verified exam bank, mistake vault, and live C++ sandbox in one quiet academic home.",
   },
 };
 
@@ -90,6 +108,7 @@ export default function RootLayout({
         <RaimProvider>
           <IntroOverlay />
           <FocusModePill />
+          <OfflinePill />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

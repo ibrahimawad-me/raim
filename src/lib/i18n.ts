@@ -228,6 +228,22 @@ export interface UiCopy {
     daysToExam: (days: number) => string;
     examToday: string;
   };
+  sharing: {
+    shareQuestion: string;
+    linkCopiedToast: string;
+    sharedModalEyebrow: string;
+    tryOptionsHint: string;
+    revealAnswer: string;
+    practiceFullBank: string;
+    close: string;
+    saveResultCard: string;
+    savingResultCard: string;
+    resultCardSavedToast: string;
+    resultCardSharedToast: string;
+  };
+  offline: {
+    pillText: string;
+  };
   workspace: {
     backToCurriculum: string;
     switchSubject: string;
@@ -803,6 +819,22 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       daysToExam: (days) =>
         days === 1 ? "1 day to exam" : `${days} days to exam`,
       examToday: "Exam today",
+    },
+    sharing: {
+      shareQuestion: "Share question link",
+      linkCopiedToast: "Link copied",
+      sharedModalEyebrow: "Shared Question",
+      tryOptionsHint: "Select an option to test yourself",
+      revealAnswer: "Reveal Verified Answer",
+      practiceFullBank: "Practice Full Bank",
+      close: "Close",
+      saveResultCard: "Save Result Card",
+      savingResultCard: "Rendering...",
+      resultCardSavedToast: "Result card PNG saved",
+      resultCardSharedToast: "Result card ready to share",
+    },
+    offline: {
+      pillText: "Offline Mode · Local Progress Active",
     },
     workspace: {
       backToCurriculum: "All subjects",
@@ -1399,6 +1431,22 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       reviewUnit: (n) => `${n} مراجعة`,
       daysToExam: (days) => `متبقي ${days} يوم على الامتحان`,
       examToday: "الامتحان اليوم",
+    },
+    sharing: {
+      shareQuestion: "مشاركة رابط السؤال",
+      linkCopiedToast: "تم نسخ الرابط",
+      sharedModalEyebrow: "سؤال مُشارَك",
+      tryOptionsHint: "اختر إجابة لاختبار نفسك",
+      revealAnswer: "إظهار الإجابة الموثّقة",
+      practiceFullBank: "تدرّب على البنك الكامل",
+      close: "إغلاق",
+      saveResultCard: "حفظ بطاقة النتيجة",
+      savingResultCard: "جارٍ التجهيز...",
+      resultCardSavedToast: "تم حفظ بطاقة النتيجة PNG",
+      resultCardSharedToast: "بطاقة النتيجة جاهزة للمشاركة",
+    },
+    offline: {
+      pillText: "وضع عدم الاتصال · التقدم محفوظ محلياً",
     },
     workspace: {
       backToCurriculum: "جميع المواد",

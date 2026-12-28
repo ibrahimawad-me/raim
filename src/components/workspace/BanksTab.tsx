@@ -32,6 +32,7 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
+import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -89,7 +90,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
   const handledSmartParamRef = useRef(false);
 
   const [subView, setSubView] = useState<StudioSubView>(
-    paramSub === "browser" || paramQuery ? "browser" : "models"
+    paramSub === "browser" ? "browser" : "models"
   );
   const [activeSession, setActiveSession] = useState<ActiveQuizSession | null>(
     null
@@ -114,9 +115,9 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
   // Bank Browser state
   const [searchQuery, setSearchQuery] = useState(paramQuery ?? "");
 
-  // Sync deep-linked Spotlight question jumps
+  // Sync deep-linked Spotlight browser jumps (leave exact ?q= deep links to SharedQuestionModal)
   useEffect(() => {
-    if (paramSub === "browser" || paramQuery) {
+    if (paramSub === "browser") {
       setSubView("browser");
       setActiveSession(null);
       setCompletedResult(null);
@@ -1183,6 +1184,11 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
                       </div>
 
                       <div className="flex items-center gap-1.5 no-print">
+                        <ShareQuestionButton
+                          subjectId={subject.id}
+                          questionId={q.id}
+                          questionPreview={q.question}
+                        />
                         <button
                           type="button"
                           onClick={() => {

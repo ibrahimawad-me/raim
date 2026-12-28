@@ -26,6 +26,7 @@ import {
   type SavedQuizProgress,
 } from "@/lib/mastery";
 import { SpecularCard } from "@/components/ui/SpecularCard";
+import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -794,6 +795,13 @@ export function QuizRunner({
               >
                 <Flag className="h-3.5 w-3.5" strokeWidth={1.6} />
               </button>
+
+              <ShareQuestionButton
+                subjectId={subject.id}
+                questionId={currentQuestion.id}
+                questionPreview={currentQuestion.question}
+                size="md"
+              />
 
               <div
                 dir="ltr"
