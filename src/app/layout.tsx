@@ -30,7 +30,6 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 });

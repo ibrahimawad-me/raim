@@ -23,6 +23,7 @@ import {
   Info,
   Lightbulb,
   ListChecks,
+  Loader2,
   Maximize2,
   Minimize2,
   PanelLeft,
@@ -93,6 +94,7 @@ export function LearnTab({
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [expandedSolutions, setExpandedSolutions] = useState<
     Record<string, boolean>
   >({});
@@ -322,10 +324,20 @@ export function LearnTab({
     }
   };
 
-  const handlePrintLecture = () => {
-    sound.tick();
-    if (typeof window !== "undefined") {
-      window.print();
+  const handleSaveLecturePdf = async () => {
+    if (!activeLecture || exportingPdf) return;
+    sound.thock();
+    setExportingPdf(true);
+    try {
+      const { exportLearnLecturePdf } = await import("@/lib/pdf-export");
+      await exportLearnLecturePdf(subject, activeLecture, copy);
+      sound.confirm();
+      showToast(copy.workspace.learn.lecturePdfSavedToast);
+    } catch {
+      sound.wrong();
+      showToast(copy.workspace.learn.lecturePdfErrorToast);
+    } finally {
+      setExportingPdf(false);
     }
   };
 
@@ -1329,11 +1341,20 @@ export function LearnTab({
 
               <button
                 type="button"
-                onClick={handlePrintLecture}
-                className="inline-flex h-7.5 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+                onClick={handleSaveLecturePdf}
+                disabled={exportingPdf}
+                className="inline-flex h-7.5 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] disabled:opacity-60 disabled:cursor-wait px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
               >
-                <FileDown className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>{copy.workspace.learn.saveLecturePdf}</span>
+                {exportingPdf ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.6} />
+                ) : (
+                  <FileDown className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>
+                  {exportingPdf
+                    ? copy.workspace.learn.generatingLecturePdf
+                    : copy.workspace.learn.saveLecturePdf}
+                </span>
               </button>
 
               <button

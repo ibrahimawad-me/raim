@@ -25,6 +25,12 @@
       "note": "For int[,] m = new int[rows, cols]: GetLength(0) = row count, GetLength(1) = column count, Length = rows × cols."
     },
     {
+      "label": "C# Unsafe Pointers (Ch. 9)",
+      "value": "unsafe · fixed · stackalloc",
+      "isNumeric": false,
+      "note": "Requires AllowUnsafeBlocks + unsafe { }. &x = address-of, *p = dereference, fixed (int* p = arr) pins GC arrays, stackalloc allocates on stack."
+    },
+    {
       "label": "Flowchart Symbols",
       "value": "5 Core Shapes",
       "isNumeric": true,
@@ -60,6 +66,13 @@
       "examTrap": "Writing `int[] b = a;` does NOT copy array elements — both point to the same array! Use `a.CopyTo(b, 0)` to copy elements independently."
     },
     {
+      "leftLabel": "Chapter 9 · C# Pointers (`unsafe`, `&`, `*`, `fixed`)",
+      "rightLabel": "Chapter 9 · Pointer Arithmetic, `stackalloc` & Type Rules",
+      "leftDetail": "ENABLE: Allow Unsafe code in Build settings + `unsafe { }` block/method. || OPERATORS: `int* p = &x;` stores address of `x`; `*p = 20;` reads/writes `x` via pointer. || MANAGED ARRAYS: `fixed (int* p = arr) { ... }` pins `arr` on the heap so the Garbage Collector cannot move it (`p` is read-only inside `fixed` — no `p++`!).",
+      "rightDetail": "ARITHMETIC: `*(p + i)` == `p[i]`; `p + 1` advances by `sizeof(T)` bytes (+4B for `int*`, +8B for `double*`). || STACKALLOC: `int* buf = stackalloc int[5];` allocates fast temporary memory on the call stack (zero GC overhead; keep small to avoid stack overflow). || GRAMMAR: `int* a, b;` makes BOTH `a` and `b` pointers in C#!",
+      "examTrap": "Pointers in C# ONLY target unmanaged value types (`int*`, `double*`, `char*`, `byte*`) — `string*` and unfixed `&arr[0]` are immediate COMPILE ERRORS!"
+    },
+    {
       "leftLabel": "Structured vs. Unstructured Programming",
       "rightLabel": "Implicit vs. Explicit Type Casting",
       "leftDetail": "STRUCTURED (Modular): Divides code into functions/modules using if/else and loops; avoids goto; easy to read, test, and debug; eliminates code duplication.",
@@ -87,16 +100,22 @@
       "note": "Always initialize `max` and `min` to `arr[0]` (NOT `0`, which breaks when all numbers are negative!). For descending sort: `Array.Sort(arr); Array.Reverse(arr);`."
     },
     {
-      "title": "Template 4 · 2D Array Even/Odd Value & Index Sums (Lab 9 Ex. 11–12)",
-      "expression": "for (int r = 0; r < a.GetLength(0); r++) for (int c = 0; c < a.GetLength(1); c++) { if (a[r, c] % 2 == 0) evenSum += a[r, c]; else oddSum += a[r, c]; }",
+      "title": "Template 4 · 2D Array Even/Odd Value & Row Averages (Lab 9 & Ch. 10)",
+      "expression": "for (int r = 0; r < a.GetLength(0); r++) { float rowSum = 0; for (int c = 0; c < a.GetLength(1); c++) rowSum += a[r, c]; avgs[r] = rowSum / a.GetLength(1); }",
       "isCode": true,
-      "note": "For even/odd index sums (Lab 9 Ex. 12), test `(r + c) % 2 == 0` (or row/col index parity) using `a.GetLength(0)` and `a.GetLength(1)`."
+      "note": "Reset `rowSum = 0` INSIDE the outer row loop (`r`), and use `a.GetLength(0)` for rows and `a.GetLength(1)` for columns."
     },
     {
       "title": "Template 5 · Reusable Methods, Default Params & Overloading (Lab 10)",
       "expression": "static double Calc(double a, double b, char op) { switch (op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b != 0 ? a / b : 0; default: return 0; } }",
       "isCode": true,
       "note": "Overloading requires different parameter counts or types (`static int Add(int a, int b)` vs `static double Add(double a, double b)`)."
+    },
+    {
+      "title": "Template 6 · Chapter 9 Unsafe Pointer Array Sum & `stackalloc`",
+      "expression": "unsafe static int PointerSum(int[] arr) { int sum = 0; fixed (int* p = arr) { for (int i = 0; i < arr.Length; i++) sum += *(p + i); } return sum; }",
+      "isCode": true,
+      "note": "For stack buffers: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (requires Unsafe code build flag)."
     }
   ]
 }

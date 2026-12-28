@@ -326,6 +326,9 @@ export interface UiCopy {
       unmasteredToast: string;
       practiceInBanks: string;
       saveLecturePdf: string;
+      generatingLecturePdf: string;
+      lecturePdfSavedToast: string;
+      lecturePdfErrorToast: string;
       expandAllSolutions: string;
       collapseAllSolutions: string;
       showSolution: string;
@@ -983,6 +986,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         unmasteredToast: "Lecture mastery cleared",
         practiceInBanks: "Practice in Banks",
         saveLecturePdf: "Save as PDF",
+        generatingLecturePdf: "Generating PDF...",
+        lecturePdfSavedToast: "Lecture PDF downloaded",
+        lecturePdfErrorToast: "Could not generate PDF. Please try again.",
         expandAllSolutions: "Expand All Solutions",
         collapseAllSolutions: "Collapse All",
         showSolution: "Show Step-by-Step Solution",
@@ -1650,6 +1656,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         unmasteredToast: "تم إلغاء علامة الإتقان",
         practiceInBanks: "تدرّب في بنك الأسئلة",
         saveLecturePdf: "حفظ كـ PDF",
+        generatingLecturePdf: "جارٍ إنشاء ملف PDF...",
+        lecturePdfSavedToast: "تم تنزيل ملف المحاضرة بصيغة PDF",
+        lecturePdfErrorToast: "تعذّر إنشاء ملف PDF. حاول مرة أخرى.",
         expandAllSolutions: "إظهار كل الحلول",
         collapseAllSolutions: "إخفاء الكل",
         showSolution: "عرض الحل خطوة بخطوة",

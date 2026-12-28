@@ -1384,5 +1384,338 @@
     ],
     "correctAnswerText": "3:2",
     "explanation": "[Deck 3 · Ch. 8.10 Tracing · Q24] Passing `x` by value copies the reference: the loop mutates the shared array elements `{1,2,3}` -> `{2,3,4}` (so `x[0]` becomes 2). Then `a = new int[5]` only reassigns the local copy `a`—`x` still points to the 3-element array. Output: `3:2`."
+  },
+  {
+    "id": "cse014-d4-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What two requirements must BOTH be satisfied before pointer code (`int*`) will compile in a C# project (Chapter 9.2)?",
+    "options": [
+      "Enable 'Unsafe code' in Project Build settings AND place pointer operations inside an `unsafe` block or method",
+      "Import `using System.Pointers;` at the top of the file only",
+      "Declare all pointer variables as `const` inside `Main()`",
+      "Run the program without a compiler using pseudocode mode"
+    ],
+    "correctAnswerText": "Enable 'Unsafe code' in Project Build settings AND place pointer operations inside an `unsafe` block or method",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q1] C# disables raw pointers by default for memory safety. You must enable Unsafe code in the compiler/project Build properties AND mark the code block or method with the `unsafe` keyword."
+  },
+  {
+    "id": "cse014-d4-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is printed by the following C# code (Chapter 9.3)?",
+    "code": "int x = 10;\nunsafe\n{\n    int* p = &x;\n    Console.WriteLine(*p);\n}",
+    "options": [
+      "10",
+      "0",
+      "The memory address of x",
+      "Compilation error"
+    ],
+    "correctAnswerText": "10",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q2] `&x` obtains the memory address of `x` and stores it in `int* p`. The dereference operator `*p` reads the integer value stored at that address (`10`)."
+  },
+  {
+    "id": "cse014-d4-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is the exact output of the following C# code (Chapter 9.4)?",
+    "code": "int x = 5;\nunsafe\n{\n    int* p = &x;\n    *p = 20;\n}\nConsole.WriteLine(x);",
+    "options": [
+      "5",
+      "20",
+      "25",
+      "Compilation error"
+    ],
+    "correctAnswerText": "20",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q3] Because `p` holds the address of `x` (`&x`), writing `*p = 20;` directly overwrites `x`'s memory slot with `20`. Printing `x` outputs `20`."
+  },
+  {
+    "id": "cse014-d4-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Why is the `fixed` keyword required when pointing a C# pointer (`int* p`) to a managed array (`int[] arr`) in `fixed (int* p = arr)` (Chapter 9.5)?",
+    "options": [
+      "It pins the array in memory so the .NET Garbage Collector does not move it while the pointer is active",
+      "It makes all elements of the array constant and unmodifiable",
+      "It sorts the array elements in ascending order before indexing",
+      "It converts the integer array into a string array"
+    ],
+    "correctAnswerText": "It pins the array in memory so the .NET Garbage Collector does not move it while the pointer is active",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q4] Managed arrays live on the GC heap and can be relocated during garbage collection. `fixed` temporarily pins `arr` at a fixed address for the duration of the `fixed` block."
+  },
+  {
+    "id": "cse014-d4-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What happens when you compile the following C# code (with Unsafe code enabled)?",
+    "code": "int[] arr = { 1, 2, 3, 4 };\nunsafe\n{\n    int* p = &arr[0];\n    Console.WriteLine(*p);\n}",
+    "options": [
+      "It prints 1",
+      "It prints 0",
+      "Compilation error because `arr` is an unfixed managed array (missing `fixed` statement)",
+      "It prints 4"
+    ],
+    "correctAnswerText": "Compilation error because `arr` is an unfixed managed array (missing `fixed` statement)",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q5] C# compiler error CS0212: You cannot take the address of an element of a managed heap array without pinning it inside `fixed (int* p = arr)` (or `fixed (int* p = &arr[0])`)."
+  },
+  {
+    "id": "cse014-d4-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is the output of the following C# code (Chapter 9.5–9.6)?",
+    "code": "int[] arr = { 10, 20, 30, 40 };\nunsafe\n{\n    fixed (int* p = arr)\n    {\n        Console.WriteLine(*(p + 2));\n    }\n}",
+    "options": [
+      "12",
+      "20",
+      "30",
+      "40"
+    ],
+    "correctAnswerText": "30",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q6] `p` points to `arr[0]` (`10`). Pointer arithmetic `p + 2` advances by 2 integer elements to `arr[2]`, so `*(p + 2)` evaluates to `30`."
+  },
+  {
+    "id": "cse014-d4-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In C# `unsafe` code, if an `int* p` holds memory address `1000` (knowing `int` is 4 bytes), what byte address does `p + 3` represent (Chapter 9.6)?",
+    "options": [
+      "1003",
+      "1004",
+      "1012",
+      "3000"
+    ],
+    "correctAnswerText": "1012",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q7] Pointer arithmetic automatically scales by `sizeof(T)`: for `int*` (`4` bytes), `p + 3` advances by `3 × 4 = 12` bytes, giving address `1000 + 12 = 1012`."
+  },
+  {
+    "id": "cse014-d4-08",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following pointer declarations is ILLEGAL (causes a compile error) inside a C# `unsafe` block?",
+    "options": [
+      "int* p;",
+      "double* p;",
+      "char* p;",
+      "string* p;"
+    ],
+    "correctAnswerText": "string* p;",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q8] In C#, a pointer target must be an unmanaged value type (`int`, `double`, `char`, `byte`, `bool`, etc.). Because `string` is a managed reference type on the GC heap, `string*` is forbidden (CS0208)."
+  },
+  {
+    "id": "cse014-d4-09",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Inside a C# `unsafe` block, what are the types of `a` and `b` in the declaration `int* a, b;`?",
+    "options": [
+      "Both `a` and `b` are pointers to `int` (`int*`)",
+      "`a` is `int*` and `b` is a regular `int`",
+      "`a` is `int` and `b` is `int*`",
+      "Compilation error — C# forbids declaring two pointers on one line"
+    ],
+    "correctAnswerText": "Both `a` and `b` are pointers to `int` (`int*`)",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q9] In C# grammar, `*` is part of the type (`int*`), NOT the variable name! Therefore `int* a, b;` declares BOTH `a` and `b` as `int*`."
+  },
+  {
+    "id": "cse014-d4-10",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Why does the following C# `unsafe` snippet fail to compile?",
+    "code": "int[] arr = { 5, 10, 15 };\nunsafe\n{\n    fixed (int* p = arr)\n    {\n        p++;\n        Console.WriteLine(*p);\n    }\n}",
+    "options": [
+      "Because a pointer variable declared in a `fixed` header (`p`) is read-only and cannot be incremented (`p++`)",
+      "Because `arr` has an odd number of elements",
+      "Because `*p` cannot be passed to `Console.WriteLine`",
+      "Because `fixed` can only be used with `double[]` arrays"
+    ],
+    "correctAnswerText": "Because a pointer variable declared in a `fixed` header (`p`) is read-only and cannot be incremented (`p++`)",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q10] C# makes the pinned pointer `p` inside `fixed (int* p = arr)` read-only (CS1656) so it never loses track of the pinned object. Use `*(p + 1)` or copy `int* q = p; q++;`."
+  },
+  {
+    "id": "cse014-d4-11",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is returned by `PointerSum(new int[] { 2, 5, 3, 8 })` (Chapter 9.10 Practice Exercise)?",
+    "code": "unsafe static int PointerSum(int[] arr)\n{\n    int sum = 0;\n    fixed (int* p = arr)\n    {\n        for (int i = 0; i < arr.Length; i++)\n        {\n            sum += *(p + i);\n        }\n    }\n    return sum;\n}",
+    "options": [
+      "10",
+      "18",
+      "8",
+      "16"
+    ],
+    "correctAnswerText": "18",
+    "explanation": "[Deck 4 · Ch. 9.10 Practice Exercise · Q11] `*(p + i)` visits each element of `{ 2, 5, 3, 8 }` in order: `0 + 2 + 5 + 3 + 8 = 18`."
+  },
+  {
+    "id": "cse014-d4-12",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is the exact output of the following C# code (Chapter 9.5 & 9.12)?",
+    "code": "int[] arr = { 1, 2, 3 };\nunsafe\n{\n    fixed (int* p = arr)\n    {\n        *(p + 1) = 9;\n        p[2] = *p + 4;\n    }\n}\nConsole.WriteLine($\"{arr[0]} {arr[1]} {arr[2]}\");",
+    "options": [
+      "1 2 3",
+      "1 9 5",
+      "1 9 6",
+      "5 9 5"
+    ],
+    "correctAnswerText": "1 9 5",
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q12] Trace: `p` points to `arr[0]` (`1`). `*(p + 1) = 9` sets `arr[1] = 9`. `*p` is `arr[0]` (`1`), so `p[2] = 1 + 4 = 5` sets `arr[2] = 5`. Output: `1 9 5`."
+  },
+  {
+    "id": "cse014-d4-13",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What does the `stackalloc` keyword do in C# (`int* buffer = stackalloc int[5];` — Chapter 9.11)?",
+    "options": [
+      "Allocates a block of memory directly on the call stack instead of the heap, reducing Garbage Collector pressure",
+      "Saves the array permanently to the hard disk",
+      "Converts a stack variable into a global `const`",
+      "Automatically resizes a heap array when full"
+    ],
+    "correctAnswerText": "Allocates a block of memory directly on the call stack instead of the heap, reducing Garbage Collector pressure",
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q13] `stackalloc` allocates a fixed-size temporary buffer on the current method's stack frame (freed automatically when the method returns, with zero GC overhead)."
+  },
+  {
+    "id": "cse014-d4-14",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Assuming Unsafe code is enabled, what is printed by the following C# `stackalloc` code (Chapter 9.11)?",
+    "code": "unsafe\n{\n    int* buffer = stackalloc int[5];\n    for (int i = 0; i < 5; i++)\n        buffer[i] = i * 10;\n\n    Console.WriteLine(buffer[3] + *(buffer + 1));\n}",
+    "options": [
+      "30",
+      "40",
+      "50",
+      "20"
+    ],
+    "correctAnswerText": "40",
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q14] `buffer` stores `{ 0, 10, 20, 30, 40 }`. `buffer[3]` is `30` and `*(buffer + 1)` is `buffer[1]` (`10`), so `30 + 10 = 40`."
+  },
+  {
+    "id": "cse014-d4-15",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Why does Chapter 9.11 warn against using `stackalloc` with a very large element count?",
+    "options": [
+      "Because thread stack space is small and limited, risking a stack overflow crash (`StackOverflowException`)",
+      "Because `stackalloc` only supports up to 2 elements in C#",
+      "Because `stackalloc` cannot store integers larger than 255",
+      "Because `stackalloc` requires an active internet connection"
+    ],
+    "correctAnswerText": "Because thread stack space is small and limited, risking a stack overflow crash (`StackOverflowException`)",
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q15] Unlike the large managed heap, call-stack memory is typically ~1 MB; allocating huge buffers via `stackalloc` risks overflowing the stack."
+  },
+  {
+    "id": "cse014-d4-16",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Even if Unsafe code is enabled in Visual Studio Build settings, what is the result of compiling the method below?",
+    "code": "static void Main()\n{\n    int x = 7;\n    int* p = &x;\n    Console.WriteLine(*p);\n}",
+    "options": [
+      "Prints 7",
+      "Compilation error because `Main` is neither marked `unsafe` nor wraps the pointer lines in `unsafe { ... }`",
+      "Prints the memory address of x",
+      "Prints 0"
+    ],
+    "correctAnswerText": "Compilation error because `Main` is neither marked `unsafe` nor wraps the pointer lines in `unsafe { ... }`",
+    "explanation": "[Deck 4 · Ch. 9.2 Unsafe Scope · Q16] Enabling Unsafe code in project settings is necessary but NOT sufficient—pointer types (`int*`), `&`, and `*` are still compile errors (CS0214) outside an `unsafe` block or `unsafe` method."
+  },
+  {
+    "id": "cse014-d4-17",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# program (Chapter 8.10.2 — Passing an Array by Reference)?",
+    "code": "static void Increment(ref int[] a)\n{\n    for (int i = 0; i < a.Length; i++)\n        a[i]++;\n    a = new int[5];\n}\n// Inside Main:\nint[] x = { 1, 2, 3 };\nIncrement(ref x);\nConsole.WriteLine(x.Length + \":\" + x[0]);",
+    "options": [
+      "3:2",
+      "5:0",
+      "5:2",
+      "3:1"
+    ],
+    "correctAnswerText": "5:0",
+    "explanation": "[Deck 4 · Ch. 8.10.2 Array by Reference · Q17] Because `x` is passed with `ref`, `a` aliases `x` directly. Reassigning `a = new int[5];` replaces `Main`'s `x` with the new 5-element zero-initialized array `{0,0,0,0,0}`, giving `5:0`."
+  },
+  {
+    "id": "cse014-d4-18",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What happens when you compile the following C# call (Chapter 8.9 — `ref` Call-Site Rule)?",
+    "code": "static void AddTen(ref int n) { n += 10; }\n// Inside Main:\nint score = 50;\nAddTen(score);\nConsole.WriteLine(score);",
+    "options": [
+      "Prints 60",
+      "Prints 50",
+      "Compilation error because the call site omitted the `ref` keyword (`AddTen(ref score);`)",
+      "Runtime exception"
+    ],
+    "correctAnswerText": "Compilation error because the call site omitted the `ref` keyword (`AddTen(ref score);`)",
+    "explanation": "[Deck 4 · Ch. 8.9 ref Rule · Q18] In C#, `ref` must appear explicitly in BOTH the method signature (`ref int n`) AND the call expression (`AddTen(ref score)`). Omitting it causes CS1620."
+  },
+  {
+    "id": "cse014-d4-19",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In a buggy edit of Chapter 10's `GetAverages`, `float sum = 0;` was placed OUTSIDE the outer student loop instead of inside it. What does this buggy code print?",
+    "code": "float[,] scores = { { 80, 100 }, { 60, 60 } };\nfloat sum = 0;\nfor (int s = 0; s < scores.GetLength(0); s++)\n{\n    for (int c = 0; c < scores.GetLength(1); c++)\n        sum += scores[s, c];\n    Console.Write((sum / 2) + \" \");\n}",
+    "options": [
+      "90 60 ",
+      "90 150 ",
+      "180 120 ",
+      "90 90 "
+    ],
+    "correctAnswerText": "90 150 ",
+    "explanation": "[Deck 4 · Ch. 10 Case Study Bug Trace · Q19] Student 0 (`s=0`): `sum = 80 + 100 = 180`, prints `180 / 2 = 90 `. Because `sum` was not reset to `0`, Student 1 (`s=1`) adds onto `180`: `sum = 180 + 60 + 60 = 300`, printing `300 / 2 = 150 `!"
+  },
+  {
+    "id": "cse014-d4-20",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of Chapter 10's `GetGrade` and composite formatting snippet below?",
+    "code": "static string GetGrade(float avg)\n{\n    if (avg >= 85) return \"Excellent\";\n    if (avg >= 75) return \"Very Good\";\n    if (avg >= 65) return \"Good\";\n    if (avg >= 50) return \"Pass\";\n    return \"Fail\";\n}\n// Inside Main:\nint s = 0;\nConsole.WriteLine(\"{0}:{1}\", s + 1, GetGrade(75));",
+    "options": [
+      "0:Good",
+      "1:Very Good",
+      "1:Good",
+      "0:Very Good"
+    ],
+    "correctAnswerText": "1:Very Good",
+    "explanation": "[Deck 4 · Ch. 10 Case Study · Q20] `s + 1` evaluates to `1` for `{0}`. Inside `GetGrade(75)`: `75 >= 85` is false, `75 >= 75` is true and immediately returns `\"Very Good\"` for `{1}`. Output: `1:Very Good`."
   }
 ]

@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { AlertTriangle, FileDown, FileText, Loader2 } from "lucide-react";
 import type { SubjectContentBundle } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
-import { exportExamNightPdf } from "@/lib/exportPdf";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
 
@@ -25,6 +24,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
     sound.thock();
     setExporting(true);
     try {
+      const { exportExamNightPdf } = await import("@/lib/pdf-export");
       await exportExamNightPdf(subject, examNightSheet, copy);
       sound.confirm();
       showToast(copy.workspace.examNight.pdfSavedToast);
