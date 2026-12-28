@@ -1,5 +1,122 @@
 {
-  "keyNumbers": [],
-  "distinctions": [],
-  "keyFormulasOrProofs": []
+  "keyNumbers": [
+    {
+      "label": "UDHR Adoption Date",
+      "value": "10 Dec 1948",
+      "isNumeric": true,
+      "note": "Adopted by UN General Assembly after WWII; drafting chaired by Eleanor Roosevelt"
+    },
+    {
+      "label": "UDHR Articles",
+      "value": "30",
+      "isNumeric": true,
+      "note": "Preamble + 30 Articles covering civil/political AND economic/social/cultural rights"
+    },
+    {
+      "label": "Egyptian Constitution",
+      "value": "2014",
+      "isNumeric": true,
+      "note": "Art. 2 = Islamic Shari'a main source of legislation · Art. 93 = ratified HR treaties have force of law"
+    },
+    {
+      "label": "Egypt NCHR Established",
+      "value": "2003",
+      "isNumeric": true,
+      "note": "National Council for Human Rights (Law No. 94 of 2003)"
+    },
+    {
+      "label": "Characteristics of Legal Rules",
+      "value": "4",
+      "isNumeric": true,
+      "note": "Generality & Abstraction · Binding Nature · Social Purpose · State Legal Sanctions"
+    },
+    {
+      "label": "Main Functions of Law",
+      "value": "5",
+      "isNumeric": true,
+      "note": "Public Order · Rights & Liberties · Conflict Resolution · Justice · Development"
+    },
+    {
+      "label": "Sources of Law in Egypt",
+      "value": "5",
+      "isNumeric": true,
+      "note": "Constitution · Legislation · Islamic Shari'a · Custom · Judicial Precedents"
+    },
+    {
+      "label": "Generations of Human Rights",
+      "value": "3",
+      "isNumeric": true,
+      "note": "1st Civil/Political · 2nd Economic/Social/Cultural · 3rd Solidarity/Collective"
+    }
+  ],
+  "distinctions": [
+    {
+      "leftLabel": "Law vs. Morality vs. Religion",
+      "rightLabel": "Sanction, Enforcement & Scope",
+      "leftDetail": "Law: Mandatory, outward actions ONLY, material state sanctions enforced by courts.",
+      "rightDetail": "Morality: Optional, intentions + actions, social guilt/disapproval. Religion: Faith-mandatory, divine/spiritual sanction.",
+      "examTrap": "Law is NOT always based on moral values (technical/procedural rules exist), and legal sanctions are NEVER purely moral."
+    },
+    {
+      "leftLabel": "Public Law (State as Sovereign)",
+      "rightLabel": "Private Law (Private Parties)",
+      "leftDetail": "Constitutional Law (highest), Administrative Law (State Council courts), and Criminal Law (crimes & penalties).",
+      "rightDetail": "Civil Law (contracts, property), Commercial Law (trade, banking, bankruptcy), Labor Law (employers + employees), Personal Status (Shari'a).",
+      "examTrap": "Key differentiator = PARTIES INVOLVED. Administrative & Criminal law are ALWAYS Public Law; bankruptcy is ALWAYS Commercial Law."
+    },
+    {
+      "leftLabel": "Substantive Law",
+      "rightLabel": "Procedural Law",
+      "leftDetail": "Defines actual legal rights and duties (e.g., contracts, property ownership, criminal offenses).",
+      "rightDetail": "Sets rules and mechanisms to enforce substantive rights (court procedures, filing steps, rules of evidence).",
+      "examTrap": "Rules of evidence belong to Procedural Law — never Substantive Law."
+    },
+    {
+      "leftLabel": "Natural Person & Enjoyment Capacity",
+      "rightLabel": "Juridical Person & Exercise Capacity",
+      "leftDetail": "Natural person = human being (birth to death). Capacity to ENJOY rights begins immediately at BIRTH.",
+      "rightDetail": "Juridical person = company/association/agency (CAN hold legal rights). Capacity to EXERCISE rights requires LEGAL AGE + MENTAL SOUNDNESS.",
+      "examTrap": "Children and mentally incapacitated persons enjoy rights from birth, but have limited/reduced exercise capacity."
+    },
+    {
+      "leftLabel": "UDHR (1948 Declaration)",
+      "rightLabel": "International Treaties (ICCPR / ICESCR / CEDAW)",
+      "leftDetail": "Moral and political document; NOT legally binding, NOT enforceable in court, and NOT ratified by UN members.",
+      "rightDetail": "Legally binding ONLY after RATIFICATION (not mere signature); monitored by UN expert committees and civil society shadow reports.",
+      "examTrap": "Under Art. 93 of Egypt's 2014 Constitution, ratified treaties gain statutory force of law — they do NOT override the Constitution."
+    },
+    {
+      "leftLabel": "1st vs. 2nd Generation Rights",
+      "rightLabel": "3rd Generation (Solidarity) Rights",
+      "leftDetail": "1st Gen (Civil/Political: life, speech, fair trial, vote) = NEGATIVE state obligations. 2nd Gen (Education, work, health, housing) = POSITIVE state action.",
+      "rightDetail": "3rd Gen (Development, clean environment, peace, humanitarian assistance) = collective/global cooperation.",
+      "examTrap": "Right to work = 2nd Gen (NOT 1st). Clean environment & climate justice = 3rd Gen (NOT 2nd)."
+    }
+  ],
+  "keyFormulasOrProofs": [
+    {
+      "title": "Egyptian Legal Hierarchy (Top to Bottom)",
+      "expression": "1. Constitution (2014, Supreme)  ->  2. Legislation & Ratified HR Treaties (Art. 93)  ->  3. Executive Regulations / Decrees  ->  4. Custom (when no written law exists)  ->  5. Judicial Precedents (persuasive guidance)",
+      "isCode": false,
+      "note": "All laws must comply with the Constitution; Parliament cannot enact unconstitutional statutes."
+    },
+    {
+      "title": "Human Rights Core Acronym Map",
+      "expression": "UDHR (1948, 30 Art., Moral)  |  ICCPR (Civil & Political)  |  ICESCR (Economic, Social & Cultural)  |  CEDAW (Women's Rights)  |  African Charter (Regional)  |  NCHR (Egypt, 2003)",
+      "isCode": false,
+      "note": "NGOs monitor, raise awareness, and submit shadow reports — they do NOT enforce laws or appoint judges."
+    },
+    {
+      "title": "Criminal Justice & Courtroom Safeguards (L.8–L.10 Glossaries)",
+      "expression": "Presumption of Innocence (innocent until proven guilty) · Burden of Proof (on prosecution) · Habeas Corpus (judicial review of detention) · Felony (serious) vs. Misdemeanor (minor) · Probation (instead of prison) vs. Parole (early release from prison)",
+      "isCode": false,
+      "note": "Court of First Instance hears trials initially; Appeal asks a higher court to review legal error; State Council reviews administrative decisions."
+    },
+    {
+      "title": "Contemporary Human Rights Domains (Ch. 13 Bank)",
+      "expression": "Digital Age -> Online & Digital Privacy  |  Displacement -> Refugee Legal Protection & Shelter  |  Climate Change -> Threatens Health & Life (Climate Justice)  |  Gender Equality -> CEDAW + National Laws",
+      "isCode": false,
+      "note": "Human rights challenges evolve over time with technology, climate, and conflict."
+    }
+  ]
 }

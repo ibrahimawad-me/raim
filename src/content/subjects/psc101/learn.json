@@ -1,1 +1,576 @@
-[]
+[
+  {
+    "id": "psc-lec-1",
+    "subjectId": "psc101",
+    "number": 1,
+    "title": "Unit 1: Concept of Law, Rules & Morality (L.1–L.2)",
+    "summary": "Definition and 4 characteristics of legal rules, state sanctions, and Law vs. Morality & Religion.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-1-1",
+        "number": "1.1",
+        "title": "Definition & 4 Characteristics of Legal Rules",
+        "guidingQuestion": "What separates a binding legal rule from ordinary social advice or personal habit?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Law is a set of general, abstract, and binding rules enacted by a competent authority to regulate individual conduct within society and enforced through state-sanctioned penalties.",
+        "blocks": [
+          {
+            "type": "bullets",
+            "title": "4 Core Characteristics of Legal Rules",
+            "items": [
+              "Generality and Abstraction: Written in general terms applying to all persons in similar situations — never targeting a single named individual.",
+              "Binding Nature: Compliance is mandatory for everyone in society, never optional.",
+              "Social Purpose: Regulates relationships among individuals to maintain peace, order, and justice.",
+              "Legal Sanctions: Violations trigger material penalties imposed exclusively by the State through courts (penal: imprisonment, civil: compensation, administrative: fines)."
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Core Legal Terminology (L.1 & Assignment 1)",
+            "headers": ["Term", "Arabic Equivalent", "Core Exam Definition"],
+            "rows": [
+              ["Law", "القانون", "System of general, abstract, binding rules enforced by a recognized state authority."],
+              ["Legal Rule", "القاعدة القانونية", "General, abstract, binding norm governing external social conduct with enforceable sanction."],
+              ["Sanction", "الجزاء القانوني", "State-imposed consequence for violation: penal (imprisonment), civil (compensation), or administrative (fines)."],
+              ["Justice", "العدالة", "Fairness, equity, and impartial application of law without discrimination."],
+              ["Rule of Law", "سيادة القانون", "All individuals and public or private authorities are equally accountable to the law."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Legal sanctions are NEVER purely moral — they are material penalties enforced by the State through courts.",
+              "Generality does NOT mean every single citizen must do the act (e.g., rules for physicians apply generally to anyone fitting the abstract status of physician).",
+              "Rule of Law binds government officials and private citizens alike — no authority sits above the law."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "psc-1-2",
+        "number": "1.2",
+        "title": "Law vs. Morality & Religion (Lecture 2)",
+        "guidingQuestion": "How do legal, moral, and religious rules differ in nature, sanction, enforcement, and scope?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "While morality and religion influence legal values, law stands apart because it regulates outward behavior mandatorily and relies on material state enforcement through courts.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Law vs. Morality vs. Religion",
+            "headers": ["Aspect", "Law", "Morality", "Religion"],
+            "rows": [
+              ["Nature", "Mandatory", "Optional (socially expected)", "Mandatory (based on faith)"],
+              ["Sanction", "Material, imposed by the state", "Social disapproval or guilt", "Divine or spiritual"],
+              ["Enforcement", "State authorities (courts)", "Conscience or society", "Religious belief or clergy"],
+              ["Scope", "Outward actions (external behavior)", "Intentions and actions", "Faith, worship, and behavior"]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Key State & Jurisprudence Terms (L.2 Glossary #6–11)",
+            "items": [
+              "Legal System (النظام القانوني): Structured framework of legal institutions, laws, practices, and enforcement mechanisms.",
+              "Sovereignty (السيادة): Supreme authority of a state to govern itself, create laws, and administer justice without external interference.",
+              "Public Interest (المصلحة العامة): Welfare and well-being of the general population prioritized over individual preferences.",
+              "Legitimacy (الشرعية): Lawful or recognized right to exercise authority in alignment with legal norms and public acceptance.",
+              "Jurisprudence (الفقه القانوني): Theoretical and philosophical study of law, legal principles, and interpretation.",
+              "Legal Obligation (الالتزام القانوني): Binding duty under law whose breach leads to legal sanctions."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Scope trap: Law regulates OUTWARD actions (external behavior); morality covers both inner intentions and actions.",
+              "Enforcement trap: Legal and moral rules do NOT share the same enforcement mechanism (courts vs. conscience/society).",
+              "Coverage trap: Law is NOT always based on moral values — technical/procedural rules (deadlines, traffic) exist purely for social organization."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-3",
+    "subjectId": "psc101",
+    "number": 2,
+    "title": "Unit 2: Functions & Importance of Law (L.3)",
+    "summary": "Five core functions of law, law as social control, justice & fair trial, and Assignment 2 terminology.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-2-1",
+        "number": "2.1",
+        "title": "Five Functions of Law, Social Control & Justice",
+        "guidingQuestion": "How does law balance public order, individual liberties, dispute resolution, and development?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Law is one of the primary instruments of social control and social reform. Unlike customs or ethics, its binding state-enforced rules guarantee rights, settle disputes peacefully, and support economic growth.",
+        "blocks": [
+          {
+            "type": "bullets",
+            "title": "The 5 Main Functions of Law",
+            "items": [
+              "1. Maintaining Public Order (Public Policy): Prevents chaos by clearly defining acceptable conduct.",
+              "2. Protecting Rights and Liberties: Secures fundamental rights through constitutions and legislation.",
+              "3. Conflict Resolution: Provides formal institutional mechanisms (courts and legal procedures) to settle disputes fairly.",
+              "4. Promoting Justice: Establishes fairness, non-discrimination, equal application, right to defense, and a fair trial.",
+              "5. Supporting Development: Legal frameworks enable economic stability, commercial growth, and social reform."
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Key Legal Concepts (Assignment 2 Terminology)",
+            "headers": ["Term", "Arabic Equivalent", "Core Meaning"],
+            "rows": [
+              ["Legal Relationship", "العلاقة القانونية", "Recognized legal bond creating enforceable rights and duties (contracts, family, ownership)."],
+              ["Norm", "القاعدة المعيارية", "Expected social standard that becomes legally binding when recognized and enforced by law."],
+              ["Custom", "العرف", "Unwritten rule arising from long-standing community practices accepted as binding."],
+              ["Dispute", "النزاع", "Conflict requiring legal resolution via negotiation, mediation, arbitration, or court proceedings."],
+              ["Authority", "السلطة", "Legal right/power to enact decisions and enforce laws (legislature, executive, judiciary)."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Exam statements claiming 'Law plays no role in economic/social development' are ALWAYS False — Supporting Development is Function #5.",
+              "Disputes are settled through courts and legal procedures — never military force, social media, or informal family advice.",
+              "Justice is inseparable from law: it specifically includes equality without discrimination, the right to defense, and a fair trial."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-4",
+    "subjectId": "psc101",
+    "number": 3,
+    "title": "Unit 3: Sources of Law in Egypt (L.4)",
+    "summary": "The 5 sources of law in Egypt: Constitution, Legislation, Islamic Shari'a (Art. 2), Custom, and Judicial Precedents.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-3-1",
+        "number": "3.1",
+        "title": "The 5 Main Sources of Law in Egypt",
+        "guidingQuestion": "In what order do legal rules derive their authority in Egypt, and when can courts rely on custom or precedent?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Sources of law are the formal origins from which legal rules derive their authority and form, showing how laws are created, interpreted, and applied inside Egypt's civil-law system.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Egypt's 5 Sources of Law (Ranked Overview)",
+            "headers": ["Source", "Arabic", "Role & Key Rule"],
+            "rows": [
+              ["1. The Constitution", "الدستور", "Supreme legal document; sets state structure & basic rights. All laws must comply with it."],
+              ["2. Legislation", "التشريع", "Written statutes & codes passed by Parliament (e.g., Civil Code, Penal Code)."],
+              ["3. Islamic Shari'a Principles", "الشريعة الإسلامية", "Main source of legislation under Article 2 of the Constitution; applied mainly in personal status (marriage, inheritance)."],
+              ["4. Custom", "القانون العرفي / العرف", "Long-standing social practices accepted as binding when no written legislation exists."],
+              ["5. Judicial Precedents", "السابقة القضائية", "Higher court rulings used as persuasive guidance in future cases (not strictly binding like common law)."]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Executive Instruments & Legal Writing (Assignment 3)",
+            "items": [
+              "Regulations (اللوائح): Rules issued by executive/administrative authorities to implement statutes within statutory limits.",
+              "Decree (المرسوم): Legal order issued by a head of state or executive authority.",
+              "Ministerial Decision (القرار الوزاري): Legal instrument issued by a minister to apply or clarify rules within their ministry.",
+              "Codification (التقنين): Collecting, systematizing, and enacting legal rules into formal organized codes.",
+              "Doctrine (الفقه القانوني النظري): Scholarly legal commentary by jurists — not binding, but persuasive to judges and lawmakers."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Constitutional supremacy trap: Parliament CANNOT pass statutes violating the Constitution — the Constitution is always supreme.",
+              "Custom trap: Custom applies ONLY when no written rule exists and it NEVER overrides the Constitution or written statutes.",
+              "Precedent trap: In Egypt, judicial precedents are NOT binding parliamentary law, yet courts DO rely on consistent higher-court rulings as guidance (so 'never influence' is False)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-6",
+    "subjectId": "psc101",
+    "number": 4,
+    "title": "Unit 4: Classification of Legal Rules (L.6)",
+    "summary": "Public vs. Private Law, Substantive vs. Procedural Law, National vs. International Law, and Legal Hierarchy.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-4-1",
+        "number": "4.1",
+        "title": "The 3 Core Legal Classifications & Hierarchy",
+        "guidingQuestion": "How do jurists distinguish Public vs. Private, Substantive vs. Procedural, and National vs. International law?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Classifying legal rules clarifies how branches interact and tells students and practitioners exactly which legal rules and courts apply in a given dispute.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "The 3 Fundamental Dichotomies of Law",
+            "headers": ["Classification", "Side A", "Side B", "Key Criterion"],
+            "rows": [
+              ["Public vs. Private", "Public Law (القانون العام): State–individual relations (Constitutional, Administrative, Criminal).", "Private Law (القانون الخاص): Private individual/entity relations (Civil, Commercial, Family).", "Parties involved (sovereign state vs. private parties)."],
+              ["Substantive vs. Procedural", "Substantive Law (القانون الموضوعي): Defines actual rights & duties (contracts, property).", "Procedural Law (القانون الإجرائي): Sets rules for enforcing rights (court procedures, evidence).", "Defining rights vs. enforcing rights in court."],
+              ["National vs. International", "National Law: Operates within one sovereign country.", "International Law: Governs relations between states & international entities (treaties, conventions).", "Territorial scope (domestic vs. inter-state)."]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Legal Hierarchy & Statutory Law (L.6 Glossary #33–35)",
+            "items": [
+              "Legal Hierarchy (تدرج القواعد القانونية): Constitution -> Legislation (Statutes) -> Regulations -> Custom.",
+              "Constitutional Supremacy (سمو الدستور): Every lower rule and executive act must conform to the Constitution.",
+              "Statutory Law (القانون المكتوب): Formally written law enacted by a legislature, contrasted with unwritten custom or precedent."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Criminal Law and Administrative Law are PUBLIC law (never Private law) because the state exercises sovereign power.",
+              "Rules of evidence and court filing steps belong to PROCEDURAL law — Substantive law defines the underlying rights and obligations.",
+              "The key distinguishing criterion between Public and Private law is the PARTIES INVOLVED (sovereign state vs. private persons)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-7",
+    "subjectId": "psc101",
+    "number": 5,
+    "title": "Units 5–6: Branches of Public & Private Law (L.7)",
+    "summary": "Public Law branches (Constitutional, Administrative & State Council, Criminal) and Private Law branches (Civil, Commercial, Labor, Family).",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-5-1",
+        "number": "5.1",
+        "title": "Branches of Public Law (Unit 5)",
+        "guidingQuestion": "What does each branch of Public Law regulate, and which court controls administrative decisions in Egypt?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Public law regulates relationships where the state acts as a sovereign public authority — organizing government powers, supervising executive administration, and punishing criminal offenses.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "3 Main Branches of Public Law",
+            "headers": ["Branch", "Arabic", "Core Scope & Exam Keyword"],
+            "rows": [
+              ["Constitutional Law", "القانون الدستوري", "State structure, powers of 3 branches (legislative, executive, judiciary), fundamental rights. Highest law."],
+              ["Administrative Law", "القانون الإداري", "Public administration, public employment, tenders, administrative contracts. Reviewed by the State Council."],
+              ["Criminal Law", "القانون الجنائي", "Defines crimes, penalties, and prosecution to protect society. Core rules: legality of crimes/penalties & fair trial."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Administrative disputes & decisions are reviewed by STATE COUNCIL courts (Majlis al-Dawla) — NOT Shari'a, family, or economic courts.",
+              "Administrative Law covers administrative contracts with public authorities, NOT private business contracts.",
+              "Constitutional Law is the HIGHEST form of legal rule (never the lowest, and never private law)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "psc-5-2",
+        "number": "5.2",
+        "title": "Branches of Private Law (Unit 6)",
+        "guidingQuestion": "How do Civil, Commercial, Labor, and Personal Status law divide private relationships?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Private law governs relations among individuals and private entities when no public authority participates as a sovereign power.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "4 Main Branches of Private Law",
+            "headers": ["Branch", "Arabic", "Scope & Exam Examples"],
+            "rows": [
+              ["Civil Law", "القانون المدني", "Most comprehensive private branch: obligations (contracts), property ownership, civil liability, compensation."],
+              ["Commercial Law", "القانون التجاري", "Merchants & businesses: companies, commercial contracts, banking, bankruptcy, commercial papers."],
+              ["Labor Law", "قانون العمل", "Mutual employer–employee relations: wages, working conditions, social insurance, termination, unions."],
+              ["Personal Status (Family)", "قانون الأحوال الشخصية", "Marriage, divorce, custody, guardianship, inheritance — heavily derived from Islamic Shari'a in Egypt."]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "International Distinction (L.7 Assignment #45–46)",
+            "items": [
+              "International Public Law (القانون الدولي العام): Governs peaceful and diplomatic relations between states and international organizations via treaties and custom.",
+              "International Humanitarian Law (القانون الدولي الإنساني): Applies specifically during ARMED CONFLICTS to protect civilians, wounded, and prisoners of war."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Bankruptcy, banking, and commercial papers belong strictly to COMMERCIAL law.",
+              "Labor law applies to BOTH employers AND employees — never employers only.",
+              "Civil law regulates personal property and private obligations — it NEVER regulates public administration."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-7b",
+    "subjectId": "psc101",
+    "number": 6,
+    "title": "Unit 7: Legal Personality & Capacity (Glossary & Bank)",
+    "summary": "Natural vs. Juridical Persons, capacity to enjoy vs. capacity to exercise rights, and limits on capacity.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-6-1",
+        "number": "6.1",
+        "title": "Natural vs. Juridical Persons & Legal Capacity",
+        "guidingQuestion": "When does legal personality begin, can companies hold rights, and what reduces legal capacity?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Legal personality is the recognition of an entity as a subject of law capable of holding rights and bearing obligations. Every human being is a natural person, while organizations such as companies are juridical persons.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Natural Person vs. Juridical Person (L.7 Glossary #47–50)",
+            "headers": ["Aspect", "Natural Person (الشخص الطبيعي)", "Juridical Person (الشخص الاعتباري)"],
+            "rows": [
+              ["Who / What", "Every human being.", "Organization or institution (company, association, state agency)."],
+              ["Duration", "From birth to death.", "From lawful incorporation/recognition until dissolution."],
+              ["Legal Rights", "Holds personal & financial rights and duties.", "Holds separate legal personality, assets, and contracts distinct from its members."]
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Capacity to Enjoy vs. Capacity to Exercise Rights",
+            "headers": ["Type of Capacity", "When It Begins / Requirements", "Who Has It"],
+            "rows": [
+              ["Capacity to Enjoy Rights", "Begins immediately from BIRTH.", "Every human being (even infants and minors can inherit or own property)."],
+              ["Capacity to Exercise Rights", "Requires reaching LEGAL AGE (majority) AND MENTAL SOUNDNESS.", "Legally competent adults able to sign valid contracts or file lawsuits."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Companies ARE juridical persons and CAN hold legal rights, own property, and enter contracts.",
+              "Capacity to ENJOY rights begins from BIRTH — do NOT confuse it with age 18 or 21 (which govern capacity to EXERCISE rights).",
+              "Legal capacity is NOT identical for everyone: childhood (minority) and mental illness limit or reduce exercise capacity."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-8",
+    "subjectId": "psc101",
+    "number": 7,
+    "title": "Unit 8: Introduction to Human Rights (L.8)",
+    "summary": "Definition, 3 core characteristics, historical evolution (Ancient -> Enlightenment -> WWII/1948), sources, and Litigation Terms #52–60.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-7-1",
+        "number": "7.1",
+        "title": "Concept, Characteristics, History & Sources of Human Rights",
+        "guidingQuestion": "Why are human rights inherent rather than government favors, and how did the modern framework emerge?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Human rights are the basic rights and freedoms belonging inherently to every human being regardless of nationality, ethnicity, religion, gender, or status. They are universal, inalienable, and indivisible.",
+        "blocks": [
+          {
+            "type": "bullets",
+            "title": "3 Key Characteristics & 3 Historical Stages",
+            "items": [
+              "Universality: Apply equally to all human beings everywhere — never limited to citizens, adults, or rich nations.",
+              "Indivisibility: Civil, political, economic, social, and cultural rights are interconnected and interdependent.",
+              "Equality & Non-Discrimination: Every person is entitled to rights without discrimination.",
+              "Stage 1 (Ancient Roots): Early justice principles in ancient civilizations (Hammurabi Code, ancient Egyptian justice).",
+              "Stage 2 (Natural Rights): 17th–18th century Enlightenment philosophy framing rights as inherent to human nature.",
+              "Stage 3 (Modern Framework): Post-World War II international order led by the UN Charter (1945) and the UDHR (1948)."
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Sources of Human Rights & Courtroom Terms (L.8 & Assignment)",
+            "headers": ["Category / Term", "Arabic", "Exam Key Point"],
+            "rows": [
+              ["International Law Sources", "القانون الدولي", "UN Charter (ميثاق الأمم المتحدة), UDHR (الإعلان العالمي), ICCPR, ICESCR."],
+              ["National & Moral Sources", "الدساتير والقيم", "National constitutions (Egypt's 2014 Constitution) + religious & moral teachings."],
+              ["Plaintiff vs. Defendant", "المدعي / المدعى عليه", "Plaintiff initiates the lawsuit; Defendant is the party sued or accused."],
+              ["First Instance vs. Appeal", "الدرجة الأولى / الاستئناف", "Court of First Instance tries the case initially; Appeal asks a higher court to review error."],
+              ["Supreme Court", "المحكمة العليا", "Highest judicial authority interpreting the Constitution and reviewing lower rulings."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Human rights are INHERENT and INALIENABLE — they are NEVER 'granted by governments' or 'optional privileges'.",
+              "The MODERN international era of human rights started after WORLD WAR II (not WWI or the Industrial Revolution).",
+              "Human rights apply to ALL human beings in EVERY country — never citizens only or developed countries only."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-9",
+    "subjectId": "psc101",
+    "number": 8,
+    "title": "Unit 9: Generations of Human Rights (L.9)",
+    "summary": "First (Civil & Political), Second (Economic, Social & Cultural), and Third (Solidarity/Collective) generations + Criminal Justice Terms #61–70.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-8-1",
+        "number": "8.1",
+        "title": "The Three Generations of Human Rights",
+        "guidingQuestion": "How do the three generations differ in origin, state obligation (negative vs. positive), and examples?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Human rights evolved across three interconnected generations reflecting liberal, social-welfare, and global solidarity movements.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Three Generations of Human Rights (High-Yield Exam Table)",
+            "headers": ["Generation", "Category & Focus", "Origin", "State Obligation", "Exam Examples"],
+            "rows": [
+              ["1st Generation", "Civil & Political Rights (Individual freedom from state abuse)", "Enlightenment & liberal revolutions (18th–19th c.)", "Negative obligations (state must NOT interfere)", "Right to life, freedom of speech & religion, fair trial, right to vote."],
+              ["2nd Generation", "Economic, Social & Cultural Rights (Social justice & welfare)", "Social movements & socialist theories (19th–20th c.)", "Positive obligations (state MUST act & provide services)", "Right to education, right to work, health care, housing."],
+              ["3rd Generation", "Solidarity / Collective Rights (Group & global concerns)", "Post-colonial & global justice movements (late 20th c.)", "International cooperation & collective responsibility", "Right to development, clean environment, peace, humanitarian assistance."]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Criminal Procedure Safeguards (L.9 Assignment #61–70)",
+            "items": [
+              "Public Prosecutor (النيابة العامة): State office investigating and prosecuting criminal cases.",
+              "Presumption of Innocence (قرينة البراءة): Every accused person is considered innocent until proven guilty in court.",
+              "Burden of Proof (عبء الإثبات): In criminal cases, rests on the prosecution to prove guilt beyond reasonable doubt.",
+              "Habeas Corpus (أمر إحضار): Court writ requiring an arrested person to be brought before a judge to test whether detention is lawful.",
+              "Legal Aid (المساعدة القانونية) & Legal Remedy (وسيلة الانتصاف): Free/low-cost legal defense and judicial compensation/redress."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Right to work & labor rights are SECOND generation (NOT First generation).",
+              "Right to a clean environment and right to peace are THIRD generation (solidarity/collective) — never Second generation.",
+              "1st Gen = NEGATIVE obligation (non-interference); 2nd Gen = POSITIVE obligation (active state provision of education, healthcare, housing)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-10",
+    "subjectId": "psc101",
+    "number": 9,
+    "title": "Unit 10: Universal Declaration of Human Rights (L.10)",
+    "summary": "UDHR background (10 Dec 1948, Eleanor Roosevelt), 30 Articles, moral/political nature, 4 core values, and Sentencing Terms #71–81.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-9-1",
+        "number": "9.1",
+        "title": "UDHR Background, Structure, Legal Nature & Core Values",
+        "guidingQuestion": "Why is the UDHR historically decisive even though it is not a legally binding treaty?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "Adopted by the UN General Assembly on 10 December 1948 in response to World War II atrocities, the Universal Declaration of Human Rights established the global foundation for modern human rights law.",
+        "blocks": [
+          {
+            "type": "bullets",
+            "title": "Must-Know UDHR Facts",
+            "items": [
+              "Date & Body: Adopted by the UN General Assembly on 10 December 1948.",
+              "Drafting Chair: Drafted by a global UN committee chaired by Eleanor Roosevelt.",
+              "Structure: Preamble (dignity, equality, peace) + 30 Articles covering BOTH civil/political rights AND economic/social/cultural rights.",
+              "Legal Nature: NOT legally binding and NOT a treaty — carries strong moral and political authority.",
+              "Global Impact: Directly influenced national constitutions, binding international treaties (ICCPR, ICESCR), and judicial decisions worldwide.",
+              "4 Core Values: Human dignity, Equality & non-discrimination, Freedom & justice, Solidarity & cooperation."
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Trial, Verdict & Criminal Sanctions (L.10 Assignment #71–81)",
+            "headers": ["Contrast Pair", "Term A", "Term B"],
+            "rows": [
+              ["Verdict vs. Sentence", "Verdict (الحكم النهائي / قرار المحلفين): Determination of guilt or outcome.", "Sentence (العقوبة / الحكم الجنائي): Penalty imposed after conviction (fine, prison)."],
+              ["Probation vs. Parole", "Probation (الإفراج المشروط / المراقبة): Supervised community sentence INSTEAD of prison.", "Parole (الإفراج المبكر المشروط): Early conditional release AFTER serving part of a prison term."],
+              ["Misdemeanor vs. Felony", "Misdemeanor (جنحة): Less serious offense (fine or short prison term, e.g., < 1 year).", "Felony (جناية): Serious crime (e.g., murder, robbery) with long-term imprisonment or death penalty."]
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Biggest UDHR exam trap: The UDHR is NOT a binding treaty, NOT directly enforceable in court, and NOT 'automatically ratified' by UN members.",
+              "Article count trap: Exactly 30 Articles (plus Preamble) — covers BOTH civil/political AND economic/social/cultural rights.",
+              "Year trap: 1948 (do NOT confuse with 1945 UN Charter or 1966 ICCPR/ICESCR)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "psc-lec-11",
+    "subjectId": "psc101",
+    "number": 10,
+    "title": "Units 11–13: Treaties, Egypt Protection & Modern Challenges",
+    "summary": "ICCPR, ICESCR, CEDAW, African Charter, Egypt's 2014 Constitution (Art. 93), NCHR (2003), NGOs, and digital/climate/refugee rights.",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "id": "psc-10-1",
+        "number": "10.1",
+        "title": "International Treaties, Egypt's Framework & Contemporary Challenges",
+        "guidingQuestion": "When do human rights treaties become legally binding, how does Egypt protect rights domestically, and what new challenges face human rights today?",
+        "isExamFocused": true,
+        "updatedAt": "2026-12-28",
+        "content": "While the UDHR is a moral declaration, international treaties turn human rights into binding legal obligations upon state ratification — reinforced domestically by national constitutions, courts, independent councils, and civil society.",
+        "blocks": [
+          {
+            "type": "compare",
+            "title": "Key International & Regional Human Rights Instruments",
+            "headers": ["Instrument", "Scope", "Key Exam Rule"],
+            "rows": [
+              ["ICCPR", "Civil & Political Rights", "Binding UN treaty protecting 1st-generation rights (life, fair trial, speech, voting)."],
+              ["ICESCR", "Economic, Social & Cultural Rights", "Binding UN treaty protecting 2nd-generation rights (education, work, health, housing)."],
+              ["CEDAW", "Women's Rights", "UN convention protecting women against all forms of gender-based discrimination."],
+              ["African Charter", "Regional (Africa)", "Regional human rights agreement (African & European systems also have regional courts)."]
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Ratification, National Protection in Egypt & Contemporary Issues",
+            "items": [
+              "Binding Trigger: Treaties become legally binding ONLY when RATIFIED (not merely signed or discussed); states choose voluntarily which treaties to ratify, and UN committees monitor compliance.",
+              "Egypt 2014 Constitution & Article 93: Protects civil, political, economic, and social rights; Article 93 binds Egypt to ratified human rights treaties with the force of statutory law (they do NOT override the Constitution).",
+              "National Mechanisms: National Council for Human Rights (NCHR, established 2003), national courts/judiciary for citizen complaints, and NGOs (monitoring, raising awareness, submitting shadow reports to UN committees).",
+              "Contemporary Challenges: Digital privacy (human rights in the digital age), refugees (entitled to legal protection and shelter), climate change & climate justice (threatens health and life), and combating ongoing global gender-based discrimination."
+            ]
+          },
+          {
+            "type": "traps",
+            "items": [
+              "Signature vs. Ratification: A treaty is legally binding ONLY upon RATIFICATION — signing alone does not bind the state.",
+              "Hierarchy trap: Ratified treaties under Article 93 become statutory law — they do NOT override the Egyptian Constitution.",
+              "NGO role trap: NGOs monitor, raise awareness, and submit shadow reports — they NEVER enforce laws, write criminal codes, or appoint judges."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

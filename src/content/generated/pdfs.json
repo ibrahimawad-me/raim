@@ -1,1 +1,262 @@
-[]
+[
+  {
+    "id": "psc101-pdf-lec-01-introduction-to-law",
+    "subjectId": "psc101",
+    "title": "Lecture 01 — Introduction to Law",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-01-Introduction-to-Law.pdf",
+    "fileName": "lec-01-Introduction-to-Law.pdf",
+    "sizeLabel": "1.9 MB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-02-law-vs-morality-and-religion",
+    "subjectId": "psc101",
+    "title": "Lecture 02 — Law vs Morality and Religion",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-02-Law-vs-Morality-and-Religion.pdf",
+    "fileName": "lec-02-Law-vs-Morality-and-Religion.pdf",
+    "sizeLabel": "877 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-03-functions-and-importance-of-law",
+    "subjectId": "psc101",
+    "title": "Lecture 03 — Functions and Importance of Law",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-03-Functions-and-Importance-of-Law.pdf",
+    "fileName": "lec-03-Functions-and-Importance-of-Law.pdf",
+    "sizeLabel": "881 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-04-sources-of-law-in-egypt",
+    "subjectId": "psc101",
+    "title": "Lecture 04 — Sources of Law in Egypt",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-04-Sources-of-Law-in-Egypt.pdf",
+    "fileName": "lec-04-Sources-of-Law-in-Egypt.pdf",
+    "sizeLabel": "802 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-06-classification-of-legal-rules",
+    "subjectId": "psc101",
+    "title": "Lecture 06 — Classification of Legal Rules",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-06-Classification-of-Legal-Rules.pdf",
+    "fileName": "lec-06-Classification-of-Legal-Rules.pdf",
+    "sizeLabel": "998 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-07-branches-of-law-public-and-private",
+    "subjectId": "psc101",
+    "title": "Lecture 07 — Branches of Law Public and Private",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-07-Branches-of-Law-Public-and-Private.pdf",
+    "fileName": "lec-07-Branches-of-Law-Public-and-Private.pdf",
+    "sizeLabel": "969 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-08-introduction-to-human-rights",
+    "subjectId": "psc101",
+    "title": "Lecture 08 — Introduction to Human Rights",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-08-Introduction-to-Human-Rights.pdf",
+    "fileName": "lec-08-Introduction-to-Human-Rights.pdf",
+    "sizeLabel": "1001 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-09-generations-of-human-rights",
+    "subjectId": "psc101",
+    "title": "Lecture 09 — Generations of Human Rights",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-09-Generations-of-Human-Rights.pdf",
+    "fileName": "lec-09-Generations-of-Human-Rights.pdf",
+    "sizeLabel": "789 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-lec-10-universal-declaration-of-human-rights",
+    "subjectId": "psc101",
+    "title": "Lecture 10 — Universal Declaration of Human Rights",
+    "category": "lecture",
+    "url": "/pdfs/psc101/lec-10-Universal-Declaration-of-Human-Rights.pdf",
+    "fileName": "lec-10-Universal-Declaration-of-Human-Rights.pdf",
+    "sizeLabel": "755 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-bank-01-full-course-questions-bank",
+    "subjectId": "psc101",
+    "title": "Test Bank 01 — Full Course Questions Bank",
+    "category": "bank",
+    "url": "/pdfs/psc101/bank-01-Full-Course-Questions-Bank.pdf",
+    "fileName": "bank-01-Full-Course-Questions-Bank.pdf",
+    "sizeLabel": "3.9 MB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-bank-02-revision-chapters-1-2-3-questions",
+    "subjectId": "psc101",
+    "title": "Test Bank 02 — Revision Chapters 1 2 3 Questions",
+    "category": "bank",
+    "url": "/pdfs/psc101/bank-02-Revision-Chapters-1-2-3-Questions.pdf",
+    "fileName": "bank-02-Revision-Chapters-1-2-3-Questions.pdf",
+    "sizeLabel": "758 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-01-lecture-01-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 01 — Lecture 01 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-01-Lecture-01-Quiz.pdf",
+    "fileName": "sheet-01-Lecture-01-Quiz.pdf",
+    "sizeLabel": "1.4 MB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-02-lecture-01-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 02 — Lecture 01 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-02-Lecture-01-Legal-Terminology.pdf",
+    "fileName": "sheet-02-Lecture-01-Legal-Terminology.pdf",
+    "sizeLabel": "821 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-03-lecture-03-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 03 — Lecture 03 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-03-Lecture-03-Quiz.pdf",
+    "fileName": "sheet-03-Lecture-03-Quiz.pdf",
+    "sizeLabel": "856 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-04-lecture-03-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 04 — Lecture 03 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-04-Lecture-03-Legal-Terminology.pdf",
+    "fileName": "sheet-04-Lecture-03-Legal-Terminology.pdf",
+    "sizeLabel": "881 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-05-lecture-04-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 05 — Lecture 04 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-05-Lecture-04-Quiz.pdf",
+    "fileName": "sheet-05-Lecture-04-Quiz.pdf",
+    "sizeLabel": "697 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-06-lecture-04-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 06 — Lecture 04 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-06-Lecture-04-Legal-Terminology.pdf",
+    "fileName": "sheet-06-Lecture-04-Legal-Terminology.pdf",
+    "sizeLabel": "712 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-07-lecture-06-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 07 — Lecture 06 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-07-Lecture-06-Quiz.pdf",
+    "fileName": "sheet-07-Lecture-06-Quiz.pdf",
+    "sizeLabel": "952 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-08-lecture-06-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 08 — Lecture 06 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-08-Lecture-06-Legal-Terminology.pdf",
+    "fileName": "sheet-08-Lecture-06-Legal-Terminology.pdf",
+    "sizeLabel": "874 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-09-lecture-07-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 09 — Lecture 07 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-09-Lecture-07-Quiz.pdf",
+    "fileName": "sheet-09-Lecture-07-Quiz.pdf",
+    "sizeLabel": "927 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-10-lecture-07-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 10 — Lecture 07 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-10-Lecture-07-Legal-Terminology.pdf",
+    "fileName": "sheet-10-Lecture-07-Legal-Terminology.pdf",
+    "sizeLabel": "942 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-11-lecture-08-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 11 — Lecture 08 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-11-Lecture-08-Quiz.pdf",
+    "fileName": "sheet-11-Lecture-08-Quiz.pdf",
+    "sizeLabel": "708 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-12-lecture-08-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 12 — Lecture 08 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-12-Lecture-08-Legal-Terminology.pdf",
+    "fileName": "sheet-12-Lecture-08-Legal-Terminology.pdf",
+    "sizeLabel": "704 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-13-lecture-09-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 13 — Lecture 09 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-13-Lecture-09-Legal-Terminology.pdf",
+    "fileName": "sheet-13-Lecture-09-Legal-Terminology.pdf",
+    "sizeLabel": "625 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-14-lecture-10-quiz",
+    "subjectId": "psc101",
+    "title": "Sheet 14 — Lecture 10 Quiz",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-14-Lecture-10-Quiz.pdf",
+    "fileName": "sheet-14-Lecture-10-Quiz.pdf",
+    "sizeLabel": "690 KB",
+    "isExternal": false
+  },
+  {
+    "id": "psc101-pdf-sheet-15-lecture-10-legal-terminology",
+    "subjectId": "psc101",
+    "title": "Sheet 15 — Lecture 10 Legal Terminology",
+    "category": "sheet",
+    "url": "/pdfs/psc101/sheet-15-Lecture-10-Legal-Terminology.pdf",
+    "fileName": "sheet-15-Lecture-10-Legal-Terminology.pdf",
+    "sizeLabel": "600 KB",
+    "isExternal": false
+  }
+]

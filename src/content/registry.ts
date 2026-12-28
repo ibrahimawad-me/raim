@@ -62,16 +62,16 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     titleAr: "مدخل إلى القانون وحقوق الإنسان",
     level: 1,
     semester: 1,
-    lang: "ar",
+    lang: "en",
     updatedAt: "2026-12-28",
-    verificationBadge: "Workspace ready",
-    verificationBadgeAr: "المساحة جاهزة",
+    verificationBadge: "Doctor bank & lectures verified",
+    verificationBadgeAr: "بنك المادة والمحاضرات مراجَعة",
     status: "active",
     examDate: "2026-12-30T13:00:00+02:00",
     description:
-      "Theory of law, legal rules, constitutional principles, and international human rights.",
+      "Concept & sources of law in Egypt, public/private branches, legal personality, UDHR, and human rights treaties.",
     descriptionAr:
-      "نظرية القانون والقاعدة القانونية والمبادئ الدستورية وحقوق الإنسان.",
+      "مفهوم ومصادر القانون في مصر وفروعه العامة والخاصة والشخصية القانونية والإعلان العالمي لحقوق الإنسان.",
   },
   {
     id: "phy211",
@@ -179,6 +179,19 @@ export function isSubjectOpen(status: SubjectStatus): boolean {
 
 export const LATEST_DROPS: UpdateDropItem[] = [
   {
+    id: "drop-psc101-wave1",
+    subjectId: "psc101",
+    tab: "banks",
+    courseCode: "PSC101",
+    title: `${RAW_BUNDLES.psc101.questions.length} verified questions, ${RAW_BUNDLES.psc101.lectures.length} modules & ${RAW_BUNDLES.psc101.pdfs.length} PDFs`,
+    titleAr: `${RAW_BUNDLES.psc101.questions.length} سؤالًا موثّقًا و ${RAW_BUNDLES.psc101.lectures.length} وحدات شرح و ${RAW_BUNDLES.psc101.pdfs.length} ملف PDF`,
+    detail: "Full Dr. Abdellatif Questions Bank, weekly quizzes, legal terminology, and Exam Night PDF",
+    detailAr: "بنك د. محمد عبد اللطيف الكامل واختبارات المحاضرات والمصطلحات القانونية وورقة ليلة الامتحان",
+    date: "Dec 28",
+    dateAr: "28 ديسمبر",
+    isNew: true,
+  },
+  {
     id: "drop-cse014-csharp",
     subjectId: "cse014",
     tab: "learn",
@@ -202,34 +215,10 @@ export const LATEST_DROPS: UpdateDropItem[] = [
     detailAr: "9 نماذج امتحانات متوازنة ومصفوفة تغطية وورقة ليلة الامتحان",
     date: "Dec 27",
     dateAr: "27 ديسمبر",
-    isNew: true,
-  },
-  {
-    id: "drop-mgt101-bank",
-    subjectId: "mgt101",
-    tab: "banks",
-    courseCode: "MGT101",
-    title: `${RAW_BUNDLES.mgt101.questions.length}-question bilingual final archive`,
-    titleAr: `أرشيف النهائي الكامل (${RAW_BUNDLES.mgt101.questions.length} سؤال مع شرح عربي)`,
-    detail: "4 final topics with Arabic hints, explanations, and 4 balanced models",
-    detailAr: "4 محاور نهائية بتلميحات وشرح عربي مع 4 نماذج متوازنة",
-    date: "Dec 26",
-    dateAr: "26 ديسمبر",
   },
 ];
 
 export const DROPPING_NEXT: UpdateDropItem[] = [
-  {
-    id: "next-psc101-wave1",
-    subjectId: "psc101",
-    courseCode: "PSC101",
-    title: "Law & Human Rights — Exam Bank & Summary",
-    titleAr: "القانون وحقوق الإنسان — بنك الامتحان والملخص",
-    detail: "Exam Dec 30 · 1:00 PM — workspace active and ready for Wave 1 drop",
-    detailAr: "امتحان 30 ديسمبر · 1:00 م — المساحة مفعّلة لاستقبال الدفعة الأولى",
-    date: "Dec 30",
-    dateAr: "30 ديسمبر",
-  },
   {
     id: "next-phy211-wave2",
     subjectId: "phy211",
@@ -240,6 +229,17 @@ export const DROPPING_NEXT: UpdateDropItem[] = [
     detailAr: "امتحان 2 يناير · 1:00 م — الكهرباء الساكنة وقانون جاوس والدوائر",
     date: "Jan 2",
     dateAr: "2 يناير",
+  },
+  {
+    id: "next-mat114-wave3",
+    subjectId: "mat114",
+    courseCode: "MAT114",
+    title: "Analytical Geometry & Calculus I — Formula Vault",
+    titleAr: "الهندسة التحليلية والتفاضل والتكامل ١ — خزنة القوانين",
+    detail: "Exam Jan 12 · 1:00 PM — Limits, derivatives, and integration drills",
+    detailAr: "امتحان 12 يناير · 1:00 م — النهايات والاشتقاق وتدريبات التكامل",
+    date: "Jan 12",
+    dateAr: "12 يناير",
   },
 ];
 
