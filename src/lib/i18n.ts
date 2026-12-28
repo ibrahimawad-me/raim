@@ -73,8 +73,7 @@ export interface UiCopy {
     eyebrow: string;
     name: string;
     role: string;
-    body1: string;
-    body2: string;
+    body: string;
     close: string;
   };
   report: {
@@ -513,7 +512,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     },
     intro: {
       caption: "4-Year Computer Science Curriculum",
-      founder: "Engineered by Ibrahim Awad",
+      founder: "Designed & Built by Ibrahim Awad",
       skip: "Skip",
     },
     hero: {
@@ -559,20 +558,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       nativeEn: "EN",
     },
     colophon: {
-      eyebrow: "Designed & engineered by Ibrahim Awad",
+      eyebrow: "Designed & Built by Ibrahim Awad",
       statement:
         "Built for Computer Science undergraduates to replace scattered files with one calm, verified academic home.",
-      universityLine: "Computer Science · New Mansoura University",
+      universityLine: "Founder & Architect · Computer Science",
       aboutButton: "About Raim",
     },
     about: {
       eyebrow: "Founder Colophon",
       name: "Ibrahim Awad",
-      role: "Computer Science · New Mansoura University",
-      body1:
-        "Raim was designed and engineered to organize four years of Computer Science lectures, PDFs, exam-night sheets, and verified question banks in one distraction-free workspace.",
-      body2:
-        "Every subject renders in its native instructional script with local browser progress tracking and zero login walls.",
+      role: "Founder & Architect · Computer Science",
+      body: "Raim was engineered to replace buried WhatsApp PDFs and fragmented single-use quiz files with one calm, permanent academic home built to last all four years.",
       close: "Close",
     },
     report: {
@@ -657,7 +653,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       defaultLocalName: "Your Local Progress",
     },
     footer: {
-      credit: "Designed & Built by Ibrahim Awad — Computer Science, NMU",
+      credit: "Designed & Built by Ibrahim Awad",
       reportMistake: "Report a mistake",
       shortcuts: "Shortcuts (?)",
       aboutRaim: "About Raim",
@@ -1045,7 +1041,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     },
     intro: {
       caption: "منهج علوم الحاسب لأربع سنوات",
-      founder: "هندسة وتصميم إبراهيم عوض",
+      founder: "تصميم وبناء إبراهيم عوض",
       skip: "تخطي",
     },
     hero: {
@@ -1091,20 +1087,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       nativeEn: "إنجليزي",
     },
     colophon: {
-      eyebrow: "تصميم وهندسة إبراهيم عوض",
+      eyebrow: "تصميم وبناء إبراهيم عوض",
       statement:
         "مبنية لطلبة علوم الحاسب لتوحيد المحاضرات والملفات والبنوك المراجَعة في مساحة هادئة واحدة.",
-      universityLine: "علوم الحاسب · جامعة المنصورة الجديدة",
-      aboutButton: "عن ريم",
+      universityLine: "المؤسس ومهندس المنصة · علوم الحاسب",
+      aboutButton: "عن Raim",
     },
     about: {
       eyebrow: "عن المنصة",
       name: "إبراهيم عوض",
-      role: "علوم الحاسب · جامعة المنصورة الجديدة",
-      body1:
-        "صُمّمت منصة ريم لتنظيم أربع سنوات من محاضرات وملفات وملخصات ليلة الامتحان وبنوك الأسئلة المراجَعة في بيئة هادئة خالية من التشتيت.",
-      body2:
-        "تُعرض كل مادة بلغتها الأصلية واتجاهها الطبيعي مع حفظ التقدم محليًا على جهازك دون الحاجة لإنشاء حساب.",
+      role: "المؤسس ومهندس المنصة · علوم الحاسب",
+      body: "صُممت Raim لتحلّ محل ملفات PDF التائهة في محادثات واتساب وملفات الاختبارات المتفرقة، وتجمعها في منصة أكاديمية هادئة ودائمة مبنية لتستمر طوال سنوات الدراسة الأربع.",
       close: "إغلاق",
     },
     report: {
@@ -1188,10 +1181,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       defaultLocalName: "تقدمك المحلي",
     },
     footer: {
-      credit: "تصميم وهندسة إبراهيم عوض — علوم الحاسب، جامعة المنصورة الجديدة",
+      credit: "تصميم وبناء إبراهيم عوض",
       reportMistake: "الإبلاغ عن خطأ",
-      shortcuts: "الاختصارات (؟)",
-      aboutRaim: "عن ريم",
+      shortcuts: "الاختصارات (?)",
+      aboutRaim: "عن Raim",
     },
     shortcuts: {
       title: "اختصارات لوحة المفاتيح",

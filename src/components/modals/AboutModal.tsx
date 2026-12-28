@@ -44,42 +44,33 @@ export function AboutModal() {
             type="button"
             onClick={closeAboutModal}
             aria-label={copy.about.close}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.6} />
           </button>
         </div>
 
-        <div className="mt-5 flex items-center gap-4">
-          <div
-            dir="ltr"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] font-mono text-[13px] font-semibold tracking-[0.06em] text-[var(--text-primary)]"
+        <div className="mt-5">
+          <h2
+            id="about-modal-title"
+            className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.025em] rtl:tracking-normal"
           >
-            IA
-          </div>
-          <div>
-            <h2
-              id="about-modal-title"
-              className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.025em] rtl:tracking-normal"
-            >
-              {copy.about.name}
-            </h2>
-            <p className="text-[13px] text-[var(--text-secondary)] mt-0.5">
-              {copy.about.role}
-            </p>
-          </div>
+            {copy.about.name}
+          </h2>
+          <p className="text-[13px] text-[var(--text-secondary)] mt-1">
+            {copy.about.role}
+          </p>
         </div>
 
-        <div className="mt-5 space-y-3 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
-          <p>{copy.about.body1}</p>
-          <p>{copy.about.body2}</p>
-        </div>
+        <p className="mt-5 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
+          {copy.about.body}
+        </p>
 
         <div className="mt-6 flex justify-end">
           <button
             type="button"
             onClick={closeAboutModal}
-            className="rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 active:scale-[0.985] cursor-pointer"
+            className="rounded-full bg-[var(--btn-primary-bg)] px-5 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors duration-200 active:scale-[0.985] cursor-pointer"
           >
             {copy.about.close}
           </button>

@@ -122,11 +122,13 @@ export function IntroOverlay() {
         </p>
         <div className="intro-rule my-4" />
         <p
-          dir="ltr"
-          lang="en"
-          className="intro-founder font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#86868B]"
+          className={`intro-founder text-[#86868B] ${
+            uiLang === "ar"
+              ? "text-[12px] tracking-normal"
+              : "font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em]"
+          }`}
         >
-          Engineered by Ibrahim Awad
+          {copy.intro.founder}
         </p>
       </div>
 
