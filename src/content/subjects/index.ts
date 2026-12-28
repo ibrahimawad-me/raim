@@ -10,6 +10,10 @@ const CONTENT_MAP: Record<string, SubjectContentBundle> = {
   "cs-101": CS_101_CONTENT,
 };
 
+export function getAllSubjectBundles(): SubjectContentBundle[] {
+  return Object.values(CONTENT_MAP);
+}
+
 export function getSubjectContent(
   subjectId: string
 ): SubjectContentBundle | null {

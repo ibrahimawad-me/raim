@@ -4,8 +4,15 @@ import React from "react";
 import { useRaim } from "@/lib/providers";
 
 export function Footer() {
-  const { copy, openAboutModal, openReportModal, openShortcutsModal } =
-    useRaim();
+  const {
+    focusMode,
+    copy,
+    openAboutModal,
+    openReportModal,
+    openShortcutsModal,
+  } = useRaim();
+
+  if (focusMode) return null;
 
   return (
     <footer className="py-8 px-5 border-t border-[var(--border-hairline)] no-print">

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   Bookmark,
@@ -37,6 +38,7 @@ import {
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
+import { normalizeSearchText } from "@/lib/search";
 
 type StudioSubView = "models" | "builder" | "browser";
 type BuilderScope =
@@ -64,6 +66,7 @@ interface BanksTabProps {
 
 export function BanksTab({ bundle }: BanksTabProps) {
   const { subject, lectures, questions } = bundle;
+  const searchParams = useSearchParams();
   const {
     uiLang,
     copy,
@@ -74,7 +77,12 @@ export function BanksTab({ bundle }: BanksTabProps) {
     showToast,
   } = useRaim();
 
-  const [subView, setSubView] = useState<StudioSubView>("models");
+  const paramSub = searchParams.get("sub");
+  const paramQuery = searchParams.get("q");
+
+  const [subView, setSubView] = useState<StudioSubView>(
+    paramSub === "browser" || paramQuery ? "browser" : "models"
+  );
   const [activeSession, setActiveSession] = useState<ActiveQuizSession | null>(
     null
   );
@@ -96,7 +104,19 @@ export function BanksTab({ bundle }: BanksTabProps) {
   const [shuffleO, setShuffleO] = useState(true);
 
   // Bank Browser state
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(paramQuery ?? "");
+
+  // Sync deep-linked Spotlight question jumps
+  useEffect(() => {
+    if (paramSub === "browser" || paramQuery) {
+      setSubView("browser");
+      setActiveSession(null);
+      setCompletedResult(null);
+      if (paramQuery !== null) {
+        setSearchQuery(paramQuery);
+      }
+    }
+  }, [paramSub, paramQuery]);
   const [browserLecture, setBrowserLecture] = useState<string>("all");
   const [browserSource, setBrowserSource] = useState<
     "all" | QuestionSourceBadge
@@ -278,9 +298,9 @@ export function BanksTab({ bundle }: BanksTabProps) {
     });
   };
 
-  // Bank Browser filtered list
+  // Bank Browser filtered list (with Arabic normalization)
   const browserQuestions = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = normalizeSearchText(searchQuery);
     return questions.filter((q) => {
       if (browserLecture !== "all" && q.lectureId !== browserLecture) {
         return false;
@@ -309,16 +329,16 @@ export function BanksTab({ bundle }: BanksTabProps) {
       }
 
       if (!query) return true;
-      const haystack = [
-        q.id,
-        q.question,
-        q.code ?? "",
-        q.explanation,
-        q.hintAr ?? "",
-        ...q.options,
-      ]
-        .join(" ")
-        .toLowerCase();
+      const haystack = normalizeSearchText(
+        [
+          q.id,
+          q.question,
+          q.code ?? "",
+          q.explanation,
+          q.hintAr ?? "",
+          ...q.options,
+        ].join(" ")
+      );
       return haystack.includes(query);
     });
   }, [

@@ -38,11 +38,18 @@ export function SubjectWorkspaceClient({
   const {
     uiLang,
     copy,
+    focusMode,
+    setFocusMode,
     lastVisited,
     recordVisit,
     isLessonRead,
     getReadLessonCount,
   } = useRaim();
+
+  // Exit Focus Mode cleanly if user leaves the subject workspace
+  useEffect(() => {
+    return () => setFocusMode(false);
+  }, [setFocusMode]);
 
   const bundle = useMemo(() => getSubjectContent(subjectId), [subjectId]);
   const liveSubjects = useMemo(() => getLiveSubjects(), []);
@@ -194,9 +201,14 @@ export function SubjectWorkspaceClient({
   }));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-      {/* Unified Subject Switcher & Header Card (1:1 Prototype Parity) */}
-      <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
+    <div
+      className={`mx-auto max-w-7xl px-4 sm:px-6 space-y-6 ${
+        focusMode ? "py-14 sm:py-16" : "py-8 sm:py-10"
+      }`}
+    >
+      {/* Unified Subject Switcher & Header Card (Hidden in Studio Focus Mode) */}
+      {!focusMode && (
+        <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
           <div className="overflow-x-auto max-w-full no-print">
             <SegmentedControl<string>
@@ -313,18 +325,21 @@ export function SubjectWorkspaceClient({
           )}
         </div>
       </SpecularCard>
+      )}
 
       {/* Workspace Sub-Navigation Bar (6 Tabs / 5 for non-programming) */}
       {isLive ? (
         <>
-          <div className="overflow-x-auto pb-1 no-print">
-            <SegmentedControl<WorkspaceTab>
-              options={tabOptions}
-              value={activeTab}
-              onChange={handleSelectTab}
-              ariaLabel={nativeTitle}
-            />
-          </div>
+          {!focusMode && (
+            <div className="overflow-x-auto pb-1 no-print">
+              <SegmentedControl<WorkspaceTab>
+                options={tabOptions}
+                value={activeTab}
+                onChange={handleSelectTab}
+                ariaLabel={nativeTitle}
+              />
+            </div>
+          )}
 
           {/* Active Tab Panel */}
           <div>

@@ -13,6 +13,8 @@ import {
   HelpCircle,
   LayoutGrid,
   Lightbulb,
+  Maximize2,
+  Minimize2,
   X,
   XCircle,
 } from "lucide-react";
@@ -27,6 +29,7 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
+import { sound } from "@/lib/sound";
 
 export interface ActiveQuizSession {
   subjectId: string;
@@ -72,6 +75,10 @@ export function QuizRunner({
   const {
     uiLang,
     copy,
+    focusMode,
+    setFocusMode,
+    toggleFocusMode,
+    commandPaletteOpen,
     getSubjectMasteryState,
     toggleBookmark,
     saveQuizProgress,
@@ -241,6 +248,15 @@ export function QuizRunner({
         return;
       }
       setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionText }));
+      if (session.mode === "practice") {
+        if (gradeAnswer(optionText, currentQuestion)) {
+          sound.confirm();
+        } else {
+          sound.softError();
+        }
+      } else {
+        sound.tick();
+      }
     },
     [currentQuestion, session.mode, answers]
   );
@@ -284,6 +300,7 @@ export function QuizRunner({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (
+        commandPaletteOpen ||
         shortcutsModalOpen ||
         reportContext !== null ||
         confirmFinishOpen ||
@@ -309,6 +326,18 @@ export function QuizRunner({
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
       const key = event.key;
+      if (key === "Escape" && focusMode) {
+        event.preventDefault();
+        sound.tick();
+        setFocusMode(false);
+        return;
+      }
+      if (key.toLowerCase() === "z") {
+        event.preventDefault();
+        sound.tick();
+        toggleFocusMode();
+        return;
+      }
       if (key === "?") {
         event.preventDefault();
         openShortcutsModal();
@@ -374,10 +403,14 @@ export function QuizRunner({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
+    commandPaletteOpen,
     shortcutsModalOpen,
     reportContext,
     confirmFinishOpen,
     mobileNavOpen,
+    focusMode,
+    setFocusMode,
+    toggleFocusMode,
     openShortcutsModal,
     currentOptions,
     handleSelectOption,
@@ -741,6 +774,30 @@ export function QuizRunner({
                   A+
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.tick();
+                  toggleFocusMode();
+                }}
+                aria-pressed={focusMode}
+                title={`${focusMode ? copy.focus.exit : copy.focus.enter} (Z)`}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
+                  focusMode
+                    ? "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]"
+                    : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {focusMode ? (
+                  <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span className="hidden sm:inline">
+                  {focusMode ? copy.focus.exit : copy.focus.enter}
+                </span>
+              </button>
             </div>
           </div>
 

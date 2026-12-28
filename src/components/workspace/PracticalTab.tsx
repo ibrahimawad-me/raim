@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,6 +34,7 @@ interface PracticalTabProps {
 
 export function PracticalTab({ bundle }: PracticalTabProps) {
   const { subject, practicalProblems = [] } = bundle;
+  const searchParams = useSearchParams();
   const {
     copy,
     getSubjectMasteryState,
@@ -51,6 +53,18 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [evaluation, setEvaluation] =
     useState<PracticalEvaluationResult | null>(null);
+
+  const paramProblemId = searchParams.get("problem");
+  useEffect(() => {
+    if (!paramProblemId) return;
+    const match = practicalProblems.find((p) => p.id === paramProblemId);
+    if (match) {
+      setActiveProblem(match);
+      setCode(match.starterCode);
+      setShowHint(false);
+      setEvaluation(null);
+    }
+  }, [paramProblemId, practicalProblems]);
 
   const masteryState = getSubjectMasteryState(subject.id);
   const solvedSet = useMemo(

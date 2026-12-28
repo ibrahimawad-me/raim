@@ -7,7 +7,9 @@ import { BackupModal } from "@/components/modals/BackupModal";
 import { AboutModal } from "@/components/modals/AboutModal";
 import { ReportModal } from "@/components/modals/ReportModal";
 import { ShortcutsModal } from "@/components/modals/ShortcutsModal";
+import { CommandPalette } from "@/components/modals/CommandPalette";
 import { IntroOverlay } from "@/components/ui/IntroOverlay";
+import { FocusModePill } from "@/components/ui/FocusModePill";
 import { ToastBar } from "@/components/ui/ToastBar";
 import "./globals.css";
 
@@ -87,9 +89,11 @@ export default function RootLayout({
       <body className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         <RaimProvider>
           <IntroOverlay />
+          <FocusModePill />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <CommandPalette />
           <BackupModal />
           <AboutModal />
           <ReportModal />

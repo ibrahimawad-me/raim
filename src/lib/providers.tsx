@@ -39,12 +39,14 @@ import {
   type SubjectMasteryData,
 } from "@/lib/mastery";
 import { UI_COPY, type UiCopy } from "@/lib/i18n";
+import { playTick, setSoundEnabledState } from "@/lib/sound";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
 interface RaimContextValue {
   hydrated: boolean;
   theme: ThemeMode;
   uiLang: UiLanguage;
+  soundEnabled: boolean;
   dir: "ltr" | "rtl";
   copy: UiCopy;
   lastVisited: LastVisitedState;
@@ -53,12 +55,19 @@ interface RaimContextValue {
   backupModalOpen: boolean;
   aboutModalOpen: boolean;
   shortcutsModalOpen: boolean;
+  commandPaletteOpen: boolean;
+  focusMode: boolean;
   reportContext: string | null;
   introReplayNonce: number;
   toastMessage: string | null;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setUiLang: (lang: UiLanguage) => void;
+  toggleSound: () => void;
+  setFocusMode: (active: boolean) => void;
+  toggleFocusMode: () => void;
+  openCommandPalette: () => void;
+  closeCommandPalette: () => void;
   setDisplayName: (name: string) => void;
   recordVisit: (
     subjectId: string,
@@ -128,6 +137,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   const [backupModalOpen, setBackupModalOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [focusMode, setFocusModeState] = useState(false);
   const [reportContext, setReportContext] = useState<string | null>(null);
   const [introReplayNonce, setIntroReplayNonce] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -137,11 +148,61 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     const stored = readStoredState();
     const storedMastery = readMasteryStore();
     setState(stored);
+    setSoundEnabledState(stored.soundEnabled);
     masteryRef.current = storedMastery;
     setMasteryStore(storedMastery);
     applyDocumentAttributes(stored.theme, stored.uiLang);
     setHydrated(true);
   }, []);
+
+  // Global Cmd+K / Ctrl+K / '/' Spotlight Command Palette shortcut
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandPaletteOpen((open) => !open);
+        return;
+      }
+
+      if (
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
+        const target = event.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (
+          backupModalOpen ||
+          aboutModalOpen ||
+          shortcutsModalOpen ||
+          Boolean(reportContext) ||
+          commandPaletteOpen
+        ) {
+          return;
+        }
+        event.preventDefault();
+        setCommandPaletteOpen(true);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    backupModalOpen,
+    aboutModalOpen,
+    shortcutsModalOpen,
+    reportContext,
+    commandPaletteOpen,
+  ]);
 
   useEffect(() => {
     return () => {
@@ -203,6 +264,39 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       updateState((prev) => ({ ...prev, uiLang }));
     },
     [updateState]
+  );
+
+  const toggleSound = useCallback(() => {
+    let nextEnabled = false;
+    let langForToast: UiLanguage = "en";
+    updateState((prev) => {
+      nextEnabled = !prev.soundEnabled;
+      langForToast = prev.uiLang;
+      setSoundEnabledState(nextEnabled);
+      return { ...prev, soundEnabled: nextEnabled };
+    });
+    if (nextEnabled) {
+      playTick(true);
+    }
+    showToast(
+      nextEnabled
+        ? UI_COPY[langForToast].nav.soundOnToast
+        : UI_COPY[langForToast].nav.soundOffToast
+    );
+  }, [updateState, showToast]);
+
+  const setFocusMode = useCallback((active: boolean) => {
+    setFocusModeState(active);
+  }, []);
+
+  const toggleFocusMode = useCallback(() => {
+    setFocusModeState((prev) => !prev);
+  }, []);
+
+  const openCommandPalette = useCallback(() => setCommandPaletteOpen(true), []);
+  const closeCommandPalette = useCallback(
+    () => setCommandPaletteOpen(false),
+    []
   );
 
   const setDisplayName = useCallback(
@@ -544,6 +638,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       hydrated,
       theme: state.theme,
       uiLang: state.uiLang,
+      soundEnabled: state.soundEnabled,
       dir: state.uiLang === "ar" ? "rtl" : "ltr",
       copy: UI_COPY[state.uiLang],
       lastVisited: state.lastVisited,
@@ -552,12 +647,19 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       backupModalOpen,
       aboutModalOpen,
       shortcutsModalOpen,
+      commandPaletteOpen,
+      focusMode,
       reportContext,
       introReplayNonce,
       toastMessage,
       setTheme,
       toggleTheme,
       setUiLang,
+      toggleSound,
+      setFocusMode,
+      toggleFocusMode,
+      openCommandPalette,
+      closeCommandPalette,
       setDisplayName,
       recordVisit,
       toggleLessonRead,
@@ -593,12 +695,19 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       backupModalOpen,
       aboutModalOpen,
       shortcutsModalOpen,
+      commandPaletteOpen,
+      focusMode,
       reportContext,
       introReplayNonce,
       toastMessage,
       setTheme,
       toggleTheme,
       setUiLang,
+      toggleSound,
+      setFocusMode,
+      toggleFocusMode,
+      openCommandPalette,
+      closeCommandPalette,
       setDisplayName,
       recordVisit,
       toggleLessonRead,

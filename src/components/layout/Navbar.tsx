@@ -8,7 +8,10 @@ import {
   HardDrive,
   Moon,
   RotateCcw,
+  Search,
   Sun,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { DEFAULT_SUBJECT_ID, SUBJECTS } from "@/content/registry";
 import { useRaim } from "@/lib/providers";
@@ -28,10 +31,14 @@ export function Navbar() {
   const {
     theme,
     uiLang,
+    soundEnabled,
+    focusMode,
     copy,
     lastVisited,
     toggleTheme,
     setUiLang,
+    toggleSound,
+    openCommandPalette,
     recordVisit,
     openBackupModal,
     replayIntro,
@@ -117,6 +124,8 @@ export function Navbar() {
   const defaultSubjectHref = `/subjects/${
     lastVisited.subjectId || DEFAULT_SUBJECT_ID
   }`;
+
+  if (focusMode) return null;
 
   return (
     <>
@@ -251,8 +260,25 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* End: EN/AR Toggle + Hairline Bordered Hardware Utility Controls */}
+          {/* End: Spotlight Search + EN/AR Toggle + Hardware Utility Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label={copy.nav.search}
+              title={`${copy.nav.search} (⌘K)`}
+              className="inline-flex h-8 items-center gap-2 rounded-[10px] recessed-well px-2.5 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+            >
+              <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <span className="hidden lg:inline">{copy.nav.search}</span>
+              <kbd
+                dir="ltr"
+                className="hidden sm:inline-flex items-center rounded bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-1 py-0.2 font-mono text-[10px] text-[var(--text-tertiary)]"
+              >
+                ⌘K
+              </kbd>
+            </button>
+
             <div dir="ltr">
               <SegmentedControl<UiLanguage>
                 options={LANG_OPTIONS}
@@ -262,6 +288,25 @@ export function Navbar() {
                 size="sm"
               />
             </div>
+
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundEnabled}
+              aria-label={copy.nav.tactileSound}
+              title={copy.nav.tactileSound}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer ${
+                soundEnabled
+                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              }`}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-4 w-4" strokeWidth={1.6} />
+              ) : (
+                <VolumeX className="h-4 w-4" strokeWidth={1.6} />
+              )}
+            </button>
 
             <button
               type="button"

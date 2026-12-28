@@ -238,6 +238,21 @@
   will-change: auto;
 }
 
+.palette-enter {
+  animation: raimPaletteIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes raimPaletteIn {
+  0% {
+    opacity: 0.92;
+    transform: translateY(-6px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .specular-card {
   position: relative;
   isolation: isolate;

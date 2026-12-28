@@ -18,6 +18,10 @@ export interface UiCopy {
     dataAndBackup: string;
     selectSubject: string;
     langLabel: string;
+    search: string;
+    tactileSound: string;
+    soundOnToast: string;
+    soundOffToast: string;
   };
   intro: {
     caption: string;
@@ -170,7 +174,30 @@ export interface UiCopy {
     toggleBookmark: string;
     toggleFlag: string;
     openHelp: string;
+    openSpotlight: string;
+    toggleFocus: string;
     close: string;
+  };
+  palette: {
+    placeholder: string;
+    emptyTitle: string;
+    emptyHint: string;
+    tryLabel: string;
+    navigateHint: string;
+    openHint: string;
+    closeHint: string;
+    categories: {
+      courses: string;
+      lessons: string;
+      questions: string;
+      labs: string;
+      actions: string;
+    };
+  };
+  focus: {
+    enter: string;
+    exit: string;
+    pillText: string;
   };
   workspace: {
     backToCurriculum: string;
@@ -516,6 +543,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       dataAndBackup: "Data & Backup",
       selectSubject: "Jump to subject",
       langLabel: "Interface language",
+      search: "Search",
+      tactileSound: "Tactile Sound",
+      soundOnToast: "Tactile sound enabled",
+      soundOffToast: "Tactile sound muted",
     },
     intro: {
       caption: "4-Year Computer Science Curriculum",
@@ -682,7 +713,30 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       toggleBookmark: "Bookmark question",
       toggleFlag: "Flag for review",
       openHelp: "Show shortcuts",
+      openSpotlight: "Open Spotlight search",
+      toggleFocus: "Toggle Studio Focus Mode",
       close: "Done",
+    },
+    palette: {
+      placeholder: "Search courses, lessons, 363 questions, labs, or actions...",
+      emptyTitle: "No matching results.",
+      emptyHint: "Try a course code, concept, or Arabic term without diacritics.",
+      tryLabel: "Try",
+      navigateHint: "Navigate",
+      openHint: "Open",
+      closeHint: "Close",
+      categories: {
+        courses: "Courses",
+        lessons: "Lessons & Notes",
+        questions: "Questions",
+        labs: "Practical Labs",
+        actions: "Quick Actions",
+      },
+    },
+    focus: {
+      enter: "Focus Mode",
+      exit: "Exit Focus",
+      pillText: "Focus Mode · Press Esc or Z to exit",
     },
     workspace: {
       backToCurriculum: "All subjects",
@@ -1052,6 +1106,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       dataAndBackup: "البيانات والنسخ الاحتياطي",
       selectSubject: "الانتقال إلى مادة",
       langLabel: "لغة الواجهة",
+      search: "بحث",
+      tactileSound: "الأصوات اللمسية",
+      soundOnToast: "تم تفعيل الأصوات اللمسية",
+      soundOffToast: "تم كتم الأصوات اللمسية",
     },
     intro: {
       caption: "منهج علوم الحاسب لأربع سنوات",
@@ -1216,7 +1274,30 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       toggleBookmark: "حفظ السؤال في المفضلة",
       toggleFlag: "تمييز السؤال للمراجعة",
       openHelp: "عرض الاختصارات",
+      openSpotlight: "فتح البحث السريع",
+      toggleFocus: "تبديل وضع التركيز",
       close: "تم",
+    },
+    palette: {
+      placeholder: "ابحث في المواد، الدروس، 363 سؤالًا، المعامل، أو الإجراءات...",
+      emptyTitle: "لا توجد نتائج مطابقة.",
+      emptyHint: "جرّب كود المادة أو مصطلحًا عربيًا دون تشكيل أو همزات.",
+      tryLabel: "جرّب",
+      navigateHint: "تنقّل",
+      openHint: "فتح",
+      closeHint: "إغلاق",
+      categories: {
+        courses: "المواد",
+        lessons: "الدروس والملخصات",
+        questions: "الأسئلة",
+        labs: "المعامل العملية",
+        actions: "إجراءات سريعة",
+      },
+    },
+    focus: {
+      enter: "وضع التركيز",
+      exit: "إنهاء التركيز",
+      pillText: "وضع التركيز · اضغط Esc أو Z للخروج",
     },
     workspace: {
       backToCurriculum: "جميع المواد",

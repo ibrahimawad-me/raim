@@ -33,6 +33,7 @@ import {
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
+import { sound } from "@/lib/sound";
 
 type MistakesSubView = "analytics" | "flashcards" | "bookmarks" | "history";
 type FlashcardScope = "all" | "mistakes" | "bookmarked" | `lec:${string}`;
@@ -264,6 +265,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
       }
       if (e.code === "Space") {
         e.preventDefault();
+        sound.flip();
         setFcFlipped((f) => !f);
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
@@ -984,7 +986,10 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
               {/* 3D Flip Card */}
               <div
                 className="flash-scene cursor-pointer"
-                onClick={() => setFcFlipped((f) => !f)}
+                onClick={() => {
+                  sound.flip();
+                  setFcFlipped((f) => !f);
+                }}
               >
                 <div
                   className={`flash-card ${fcFlipped ? "is-flipped" : ""}`}
@@ -1125,6 +1130,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      sound.softError();
                       recordFlashcardReview(subject.id, activeCard, false);
                       showToast(copy.workspace.mistakes.flashcards.againToast);
                       goNextCard();
@@ -1138,6 +1144,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      sound.confirm();
                       recordFlashcardReview(subject.id, activeCard, true);
                       showToast(copy.workspace.mistakes.flashcards.gotItToast);
                       goNextCard();

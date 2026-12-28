@@ -19,6 +19,8 @@ export function ShortcutsModal() {
   if (!shortcutsModalOpen) return null;
 
   const rows = [
+    { label: copy.shortcuts.openSpotlight, keys: "⌘K / /" },
+    { label: copy.shortcuts.toggleFocus, keys: "Z" },
     { label: copy.shortcuts.selectOption, keys: "1–4 / A–D" },
     { label: copy.shortcuts.navigate, keys: "← → / Enter" },
     { label: copy.shortcuts.toggleHint, keys: "H" },
@@ -66,7 +68,7 @@ export function ShortcutsModal() {
           {copy.shortcuts.subtitle}
         </p>
 
-        <div className="mt-5 divide-y divide-[var(--border-hairline)] rounded-xl bg-[var(--surface-subtle)] px-4">
+        <div className="mt-5 divide-y divide-[var(--border-hairline)] rounded-[14px] recessed-well px-4">
           {rows.map((row) => (
             <div
               key={row.keys}
@@ -87,7 +89,7 @@ export function ShortcutsModal() {
           <button
             type="button"
             onClick={closeShortcutsModal}
-            className="rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors active:scale-[0.985] cursor-pointer"
+            className="rounded-full bg-[var(--btn-primary-bg)] px-5 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] transition-colors active:scale-[0.985] cursor-pointer"
           >
             {copy.shortcuts.close}
           </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { sound } from "@/lib/sound";
 
 export interface SegmentedOption<T extends string | number> {
   value: T;
@@ -149,6 +150,7 @@ export function SegmentedControl<T extends string | number>({
             onClick={() => {
               if (option.value !== value) {
                 animateNextRef.current = true;
+                sound.tick();
               }
               onChange(option.value);
             }}

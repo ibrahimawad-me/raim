@@ -29,6 +29,7 @@ export interface RaimStoredState {
   version: 1;
   theme: ThemeMode;
   uiLang: UiLanguage;
+  soundEnabled: boolean;
   displayName?: string;
   lastVisited: LastVisitedState;
   progress: Record<string, SubjectProgress>;
@@ -42,6 +43,7 @@ export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
   theme: "light",
   uiLang: "en",
+  soundEnabled: false,
   lastVisited: {
     subjectId: DEFAULT_SUBJECT_ID,
     tab: "overview",
@@ -148,6 +150,8 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
     version: 1,
     theme: isValidTheme(parsed.theme) ? parsed.theme : DEFAULT_STATE.theme,
     uiLang: isValidLang(parsed.uiLang) ? parsed.uiLang : DEFAULT_STATE.uiLang,
+    soundEnabled:
+      typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : false,
     displayName:
       typeof parsed.displayName === "string" && parsed.displayName.trim()
         ? parsed.displayName.trim().slice(0, 40)

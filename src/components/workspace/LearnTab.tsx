@@ -15,6 +15,8 @@ import {
   Flag,
   Info,
   ListChecks,
+  Maximize2,
+  Minimize2,
   PanelLeft,
   Terminal,
   X,
@@ -27,6 +29,7 @@ import type {
 import { setCompilerPrefill } from "@/lib/compiler";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { RichText } from "@/components/workspace/RichText";
+import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
 
 interface LearnTabProps {
@@ -50,6 +53,14 @@ export function LearnTab({
   const {
     uiLang,
     copy,
+    focusMode,
+    setFocusMode,
+    toggleFocusMode,
+    commandPaletteOpen,
+    shortcutsModalOpen,
+    aboutModalOpen,
+    backupModalOpen,
+    reportContext,
     isLessonRead,
     toggleLessonRead,
     getReadLessonCount,
@@ -101,6 +112,57 @@ export function LearnTab({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen]);
+
+  // Studio Focus Mode shortcuts in LearnTab (Z toggles, Esc exits)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        commandPaletteOpen ||
+        shortcutsModalOpen ||
+        aboutModalOpen ||
+        backupModalOpen ||
+        Boolean(reportContext) ||
+        drawerOpen
+      ) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      if (event.key === "Escape" && focusMode) {
+        event.preventDefault();
+        sound.tick();
+        setFocusMode(false);
+        return;
+      }
+      if (event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        sound.tick();
+        toggleFocusMode();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    commandPaletteOpen,
+    shortcutsModalOpen,
+    aboutModalOpen,
+    backupModalOpen,
+    reportContext,
+    drawerOpen,
+    focusMode,
+    setFocusMode,
+    toggleFocusMode,
+  ]);
 
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
@@ -269,21 +331,23 @@ export function LearnTab({
 
   return (
     <div className="space-y-4">
-      {/* Mobile Chapters Trigger Bar */}
-      <div className="flex items-center justify-between gap-3 rounded-2xl surface-card px-4 py-3 lg:hidden">
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-[13px] font-medium text-[var(--text-primary)] active:scale-[0.985] cursor-pointer"
-        >
-          <PanelLeft className="h-4 w-4" strokeWidth={1.6} />
-          <span>{copy.workspace.learn.mobileMenuButton}</span>
-        </button>
+      {/* Mobile Chapters Trigger Bar (Hidden in Studio Focus Mode) */}
+      {!focusMode && (
+        <div className="flex items-center justify-between gap-3 rounded-2xl surface-card px-4 py-3 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-[13px] font-medium text-[var(--text-primary)] active:scale-[0.985] cursor-pointer"
+          >
+            <PanelLeft className="h-4 w-4" strokeWidth={1.6} />
+            <span>{copy.workspace.learn.mobileMenuButton}</span>
+          </button>
 
-        <span className="text-[12px] text-[var(--text-secondary)] tabular-nums truncate">
-          {copy.workspace.learn.readProgress(readCount, flatLessons.length)}
-        </span>
-      </div>
+          <span className="text-[12px] text-[var(--text-secondary)] tabular-nums truncate">
+            {copy.workspace.learn.readProgress(readCount, flatLessons.length)}
+          </span>
+        </div>
+      )}
 
       {/* Mobile Slide-Over Drawer */}
       {drawerOpen && (
@@ -316,11 +380,19 @@ export function LearnTab({
         </div>
       )}
 
-      {/* Desktop 2-Column Reader Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[304px_1fr] gap-6 items-start">
-        <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
-          {chapterSidebarContent}
-        </aside>
+      {/* Desktop 2-Column Reader Layout (Centered Single Stage in Focus Mode) */}
+      <div
+        className={
+          focusMode
+            ? "mx-auto max-w-[780px]"
+            : "grid grid-cols-1 lg:grid-cols-[304px_1fr] gap-6 items-start"
+        }
+      >
+        {!focusMode && (
+          <aside className="hidden lg:block sticky top-20 surface-card rounded-[20px] p-3.5 max-h-[calc(100dvh-6.5rem)] overflow-y-auto">
+            {chapterSidebarContent}
+          </aside>
+        )}
 
         {/* Documentation-Grade Reading Pane */}
         <SpecularCard as="article" className="rounded-[22px] p-6 sm:p-8">
@@ -347,13 +419,35 @@ export function LearnTab({
               </span>
             </div>
 
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
               <span>
                 {copy.workspace.learn.updatedLabel}{" "}
                 <span dir="ltr" className="font-mono tabular-nums">
                   {activeLesson.updatedAt ?? activeChapter.updatedAt}
                 </span>
               </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.tick();
+                  toggleFocusMode();
+                }}
+                aria-pressed={focusMode}
+                title={`${focusMode ? copy.focus.exit : copy.focus.enter} (Z)`}
+                className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer no-print ${
+                  focusMode
+                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                {focusMode ? (
+                  <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>{focusMode ? copy.focus.exit : copy.focus.enter}</span>
+              </button>
 
               <button
                 type="button"
