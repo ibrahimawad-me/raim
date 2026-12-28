@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
 import { RaimProvider } from "@/lib/providers";
 import { Navbar } from "@/components/layout/Navbar";
@@ -123,6 +124,7 @@ export default function RootLayout({
           <ShortcutsModal />
           <ToastBar />
         </RaimProvider>
+        <Analytics />
       </body>
     </html>
   );
