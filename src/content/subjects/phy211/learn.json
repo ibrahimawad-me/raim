@@ -4,78 +4,146 @@
     "subjectId": "phy211",
     "number": 1,
     "title": "Lecture 1 · Electric Charge & Coulomb's Law",
-    "summary": "Conservation and quantization of charge, Coulomb's inverse-square law, superposition of electrostatic forces, and equilibrium problems.",
+    "summary": "Conservation and quantization of electric charge, charge sharing between conductors, Coulomb's inverse-square force law, Newton's third law symmetry, and 1D equilibrium.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 14,
+    "relatedDeck": "Deck 1 · Assignment 1",
     "sections": [
       {
         "id": "phy211-1-1",
         "number": "1.1",
-        "title": "Charge Properties, Conservation & Quantization",
-        "guidingQuestion": "How does charge behave when objects are rubbed or conductors touch?",
-        "content": "Electric charge exists in two polarities (positive and negative). Like charges repel and unlike charges attract. Total charge in any isolated system is strictly conserved and quantized in discrete multiples of the elementary charge e.",
+        "title": "Physical Intuition: What Electric Charge Actually Does",
+        "guidingQuestion": "Why does rubbing a plastic rod with fur never create new charge, and why do unequal charges push each other equally hard?",
+        "content": "Every macroscopic object starts electrically neutral because it holds equal numbers of protons (+e) and electrons (−e). Charging an object by rubbing or contact simply moves mobile electrons from one body to another without creating or destroying charge.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Quantization of Electric Charge",
-            "latex": "q = \\pm N e, \\qquad |e| = 1.60 \\times 10^{-19}\\,\\text{C}",
-            "symbols": [
-              { "symbol": "q", "meaning": "Net electric charge", "unit": "C" },
-              { "symbol": "N", "meaning": "Integer number of transferred electrons", "unit": "dimensionless" },
-              { "symbol": "e", "meaning": "Elementary charge (proton +e, electron −e)", "unit": "C" }
-            ]
-          },
-          {
-            "type": "bullets",
-            "title": "Core Rules (Assignment 1 High-Yield)",
-            "items": [
-              "Rubbing transfers electrons without creating charge: if a plastic rod gains −Q from fur, the fur gains an exact equal magnitude +Q.",
-              "Identical conducting spheres touching share total charge equally: q_new = (q₁ + q₂) / 2 (e.g., +8Q and −2Q → +3Q each).",
-              "An electric field exists in any region of space where a test charge experiences an electrostatic force."
-            ]
+            "type": "intuition",
+            "title": "Mental Model: Charge as an Accounting Ledger",
+            "body": "Picture electric charge like money moving between two bank accounts. When you rub a plastic rod with animal fur, electrons transfer from the fur onto the rod. The rod's balance drops by −Q while the fur's balance rises by the exact same magnitude +Q—total charge in the isolated system stays zero.\n\nWhen two charged objects push or pull on each other, the interaction is mutual. Just as Earth pulls you down with the exact same force you pull Earth up, a massive +4Q charge and a tiny +Q charge ALWAYS exert equal-magnitude, opposite-direction forces on one another. Size changes the shared product |q₁q₂|, never which charge pushes harder.",
+            "keyTakeaway": "Charge is strictly conserved in discrete packets of e, and electrostatic forces between any pair of charges are always equal in magnitude and opposite in direction."
           }
-        ],
-        "quickSummary": [
-          "Conservation: total charge before contact = total charge after contact.",
-          "Quantization: q = ±Ne with |e| = 1.60 × 10⁻¹⁹ C."
         ]
       },
       {
         "id": "phy211-1-2",
         "number": "1.2",
-        "title": "Coulomb's Law & Force Scaling",
-        "guidingQuestion": "How does electrostatic force scale with charge magnitude and distance?",
-        "content": "Coulomb's law gives the electrostatic force between two point charges separated by distance r. By Newton's third law, both charges always feel equal magnitudes of force in opposite directions regardless of which charge is larger.",
+        "title": "Core Laws, Constants & Formula Picker",
+        "guidingQuestion": "Which equation governs discrete charge, conductor contact, and force scaling?",
+        "content": "Lecture 1 rests on three pillars: charge quantization, conservation during conductor contact, and Coulomb's inverse-square law.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
-            "title": "Coulomb's Law",
-            "latex": "F_e = k\\frac{|q_1 q_2|}{r^2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}",
+            "title": "Charge Quantization & Equal Sharing",
+            "latex": "q = \\pm N e, \\qquad q_{\\text{new}} = \\frac{q_1 + q_2}{2}",
+            "symbols": [
+              { "symbol": "q", "meaning": "Net charge on an object", "unit": "C" },
+              { "symbol": "N", "meaning": "Integer count of excess/missing electrons", "unit": "dimensionless" },
+              { "symbol": "e", "meaning": "Elementary charge (1.60 × 10⁻¹⁹)", "unit": "C" },
+              { "symbol": "q_{\\text{new}}", "meaning": "Final charge on each of two identical spheres after touching", "unit": "C" }
+            ]
+          },
+          {
+            "type": "formula",
+            "title": "Coulomb's Law (Electrostatic Force)",
+            "latex": "F_e = k\\frac{|q_1 q_2|}{r^2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}, \\qquad \\vec{F}_{21} = -\\vec{F}_{12}",
             "symbols": [
               { "symbol": "F_e", "meaning": "Magnitude of electrostatic force", "unit": "N" },
               { "symbol": "k", "meaning": "Coulomb constant (8.99 × 10⁹ ≈ 9 × 10⁹)", "unit": "N·m²/C²" },
-              { "symbol": "ε₀", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" },
-              { "symbol": "q₁, q₂", "meaning": "Point charge magnitudes", "unit": "C" },
-              { "symbol": "r", "meaning": "Center-to-center separation distance", "unit": "m" }
-            ],
-            "workedExample": {
-              "given": "Lecture 1 Ex. 1: q₁ = +15 μC at x = 2 m, q₂ = +6 μC at x = 0. Find x where a negative charge q₃ feels zero net force.",
-              "steps": [
-                "Set attractive force magnitudes equal between charges: k|q₃|q₁ / (2 − x)² = k|q₃|q₂ / x².",
-                "Cancel k|q₃| and simplify 15/6 = 5/2: 5x² = 2(2 − x)² ⇒ 3x² + 8x − 8 = 0.",
-                "Solve quadratic formula: x = (−8 ± √160) / 6 ⇒ x = +0.775 m (between the charges)."
-              ],
-              "result": "x = 0.775 m from the origin (valid equilibrium point between q₁ and q₂)"
-            }
+              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" },
+              { "symbol": "q_1, q_2", "meaning": "Magnitudes of the two point charges", "unit": "C" },
+              { "symbol": "r", "meaning": "Center-to-center distance between charges", "unit": "m" }
+            ]
           },
           {
+            "type": "decisionMatrix",
+            "title": "Lecture 1 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula / rule", "Watch out for"],
+            "rows": [
+              ["Rod rubbed with fur or silk", "q_fur = −q_rod (conservation)", "Magnitudes are ALWAYS equal, signs opposite"],
+              ["Two identical spheres touch then separate", "q_new = (q₁ + q₂) / 2 (keep signs!)", "Include negative signs before dividing by 2"],
+              ["New force after scaling q₁, q₂, or r", "F' / F = (q₁'/q₁)(q₂'/q₂) / (r'/r)²", "Square the distance ratio in the denominator"],
+              ["Find x where net force on q₃ is zero", "Set F₁₃ = F₂₃ and solve for x", "Verify forces point in OPPOSITE directions at your root"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-1-3",
+        "number": "1.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you solve 1D equilibrium and touching-sphere Coulomb problems step by step?",
+        "content": "Try each problem cold before opening the full step-by-step solution.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "1D Electrostatic Equilibrium (Lecture 1, Ex. 1)",
+            "problem": "A positive charge q₁ = +15 μC sits at x = 2.0 m and a positive charge q₂ = +6.0 μC sits at the origin (x = 0). Where along the x-axis must a negative charge q₃ be placed so that the net electrostatic force on q₃ is zero?",
+            "steps": [
+              "Check force directions first: both q₁ and q₂ attract the negative charge q₃. For the two attractive forces to pull in opposite directions, q₃ must lie BETWEEN them (0 < x < 2.0 m).",
+              "Write distances in meters: distance from q₂ (at 0) is r₂₃ = x; distance from q₁ (at 2.0 m) is r₁₃ = 2.0 − x.",
+              "Set force magnitudes equal: k|q₃|q₁ / (2.0 − x)² = k|q₃|q₂ / x².",
+              "Cancel common factors k, |q₃|, and 10⁻⁶ C: 15 / (2.0 − x)² = 6 / x² → divide both sides by 3 to get 5 / (2.0 − x)² = 2 / x².",
+              "Cross-multiply and expand: 5x² = 2(4 − 4x + x²) = 8 − 8x + 2x² → rearrange to 3x² + 8x − 8 = 0.",
+              "Apply quadratic formula with a = 3, b = 8, c = −8: x = [−8 ± √(64 − 4(3)(−8))] / 6 = (−8 ± √160) / 6 = (−8 ± 12.65) / 6.",
+              "Evaluate both roots: x = +0.775 m (between 0 and 2.0 m — valid!) and x = −3.44 m (outside the charges, where both forces pull right — reject!)."
+            ],
+            "finalAnswer": "x = 0.775 m from the origin (between q₁ and q₂)"
+          },
+          {
+            "type": "workedExample",
+            "title": "Contact Charge Sharing & Coulomb Force (Assignment 1 Pattern)",
+            "problem": "Two identical conducting spheres carry charges q₁ = +8.0 μC and q₂ = −2.0 μC and are separated by 30.0 cm. They briefly touch and return to the same 30.0 cm separation. Find (a) the new charge on each sphere and (b) the new electrostatic force between them.",
+            "steps": [
+              "Convert given values to SI units: q₁ = +8.0 × 10⁻⁶ C, q₂ = −2.0 × 10⁻⁶ C, r = 30.0 cm = 30.0 × 10⁻² m = 0.300 m.",
+              "Apply charge conservation for identical spheres touching: q_new = (q₁ + q₂) / 2 = (+8.0 μC − 2.0 μC) / 2 = +6.0 μC / 2 = +3.0 μC = +3.0 × 10⁻⁶ C on each sphere.",
+              "Apply Coulomb's law: F = k|q_new|² / r² = (8.99 × 10⁹ N·m²/C²)(3.0 × 10⁻⁶ C)² / (0.300 m)².",
+              "Compute numerator and denominator: numerator = (8.99 × 10⁹)(9.0 × 10⁻¹²) = 8.091 × 10⁻²; denominator = 0.090 m².",
+              "Divide: F = 0.08091 / 0.090 = 0.899 N ≈ 0.90 N. Since both spheres are now positive (+3.0 μC), the force is repulsive."
+            ],
+            "finalAnswer": "(a) +3.0 μC on each sphere · (b) F = 0.90 N (repulsive)"
+          }
+        ]
+      },
+      {
+        "id": "phy211-1-4",
+        "number": "1.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which subtle Lecture 1 traps appear repeatedly on Assignment 1?",
+        "content": "Review these traps and test yourself cold before moving to Lecture 2.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Common Traps in Assignment 1",
+            "title": "Lecture 1 Exam Traps",
             "items": [
-              "Equal & opposite force trap: +4Q and +Q exert EQUAL force magnitudes on each other (F₁₂ = −F₂₁), never larger on the smaller charge.",
-              "Inverse-square scaling trap: cutting r to r/4 multiplies F by 4² = 16; tripling r divides F by 3² = 9; doubling both charges AND cutting r to r/4 gives 4 × 16 = 64 F.",
-              "SI unit of ε₀ is C² N⁻¹ m⁻² (reciprocal of k's unit N·m²/C²)."
+              "Unequal charges (+4Q and +Q) feel EQUAL force magnitudes in OPPOSITE directions—never pick 'larger charge exerts larger force'.",
+              "Inverse-square trap: cutting r to r/4 multiplies force by 4² = 16 (not 4); doubling both charges AND cutting r to r/4 multiplies force by 2 × 2 × 16 = 64.",
+              "Units of ε₀ are C² N⁻¹ m⁻² (exact reciprocal of k's unit N m² C⁻²). Do not mix up signs on exponents.",
+              "Never put charge signs into Coulomb's magnitude formula F = k|q₁q₂|/r²; use signs only to decide attraction vs. repulsion."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 1 Quick Recall",
+            "items": [
+              {
+                "question": "Two charges exert a 120 N force at distance r. What is the force if the distance is doubled to 2r?",
+                "answer": "30 N",
+                "explanation": "Since F ∝ 1/r², doubling r divides F by 2² = 4: 120 N / 4 = 30 N."
+              },
+              {
+                "question": "Two identical spheres carrying +8Q and −2Q touch briefly and separate. What is the final charge on each sphere?",
+                "answer": "+3Q",
+                "explanation": "Total charge (+8Q − 2Q = +6Q) splits equally between identical conductors: +6Q / 2 = +3Q."
+              },
+              {
+                "question": "What are the SI units of ε₀ (permittivity of free space)?",
+                "answer": "C² N⁻¹ m⁻² (or C² / (N·m²))",
+                "explanation": "From F = q₁q₂ / (4πε₀r²), solving for ε₀ gives C² / (N·m²)."
+              }
             ]
           }
         ]
@@ -87,83 +155,144 @@
     "subjectId": "phy211",
     "number": 2,
     "title": "Lecture 2 · Electric Fields & Charge Distributions",
-    "summary": "Electric field vector E, field lines, continuous charge densities (ρ, σ, λ), and acceleration of charged particles in electric fields.",
+    "summary": "Electric field vector E, superposition of point-charge fields, continuous charge densities (ρ, σ, λ), electric field lines, and motion of charged particles in E.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Deck 2 · Assignment 2 & Test Bank",
     "sections": [
       {
         "id": "phy211-2-1",
         "number": "2.1",
-        "title": "Electric Field Definition & Point Charge Field",
-        "guidingQuestion": "How are electric force, electric field, and field-line diagrams connected?",
-        "content": "The electric field at any point is the electric force per unit positive test charge. It points away from positive source charges and toward negative source charges.",
+        "title": "Physical Intuition: The Electric Field as a Space Map",
+        "guidingQuestion": "How does a charge push another charge across empty space without touching it?",
+        "content": "Instead of imagining magical action-at-a-distance, physics splits the interaction into two clean steps: a source charge Q modifies the space around it by creating an electric field E, and any test charge q₀ placed at that spot feels a local push F = q₀E.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Electric Field & Point Charge Formula",
-            "latex": "\\vec{E} = \\frac{\\vec{F}_e}{q_0}, \\qquad E = k\\frac{|q|}{r^2}",
-            "symbols": [
-              { "symbol": "E", "meaning": "Electric field magnitude", "unit": "N/C (or V/m)" },
-              { "symbol": "F_e", "meaning": "Electric force on charge q₀", "unit": "N" },
-              { "symbol": "q₀", "meaning": "Test charge placed in the field", "unit": "C" },
-              { "symbol": "q", "meaning": "Source point charge", "unit": "C" },
-              { "symbol": "r", "meaning": "Distance from source charge", "unit": "m" }
-            ],
-            "workedExample": {
-              "given": "Lecture 2 Ex. 1: A proton (+e = 1.60 × 10⁻¹⁹ C) is placed in E = 2 × 10⁴ N/C along +x.",
-              "steps": [
-                "Use F = q₀E.",
-                "F = (1.60 × 10⁻¹⁹ C)(2 × 10⁴ N/C) = 3.2 × 10⁻¹⁵ N along +x (same direction as E since q > 0)."
-              ],
-              "result": "F = 3.2 × 10⁻¹⁵ N along +x"
-            }
-          },
-          {
-            "type": "bullets",
-            "title": "Electric Field Line Rules & Particle Motion",
-            "items": [
-              "Lines originate on positive charges and terminate on negative charges; they NEVER intersect.",
-              "Closer field lines mean a stronger electric field; uniform fields have parallel, equally spaced lines (same strength everywhere).",
-              "Number of lines entering or leaving a charge is proportional to |q| (N ∝ |q|).",
-              "A positive charge (proton) accelerates IN the direction of E; a negative charge (electron) accelerates OPPOSITE to E.",
-              "Outside a zero-net-charge distribution (dipole), the dominant electric field falls off as 1/r³."
-            ]
+            "type": "intuition",
+            "title": "Mental Model: Wind Arrows Drawn in Space",
+            "body": "Imagine placing an invisible wind-map around a source charge. At every point in space, the electric field vector E tells you the force that a +1 C test charge would feel right there. Positive source charges act like 'sprinklers' pushing field arrows radially OUTWARD; negative source charges act like 'drains' pulling field arrows radially INWARD.\n\nBecause the map is defined for a POSITIVE test charge, a proton (+e) always accelerates IN the direction of E, while an electron (−e) feels a force and accelerates OPPOSITE to E. Where field lines crowd close together, the 'wind' is stronger; two lines can never cross because the wind at a single point cannot blow in two directions at once.",
+            "keyTakeaway": "E depends ONLY on the source charges and position—its lines start on (+), end on (−), never intersect, and crowd closer where E is stronger."
           }
         ]
       },
       {
         "id": "phy211-2-2",
         "number": "2.2",
-        "title": "Continuous Charge Densities (ρ, σ, λ)",
-        "guidingQuestion": "How do we express charge distributed over a volume, surface, or line?",
-        "content": "For continuous charge distributions, we define three distinct charge densities depending on whether charge spans 3D volume, 2D surface area, or 1D length.",
+        "title": "Core Equations, Charge Densities & Formula Picker",
+        "guidingQuestion": "How do you compute E from force, from point charges, and from continuous charge densities?",
+        "content": "Master both discrete point-charge fields and the three continuous density definitions (volume ρ, surface σ, linear λ).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
-            "title": "Volume, Surface & Linear Charge Densities",
-            "latex": "\\rho = \\frac{Q}{V}\\;(\\text{C/m}^3), \\qquad \\sigma = \\frac{Q}{A}\\;(\\text{C/m}^2), \\qquad \\lambda = \\frac{Q}{L}\\;(\\text{C/m})",
+            "title": "Electric Field & Point Charge Field",
+            "latex": "\\vec{E} = \\frac{\\vec{F}_e}{q_0}, \\qquad E = k\\frac{|q|}{r^2}, \\qquad \\vec{a} = \\frac{q\\vec{E}}{m}",
             "symbols": [
-              { "symbol": "ρ", "meaning": "Volume charge density", "unit": "C/m³" },
-              { "symbol": "σ", "meaning": "Surface charge density (sphere A = 4πr²)", "unit": "C/m²" },
-              { "symbol": "λ", "meaning": "Linear charge density", "unit": "C/m" }
-            ],
-            "workedExample": {
-              "given": "Assignment 2 Q22: Conducting sphere of diameter 4.4 m has σ = 60 μC/m². Find total charge Q.",
-              "steps": [
-                "Find radius r = d / 2 = 4.4 / 2 = 2.2 m.",
-                "Sphere surface area A = 4πr² = 4π(2.2)² = 60.82 m².",
-                "Q = σA = (60 × 10⁻⁶)(60.82) = 3.65 × 10⁻³ C ≈ 3.7 × 10⁻³ C."
-              ],
-              "result": "Q = 3.7 × 10⁻³ C"
-            }
+              { "symbol": "E", "meaning": "Electric field magnitude", "unit": "N/C (or V/m)" },
+              { "symbol": "F_e", "meaning": "Electric force on test charge q₀", "unit": "N" },
+              { "symbol": "q", "meaning": "Source point charge creating the field", "unit": "C" },
+              { "symbol": "r", "meaning": "Distance from source charge to field point", "unit": "m" },
+              { "symbol": "a", "meaning": "Acceleration of particle of mass m and charge q", "unit": "m/s²" }
+            ]
           },
           {
+            "type": "formula",
+            "title": "Continuous Charge Densities (3D, 2D, 1D)",
+            "latex": "\\rho = \\frac{Q}{V}, \\qquad \\sigma = \\frac{Q}{A}, \\qquad \\lambda = \\frac{Q}{L}",
+            "symbols": [
+              { "symbol": "\\rho", "meaning": "Volume charge density", "unit": "C/m³" },
+              { "symbol": "\\sigma", "meaning": "Surface charge density (sphere: A = 4πr²)", "unit": "C/m²" },
+              { "symbol": "\\lambda", "meaning": "Linear charge density along a wire/rod", "unit": "C/m" }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Lecture 2 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula / rule", "Watch out for"],
+            "rows": [
+              ["Force F on a known charge q", "E = F / q (or F = qE)", "Do NOT square r or use k when E is already given"],
+              ["Point charge q and distance r", "E = k|q| / r²", "Convert cm → m and μC/nC/pC → C before squaring r"],
+              ["Field lines entering/leaving q₁ and q₂", "|q₂| / |q₁| = N₂ / N₁", "Lines OUT = (+), lines IN = (−)"],
+              ["Charged conducting sphere of radius r (or diameter d)", "σ = Q / (4πr²) or Q = σ(4πr²)", "Halve diameter d first! r = d / 2"],
+              ["Multiple point charges in 2D", "Resolve E_x, E_y then E = √(E_x² + E_y²)", "Draw direction arrow of each E at P using (+ away, − toward)"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-2-3",
+        "number": "2.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you execute 2D vector field superposition and spherical surface-density problems cleanly?",
+        "content": "Work each problem on paper first, then verify every conversion and component.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "2D Vector Superposition of Electric Fields (Lecture 2, Ex. 2)",
+            "problem": "A charge q₁ = +7.0 μC sits at the origin (0, 0), and q₂ = −5.0 μC sits on the x-axis at (0.30, 0) m. Find the magnitude and direction of the total electric field at point P(0, 0.40) m.",
+            "steps": [
+              "Convert charges to SI: q₁ = 7.0 × 10⁻⁶ C, |q₂| = 5.0 × 10⁻⁶ C. Distances: r₁ = 0.40 m (along +y); r₂ = √(0.30² + 0.40²) = 0.50 m.",
+              "Compute E₁ magnitude: E₁ = k|q₁| / r₁² = (8.99 × 10⁹)(7.0 × 10⁻⁶) / (0.40)² = 6.293 × 10⁴ / 0.16 = 3.93 × 10⁵ N/C. Since q₁ > 0, E₁ points straight UP (+y): E₁x = 0, E₁y = +3.93 × 10⁵ N/C.",
+              "Compute E₂ magnitude: E₂ = k|q₂| / r₂² = (8.99 × 10⁹)(5.0 × 10⁻⁶) / (0.50)² = 4.495 × 10⁴ / 0.25 = 1.80 × 10⁵ N/C. Since q₂ < 0, E₂ points from P(0, 0.40) TOWARD q₂(0.30, 0) (down and right).",
+              "Resolve E₂ into x and y components using the 3-4-5 triangle: cos θ = 0.30 / 0.50 = 0.60, sin θ = 0.40 / 0.50 = 0.80. Thus E₂x = +(1.80 × 10⁵)(0.60) = +1.08 × 10⁵ N/C and E₂y = −(1.80 × 10⁵)(0.80) = −1.44 × 10⁵ N/C.",
+              "Sum components: E_x = 0 + 1.08 × 10⁵ = +1.08 × 10⁵ N/C; E_y = 3.93 × 10⁵ − 1.44 × 10⁵ = +2.49 × 10⁵ N/C.",
+              "Combine magnitude and angle: E = √[(1.08)² + (2.49)²] × 10⁵ = 2.71 × 10⁵ N/C ≈ 2.7 × 10⁵ N/C; φ = tan⁻¹(2.49 / 1.08) = 66.5° ≈ 66° above the +x axis."
+            ],
+            "finalAnswer": "E = 2.7 × 10⁵ N/C at φ = 66° above the +x axis"
+          },
+          {
+            "type": "workedExample",
+            "title": "Total Charge from Spherical Surface Density (Assignment 2, Q22)",
+            "problem": "A uniformly charged conducting sphere of diameter 4.4 m has a surface charge density σ = 60 μC/m². Calculate the total electric charge Q on the sphere.",
+            "steps": [
+              "Convert diameter to radius (never plug diameter directly into 4πr²!): r = d / 2 = 4.4 m / 2 = 2.2 m.",
+              "Convert surface charge density to SI: σ = 60 μC/m² = 60 × 10⁻⁶ C/m².",
+              "Compute the sphere's surface area: A = 4πr² = 4π(2.2 m)² = 4π(4.84) = 60.82 m².",
+              "Multiply Q = σA = (60 × 10⁻⁶ C/m²)(60.82 m²) = 3.649 × 10⁻³ C ≈ 3.7 × 10⁻³ C."
+            ],
+            "finalAnswer": "Q = 3.7 × 10⁻³ C"
+          }
+        ]
+      },
+      {
+        "id": "phy211-2-4",
+        "number": "2.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "What subtle traps catch students on electric field MCQs?",
+        "content": "Lock in these high-frequency rules before moving to Gauss's Law.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Unit & Geometry Traps",
+            "title": "Lecture 2 Exam Traps",
             "items": [
-              "Always convert cm → m (× 10⁻²) and halve diameter to get radius before computing A = 4πr².",
-              "Do not mix up the three Greek symbols: ρ = volume, λ = length, σ = area."
+              "Extra-data trap (Assignment 2 Q14): If E = 20 N/C is ALREADY given at r = 2 m, force on 5 C is simply F = qE = 100 N—ignore the 2 m!",
+              "Zero-net-charge region (dipole): outside a region whose total charge is zero, E is NOT necessarily zero—its dominant field decays as 1/r³.",
+              "Proton acceleration direction is ALWAYS along E (independent of the proton's velocity vector!), while an electron accelerates opposite to E.",
+              "Greek density trio: ρ = volume (C/m³), λ = length (C/m), σ = area (C/m²)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 2 Quick Recall",
+            "items": [
+              {
+                "question": "In a field-line diagram, q₁ has 9 lines entering it and q₂ has 27 lines leaving it. If one charge is −40 mC, what is the other charge?",
+                "answer": "+120 mC",
+                "explanation": "Lines enter negative charges (so q₁ = −40 mC) and leave positive charges (q₂ > 0). Since N ∝ |q|, |q₂| = (27 / 9) × 40 mC = +120 mC."
+              },
+              {
+                "question": "A 3.7 pC charge feels a force of 8.1 × 10⁻⁷ N. What is E?",
+                "answer": "2.2 × 10⁵ N/C",
+                "explanation": "E = F / q = (8.1 × 10⁻⁷) / (3.7 × 10⁻¹²) = 2.19 × 10⁵ N/C ≈ 2.2 × 10⁵ N/C."
+              },
+              {
+                "question": "Why can two electric field lines never intersect?",
+                "answer": "Because the electric field has only one unique direction at any given point in space.",
+                "explanation": "An intersection would imply two different force directions simultaneously on a test charge at that point."
+              }
             ]
           }
         ]
@@ -175,64 +304,133 @@
     "subjectId": "phy211",
     "number": 3,
     "title": "Lecture 3 · Electric Flux & Gauss's Law",
-    "summary": "Electric flux through open and closed surfaces, Gauss's law, and symmetric E-field results for spheres, infinite lines, and infinite planes.",
+    "summary": "Electric flux through flat and closed surfaces, Gauss's law, choosing symmetric Gaussian surfaces, and exact E-field results for spheres, infinite lines, and infinite planes.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 15,
+    "relatedDeck": "Deck 2 · Assignment 2 & Test Bank",
     "sections": [
       {
         "id": "phy211-3-1",
         "number": "3.1",
-        "title": "Electric Flux & Gauss's Law",
-        "guidingQuestion": "What determines the net electric flux through any closed surface?",
-        "content": "Electric flux measures the number of electric field lines crossing a surface. Gauss's law connects the net outward flux through any closed Gaussian surface directly to the net enclosed charge divided by ε₀.",
+        "title": "Physical Intuition: Counting Field Lines Through a Bag",
+        "guidingQuestion": "Why does the shape or size of a closed Gaussian surface have ZERO effect on the total electric flux?",
+        "content": "Electric flux counts how many field lines poke through a surface. Gauss's law turns that visual count into one of the cleanest shortcuts in physics.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Electric Flux & Gauss's Law",
-            "latex": "\\Phi_E = EA\\cos\\theta, \\qquad \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}",
-            "symbols": [
-              { "symbol": "Φ_E", "meaning": "Electric flux", "unit": "N·m²/C (N C⁻¹ m²)" },
-              { "symbol": "θ", "meaning": "Angle between E and the surface normal dA", "unit": "deg / rad" },
-              { "symbol": "q_in", "meaning": "Algebraic sum of ALL charges inside the closed surface", "unit": "C" },
-              { "symbol": "ε₀", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" }
-            ],
-            "workedExample": {
-              "given": "Assignment 2 Test Bank Q9: Find total flux through a closed surface enclosing q = 2.0 μC.",
-              "steps": [
-                "Apply Gauss's law: Φ_E = q_in / ε₀.",
-                "Φ_E = (2.0 × 10⁻⁶ C) / (8.854 × 10⁻¹² C²/(N·m²)) = 2.26 × 10⁵ N·m²/C."
-              ],
-              "result": "Φ_E = 2.3 × 10⁵ N·m²/C (independent of surface shape or size)"
-            }
+            "type": "intuition",
+            "title": "Mental Model: A Sprinkler Inside an Inflatable Balloon",
+            "body": "Put a water sprinkler (+q) inside a sealed mesh bag. Every stream of water leaving the sprinkler MUST poke out through the mesh—whether the bag is a tiny sphere, a giant cube, or a lumpy potato. The total water leaving depends ONLY on the sprinkler inside (q_in), never on the bag's size or shape.\n\nIf you place a sprinkler OUTSIDE the bag (q_in = 0), every stream that enters one side must exit the far side, so net outward flux is zero (entering lines equal leaving lines). And if you put an equal sprinkler and drain (+q and −q, an electric dipole) inside the bag, net enclosed charge is zero, so net flux is again zero!",
+            "keyTakeaway": "Net outward flux through ANY closed surface depends solely on the net enclosed charge q_in / ε₀—never on the surface's shape, size, or external charges."
           }
         ]
       },
       {
         "id": "phy211-3-2",
         "number": "3.2",
-        "title": "Standard Symmetric Gauss's Law Results",
-        "guidingQuestion": "Which Gaussian surface and E-field formula match each symmetry?",
-        "content": "Gauss's law is based on Coulomb's inverse-square law and is most powerful when high symmetry allows E to be pulled outside the surface integral.",
+        "title": "Gauss's Law, Symmetric Results & Formula Picker",
+        "guidingQuestion": "Which Gaussian surface and E-field formula correspond to spherical, cylindrical, and planar symmetry?",
+        "content": "Gauss's law is mathematically rooted in Coulomb's 1/r² law and shines specifically when symmetry lets us pull constant E outside the surface integral.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "compare",
-            "title": "Gauss's Law Symmetry Table (Lecture 3 Examples 2–4)",
-            "headers": ["Charge Geometry", "Gaussian Surface", "Resulting E-Field Formula", "Distance Dependence"],
-            "rows": [
-              ["Solid insulating sphere (r > a)", "Concentric sphere (r > a)", "E = kQ / r²", "E ∝ 1/r² (acts like point charge)"],
-              ["Solid insulating sphere (r < a)", "Concentric sphere (r < a)", "E = ρr / (3ε₀)", "E ∝ r (linear inside)"],
-              ["Infinite line charge (λ)", "Coaxial cylinder (A = 2πrL)", "E = λ / (2πε₀r) = 2kλ / r", "E ∝ 1/r (independent of L)"],
-              ["Infinite flat plane (σ)", "Pillbox cylinder (2 faces = 2A)", "E = σ / (2ε₀)", "Constant (independent of distance)"]
+            "type": "formula",
+            "title": "Electric Flux & Gauss's Law",
+            "latex": "\\Phi_E = EA\\cos\\theta, \\qquad \\Phi_c = \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}",
+            "symbols": [
+              { "symbol": "\\Phi_E", "meaning": "Electric flux through a surface", "unit": "N·m²/C (N C⁻¹ m²)" },
+              { "symbol": "\\theta", "meaning": "Angle between E and surface NORMAL (θ = 0° max, 90° zero)", "unit": "deg" },
+              { "symbol": "q_{\\text{in}}", "meaning": "Net algebraic sum of charges enclosed inside the closed surface", "unit": "C" },
+              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" }
             ]
           },
           {
+            "type": "decisionMatrix",
+            "title": "Gauss's Law Symmetry & Formula Picker (Lecture 3, Ex. 2–4)",
+            "headers": ["If the exam gives you...", "Gaussian surface & formula", "Watch out for"],
+            "rows": [
+              ["Total flux through ANY closed surface", "Φ = q_in / ε₀", "Shape, radius, and position of q inside do NOT matter"],
+              ["Dipole (+q, −q) or no charge inside closed surface", "Φ = 0 (since q_in = 0)", "Even if dipole sits closer to one wall, Φ is still 0"],
+              ["Solid insulating sphere OUTSIDE (r > a)", "Sphere → E = kQ / r²", "Behaves identically to a point charge at the center"],
+              ["Solid insulating sphere INSIDE (r < a)", "Sphere → E = ρr / (3ε₀)", "Linear! E ∝ r (zero at center r = 0)"],
+              ["Long/infinite line charge (λ)", "Coaxial cylinder → E = λ/(2πε₀r) = 2kλ/r", "Cylinder length L cancels out! E ∝ 1/r"],
+              ["Infinite flat plane of charge (σ)", "Pillbox cylinder (2 faces) → E = σ / (2ε₀)", "Independent of distance from the plane"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-3-3",
+        "number": "3.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you apply Gauss's law to an infinite line charge and a multi-charge closed surface?",
+        "content": "Attempt each calculation cold before revealing the steps.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Electric Field of a Long Charged Wire (Assignment 2 Test Bank, Q7)",
+            "problem": "A long wire with uniform linear charge density λ = 1.35 nC/m is surrounded by a concentric cylindrical Gaussian surface of length L = 1.60 m and radius r = 23.6 cm. Find the electric field magnitude E at the curved surface of the cylinder.",
+            "steps": [
+              "Convert all quantities to SI units: λ = 1.35 nC/m = 1.35 × 10⁻⁹ C/m; r = 23.6 cm = 0.236 m.",
+              "Apply Gauss's law to a coaxial cylinder: flux passes only through the curved wall (area 2πrL), while the two flat end caps have E ⊥ dA (zero flux). Thus E(2πrL) = (λL) / ε₀.",
+              "Notice that cylinder length L = 1.60 m cancels completely from both sides, leaving E = λ / (2πε₀r) = 2kλ / r.",
+              "Substitute k = 8.99 × 10⁹ N·m²/C²: E = 2(8.99 × 10⁹)(1.35 × 10⁻⁹) / 0.236.",
+              "Evaluate: numerator = 24.273 N·m/C; E = 24.273 / 0.236 = 102.85 N/C ≈ 103 N/C."
+            ],
+            "finalAnswer": "E = 103 N/C"
+          },
+          {
+            "type": "workedExample",
+            "title": "Net Electric Flux Through a Closed Surface (Assignment 2 Test Bank, Q9)",
+            "problem": "A closed irregular surface encloses two charges: q₁ = +5.0 μC and q₂ = −3.0 μC, while a third charge q₃ = +10.0 μC sits outside the surface. Find the total net electric flux through the closed surface.",
+            "steps": [
+              "Identify enclosed charges only: q₃ = +10.0 μC is OUTSIDE the surface, so its net flux contribution is 0 (every line entering also leaves).",
+              "Sum the enclosed charges algebraically: q_in = q₁ + q₂ = +5.0 μC + (−3.0 μC) = +2.0 μC = +2.0 × 10⁻⁶ C.",
+              "Apply Gauss's law: Φ_E = q_in / ε₀ = (2.0 × 10⁻⁶ C) / (8.854 × 10⁻¹² C²/(N·m²)).",
+              "Divide: Φ_E = 2.259 × 10⁵ N·m²/C ≈ 2.3 × 10⁵ N·m²/C."
+            ],
+            "finalAnswer": "Φ_E = 2.3 × 10⁵ N·m²/C"
+          }
+        ]
+      },
+      {
+        "id": "phy211-3-4",
+        "number": "3.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which Gauss's law traps show up most often in MCQs?",
+        "content": "Watch for these four recurring traps.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Gauss's Law Exam Traps",
+            "title": "Lecture 3 Exam Traps",
             "items": [
-              "An electric dipole (+q and −q) inside a closed surface has q_in = 0, so net flux is ZERO regardless of where the dipole sits inside.",
-              "A cube in a uniform external field with no enclosed charge has net flux = −EL² + EL² = 0 (entering lines equal leaving lines).",
-              "In Assignment 2 Test Bank Q7 (wire inside cylinder of length 1.60 m), cylinder length L cancels out completely in E = 2kλ / r."
+              "Angle trap in Φ = EA cos θ: θ is measured from the surface NORMAL (perpendicular), NOT from the surface plane. Surface perpendicular to E ⇒ θ = 0° (max flux); parallel to E ⇒ θ = 90° (zero flux).",
+              "Unit of electric flux is N·m²/C = N C⁻¹ m² (note the positive +2 exponent on m² and −1 on C).",
+              "Gauss's law IS most useful when a system has high symmetry—watch 'which statement is NOT true' questions that invert this!",
+              "Expanding a closed sphere to twice its radius around the same point charge leaves total flux UNCHANGED (still q_in / ε₀)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 3 Quick Recall",
+            "items": [
+              {
+                "question": "An electric dipole (+q and −q) is enclosed inside a sphere closer to the left wall than the right wall. What is the net flux?",
+                "answer": "Zero (0)",
+                "explanation": "Net enclosed charge q_in = +q + (−q) = 0, so Φ = 0 / ε₀ = 0 regardless of position."
+              },
+              {
+                "question": "What Gaussian surface should you choose for an infinite line charge?",
+                "answer": "A coaxial cylinder",
+                "explanation": "E is radial and constant over the curved cylindrical wall (A = 2πrL) and parallel to the end caps."
+              },
+              {
+                "question": "How does E depend on distance r inside a uniformly charged insulating solid sphere (r < a)?",
+                "answer": "E = ρr / (3ε₀), directly proportional to r (E ∝ r)",
+                "explanation": "Enclosed charge grows as r³ while surface area grows as r², so r³/r² = r."
+              }
             ]
           }
         ]
@@ -244,15 +442,33 @@
     "subjectId": "phy211",
     "number": 4,
     "title": "Lecture 4 · Electric Potential & Potential Energy",
-    "summary": "Potential difference in uniform fields, equipotential surfaces, point-charge potential V and pair potential energy U, and the electron-volt.",
+    "summary": "Potential difference in uniform fields, equipotential surfaces, scalar point-charge potential V, multi-charge system potential energy U, and the electron-volt.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Deck 3 · Assignments 3 & 4",
     "sections": [
       {
         "id": "phy211-4-1",
         "number": "4.1",
-        "title": "Electric Potential, Work & Uniform Fields",
-        "guidingQuestion": "How do potential difference ΔV, work W, and uniform electric field E relate?",
-        "content": "Electric potential is a SCALAR quantity representing potential energy per unit charge. Electric field lines always point toward decreasing electric potential, and equipotential surfaces are always perpendicular to E.",
+        "title": "Physical Intuition: Electric Potential as Elevation on a Hill",
+        "guidingQuestion": "Why does electric potential V have NO direction, and why do electric field lines always point downhill?",
+        "content": "Working with vector forces in 2D can be tedious. Electric potential V simplifies electrostatics by replacing vector arrows with a single scalar number (volts) at every point in space.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Topographic Contour Map",
+            "body": "Think of electric potential V as elevation (height) on a mountain, and an equipotential surface as a contour line of constant altitude. Elevation is a pure scalar—asking 'what direction is 200 meters high?' makes no sense! Likewise, electric potential V has NO direction; you simply add positive and negative contributions algebraically.\n\nElectric field lines E always point steeply DOWNHILL—toward DECREASING electric potential—and cross equipotential surfaces at 90°. Moving a positive charge uphill (toward a positive plate) requires positive work and INCREASES its potential energy U = qV, whereas releasing a positive charge lets the field push it downhill, lowering U.",
+            "keyTakeaway": "V and U are pure SCALARS scaling as 1/r (keep charge signs!), and E always points in the direction of decreasing potential."
+          }
+        ]
+      },
+      {
+        "id": "phy211-4-2",
+        "number": "4.2",
+        "title": "Core Equations & Formula Picker",
+        "guidingQuestion": "When do you use ΔV = −Ed vs. V = kq/r vs. U = kq₁q₂/r?",
+        "content": "Keep the distinction between potential V (volts = J/C) and potential energy U (joules = V·C) crystal clear.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -260,57 +476,109 @@
             "title": "Potential Difference, Work & Uniform Field",
             "latex": "\\Delta V = \\frac{\\Delta U}{q_0} = -E\\,d, \\qquad W = \\Delta U = q\\Delta V, \\qquad 1\\,\\text{eV} = 1.60 \\times 10^{-19}\\,\\text{J}",
             "symbols": [
-              { "symbol": "ΔV", "meaning": "Electric potential difference (V_B − V_A)", "unit": "V (J/C)" },
-              { "symbol": "ΔU", "meaning": "Change in electric potential energy", "unit": "J (V·C)" },
+              { "symbol": "\\Delta V", "meaning": "Potential difference V_B − V_A", "unit": "V (J/C)" },
+              { "symbol": "\\Delta U", "meaning": "Change in potential energy", "unit": "J (V·C)" },
               { "symbol": "E", "meaning": "Uniform electric field magnitude", "unit": "V/m = N/C" },
-              { "symbol": "d", "meaning": "Displacement parallel to E", "unit": "m" }
-            ],
-            "workedExample": {
-              "given": "Lecture 4 Ex. 2: A proton moves d = 0.5 m in the direction of E = 8.0 × 10⁴ V/m.",
-              "steps": [
-                "ΔV = −Ed = −(8.0 × 10⁴)(0.5) = −4.0 × 10⁴ V.",
-                "ΔU = q₀ΔV = (1.60 × 10⁻¹⁹)(−4.0 × 10⁴) = −6.4 × 10⁻¹⁵ J."
-              ],
-              "result": "ΔV = −4.0 × 10⁴ V, ΔU = −6.4 × 10⁻¹⁵ J"
-            }
+              { "symbol": "d", "meaning": "Displacement along the direction of E", "unit": "m" }
+            ]
+          },
+          {
+            "type": "formula",
+            "title": "Point-Charge Potential & Multi-Charge System Energy",
+            "latex": "V = k\\sum_i \\frac{q_i}{r_i}, \\qquad U_{\\text{pair}} = k\\frac{q_1 q_2}{r_{12}}, \\qquad U_{\\text{sphere}} = \\frac{k Q^2}{2 R}",
+            "symbols": [
+              { "symbol": "V", "meaning": "Scalar potential at a point (reference V(∞) = 0)", "unit": "V" },
+              { "symbol": "U_{\\text{pair}}", "meaning": "Potential energy of two charges separated by r₁₂", "unit": "J" },
+              { "symbol": "U_{\\text{sphere}}", "meaning": "Self-energy of isolated conducting sphere of radius R", "unit": "J" }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Lecture 4 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "rows": [
+              ["Uniform field E and distance d along E", "ΔV = −Ed, then ΔU = qΔV", "Moving WITH E makes ΔV negative"],
+              ["Charge q and potential difference ΔV", "W = ΔU = qΔV", "1 V = 1 J/C, so 1 J = 1 V·C"],
+              ["Potential V at distance r from point charge(s)", "V = k Σ(q_i / r_i)", "SCALAR! Keep ± signs; r is NOT squared!"],
+              ["Energy U of 3 charges at triangle vertices", "U = k(q₁q₂/r₁₂ + q₁q₃/r₁₃ + q₂q₃/r₂₃)", "Count all 3 unique pairs; keep ± signs"],
+              ["Two spheres (R and 3R) with same charge Q", "U = kQ² / (2R)", "Smaller radius R stores MORE energy (3× more)"]
+            ]
           }
         ]
       },
       {
-        "id": "phy211-4-2",
-        "number": "4.2",
-        "title": "Point-Charge Potential & Multi-Charge Potential Energy",
-        "guidingQuestion": "How do we calculate V and U for point charges and charge triangles?",
-        "content": "Setting V = 0 at infinity gives V = kq/r for a point charge. For multiple charges, V sums algebraically (keeping signs), and total potential energy U sums kq_i q_j / r_ij over every unique pair.",
+        "id": "phy211-4-3",
+        "number": "4.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you compute multi-charge scalar potential and uniform-field energy changes with exact signs?",
+        "content": "Solve each example cold before opening the steps.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Point-Charge Potential & System Potential Energy",
-            "latex": "V = k\\sum_i \\frac{q_i}{r_i}, \\qquad U = k\\left(\\frac{q_1 q_2}{r_{12}} + \\frac{q_1 q_3}{r_{13}} + \\frac{q_2 q_3}{r_{23}}\\right)",
-            "symbols": [
-              { "symbol": "V", "meaning": "Total scalar electric potential at point P", "unit": "V (J/C)" },
-              { "symbol": "U", "meaning": "Total electrostatic potential energy of the system", "unit": "J" },
-              { "symbol": "r_ij", "meaning": "Distance between charges q_i and q_j", "unit": "m" }
+            "type": "workedExample",
+            "title": "Potential & Assembly Energy of Multiple Point Charges (Lecture 4, Ex. 3)",
+            "problem": "A charge q₁ = +2.0 μC sits at the origin (0, 0) and q₂ = −6.0 μC sits at (0, 3.0) m. (a) Find the total electric potential V_P at point P(4.0, 0) m. (b) Find the change in potential energy when a third charge q₃ = +3.0 μC is brought from infinity to point P.",
+            "steps": [
+              "Convert charges to SI: q₁ = +2.0 × 10⁻⁶ C, q₂ = −6.0 × 10⁻⁶ C, q₃ = +3.0 × 10⁻⁶ C.",
+              "Find distances to P(4.0, 0): r₁ = 4.0 m; r₂ = √[(4.0 − 0)² + (0 − 3.0)²] = √(16 + 9) = 5.0 m.",
+              "Sum scalar potentials algebraically (no angles or components needed!): V_P = k(q₁/r₁ + q₂/r₂).",
+              "Substitute numbers: V_P = (8.99 × 10⁹)[(2.0 × 10⁻⁶)/4.0 + (−6.0 × 10⁻⁶)/5.0] = (8.99 × 10⁹)(0.50 × 10⁻⁶ − 1.20 × 10⁻⁶).",
+              "Evaluate V_P: V_P = (8.99 × 10⁹)(−0.70 × 10⁻⁶) = −6.29 × 10³ V.",
+              "Find energy change bringing q₃ from ∞ (where V = 0) to P: ΔU = q₃ V_P = (3.0 × 10⁻⁶ C)(−6.29 × 10³ V) = −1.89 × 10⁻² J."
             ],
-            "workedExample": {
-              "given": "Lecture 4 Ex. 3: q₁ = 2 μC at (0,0), q₂ = −6 μC at (0,3) m. Find V at P(4,0) m and U for q₃ = 3 μC brought to P.",
-              "steps": [
-                "r₁ = 4 m; r₂ = √(4² + 3²) = 5 m.",
-                "V_P = (8.99 × 10⁹)[(2 × 10⁻⁶)/4 + (−6 × 10⁻⁶)/5] = −6.29 × 10³ V.",
-                "U_P = q₃ V_P = (3 × 10⁻⁶)(−6.29 × 10³) = −1.89 × 10⁻² J."
-              ],
-              "result": "V_P = −6.29 kV, U_P = −1.89 × 10⁻² J"
-            }
+            "finalAnswer": "(a) V_P = −6.29 × 10³ V · (b) ΔU = −1.89 × 10⁻² J"
           },
           {
+            "type": "workedExample",
+            "title": "Proton Released in a Uniform Electric Field (Lecture 4, Ex. 2)",
+            "problem": "A proton is released from rest in a uniform electric field E = 8.0 × 10⁴ V/m directed along +x and undergoes a displacement d = 0.50 m in the direction of E. Find (a) ΔV and (b) ΔU.",
+            "steps": [
+              "Identify constants: proton charge q = +e = +1.60 × 10⁻¹⁹ C; displacement d = +0.50 m is parallel to E.",
+              "Compute potential change along E: ΔV = −Ed = −(8.0 × 10⁴ V/m)(0.50 m) = −4.0 × 10⁴ V (potential decreases along E).",
+              "Compute potential energy change: ΔU = qΔV = (+1.60 × 10⁻¹⁹ C)(−4.0 × 10⁴ V) = −6.4 × 10⁻¹⁵ J.",
+              "Physical check: the proton lost potential energy (−6.4 × 10⁻¹⁵ J) and gained an equal amount of kinetic energy as the field accelerated it."
+            ],
+            "finalAnswer": "(a) ΔV = −4.0 × 10⁴ V · (b) ΔU = −6.4 × 10⁻¹⁵ J"
+          }
+        ]
+      },
+      {
+        "id": "phy211-4-4",
+        "number": "4.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which traps in Assignments 3 & 4 cost students easy marks?",
+        "content": "Memorize these four potential/energy traps.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Potential & Energy Exam Traps",
+            "title": "Lecture 4 Exam Traps",
             "items": [
-              "Electric potential V is a SCALAR — it has NO direction (do not compute angles!).",
-              "V and U scale as 1/r (NOT 1/r²): tripling r reduces U by 1/3.",
-              "Keep the ± signs of charges when summing V or U (negative charges can cancel positive terms to give U = 0).",
-              "For an isolated conducting sphere of radius R carrying Q, U = kQ²/(2R): the smaller sphere stores MORE energy."
+              "Direction trap (Assignments 3–4 Q8): Asking for the 'direction of the electric potential at the origin' is a trick—potential is a SCALAR and has NO direction!",
+              "1/r vs. 1/r² trap: Tripling separation divides F and E by 9 (1/r²), but divides V and U by 3 (1/r).",
+              "Equilateral triangle zero-energy check (Q5–Q6): When q₁ = q₂, setting U = 0 requires q₁² + 2q₁q₃ = 0 ⇒ q₃ = −0.5 q₁.",
+              "Position potential vs. potential difference (Q9): V₁ at position 1 is simply U₁ / q (do NOT subtract U₂ unless ΔV is asked)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 4 Quick Recall",
+            "items": [
+              {
+                "question": "If the separation between two point charges is tripled, by what factor does their potential energy U change?",
+                "answer": "1/3",
+                "explanation": "Because U = kq₁q₂ / r scales inversely with r (not r²), tripling r multiplies U by 1/3."
+              },
+              {
+                "question": "What is the SI unit of electric potential (1 Volt), and what is 1 eV in Joules?",
+                "answer": "1 V = 1 J/C; 1 eV = 1.60 × 10⁻¹⁹ J",
+                "explanation": "V = U / q gives J/C; moving charge e through 1 V gives e × 1 V = 1.60 × 10⁻¹⁹ J."
+              },
+              {
+                "question": "A 2 nC point charge sits at the origin. What is V at (1, 0, 0) m?",
+                "answer": "18 V",
+                "explanation": "V = kq / r = (9 × 10⁹)(2 × 10⁻⁹) / 1 = 18 V."
+              }
             ]
           }
         ]
@@ -322,90 +590,151 @@
     "subjectId": "phy211",
     "number": 5,
     "title": "Lecture 5 · Capacitance & Dielectrics",
-    "summary": "Parallel-plate capacitance, series and parallel capacitor combinations, stored electric energy & energy density, and dielectric effects.",
+    "summary": "Parallel-plate capacitance, geometric scaling, series vs. parallel capacitor combinations, stored electrostatic energy & energy density, and dielectric polarization.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 15,
+    "relatedDeck": "Deck 3 · Assignments 3 & 4",
     "sections": [
       {
         "id": "phy211-5-1",
         "number": "5.1",
-        "title": "Parallel-Plate Capacitor & Dielectrics",
-        "guidingQuestion": "How do plate area, separation, and a dielectric affect capacitance?",
-        "content": "A capacitor stores equal and opposite charges (+Q, −Q) across two conductors. Capacitance C depends strictly on geometry and the insulating dielectric material filling the gap.",
+        "title": "Physical Intuition: Capacitors as Charge-Storage Tanks",
+        "guidingQuestion": "Why does capacitance depend ONLY on geometry and the dielectric—never on the battery voltage?",
+        "content": "A capacitor is a pair of conductors carrying equal and opposite charges (+Q and −Q) separated by an insulating gap. Its capacitance C measures how much charge it can hold per volt of applied pressure.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Capacitance with Dielectric",
-            "latex": "C = \\frac{Q}{\\Delta V} = \\kappa\\frac{\\varepsilon_0 A}{d}, \\qquad \\kappa = \\frac{E_0}{E} = \\frac{C}{C_0}",
-            "symbols": [
-              { "symbol": "C", "meaning": "Capacitance (always positive)", "unit": "F (C/V)" },
-              { "symbol": "κ", "meaning": "Dielectric constant (κ = 1 for vacuum/air, κ > 1 for insulators)", "unit": "dimensionless" },
-              { "symbol": "A", "meaning": "Area of one plate", "unit": "m²" },
-              { "symbol": "d", "meaning": "Separation between plates", "unit": "m" }
-            ],
-            "workedExample": {
-              "given": "Assignment 3–4 Q13–14: κ = 3.0, A = 3000 cm², d = 0.50 mm, ΔV = 10.0 V. Find C and Q.",
-              "steps": [
-                "Convert A = 3000 × 10⁻⁴ = 0.30 m² and d = 0.50 × 10⁻³ = 5.0 × 10⁻⁴ m.",
-                "C = (3.0)(8.854 × 10⁻¹²)(0.30) / (5.0 × 10⁻⁴) = 15.94 nF ≈ 16 nF.",
-                "Q = CΔV = (15.94 nF)(10.0 V) = 159 nC."
-              ],
-              "result": "C = 16 nF, Q = 159 nC"
-            }
-          },
-          {
-            "type": "bullets",
-            "title": "Three Advantages of Adding a Dielectric",
-            "items": [
-              "Increases capacitance by factor κ (C = κC₀).",
-              "Increases maximum operating voltage (prevents electrical breakdown).",
-              "Provides mechanical support keeping closely spaced plates from touching."
-            ]
+            "type": "intuition",
+            "title": "Mental Model: Tank Size vs. Water Pressure",
+            "body": "Picture a capacitor as a water tank: voltage ΔV is the water pressure, charge Q is the amount of water stored, and capacitance C = Q/ΔV is the tank's cross-sectional size. Doubling the pressure (ΔV) simply doubles the water inside (Q)—it does NOT change the size of the tank (C)!\n\nTo make a bigger tank (larger C), you must change the physical hardware: increase plate area A, bring the plates closer together (smaller d), or slide an insulating dielectric (κ > 1) into the gap. Inside the dielectric, molecular dipoles align against the external field (E = E₀ − E_ind), lowering the net field and voltage for the same Q—which boosts capacitance by factor κ.",
+            "keyTakeaway": "C = κε₀A/d depends strictly on geometry and dielectric κ; capacitors in parallel ADD directly (C₁ + C₂), opposite to resistors."
           }
         ]
       },
       {
         "id": "phy211-5-2",
         "number": "5.2",
-        "title": "Combinations & Stored Electric Energy",
-        "guidingQuestion": "How do capacitors combine in series/parallel, and how is energy stored?",
-        "content": "Parallel capacitors share the same voltage and add directly; series capacitors share the same charge and add reciprocally. Energy stored scales quadratically with voltage.",
+        "title": "Core Equations, Series vs. Parallel & Formula Picker",
+        "guidingQuestion": "Which capacitance or energy formula matches each given pair of quantities?",
+        "content": "Notice that energy U has three equivalent forms—pick whichever uses the two variables already given.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
-            "title": "Energy Stored & Energy Density",
-            "latex": "U = \\frac{1}{2}C(\\Delta V)^2 = \\frac{1}{2}Q\\Delta V = \\frac{Q^2}{2C}, \\qquad u = \\frac{1}{2}\\varepsilon_0 E^2",
+            "title": "Capacitance & Dielectric Relation",
+            "latex": "C = \\frac{Q}{\\Delta V} = \\kappa\\frac{\\varepsilon_0 A}{d}, \\qquad \\kappa = \\frac{C}{C_0} = \\frac{E_0}{E}",
             "symbols": [
-              { "symbol": "U", "meaning": "Total energy stored in the capacitor", "unit": "J" },
-              { "symbol": "u", "meaning": "Electric energy density (energy per unit volume)", "unit": "J/m³" }
-            ],
-            "workedExample": {
-              "given": "Assignment 3–4 Q20: Find voltage ΔV needed to store U = 80 mJ in a C = 100 μF capacitor.",
-              "steps": [
-                "Rearrange U = ½C(ΔV)² ⇒ ΔV = √(2U / C).",
-                "ΔV = √(2 × 80 × 10⁻³ / 100 × 10⁻⁶) = √1600 = 40 V."
-              ],
-              "result": "ΔV = 40 V"
-            }
-          },
-          {
-            "type": "compare",
-            "title": "Capacitors: Parallel vs. Series",
-            "headers": ["Property", "Parallel Capacitors", "Series Capacitors"],
-            "rows": [
-              ["Same Quantity", "Voltage: ΔV₁ = ΔV₂ = ΔV", "Charge: Q₁ = Q₂ = Q"],
-              ["Adding Quantity", "Q_total = Q₁ + Q₂", "ΔV_total = ΔV₁ + ΔV₂"],
-              ["Equivalent Formula", "C_eq = C₁ + C₂ + ...", "1/C_eq = 1/C₁ + 1/C₂ + ..."],
-              ["Size Rule", "Larger than the largest C", "Smaller than the smallest C"]
+              { "symbol": "C", "meaning": "Capacitance (always positive)", "unit": "F (C/V)" },
+              { "symbol": "Q", "meaning": "Magnitude of charge on either plate", "unit": "C" },
+              { "symbol": "\\kappa", "meaning": "Dielectric constant (κ = 1 air/vacuum, κ > 1 dielectric)", "unit": "dimensionless" },
+              { "symbol": "A", "meaning": "Area of one plate", "unit": "m²" },
+              { "symbol": "d", "meaning": "Plate separation distance", "unit": "m" }
             ]
           },
           {
+            "type": "formula",
+            "title": "Stored Energy, Energy Density & Combinations",
+            "latex": "U = \\frac{1}{2}C(\\Delta V)^2 = \\frac{1}{2}Q\\Delta V = \\frac{Q^2}{2C}, \\qquad u = \\frac{1}{2}\\varepsilon_0 E^2",
+            "symbols": [
+              { "symbol": "U", "meaning": "Total electrostatic energy stored in capacitor", "unit": "J" },
+              { "symbol": "u", "meaning": "Energy density (energy per unit volume A·d)", "unit": "J/m³" }
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Capacitor Combinations: Parallel vs. Series",
+            "headers": ["Property", "Parallel Capacitors", "Series Capacitors"],
+            "rows": [
+              ["Shared Quantity", "Same voltage: ΔV₁ = ΔV₂ = ΔV", "Same charge: Q₁ = Q₂ = Q"],
+              ["Equivalent Capacitance", "C_eq = C₁ + C₂ + ...", "1/C_eq = 1/C₁ + 1/C₂ + ..."],
+              ["Size Check", "C_eq > largest individual C", "C_eq < smallest individual C"]
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Lecture 5 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "rows": [
+              ["Plate area A, separation d, dielectric κ", "C = κε₀A / d", "Convert cm² → ×10⁻⁴ m² and mm → ×10⁻³ m!"],
+              ["Scaling A, d, or κ", "C'/C = (κ'/κ)(A'/A) / (d'/d)", "Halving d DOUBLES C; tripling A & halving d gives 6C"],
+              ["C and ΔV, find stored energy U", "U = ½ C (ΔV)²", "Doubling ΔV QUADRUPLES U (factor of 4)"],
+              ["U and C, find needed voltage ΔV", "ΔV = √(2U / C)", "Convert mJ → 10⁻³ J and μF → 10⁻⁶ F before √"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-5-3",
+        "number": "5.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you convert cm²/mm units cleanly in parallel-plate and energy problems?",
+        "content": "Solve each problem cold before opening the full steps.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Paper-Dielectric Capacitor: Capacitance & Charge (Assignments 3–4, Q13–14)",
+            "problem": "A parallel-plate capacitor has a paper dielectric with dielectric constant κ = 3.00, plate area A = 3000 cm², and plate separation d = 0.500 mm. (a) Find its capacitance C. (b) If ΔV = 10.0 V is applied, find the stored charge Q.",
+            "steps": [
+              "Convert plate area from cm² to m² (1 cm² = 10⁻⁴ m²): A = 3000 × 10⁻⁴ m² = 0.300 m².",
+              "Convert separation from mm to m (1 mm = 10⁻³ m): d = 0.500 × 10⁻³ m = 5.00 × 10⁻⁴ m.",
+              "Apply C = κε₀A / d with ε₀ = 8.854 × 10⁻¹² C²/(N·m²): C = (3.00)(8.854 × 10⁻¹²)(0.300) / (5.00 × 10⁻⁴).",
+              "Evaluate C: numerator = 7.9686 × 10⁻¹²; divide by 5.00 × 10⁻⁴ gives C = 1.594 × 10⁻⁸ F = 15.94 nF ≈ 16 nF.",
+              "Compute charge Q = CΔV using unrounded C: Q = (15.94 × 10⁻⁹ F)(10.0 V) = 159.4 × 10⁻⁹ C ≈ 159 nC."
+            ],
+            "finalAnswer": "(a) C = 16 nF (15.94 nF) · (b) Q = 159 nC"
+          },
+          {
+            "type": "workedExample",
+            "title": "Voltage Required to Store Energy (Assignments 3–4, Q20)",
+            "problem": "What potential difference ΔV must be applied across a 100 μF capacitor to store 80 mJ of electric energy?",
+            "steps": [
+              "Convert to SI units: U = 80 mJ = 80 × 10⁻³ J = 0.080 J; C = 100 μF = 100 × 10⁻⁶ F = 1.00 × 10⁻⁴ F.",
+              "Start from U = ½ C(ΔV)² and solve for ΔV: (ΔV)² = 2U / C ⇒ ΔV = √(2U / C).",
+              "Substitute SI values: ΔV = √[(2 × 0.080 J) / (1.00 × 10⁻⁴ F)] = √(0.160 / 10⁻⁴) = √1600.",
+              "Take the square root: ΔV = 40 V."
+            ],
+            "finalAnswer": "ΔV = 40 V"
+          }
+        ]
+      },
+      {
+        "id": "phy211-5-4",
+        "number": "5.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which capacitance traps appear most frequently in Assignments 3 & 4?",
+        "content": "Double-check these four traps before moving to DC circuits.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Unit Conversion Traps",
+            "title": "Lecture 5 Exam Traps",
             "items": [
-              "Area conversion: 1 cm² = 10⁻⁴ m² (NOT 10⁻² m²!). Example: 100 cm² = 0.01 m².",
-              "Doubling ΔV across a fixed capacitor QUADRUPLES stored energy U (because U ∝ (ΔV)²)."
+              "Area unit trap: 1 cm² = (10⁻² m)² = 10⁻⁴ m² (NOT 10⁻² m²!). Using 10⁻² puts your answer off by a factor of 100.",
+              "Capacitors vs. Resistors flip: Parallel capacitors ADD directly (C₁ + C₂), while series capacitors add reciprocally—the exact reverse of resistors.",
+              "Dielectric strength (e.g., 8.0 kV/mm in Q13–14) is breakdown limit info—do NOT confuse it with the dimensionless dielectric constant κ = 3.0!",
+              "Three advantages of dielectrics: (1) higher C, (2) higher maximum operating voltage, (3) mechanical support between plates."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 5 Quick Recall",
+            "items": [
+              {
+                "question": "If plate area A, separation d, and dielectric constant κ are ALL doubled, what happens to C?",
+                "answer": "It doubles (2C).",
+                "explanation": "C' = (2κ)ε₀(2A) / (2d) = 2(κε₀A / d) = 2C."
+              },
+              {
+                "question": "What is the SI unit of capacitance (1 Farad) equivalent to?",
+                "answer": "1 C/V (Coulomb per Volt)",
+                "explanation": "Directly from C = Q / ΔV."
+              },
+              {
+                "question": "A 22 μF capacitor is charged to 100 V. How much energy is stored?",
+                "answer": "0.11 J",
+                "explanation": "U = ½(22 × 10⁻⁶)(100)² = (11 × 10⁻⁶)(10⁴) = 0.11 J."
+              }
             ]
           }
         ]
@@ -417,73 +746,144 @@
     "subjectId": "phy211",
     "number": 6,
     "title": "Lecture 6 · Current, Resistance & DC Circuits",
-    "summary": "Electric current, drift speed, Ohm's law, resistivity, electrical power, battery internal resistance, and series/parallel resistors.",
+    "summary": "Electric current, drift velocity, Ohm's law, resistivity, electrical power, real battery internal resistance, and series/parallel resistor networks.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Deck 4 · Assignments 6–9",
     "sections": [
       {
         "id": "phy211-6-1",
         "number": "6.1",
-        "title": "Current, Drift Velocity, Ohm's Law & Resistivity",
-        "guidingQuestion": "How are current, drift speed, resistance, and wire geometry related?",
-        "content": "Conventional current is the rate of flow of positive charge (opposite to electron motion in metals). Resistance depends on material resistivity ρ, wire length L, and cross-sectional area A.",
+        "title": "Physical Intuition: Water Flow Through Pipes & Real Batteries",
+        "guidingQuestion": "Why do electrons move opposite to conventional current, and why is a real battery's terminal voltage lower than its emf?",
+        "content": "Moving from electrostatics into circuits means charges are now flowing continuously around closed conducting loops driven by a battery.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Current, Resistance & Electrical Power",
-            "latex": "I = \\frac{\\Delta Q}{\\Delta t} = n A v_d q, \\qquad R = \\frac{\\Delta V}{I} = \\rho\\frac{L}{A}, \\qquad P = I\\Delta V = I^2 R = \\frac{(\\Delta V)^2}{R}",
-            "symbols": [
-              { "symbol": "I", "meaning": "Electric current", "unit": "A (C/s)" },
-              { "symbol": "v_d", "meaning": "Electron drift speed", "unit": "m/s" },
-              { "symbol": "R", "meaning": "Electrical resistance", "unit": "Ω (V/A)" },
-              { "symbol": "ρ", "meaning": "Resistivity (ρ = 1/σ)", "unit": "Ω·m" },
-              { "symbol": "P", "meaning": "Electrical power", "unit": "W (J/s)" }
-            ],
-            "workedExample": {
-              "given": "Lecture 6 Ex. 2: A 120 V heater has R = 8 Ω. Find current I and power P.",
-              "steps": [
-                "I = ΔV / R = 120 / 8 = 15 A.",
-                "P = I²R = (15)² × 8 = 1800 W = 1.8 kW."
-              ],
-              "result": "I = 15 A, P = 1.8 kW"
-            }
+            "type": "intuition",
+            "title": "Mental Model: Pipe Friction & Internal Pump Drag",
+            "body": "Picture current I as water flow rate (coulombs per second), voltage ΔV as pump pressure, and resistance R = ρL/A as pipe friction. A longer pipe (larger L) increases friction, while a wider pipe (larger cross-sectional area A) lets water flow more easily (lower R).\n\nBy historical convention, current I points in the direction POSITIVE charges would flow—so in a metal wire, negatively charged electrons actually drift OPPOSITE to I. And no real battery is an ideal pump: it has small built-in internal resistance r, so whenever current flows, a tiny voltage drop Ir is lost inside the battery itself, leaving terminal voltage ΔV = ε − Ir across the external load.",
+            "keyTakeaway": "Electrons drift opposite to conventional current I; series resistors share the same I (maximum R_eq), while parallel resistors share the same ΔV (minimum R_eq)."
           }
         ]
       },
       {
         "id": "phy211-6-2",
         "number": "6.2",
-        "title": "Battery Internal Resistance & Resistor Networks",
-        "guidingQuestion": "How do real batteries and series/parallel resistors determine circuit current?",
-        "content": "A real battery with emf ε and internal resistance r delivers terminal voltage ΔV = ε − Ir to load R. Resistors add directly in series (maximum R_eq) and reciprocally in parallel (minimum R_eq).",
+        "title": "Core Equations, Ohmic vs. Nonohmic & Formula Picker",
+        "guidingQuestion": "Which equation connects current, wire geometry, power, and real battery circuits?",
+        "content": "Know all three forms of electrical power and how to compute equivalent resistance cleanly.",
         "isExamFocused": true,
         "blocks": [
+          {
+            "type": "formula",
+            "title": "Current, Drift Speed, Resistance & Power",
+            "latex": "I = \\frac{\\Delta Q}{\\Delta t} = n A v_d q, \\qquad R = \\frac{\\Delta V}{I} = \\rho\\frac{L}{A}, \\qquad P = I\\Delta V = I^2 R = \\frac{(\\Delta V)^2}{R}",
+            "symbols": [
+              { "symbol": "I", "meaning": "Electric current", "unit": "A (C/s)" },
+              { "symbol": "v_d", "meaning": "Charge-carrier drift speed", "unit": "m/s" },
+              { "symbol": "R", "meaning": "Resistance", "unit": "Ω (V/A)" },
+              { "symbol": "\\rho", "meaning": "Material resistivity (ρ = 1/σ)", "unit": "Ω·m" },
+              { "symbol": "P", "meaning": "Electrical power delivered", "unit": "W (J/s)" }
+            ]
+          },
           {
             "type": "formula",
             "title": "Real Battery & Series/Parallel Resistors",
             "latex": "\\Delta V = \\varepsilon - Ir = IR, \\qquad I = \\frac{\\varepsilon}{R + r}, \\qquad R_{\\text{ser}} = \\sum R_i, \\qquad \\frac{1}{R_{\\text{par}}} = \\sum \\frac{1}{R_i}",
             "symbols": [
-              { "symbol": "ε", "meaning": "Battery electromotive force (emf)", "unit": "V" },
-              { "symbol": "r", "meaning": "Internal resistance of the battery", "unit": "Ω" },
+              { "symbol": "\\varepsilon", "meaning": "Battery emf (open-circuit max voltage)", "unit": "V" },
+              { "symbol": "r", "meaning": "Battery internal resistance", "unit": "Ω" },
               { "symbol": "R", "meaning": "External load resistance", "unit": "Ω" }
-            ],
-            "workedExample": {
-              "given": "Lecture 6 Ex. 3: ε = 12.0 V, r = 0.050 Ω, load R = 3.00 Ω. Find I, terminal voltage ΔV, and total battery power.",
-              "steps": [
-                "I = ε / (R + r) = 12.0 / 3.05 = 3.93 A.",
-                "ΔV = ε − Ir = 12.0 − (3.93)(0.050) = 11.8 V.",
-                "P_R = I²R = 46.3 W, P_r = I²r = 0.772 W, P_total = 47.1 W."
-              ],
-              "result": "I = 3.93 A, ΔV = 11.8 V, P_total = 47.1 W"
-            }
+            ]
           },
           {
+            "type": "decisionMatrix",
+            "title": "Lecture 6 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "rows": [
+              ["Charge ΔQ flowing in time Δt", "I = ΔQ / Δt", "1 A = 1 C/s; convert minutes → seconds if needed"],
+              ["Resistivity ρ, length L, wire area A", "R = ρL / A", "1 mm² = 10⁻⁶ m² (NOT 10⁻³ m²!)"],
+              ["Battery ε, load R, and measured I (find r)", "r = (ε / I) − R", "Total loop resistance is R + r"],
+              ["Max vs. min resistance of N equal resistors R", "Max (series) = N·R; Min (parallel) = R / N", "Parallel R_eq is ALWAYS smaller than the smallest resistor"],
+              ["Current in one branch of parallel resistors", "I_branch = ΔV / R_branch", "Every parallel branch receives the FULL battery voltage ΔV"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-6-3",
+        "number": "6.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you convert mm² areas and analyze real batteries step by step?",
+        "content": "Solve both problems cold before expanding the walkthroughs.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Wire Resistance with mm² Area Conversion (Assignments 6–9, Q5)",
+            "problem": "Aluminum has resistivity ρ = 2.65 × 10⁻⁸ Ω·m. Calculate the resistance of a 15 m length of aluminum wire with cross-sectional area A = 1.0 mm².",
+            "steps": [
+              "Convert cross-sectional area carefully: 1 mm = 10⁻³ m, so 1 mm² = (10⁻³ m)² = 10⁻⁶ m². Thus A = 1.0 × 10⁻⁶ m².",
+              "Write the resistivity formula: R = ρL / A.",
+              "Substitute SI values: R = (2.65 × 10⁻⁸ Ω·m)(15 m) / (1.0 × 10⁻⁶ m²).",
+              "Evaluate: numerator = 3.975 × 10⁻⁷ Ω·m²; divide by 1.0 × 10⁻⁶ m² gives R = 0.3975 Ω ≈ 0.40 Ω."
+            ],
+            "finalAnswer": "R = 0.40 Ω"
+          },
+          {
+            "type": "workedExample",
+            "title": "Real Battery Terminal Voltage & Power Split (Lecture 6, Ex. 3)",
+            "problem": "A battery has emf ε = 12.0 V and internal resistance r = 0.050 Ω, connected to a load resistor R = 3.00 Ω. Find (a) circuit current I, (b) terminal voltage ΔV, and (c) power delivered to R, power dissipated in r, and total battery power.",
+            "steps": [
+              "Find total circuit resistance: R_total = R + r = 3.00 + 0.050 = 3.05 Ω.",
+              "Compute current: I = ε / (R + r) = 12.0 V / 3.05 Ω = 3.934 A ≈ 3.93 A.",
+              "Compute terminal voltage (two ways that must match): ΔV = ε − Ir = 12.0 − (3.934)(0.050) = 11.8 V (check: IR = 3.934 × 3.00 = 11.8 V).",
+              "Compute load power: P_R = I²R = (3.934)²(3.00) = 46.4 W (slides use rounded 3.93 A → 46.3 W).",
+              "Compute internal power loss: P_r = I²r = (3.934)²(0.050) = 0.774 W (0.772 W with 3.93 A).",
+              "Total battery power: P_total = Iε = P_R + P_r = 46.3 + 0.772 = 47.1 W."
+            ],
+            "finalAnswer": "(a) I = 3.93 A · (b) ΔV = 11.8 V · (c) P_R = 46.3 W, P_r = 0.772 W, P_total = 47.1 W"
+          }
+        ]
+      },
+      {
+        "id": "phy211-6-4",
+        "number": "6.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which DC circuit traps appear in Assignments 6–9?",
+        "content": "Review these high-yield traps before Kirchhoff's Rules.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Wire Area & Circuit Traps",
+            "title": "Lecture 6 Exam Traps",
             "items": [
-              "Cross-sectional area conversion: 1 mm² = 10⁻⁶ m² (NOT 10⁻³ m²!).",
-              "Electrons drift OPPOSITE to the direction of conventional current I.",
-              "Ohmic devices have linear I–V graphs (constant R); diodes are nonohmic (nonlinear I–V)."
+              "1 mm² = 10⁻⁶ m² (NOT 10⁻³ m²!). Square the 10⁻³ prefix when converting areas.",
+              "Electrons move OPPOSITE to conventional current—never pick 'protons move in the direction of current' in solid metal wires.",
+              "Ohmic materials have linear I–V graphs (constant R); junction diodes are nonohmic (nonlinear I–V).",
+              "Series vs. parallel branch current trap (Q9 vs. Q10): In series, divide V by R₁ + R₂; in parallel, divide V by that single resistor R₂ directly."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 6 Quick Recall",
+            "items": [
+              {
+                "question": "Four 12 Ω resistors are available. What are the MAXIMUM and MINIMUM equivalent resistances you can make?",
+                "answer": "Max = 48 Ω (all series); Min = 3.0 Ω (all parallel)",
+                "explanation": "Series: 4 × 12 = 48 Ω. Parallel: 12 / 4 = 3.0 Ω."
+              },
+              {
+                "question": "A 12.0 V battery connected across a 4.00 Ω resistor delivers 2.80 A. What is the battery's internal resistance r?",
+                "answer": "0.286 Ω",
+                "explanation": "r = (ε / I) − R = (12.0 / 2.80) − 4.00 = 4.286 − 4.00 = 0.286 Ω."
+              },
+              {
+                "question": "What is 1 Ohm equivalent to in fundamental electrical units?",
+                "answer": "1 volt / ampere (V/A)",
+                "explanation": "Directly from R = ΔV / I."
+              }
             ]
           }
         ]
@@ -495,45 +895,131 @@
     "subjectId": "phy211",
     "number": 7,
     "title": "Lecture 7 · Kirchhoff's Rules & Multi-Loop DC Circuits",
-    "summary": "Junction rule (conservation of charge), loop rule (conservation of energy), sign conventions for traversing resistors and batteries, and steady-state capacitors.",
+    "summary": "Kirchhoff's junction rule (charge conservation), loop rule (energy conservation), resistor/battery traversal sign rules, steady-state capacitors, and multi-loop solving.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 14,
+    "relatedDeck": "Deck 4 · Assignments 6–9",
     "sections": [
       {
         "id": "phy211-7-1",
         "number": "7.1",
-        "title": "Kirchhoff's Junction & Loop Rules",
-        "guidingQuestion": "How do you set up equations for circuits that cannot be reduced to simple series/parallel?",
-        "content": "When multiple batteries sit in different branches, apply Kirchhoff's two rules systematically using consistent sign conventions around each closed loop.",
+        "title": "Physical Intuition: Traffic Intersections & Round-Trip Elevation",
+        "guidingQuestion": "Why do Kirchhoff's two rules solve EVERY DC circuit—even when resistors are neither in series nor in parallel?",
+        "content": "When two batteries sit in separate branches, simple series/parallel reduction breaks down. Kirchhoff's two laws reduce ANY circuit to clean linear algebra.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Cars at a Fork & Hiking a Closed Loop",
+            "body": "Kirchhoff's Junction Rule is pure conservation of charge: cars cannot magically vanish or appear at a road fork, so total current entering any junction MUST equal total current leaving it.\n\nKirchhoff's Loop Rule is pure conservation of energy: if you hike a closed trail and return to your exact starting spot, the sum of all uphill climbs (+ε, +IR) and downhill drops (−ε, −IR) MUST equal zero. And do not worry if you guess a current arrow backward—the algebra simply hands you a negative number (like −3 A), telling you the true current flows the other way with magnitude 3 A!",
+            "keyTakeaway": "Junction rule = charge conservation (ΣI = 0); Loop rule = energy conservation (ΣΔV = 0); a negative current simply means opposite direction."
+          }
+        ]
+      },
+      {
+        "id": "phy211-7-2",
+        "number": "7.2",
+        "title": "Kirchhoff's Equations & Sign Convention Matrix",
+        "guidingQuestion": "What exact sign (+ or −) do you write as you walk across each resistor or battery?",
+        "content": "95% of Kirchhoff mistakes come from a single flipped sign while walking around a loop. Use the decision table below mechanically every time.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
-            "title": "Kirchhoff's Two Circuit Laws",
+            "title": "Kirchhoff's Junction & Loop Rules",
             "latex": "\\sum_{\\text{junction}} I = 0 \\quad (I_{\\text{in}} = I_{\\text{out}}), \\qquad \\sum_{\\text{closed loop}} \\Delta V = 0",
             "symbols": [
-              { "symbol": "ΣI", "meaning": "Algebraic sum of branch currents at a node (+in, −out)", "unit": "A" },
-              { "symbol": "ΣΔV", "meaning": "Algebraic sum of voltage rises/drops around any closed loop", "unit": "V" }
-            ],
-            "workedExample": {
-              "given": "Lecture 7 Ex. 1: Single loop with ε₁ = 6 V, ε₂ = 12 V (opposing), R₁ = 8 Ω, R₂ = 10 Ω. Find current I.",
-              "steps": [
-                "Apply loop rule: ε₁ − IR₁ − ε₂ − IR₂ = 0.",
-                "Solve for I: I = (ε₁ − ε₂) / (R₁ + R₂) = (6 − 12) / (8 + 10) = −6 / 18 = −0.33 A.",
-                "The negative sign simply means actual current flows opposite to the initially guessed arrow."
-              ],
-              "result": "I = −0.33 A (0.33 A opposite to assumed direction)"
-            }
+              { "symbol": "I_{\\text{in}}, I_{\\text{out}}", "meaning": "Branch currents entering (+) and leaving (−) a node", "unit": "A" },
+              { "symbol": "\\Delta V", "meaning": "Potential rise (+) or drop (−) across each loop element", "unit": "V" }
+            ]
           },
           {
-            "type": "compare",
-            "title": "Loop Traversal Sign Rules (Lecture 7, pp. 4–5)",
-            "headers": ["Circuit Element", "Direction of Travel", "Potential Change ΔV"],
+            "type": "decisionMatrix",
+            "title": "Loop Traversal Sign Picker (Lecture 7, pp. 4–5)",
+            "headers": ["As you walk around the loop across...", "Write this ΔV term", "Watch out for"],
             "rows": [
-              ["Resistor R", "WITH assumed current I", "−IR (voltage drop)"],
-              ["Resistor R", "OPPOSITE to assumed current I", "+IR (voltage rise)"],
-              ["Battery emf ε", "From (−) terminal to (+) terminal", "+ε (voltage rise)"],
-              ["Battery emf ε", "From (+) terminal to (−) terminal", "−ε (voltage drop)"],
-              ["Steady-State Capacitor", "Any branch containing C", "Acts as an OPEN circuit (I = 0)"]
+              ["Resistor R in the SAME direction as assumed I", "−IR (potential drop)", "Sign depends on your assumed arrow for THAT branch"],
+              ["Resistor R OPPOSITE to assumed I", "+IR (potential rise)", "Keep the same assumed I arrows across all loops"],
+              ["Battery from (−) short plate to (+) long plate", "+ε (potential rise)", "Independent of current direction!"],
+              ["Battery from (+) long plate to (−) short plate", "−ε (potential drop)", "Independent of current direction!"],
+              ["Branch containing a steady-state capacitor", "I = 0 (open branch)", "No steady DC current flows through a charged capacitor"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-7-3",
+        "number": "7.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you solve single-loop opposing batteries and a 3-current two-loop circuit?",
+        "content": "Trace every sign carefully before expanding the solutions.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Single-Loop Circuit with Opposing Batteries (Lecture 7, Ex. 1)",
+            "problem": "A single-loop DC circuit contains two ideal batteries ε₁ = 6.0 V and ε₂ = 12.0 V wired in opposition, plus two series resistors R₁ = 8.0 Ω and R₂ = 10.0 Ω. Find the magnitude and direction of the current I.",
+            "steps": [
+              "Guess clockwise current I around the loop (leaving the + terminal of ε₁ = 6.0 V and entering the + terminal of ε₂ = 12.0 V).",
+              "Walk clockwise applying ΣΔV = 0: across ε₁ (− to +) gives +ε₁; across R₁ (with I) gives −IR₁; across ε₂ (+ to −) gives −ε₂; across R₂ (with I) gives −IR₂.",
+              "Write loop equation: ε₁ − IR₁ − ε₂ − IR₂ = 0 ⇒ I(R₁ + R₂) = ε₁ − ε₂.",
+              "Substitute values: I = (6.0 − 12.0) / (8.0 + 10.0) = −6.0 / 18.0 = −0.33 A.",
+              "Interpret sign: the minus sign means the true current is 0.33 A flowing COUNTERCLOCKWISE (driven by the stronger 12 V battery)."
+            ],
+            "finalAnswer": "I = −0.33 A (0.33 A opposite to the initially guessed direction)"
+          },
+          {
+            "type": "workedExample",
+            "title": "Two-Loop Three-Current System (Lecture 7, Ex. 2)",
+            "problem": "In a two-loop circuit (Lecture 7, pp. 7–9), junction c gives I₁ + I₂ = I₃. Loop abcda gives 10 − 6I₁ − 2I₃ = 0, and outer/bottom loop befcb gives −14 + 6I₁ − 4I₂ − 10 = 0. Solve for I₁, I₂, and I₃.",
+            "steps": [
+              "Simplify Loop 2 (Eq. 3): combine −14 − 10 = −24 to get −24 + 6I₁ − 4I₂ = 0.",
+              "Eliminate I₃ from Loop 1 by substituting I₃ = I₁ + I₂: 10 − 6I₁ − 2(I₁ + I₂) = 0 ⇒ 10 − 8I₁ − 2I₂ = 0 (Eq. 4).",
+              "Match the I₁ coefficients (24 and −24): multiply Eq. 3 by 4 → −96 + 24I₁ − 16I₂ = 0; multiply Eq. 4 by 3 → 30 − 24I₁ − 6I₂ = 0.",
+              "Add the two equations to eliminate I₁: (−96 + 30) + (−16 − 6)I₂ = 0 ⇒ −66 − 22I₂ = 0 ⇒ I₂ = −3 A.",
+              "Substitute I₂ = −3 A into Eq. 3: −24 + 6I₁ − 4(−3) = 0 ⇒ −24 + 6I₁ + 12 = 0 ⇒ 6I₁ = 12 ⇒ I₁ = +2 A.",
+              "Use junction rule I₃ = I₁ + I₂ = 2 + (−3) = −1 A."
+            ],
+            "finalAnswer": "I₁ = 2 A, I₂ = −3 A, I₃ = −1 A"
+          }
+        ]
+      },
+      {
+        "id": "phy211-7-4",
+        "number": "7.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "What subtle Kirchhoff rules are tested conceptually?",
+        "content": "Check these three essentials before moving into magnetism.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "traps",
+            "title": "Lecture 7 Exam Traps",
+            "items": [
+              "Battery sign depends ONLY on which way YOU walk across the battery (− to + is ALWAYS +ε), NOT on which way current flows.",
+              "Never panic over a negative current answer—keep that negative sign when substituting into the remaining equations!",
+              "Under DC steady-state conditions, any branch containing a capacitor acts as an OPEN circuit (current = 0)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 7 Quick Recall",
+            "items": [
+              {
+                "question": "Which fundamental conservation laws underlie Kirchhoff's Junction Rule and Loop Rule?",
+                "answer": "Junction Rule = conservation of electric charge; Loop Rule = conservation of energy.",
+                "explanation": "Charge cannot accumulate at a node, and net potential change around a closed path must be zero."
+              },
+              {
+                "question": "If you traverse a resistor R OPPOSITE to the assumed current direction I, what is ΔV?",
+                "answer": "+IR (a potential rise)",
+                "explanation": "Current flows from high potential to low potential through a resistor, so walking against I goes uphill (+IR)."
+              },
+              {
+                "question": "A 6.0 Ω and 3.0 Ω resistor are connected in parallel across a 1.5 V ideal battery. What is the current in the 3.0 Ω branch?",
+                "answer": "0.50 A",
+                "explanation": "By the loop rule around the battery and 3.0 Ω branch: 1.5 − 3.0 I = 0 ⇒ I = 1.5 / 3.0 = 0.50 A."
+              }
             ]
           }
         ]
@@ -545,15 +1031,33 @@
     "subjectId": "phy211",
     "number": 8,
     "title": "Lecture 8 · Magnetism & Faraday's Law of Induction",
-    "summary": "Magnetic force on moving charges and current-carrying wires, circular cyclotron orbits, Lorentz force, magnetic flux, Faraday's law, and AC generators.",
+    "summary": "Magnetic force on moving charges and current-carrying wires, circular cyclotron orbits, Lorentz force, magnetic flux, Faraday's law, self-inductance, and AC generators.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 18,
+    "relatedDeck": "Deck 4 · Assignments 6–9",
     "sections": [
       {
         "id": "phy211-8-1",
         "number": "8.1",
-        "title": "Magnetic Force on Charges & Wires + Circular Orbits",
-        "guidingQuestion": "When does a magnetic field exert a force, and how does it curve a particle's trajectory?",
-        "content": "Magnetic fields exert force ONLY on moving charges whose velocity has a component perpendicular to B. When v ⊥ B, the magnetic force acts purely as a centripetal force, bending the particle into a circular orbit.",
+        "title": "Physical Intuition: Sideways Magnetic Steering & Changing Flux",
+        "guidingQuestion": "Why does a magnetic field never speed up a charge, and why does a stationary magnet inside a coil induce ZERO current?",
+        "content": "Magnetic fields behave completely differently from electric fields: they act ONLY on moving charges and always push sideways, perpendicular to velocity.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Steering Wheel vs. Gas Pedal",
+            "body": "An electric field E is a gas pedal—it pushes along the field line even if a charge starts from rest. A magnetic field B is purely a steering wheel: it pushes ONLY when a charge is already moving (and not parallel to B), and always pushes perpendicular to v. Because a perpendicular force bends the path without speeding the particle up, a charge entering a uniform B-field perpendicularly locks into a neat circle of radius r = mv/(qB).\n\nIn Faraday's law, holding a strong magnet still inside a wire loop produces ZERO induced voltage—nature only responds to CHANGE (dΦ_B/dt). Rotating a coil continuously in a magnetic field keeps changing the flux angle θ = ωt, generating smooth sinusoidal AC voltage ε = NBAω sin(ωt).",
+            "keyTakeaway": "Magnetic force requires motion and acts sideways (steering into circular orbits); induced emf requires a CHANGING magnetic flux (dΦ_B/dt ≠ 0)."
+          }
+        ]
+      },
+      {
+        "id": "phy211-8-2",
+        "number": "8.2",
+        "title": "Core Equations & Formula Picker",
+        "guidingQuestion": "Which magnetism or induction equation matches charges, wires, orbits, inductors, and generators?",
+        "content": "Keep the four unit identities handy: 1 T = 1 N/(A·m) = 1 Wb/m² = 10⁴ G, and 1 H = 1 V·s/A.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -561,67 +1065,111 @@
             "title": "Magnetic Force, Circular Orbit & Wire Force",
             "latex": "F_B = |q|vB\\sin\\theta, \\qquad r = \\frac{mv}{|q|B}, \\qquad F_{\\text{wire}} = ILB\\sin\\theta",
             "symbols": [
-              { "symbol": "F_B", "meaning": "Magnetic force (perpendicular to both v and B)", "unit": "N" },
-              { "symbol": "B", "meaning": "Magnetic field strength (1 T = 10⁴ G)", "unit": "T = N/(A·m) = Wb/m²" },
-              { "symbol": "r", "meaning": "Radius of circular path when v ⊥ B", "unit": "m" },
-              { "symbol": "m", "meaning": "Particle mass (m_e = 9.11×10⁻³¹ kg, m_p = 1.67×10⁻²⁷ kg)", "unit": "kg" },
-              { "symbol": "L", "meaning": "Length of current-carrying wire in field", "unit": "m" }
-            ],
-            "workedExample": {
-              "given": "Lecture 8 Ex. 2: A proton orbits in r = 14 cm inside a perpendicular B = 0.35 T field. Find its speed v.",
-              "steps": [
-                "Rearrange r = mv/(qB) ⇒ v = qBr / m.",
-                "v = (1.60 × 10⁻¹⁹)(0.35)(0.14) / (1.67 × 10⁻²⁷) = 4.7 × 10⁶ m/s."
-              ],
-              "result": "v = 4.7 × 10⁶ m/s"
-            }
+              { "symbol": "F_B", "meaning": "Magnetic force magnitude", "unit": "N" },
+              { "symbol": "B", "meaning": "Magnetic field (1 T = 10⁴ G)", "unit": "T = N/(A·m)" },
+              { "symbol": "r", "meaning": "Circular orbit radius when v ⊥ B", "unit": "m" },
+              { "symbol": "m", "meaning": "Mass (m_e = 9.11×10⁻³¹ kg, m_p = 1.67×10⁻²⁷ kg)", "unit": "kg" },
+              { "symbol": "L", "meaning": "Length of current-carrying wire segment", "unit": "m" }
+            ]
           },
           {
-            "type": "bullets",
-            "title": "Electric vs. Magnetic Field Key Differences",
-            "items": [
-              "Electric force acts along E even on stationary charges; magnetic force acts perpendicular to B ONLY on moving charges (F_B = 0 when θ = 0° or 180°).",
-              "Sign of q flips the DIRECTION of F_B (opposite the right-hand rule thumb), NOT its magnitude.",
-              "Combined Lorentz force: F = qE + q(v × B)."
+            "type": "formula",
+            "title": "Magnetic Flux, Faraday's Law, Generator & Self-Inductance",
+            "latex": "\\Phi_B = BA\\cos\\theta, \\qquad \\varepsilon = -N\\frac{d\\Phi_B}{dt}, \\qquad \\varepsilon_{\\max} = NBA\\omega, \\qquad \\varepsilon_L = -L\\frac{dI}{dt}",
+            "symbols": [
+              { "symbol": "\\Phi_B", "meaning": "Magnetic flux through one loop (total linkage = NΦ_B)", "unit": "Wb (T·m²)" },
+              { "symbol": "\\omega", "meaning": "Angular speed (ω = 2πf = rpm × 2π/60)", "unit": "rad/s" },
+              { "symbol": "L", "meaning": "Self-inductance", "unit": "H (V·s/A)" }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Lecture 8 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "rows": [
+              ["Moving charge q, speed v, field B, angle θ", "F_B = |q|vB sin θ", "θ = 0° or 180° ⇒ F = 0; sign of q flips direction ONLY"],
+              ["Particle orbiting perpendicularly in B", "r = mv / (|q|B)", "Use m_e = 9.11×10⁻³¹ kg for electron, m_p = 1.67×10⁻²⁷ kg for proton"],
+              ["Current-carrying wire segment L in B", "F = ILB sin θ", "East-West wire in North-South B ⇒ θ = 90° (sin 90° = 1)"],
+              ["N-turn coil total flux (normal parallel to B)", "Φ_total = NBA cos θ", "Convert cm² → ×10⁻⁴ m² and multiply by N turns"],
+              ["Rotating AC generator (N, B, A, f or rpm)", "ε_max = NBAω (ω = 2πf)", "Convert rpm → rad/s via × (2π/60); halve diameter for r"],
+              ["Inductor L with changing current dI/dt", "|ε_L| = L |dI/dt|", "Convert mH → 10⁻³ H; 1 H = 1 V·s/A"]
             ]
           }
         ]
       },
       {
-        "id": "phy211-8-2",
-        "number": "8.2",
-        "title": "Faraday's Law, Self-Inductance & AC Generators",
-        "guidingQuestion": "How does changing magnetic flux generate emf in coils and AC generators?",
-        "content": "Faraday's law states that induced emf equals the negative rate of change of magnetic flux linkage. Rotating a coil of N turns at angular speed ω in uniform field B produces a sinusoidal AC emf.",
+        "id": "phy211-8-3",
+        "number": "8.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you execute electron orbit and rpm-generator problems with zero conversion errors?",
+        "content": "Attempt both problems cold before expanding the steps.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Magnetic Flux, Faraday's Law & AC Generator",
-            "latex": "\\Phi_B = BA\\cos\\theta, \\qquad \\varepsilon = -N\\frac{d\\Phi_B}{dt}, \\qquad \\varepsilon_{\\max} = NBA\\omega, \\qquad \\varepsilon_L = -L\\frac{dI}{dt}",
-            "symbols": [
-              { "symbol": "Φ_B", "meaning": "Magnetic flux through one loop", "unit": "Wb (T·m²)" },
-              { "symbol": "N", "meaning": "Number of turns in the coil", "unit": "dimensionless" },
-              { "symbol": "ω", "meaning": "Angular speed (ω = 2πf = rpm × 2π/60)", "unit": "rad/s" },
-              { "symbol": "L", "meaning": "Self-inductance (1 H = 1 V·s/A)", "unit": "H" }
+            "type": "workedExample",
+            "title": "Electron Circular Orbit Radius (Assignments 6–9, Q14)",
+            "problem": "An electron moves at speed v = 2.5 × 10⁶ m/s perpendicular to a uniform B = 3.5 mT magnetic field. Find the radius r of its circular path.",
+            "steps": [
+              "List exact SI values: m_e = 9.11 × 10⁻³¹ kg, |q| = e = 1.60 × 10⁻¹⁹ C, v = 2.5 × 10⁶ m/s, B = 3.5 mT = 3.5 × 10⁻³ T.",
+              "Equate magnetic force to centripetal force: |q|vB = mv² / r ⇒ r = mv / (|q|B).",
+              "Substitute: r = (9.11 × 10⁻³¹ kg)(2.5 × 10⁶ m/s) / [(1.60 × 10⁻¹⁹ C)(3.5 × 10⁻³ T)].",
+              "Compute numerator = 2.2775 × 10⁻²⁴ kg·m/s; denominator = 5.60 × 10⁻²² C·T.",
+              "Divide: r = 4.067 × 10⁻³ m ≈ 4.1 mm."
             ],
-            "workedExample": {
-              "given": "Lecture 8 Ex. 3: AC generator with N = 8, A = 0.090 m², R = 12.0 Ω, B = 0.50 T, f = 60.0 Hz. Find ε_max and I_max.",
-              "steps": [
-                "ω = 2πf = 2π(60.0) = 377 rad/s.",
-                "ε_max = NBAω = 8 × 0.50 × 0.090 × 377 = 136 V.",
-                "I_max = ε_max / R = 136 / 12.0 = 11.3 A."
-              ],
-              "result": "ε_max = 136 V, I_max = 11.3 A"
-            }
+            "finalAnswer": "r = 4.1 mm"
           },
           {
+            "type": "workedExample",
+            "title": "AC Generator Magnetic Field with rpm & Diameter Conversions (Assignments 6–9, Q24)",
+            "problem": "A generator produces ε_max = 170 V while rotating at 3200 rpm. Its N = 1531 circular coils have diameter d = 7.5 cm. Find the required magnetic field B.",
+            "steps": [
+              "Convert angular speed from rpm to rad/s: ω = 3200 × (2π / 60) = 335.10 rad/s.",
+              "Convert diameter to radius in meters: r = d / 2 = 7.5 cm / 2 = 3.75 cm = 0.0375 m.",
+              "Compute circular coil area: A = πr² = π(0.0375 m)² = 4.418 × 10⁻³ m².",
+              "Rearrange ε_max = NBAω for B: B = ε_max / (N A ω).",
+              "Substitute: B = 170 / (1531 × 4.418 × 10⁻³ × 335.10) = 170 / 2266.6 = 0.0750 T."
+            ],
+            "finalAnswer": "B = 0.075 T"
+          }
+        ]
+      },
+      {
+        "id": "phy211-8-4",
+        "number": "8.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which magnetism & induction traps appear in Assignments 6–9?",
+        "content": "Master these four traps to protect easy marks.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "Generator & Inductance Traps",
+            "title": "Lecture 8 Exam Traps",
             "items": [
-              "Always convert rpm to rad/s via ω = rpm × (2π / 60) before substituting into ε_max = NBAω.",
-              "For a circular coil given diameter d, remember r = d/2 and A = πr².",
-              "ω = 2π(60 Hz) = 377 rad/s (unit is rad/s, NOT Hz!)."
+              "Sign of charge trap (Q12): Magnitude F_B = |q|vB sin θ does NOT depend on the sign of q—sign only reverses direction!",
+              "Angular frequency unit trap (Q19): ω = 2π(60 Hz) = 377 rad/s (watch out for the distractor '377 Hz'!).",
+              "Generator rpm trap: ALWAYS multiply rpm by 2π / 60 to get rad/s before using ε_max = NBAω.",
+              "Total flux through an N-turn coil is N·B·A·cos θ (remember to multiply by N and convert cm² → 10⁻⁴ m²)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 8 Quick Recall",
+            "items": [
+              {
+                "question": "A 33 mH inductor carries a current increasing at 2.3 A/s. What is the magnitude of the induced emf?",
+                "answer": "76 mV",
+                "explanation": "|ε_L| = L|dI/dt| = (33 × 10⁻³ H)(2.3 A/s) = 0.0759 V = 76 mV."
+              },
+              {
+                "question": "What are the SI equivalents of 1 Tesla (T) and 1 Henry (H)?",
+                "answer": "1 T = 1 N/(A·m) = 1 Wb/m²; 1 H = 1 V·s/A",
+                "explanation": "From F = ILB (T = N/(A·m)) and ε = −L dI/dt (H = V·s/A)."
+              },
+              {
+                "question": "If both speed v and magnetic field B are doubled at fixed angle 45°, what happens to F_B?",
+                "answer": "It quadruples (4×).",
+                "explanation": "F_B = |q|vB sin θ scales linearly with both v and B: 2 × 2 = 4."
+              }
             ]
           }
         ]
@@ -633,81 +1181,142 @@
     "subjectId": "phy211",
     "number": 9,
     "title": "Lecture 9 · Alternating Current (AC) & Series RLC Circuits",
-    "summary": "Sinusoidal AC voltages, rms values, inductive and capacitive reactance, phase relationships, series RLC impedance, phase angle, and resonance.",
+    "summary": "Sinusoidal AC signals, rms voltage & current, inductive and capacitive reactance, phase relationships (ELI/ICE), series RLC impedance, phase angle, and resonance.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 17,
+    "relatedDeck": "Deck 4 · Assignments 6–9",
     "sections": [
       {
         "id": "phy211-9-1",
         "number": "9.1",
-        "title": "AC Signals, RMS Values & Reactances (X_L, X_C)",
-        "guidingQuestion": "How do resistors, inductors, and capacitors respond differently to AC frequency?",
-        "content": "AC sources deliver sinusoidal voltage Δv = ΔV_max sin(ωt). Ammeters and voltmeters measure rms values (0.707 × max). Inductors impede high frequencies while capacitors impede low frequencies.",
+        "title": "Physical Intuition: Frequency Filters & Phasor Triangles",
+        "guidingQuestion": "Why can't you just add R + X_L + X_C directly in an AC circuit?",
+        "content": "In AC circuits, voltage and current oscillate sinusoidally at angular frequency ω = 2πf. Resistors, inductors, and capacitors reach their peak voltages at different moments in each cycle.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "RMS Quantities & Reactances",
-            "latex": "V_{\\text{rms}} = \\frac{V_{\\max}}{\\sqrt{2}} = 0.707\\,V_{\\max}, \\qquad X_L = \\omega L = 2\\pi f L, \\qquad X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi f C}",
-            "symbols": [
-              { "symbol": "V_rms", "meaning": "Root-mean-square voltage (meter reading)", "unit": "V" },
-              { "symbol": "X_L", "meaning": "Inductive reactance (increases with f)", "unit": "Ω" },
-              { "symbol": "X_C", "meaning": "Capacitive reactance (decreases with f)", "unit": "Ω" },
-              { "symbol": "ω", "meaning": "Angular frequency (ω = 2πf = 2π/T)", "unit": "rad/s" }
-            ],
-            "workedExample": {
-              "given": "Assignment 6–9 Q28–29: C = 8.00 μF connected to 120 V rms at 60.0 Hz. Find X_C and I_rms.",
-              "steps": [
-                "X_C = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω.",
-                "I_rms = V_rms / X_C = 120 / 331.6 = 0.362 A ≈ 0.36 A."
-              ],
-              "result": "X_C = 332 Ω, I_rms = 0.36 A"
-            }
-          },
-          {
-            "type": "compare",
-            "title": "Phase Relationships of Pure AC Elements",
-            "headers": ["Element", "Impeding Quantity", "Phase of Current vs. Voltage", "Frequency Behavior"],
-            "rows": [
-              ["Resistor (R)", "R", "In phase (φ = 0°)", "Independent of f"],
-              ["Inductor (L)", "X_L = 2πfL", "Current LAGS voltage by 90° (ELI)", "X_L ↑ as f ↑"],
-              ["Capacitor (C)", "X_C = 1/(2πfC)", "Current LEADS voltage by 90° (ICE)", "X_C ↓ as f ↑"]
-            ]
+            "type": "intuition",
+            "title": "Mental Model: ELI the ICE Man & a Right Triangle",
+            "body": "An inductor fights rapid current changes, so its opposition X_L = ωL GROWS at high frequency and its current LAGS voltage by 90° ('ELI': voltage E before current I in L). A capacitor charges and discharges rapidly at high frequency, so its opposition X_C = 1/(ωC) SHRINKS at high frequency and its current LEADS voltage by 90° ('ICE': current I before voltage E in C).\n\nBecause inductor voltage points +90° (straight up) and capacitor voltage points −90° (straight down), they directly CANCEL each other to (X_L − X_C), sitting perpendicular to horizontal resistor R. That is why total impedance Z = √[R² + (X_L − X_C)²] uses Pythagoras—and at resonance (X_L = X_C), they cancel completely, leaving Z_min = R and maximum current!",
+            "keyTakeaway": "Inductors block high f (I lags V by 90°); capacitors block low f (I leads V by 90°); series RLC impedance is the hypotenuse Z = √[R² + (X_L − X_C)²]."
           }
         ]
       },
       {
         "id": "phy211-9-2",
         "number": "9.2",
-        "title": "Series RLC Impedance, Phase Angle & Resonance",
-        "guidingQuestion": "How do we combine R, X_L, and X_C into total impedance Z and find resonance?",
-        "content": "Because inductor and capacitor voltages are 180° out of phase and perpendicular to resistor voltage, total impedance Z follows the Pythagorean theorem on the phasor triangle.",
+        "title": "Core AC Equations, Phase Table & Formula Picker",
+        "guidingQuestion": "How do rms values, reactances, impedance, phase angle, and resonance connect?",
+        "content": "AC voltmeters and ammeters always display rms values (V_max / √2 ≈ 0.707 V_max).",
         "isExamFocused": true,
         "blocks": [
+          {
+            "type": "formula",
+            "title": "Sinusoidal AC, RMS Values & Reactances",
+            "latex": "\\Delta v(t) = \\Delta V_{\\max}\\sin(\\omega t), \\quad V_{\\text{rms}} = \\frac{V_{\\max}}{\\sqrt{2}}, \\quad X_L = 2\\pi f L, \\quad X_C = \\frac{1}{2\\pi f C}",
+            "symbols": [
+              { "symbol": "\\omega", "meaning": "Angular frequency (ω = 2πf = 2π/T)", "unit": "rad/s" },
+              { "symbol": "V_{\\text{rms}}", "meaning": "Root-mean-square voltage (0.707 V_max)", "unit": "V" },
+              { "symbol": "X_L", "meaning": "Inductive reactance", "unit": "Ω" },
+              { "symbol": "X_C", "meaning": "Capacitive reactance", "unit": "Ω" }
+            ]
+          },
           {
             "type": "formula",
             "title": "Series RLC Impedance, Phase Constant & Resonance",
             "latex": "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\varphi = \\tan^{-1}\\!\\left(\\frac{X_L - X_C}{R}\\right), \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}",
             "symbols": [
-              { "symbol": "Z", "meaning": "Total circuit impedance (I_rms = V_rms / Z)", "unit": "Ω" },
-              { "symbol": "φ", "meaning": "Phase angle between voltage and current (+ inductive, − capacitive)", "unit": "deg / rad" },
-              { "symbol": "ω₀", "meaning": "Resonance angular frequency (when X_L = X_C, Z_min = R)", "unit": "rad/s" }
-            ],
-            "workedExample": {
-              "given": "Assignment 6–9 Q33–34: R = 40 Ω, X_L = 25 Ω, X_C = 55 Ω. Find impedance Z and phase angle φ.",
-              "steps": [
-                "Z = √[40² + (25 − 55)²] = √[1600 + 900] = √2500 = 50 Ω.",
-                "φ = tan⁻¹[(25 − 55) / 40] = tan⁻¹(−0.75) = −36.9° ≈ −37°."
-              ],
-              "result": "Z = 50 Ω, φ = −37° (capacitive circuit)"
-            }
+              { "symbol": "Z", "meaning": "Total series RLC impedance (I_rms = V_rms / Z)", "unit": "Ω" },
+              { "symbol": "\\varphi", "meaning": "Phase angle (+ if X_L > X_C, − if X_C > X_L)", "unit": "deg / rad" },
+              { "symbol": "\\omega_0", "meaning": "Resonance angular frequency (X_L = X_C, Z = R)", "unit": "rad/s" }
+            ]
           },
           {
+            "type": "decisionMatrix",
+            "title": "Lecture 9 Formula Picker",
+            "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "rows": [
+              ["v(t) = V_max sin(ωt) and time t", "Plug t directly into sin(ωt)", "SET CALCULATOR TO RADIANS! ωt is in radians!"],
+              ["v(t) = 120 sin(60t), find V_rms and f", "V_rms = 120/√2; f = ω/(2π) = 60/(2π)", "The coefficient of t is ω (rad/s), NOT frequency f!"],
+              ["Capacitor C, V_rms, f (find X_C or I_rms)", "X_C = 1/(2πfC); I_rms = V_rms / X_C", "Convert μF → 10⁻⁶ F"],
+              ["Inductor L, V_rms, f (find X_L or I_rms)", "X_L = 2πfL; I_rms = V_rms / X_L", "Convert mH → 10⁻³ H"],
+              ["Series RLC values R, X_L, X_C", "Z = √[R² + (X_L − X_C)²]; φ = tan⁻¹((X_L − X_C)/R)", "X_L goes FIRST in (X_L − X_C); if X_C > X_L then φ < 0"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-9-3",
+        "number": "9.3",
+        "title": "Zero-Skip Worked Walkthroughs",
+        "guidingQuestion": "How do you avoid the radian trap and solve a complete series RLC circuit?",
+        "content": "Work through both problems before opening the solutions.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Instantaneous AC Voltage & RMS/Frequency Extraction (Assignments 6–9, Q26–27)",
+            "problem": "An AC source supplies v(t) = (120 V) sin(377t). Find (a) the instantaneous voltage at t = 3.00 × 10⁻³ s, (b) the rms voltage, and (c) the source frequency f.",
+            "steps": [
+              "Read parameters directly from v(t) = V_max sin(ωt): V_max = 120 V and ω = 377 rad/s.",
+              "For (a), compute the phase angle in RADIANS: ωt = (377 rad/s)(3.00 × 10⁻³ s) = 1.131 rad (equivalent to 1.131 × 180/π = 64.8°).",
+              "Evaluate sin in RADIAN mode: sin(1.131 rad) = 0.9048 ⇒ v = 120 × 0.9048 = 108.6 V ≈ 109 V.",
+              "For (b), divide peak voltage by √2: V_rms = 120 / √2 = 84.85 V ≈ 85 V.",
+              "For (c), divide ω by 2π: f = 377 / (2π) = 60.0 Hz (period T = 1/60 s)."
+            ],
+            "finalAnswer": "(a) v = 109 V · (b) V_rms = 85 V · (c) f = 60.0 Hz"
+          },
+          {
+            "type": "workedExample",
+            "title": "Series RLC Impedance, Phase Constant & RMS Current (Assignments 6–9, Q33–34)",
+            "problem": "A series RLC circuit has resistance R = 40 Ω, inductive reactance X_L = 25 Ω, and capacitive reactance X_C = 55 Ω connected to a 120 V rms source. Find (a) impedance Z, (b) phase constant φ, and (c) rms current I_rms.",
+            "steps": [
+              "Compute net reactance difference (always X_L − X_C): X_L − X_C = 25 − 55 = −30 Ω.",
+              "Apply Pythagorean impedance formula: Z = √[R² + (X_L − X_C)²] = √[40² + (−30)²] = √(1600 + 900) = √2500 = 50 Ω.",
+              "Compute phase angle φ = tan⁻¹[(X_L − X_C) / R] = tan⁻¹(−30 / 40) = tan⁻¹(−0.75) = −36.87° ≈ −37° (negative because X_C > X_L, meaning capacitive).",
+              "Compute rms current: I_rms = V_rms / Z = 120 V / 50 Ω = 2.4 A."
+            ],
+            "finalAnswer": "(a) Z = 50 Ω · (b) φ = −37° · (c) I_rms = 2.4 A"
+          }
+        ]
+      },
+      {
+        "id": "phy211-9-4",
+        "number": "9.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "What are the top three calculator and conceptual traps in AC circuits?",
+        "content": "Double-check these before moving to Lecture 10 Optics.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "AC Exam Traps",
+            "title": "Lecture 9 Exam Traps",
             "items": [
-              "RADIAN MODE TRAP: When evaluating v(t) = V_max sin(ωt) at a given time t, ωt is in RADIANS! Set your calculator to RAD.",
-              "Read ω carefully from v(t) = 120 sin(60t): here 60 is ω (rad/s), NOT frequency f! You must divide by 2π: f = 60 / (2π) = 9.5 Hz.",
-              "Watch the sign of φ: X_L − X_C goes in the numerator (not X_C − X_L), so when X_C > X_L, φ is NEGATIVE."
+              "RADIAN MODE TRAP (Q26): Leaving your calculator in DEG gives 120 sin(1.131°) = 2.37 V (a planted distractor!). Always switch to RAD for sin(ωt).",
+              "ω vs. f trap (Q27): In v(t) = 120 sin(60t), 60 is ω (rad/s), so f = 60 / (2π) = 9.5 Hz—NOT 60 Hz!",
+              "Phase sign trap (Q34): When X_C > X_L, (X_L − X_C) is negative, so φ is NEGATIVE (−37°, NOT +37°).",
+              "Resonance occurs when X_L = X_C (ω₀ = 1/√(LC)), independent of resistance R."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 9 Quick Recall",
+            "items": [
+              {
+                "question": "In a purely capacitive AC circuit, how does the current phase compare to the voltage?",
+                "answer": "Current LEADS voltage by 90° (π/2 rad).",
+                "explanation": "Remember ICE: I comes before E in a capacitor C; ELI: E comes before I in an inductor L."
+              },
+              {
+                "question": "What is the capacitive reactance of an 8.00 μF capacitor at 60.0 Hz?",
+                "answer": "332 Ω",
+                "explanation": "X_C = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω."
+              },
+              {
+                "question": "At what frequency does a 20.0 mH inductor have reactance X_L = 18.8 Ω?",
+                "answer": "150 Hz",
+                "explanation": "f = X_L / (2πL) = 18.8 / [2π(20.0 × 10⁻³)] = 149.6 Hz ≈ 150 Hz."
+              }
             ]
           }
         ]
@@ -719,93 +1328,163 @@
     "subjectId": "phy211",
     "number": 10,
     "title": "Lecture 10 · EM Waves & Geometric Optics (5-Mark Essay Core)",
-    "summary": "EM wave spectrum, dual nature of light, laws of reflection & Snell's refraction, total internal reflection, spherical mirrors, and thin lens image formation.",
+    "summary": "EM wave spectrum, dual nature of light, reflection, Snell's law, total internal reflection, spherical mirrors, thin lenses, and complete 5-mark written essay mastery.",
     "updatedAt": "2026-12-28",
+    "estimatedMinutes": 22,
+    "relatedDeck": "Deck 5 · Lecture 10 Optics & Deck 4 Q35–40",
     "sections": [
       {
         "id": "phy211-10-1",
         "number": "10.1",
-        "title": "EM Waves, Reflection, Refraction & Critical Angle",
-        "guidingQuestion": "How does light behave at boundaries between optical media?",
-        "content": "Electromagnetic waves are transverse waves traveling at c = 3.00 × 10⁸ m/s in vacuum and exhibit wave-particle duality (E = hf). Across any boundary, frequency f stays constant while speed v and wavelength λ change according to n.",
+        "title": "Physical Intuition: Light Rays, Bending & Image Formation",
+        "guidingQuestion": "Why does light bend at glass/water boundaries, and what separates a Real image from a Virtual image?",
+        "content": "Lecture 10 carries both multiple-choice questions AND the guaranteed 5-mark written essay problem on the final exam. Build the visual intuition first so sign conventions never feel arbitrary.",
         "isExamFocused": true,
         "blocks": [
           {
-            "type": "formula",
-            "title": "Index of Refraction, Snell's Law & Critical Angle",
-            "latex": "n = \\frac{c}{v} = \\frac{\\lambda}{\\lambda_n}, \\qquad n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\qquad \\sin\\theta_c = \\frac{n_2}{n_1}\\;(n_1 > n_2)",
-            "symbols": [
-              { "symbol": "n", "meaning": "Index of refraction (n = 1 vacuum, n > 1 media)", "unit": "dimensionless" },
-              { "symbol": "θ₁, θ₂", "meaning": "Angles of incidence & refraction measured from the NORMAL", "unit": "deg" },
-              { "symbol": "θ_c", "meaning": "Critical angle for total internal reflection (θ₂ = 90°)", "unit": "deg" }
-            ],
-            "workedExample": {
-              "given": "Lecture 10 Ex. 2: Find critical angle θ_c between Lucite (n = 1.4913) and water (n = 1.333).",
-              "steps": [
-                "Total internal reflection requires starting in the denser medium: n₁ = 1.4913, n₂ = 1.333.",
-                "θ_c = sin⁻¹(1.333 / 1.4913) = sin⁻¹(0.89385) = 63.4°."
-              ],
-              "result": "θ_c = 63.4°"
-            }
-          },
-          {
-            "type": "bullets",
-            "title": "High-Yield Optics Theory Facts",
-            "items": [
-              "Visible spectrum spans from red (λ ≈ 7 × 10⁻⁷ m) to violet (λ ≈ 4 × 10⁻⁷ m). Photon energy: E = hf (h = 6.63 × 10⁻³⁴ J·s).",
-              "Specular reflection (smooth surface): parallel incident rays reflect parallel. Diffuse reflection (rough surface): rays scatter in many directions.",
-              "Law of reflection: θ₁' = θ₁ (angle between incident ray and reflected ray = 2θ₁).",
-              "Fiber optics trap light by total internal reflection because the outer cladding has a LOWER index n than the inner core."
-            ]
+            "type": "intuition",
+            "title": "Mental Model: Car Tires Entering Mud & Projectors vs. Magnifying Glasses",
+            "body": "When a car drives at an angle from fast pavement (air, n = 1) into sticky mud (water/glass, n > 1), the front tire that hits the mud first slows down while the other tire keeps moving fast—swinging the car TOWARD the normal line. Leaving mud back onto pavement swings it AWAY from the normal. If you leave mud at too steep an angle (θ₁ > θ_c), the beam cannot escape at all and bounces 100% back inside (Total Internal Reflection—how fiber optics pipe light!).\n\nFor lenses and mirrors, a REAL image (x_i > 0) is formed where actual light rays physically cross (like a cinema projector throwing an upside-down image onto a wall—always inverted, M < 0). A VIRTUAL image (x_i < 0) is formed where rays only APPEAR to diverge from when traced backward (like looking through a magnifying glass or a bathroom mirror—always upright, M > 0).",
+            "keyTakeaway": "Across any boundary frequency f stays CONSTANT; for any single lens or mirror, Real (x_i > 0) pairs with Inverted (M < 0), and Virtual (x_i < 0) pairs with Upright (M > 0)."
           }
         ]
       },
       {
         "id": "phy211-10-2",
         "number": "10.2",
-        "title": "Mirrors, Thin Lenses & the Guaranteed 5-Mark Essay Method",
-        "guidingQuestion": "How do you guarantee 5/5 marks on the final written Optics image-formation problem?",
-        "content": "Both spherical mirrors and thin lenses obey the exact same Gaussian imaging equation and magnification formula—only the sign conventions for focal length and image side differ.",
+        "title": "Core Optics Laws, Sign Conventions & Formula Picker",
+        "guidingQuestion": "Which exact equations and sign rules govern Snell's law, critical angle, mirrors, and thin lenses?",
+        "content": "Both spherical mirrors and thin lenses share the exact same Gaussian imaging equation—watch only the focal-length sign flip between mirrors and lenses.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
-            "title": "Mirror/Lens Equation, Magnification & Optical Power",
-            "latex": "\\frac{1}{x_o} + \\frac{1}{x_i} = \\frac{1}{f}, \\qquad M = \\frac{h_i}{h_o} = -\\frac{x_i}{x_o}, \\qquad F = \\frac{100}{f\\,(\\text{cm})} = \\frac{1}{f\\,(\\text{m})}",
+            "title": "Light Speed, Photon Energy, Snell's Law & Critical Angle",
+            "latex": "c = f\\lambda, \\quad E = hf, \\quad n = \\frac{c}{v} = \\frac{\\lambda}{\\lambda_n}, \\quad n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\quad \\sin\\theta_c = \\frac{n_2}{n_1}\\;(n_1 > n_2)",
             "symbols": [
-              { "symbol": "x_o", "meaning": "Object distance (always positive for a single lens/mirror)", "unit": "cm or m" },
-              { "symbol": "x_i", "meaning": "Image distance (+ Real, − Virtual)", "unit": "cm or m" },
-              { "symbol": "f", "meaning": "Focal length (+ converging, − diverging; mirrors: |f| = R/2)", "unit": "cm or m" },
-              { "symbol": "M", "meaning": "Lateral magnification (+ Upright, − Inverted)", "unit": "dimensionless" },
-              { "symbol": "F", "meaning": "Optical power of a lens", "unit": "m⁻¹ (diopters)" }
-            ],
-            "workedExample": {
-              "given": "Lecture 10 Ex. 3 & Ex. 4 (Exact Essay Prototype): Converging lens f = +8 cm with (1) x_o = 12 cm, and (2) x_o = 6 cm.",
-              "steps": [
-                "Case 1 (x_o = 12 cm): 1/x_i = 1/8 − 1/12 = 1/24 ⇒ x_i = +24 cm (Real, opposite side); M = −24/12 = −2 (Inverted, 2× enlarged).",
-                "Case 2 (x_o = 6 cm): 1/x_i = 1/8 − 1/6 = −1/24 ⇒ x_i = −24 cm (Virtual, same side); M = −(−24)/6 = +4 (Upright, 4× enlarged)."
-              ],
-              "result": "Case 1: +24 cm, M = −2, Real & Inverted | Case 2: −24 cm, M = +4, Virtual & Upright"
-            }
-          },
-          {
-            "type": "compare",
-            "title": "Complete Sign Convention & Image Classification Table",
-            "headers": ["Quantity", "Positive (+) Meaning", "Negative (−) Meaning"],
-            "rows": [
-              ["Focal length f", "Converging (Convex lens OR Concave mirror)", "Diverging (Concave lens OR Convex mirror)"],
-              ["Image distance x_i", "REAL image (opposite side of lens / front of mirror)", "VIRTUAL image (same side of lens / behind mirror)"],
-              ["Magnification M", "UPRIGHT / Erect image (معتدلة)", "INVERTED image (مقلوبة)"],
-              ["Magnitude |M|", "|M| > 1: Enlarged · |M| = 1: Same size", "|M| < 1: Reduced / Diminished"]
+              { "symbol": "c", "meaning": "Speed of light in vacuum (3.00 × 10⁸)", "unit": "m/s" },
+              { "symbol": "h", "meaning": "Planck's constant (6.63 × 10⁻³⁴)", "unit": "J·s" },
+              { "symbol": "n", "meaning": "Index of refraction (n = 1 vacuum, n > 1 media)", "unit": "dimensionless" },
+              { "symbol": "\\theta_c", "meaning": "Critical angle for total internal reflection (θ₂ = 90°)", "unit": "deg" }
             ]
           },
           {
+            "type": "formula",
+            "title": "Mirror/Lens Equation, Magnification & Optical Power (5-Mark Essay Core)",
+            "latex": "\\frac{1}{x_o} + \\frac{1}{x_i} = \\frac{1}{f}, \\qquad M = \\frac{h_i}{h_o} = -\\frac{x_i}{x_o}, \\qquad F = \\frac{100}{f\\,(\\text{cm})}, \\qquad |f_{\\text{mirror}}| = \\frac{R}{2}",
+            "symbols": [
+              { "symbol": "x_o", "meaning": "Object distance (always positive for single lens/mirror)", "unit": "cm or m" },
+              { "symbol": "x_i", "meaning": "Image distance (+ Real, − Virtual)", "unit": "cm or m" },
+              { "symbol": "f", "meaning": "Focal length (+ converging, − diverging)", "unit": "cm or m" },
+              { "symbol": "M", "meaning": "Magnification (+ Upright, − Inverted)", "unit": "dimensionless" },
+              { "symbol": "F", "meaning": "Lens optical power", "unit": "m⁻¹ (diopters)" }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Lecture 10 Sign-Convention & Formula Picker",
+            "headers": ["If the exam gives you...", "Sign / Formula Rule", "Watch out for"],
+            "rows": [
+              ["Convex (converging) lens OR Concave mirror", "f > 0 (positive)", "Can form Real OR Virtual images depending on x_o vs. f"],
+              ["Concave (diverging) lens OR Convex mirror", "f < 0 (negative)", "ALWAYS forms Virtual, Upright, Reduced image"],
+              ["Computed x_i > 0", "REAL image (حقيقية)", "Opposite side of lens / front side of mirror"],
+              ["Computed x_i < 0", "VIRTUAL image (تخيلية)", "Same side as object for lens / behind mirror"],
+              ["Computed M < 0 vs. M > 0", "M < 0 Inverted (مقلوبة) · M > 0 Upright (معتدلة)", "|M| > 1 enlarged, |M| < 1 reduced, |M| = 1 same size"],
+              ["Critical angle θ_c between two media", "sin θ_c = n_smaller / n_larger", "Light MUST start in the denser medium (n₁ > n₂)"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "phy211-10-3",
+        "number": "10.3",
+        "title": "Zero-Skip 5-Mark Essay Walkthroughs (All 3 Converging Cases)",
+        "guidingQuestion": "How do you structure every line of the 5-mark written Optics problem to guarantee 5/5 full credit?",
+        "content": "On the final exam, ALWAYS label all 4 graded outputs cleanly: (a) Image position x_i, (b) Magnification M, (c) Orientation (Inverted vs. Upright), and (d) Nature (Real vs. Virtual). Practice all three object zones below.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "5-Mark Essay Case 1 · Object Beyond 2f (Converging Lens)",
+            "problem": "An object is placed x_o = 30 cm to the left of a converging (convex) lens with focal length f = +10 cm (notice x_o > 2f = 20 cm). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "steps": [
+              "List given values with signs (all distances in cm, so keep cm consistently): x_o = +30 cm, f = +10 cm (converging lens).",
+              "(a) Image position — write thin lens equation: 1/x_o + 1/x_i = 1/f ⇒ 1/x_i = 1/f − 1/x_o = 1/10 − 1/30.",
+              "Find common denominator 30: 1/x_i = (3 − 1) / 30 = 2/30 = 1/15 ⇒ x_i = +15 cm (located 15 cm on the opposite side of the lens from the object).",
+              "(b) Magnification — substitute x_i and x_o into M = −x_i / x_o: M = −(+15 cm) / (30 cm) = −0.5 (image is half the height of the object — reduced).",
+              "(c) Orientation — because M = −0.5 < 0 (negative), the image is Inverted (مقلوبة).",
+              "(d) Nature — because x_i = +15 cm > 0 (positive, on the transmitted side), the image is Real (حقيقية)."
+            ],
+            "finalAnswer": "(a) x_i = +15 cm (opposite side) · (b) M = −0.5 (reduced) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)"
+          },
+          {
+            "type": "workedExample",
+            "title": "5-Mark Essay Case 2 · Object Between f and 2f (Exact Lecture 10, Ex. 3)",
+            "problem": "An object is placed x_o = 12 cm to the left of a converging lens that has focal length f = +8 cm (notice f < x_o < 2f). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "steps": [
+              "List given values with signs: x_o = +12 cm, f = +8 cm (converging lens; 2f = 16 cm).",
+              "(a) Image position — apply thin lens equation: 1/12 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/12.",
+              "Use common denominator 24: 1/x_i = (3 − 2) / 24 = 1/24 ⇒ x_i = +24 cm (24 cm on the opposite side of the lens).",
+              "(b) Magnification — compute M = −x_i / x_o = −(+24 cm) / (12 cm) = −2 (image is 2× enlarged).",
+              "(c) Orientation — since M = −2 < 0, the image is Inverted (مقلوبة).",
+              "(d) Nature — since x_i = +24 cm > 0, the image is Real (حقيقية)."
+            ],
+            "finalAnswer": "(a) x_i = +24 cm (opposite side) · (b) M = −2 (enlarged 2×) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)"
+          },
+          {
+            "type": "workedExample",
+            "title": "5-Mark Essay Case 3 · Object Inside f (Exact Lecture 10, Ex. 4)",
+            "problem": "The object in the previous problem is moved closer to the f = +8 cm converging lens so that x_o = 6 cm (inside the focal point, x_o < f). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "steps": [
+              "List given values with signs: x_o = +6 cm, f = +8 cm (converging lens acting as a magnifying glass).",
+              "(a) Image position — apply thin lens equation: 1/6 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/6.",
+              "Use common denominator 24: 1/x_i = (3 − 4) / 24 = −1/24 ⇒ x_i = −24 cm (negative sign means 24 cm on the SAME side of the lens as the object).",
+              "(b) Magnification — compute M = −x_i / x_o = −(−24 cm) / (6 cm) = +4 (image is 4× enlarged).",
+              "(c) Orientation — since M = +4 > 0 (positive), the image is Upright / Erect (معتدلة).",
+              "(d) Nature — since x_i = −24 cm < 0 (negative), the image is Virtual (تخيلية)."
+            ],
+            "finalAnswer": "(a) x_i = −24 cm (same side as object) · (b) M = +4 (enlarged 4×) · (c) Upright (معتدلة) · (d) Virtual (تخيلية)"
+          }
+        ]
+      },
+      {
+        "id": "phy211-10-4",
+        "number": "10.4",
+        "title": "Exam Traps & Quick Recall",
+        "guidingQuestion": "Which Optics traps appear in Lecture 10 MCQs and the 5-mark written problem?",
+        "content": "Review every trap below—this single checklist protects both MCQ and essay marks.",
+        "isExamFocused": true,
+        "blocks": [
+          {
             "type": "traps",
-            "title": "5-Mark Essay & Optics MCQ Traps",
+            "title": "Lecture 10 Exam Traps",
             "items": [
-              "Always state ALL FOUR answers explicitly: (a) x_i, (b) M = −x_i/x_o, (c) Orientation (Inverted vs. Upright), (d) Nature (Real vs. Virtual).",
-              "Diverging elements (convex mirror & concave lens) NEVER form a real image—their f is always NEGATIVE.",
-              "Do NOT confuse concave mirror (converging, f > 0) with concave lens (diverging, f < 0)."
+              "NEVER invert the mirror/lens flip: Concave MIRROR is converging (f > 0), whereas Concave LENS is diverging (f < 0). Convex MIRROR is diverging (f < 0), whereas Convex LENS is converging (f > 0).",
+              "Angle between incident and reflected ray (Assignments 6–9 Q36): θ_i = θ_r = 24° is measured from the NORMAL, so total angle between the two rays is 24° + 24° = 48°!",
+              "Frequency stays CONSTANT when light enters water/glass—ONLY speed v = c/n and wavelength λ_n = λ/n decrease.",
+              "In fiber optics, the outer cladding MUST have a LOWER refractive index than the inner core (n_core > n_cladding).",
+              "In the 5-mark essay, forgetting to flip 1/x_i at the end or forgetting to write all 4 parts (x_i, M, Orientation, Nature) costs easy marks."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Lecture 10 Quick Recall",
+            "items": [
+              {
+                "question": "A convex mirror has radius of curvature R = 10 cm. What is its focal length f?",
+                "answer": "−5.0 cm",
+                "explanation": "|f| = R / 2 = 5.0 cm, and a convex mirror is diverging so f is negative (−5.0 cm)."
+              },
+              {
+                "question": "What is the critical angle θ_c for diamond (n = 2.42) in air (n = 1.00)?",
+                "answer": "24.4°",
+                "explanation": "sin θ_c = n₂ / n₁ = 1.00 / 2.42 = 0.4132 ⇒ θ_c = sin⁻¹(0.4132) = 24.4°."
+              },
+              {
+                "question": "What is the optical power F of a converging lens with f = +25 cm?",
+                "answer": "+4.0 m⁻¹ (diopters)",
+                "explanation": "F = 100 / f(cm) = 100 / 25 = +4.0 m⁻¹."
+              }
             ]
           }
         ]
