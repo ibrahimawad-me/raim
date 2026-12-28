@@ -1,5 +1,39 @@
-import { SUBJECTS } from "@/content/registry";
+import { SUBJECTS, isSubjectOpen } from "@/content/registry";
 import { getAllSubjectBundles } from "@/content/subjects";
+import type { LearnBlock } from "@/types/curriculum";
+
+function flattenBlocksText(blocks?: LearnBlock[]): string {
+  if (!blocks || !blocks.length) return "";
+  const parts: string[] = [];
+  for (const block of blocks) {
+    if (block.type === "bullets" || block.type === "traps") {
+      if (block.title) parts.push(block.title);
+      parts.push(...block.items);
+    } else if (block.type === "compare") {
+      if (block.title) parts.push(block.title);
+      parts.push(...block.headers);
+      for (const row of block.rows) parts.push(...row);
+    } else if (block.type === "code") {
+      if (block.filename) parts.push(block.filename);
+      if (block.caption) parts.push(block.caption);
+      parts.push(block.code);
+    } else if (block.type === "formula") {
+      if (block.title) parts.push(block.title);
+      parts.push(block.latex);
+      for (const sym of block.symbols) {
+        parts.push(sym.symbol, sym.meaning, sym.unit ?? "");
+      }
+      if (block.workedExample) {
+        parts.push(
+          block.workedExample.given,
+          ...block.workedExample.steps,
+          block.workedExample.result
+        );
+      }
+    }
+  }
+  return parts.join(" ");
+}
 
 export type SearchCategory =
   | "courses"
@@ -69,22 +103,21 @@ function buildSearchIndex(): SearchItem[] {
   for (const subject of SUBJECTS) {
     const primary = `${subject.code} ${subject.title} ${subject.titleAr}`;
     const corpus = `${primary} ${subject.description} ${subject.descriptionAr}`;
+    const open = isSubjectOpen(subject.status);
     items.push({
       id: `course:${subject.id}`,
       category: "courses",
-      title: subject.lang === "ar" ? subject.titleAr : subject.title,
+      title: subject.title,
       titleAr: subject.titleAr,
-      subtitle:
-        subject.status === "live"
-          ? `${subject.code} · ${subject.questionCount} Qs`
-          : `${subject.code} · Coming soon`,
-      subtitleAr:
-        subject.status === "live"
-          ? `${subject.code} · ${subject.questionCount} سؤال`
-          : `${subject.code} · قريبًا`,
+      subtitle: open
+        ? `${subject.code} · ${subject.questionCount} Qs`
+        : `${subject.code} · Coming soon`,
+      subtitleAr: open
+        ? `${subject.code} · ${subject.questionCount} سؤال`
+        : `${subject.code} · قريبًا`,
       badge: subject.code,
-      nativeLang: subject.lang,
-      href: subject.status === "live" ? `/subjects/${subject.id}` : "/",
+      nativeLang: "en",
+      href: open ? `/subjects/${subject.id}` : "/",
       primaryNorm: normalizeSearchText(primary),
       corpusNorm: normalizeSearchText(corpus),
     });
@@ -99,7 +132,8 @@ function buildSearchIndex(): SearchItem[] {
       for (const section of chapter.sections) {
         const cleanTitle = section.title.replace(/`/g, "");
         const primary = `${subject.code} ${section.number} ${cleanTitle} ${chapter.title}`;
-        const corpus = `${primary} ${section.guidingQuestion} ${section.content} ${section.examNote ?? ""} ${section.rememberBox ?? ""} ${section.quickSummary ?? ""}`;
+        const blocksCorpus = flattenBlocksText(section.blocks);
+        const corpus = `${primary} ${section.guidingQuestion} ${section.content} ${section.examNote ?? ""} ${section.rememberBox ?? ""} ${section.quickSummary ?? ""} ${blocksCorpus}`;
         items.push({
           id: `lesson:${subject.id}:${section.id}`,
           category: "lessons",
@@ -158,16 +192,17 @@ function buildSearchIndex(): SearchItem[] {
 
     // 2c. PDFs (under Lessons)
     for (const pdf of pdfs) {
-      const primary = `${subject.code} ${pdf.title} ${pdf.lectureGroup} ${pdf.lectureGroupAr ?? ""}`;
+      const primary = `${subject.code} ${pdf.title} ${pdf.titleAr ?? ""}`;
       items.push({
         id: `pdf:${subject.id}:${pdf.id}`,
         category: "lessons",
         title: pdf.title,
-        subtitle: `${subject.code} · ${pdf.lectureGroup}`,
-        subtitleAr: `${subject.code} · ${pdf.lectureGroupAr ?? pdf.lectureGroup}`,
+        titleAr: pdf.titleAr,
+        subtitle: `${subject.code} · PDF (${pdf.sizeLabel ?? pdf.category})`,
+        subtitleAr: `${subject.code} · ملف PDF (${pdf.sizeLabel ?? pdf.category})`,
         badge: "PDF",
         badgeAr: "PDF",
-        nativeLang: subject.lang,
+        nativeLang: /[\u0600-\u06FF]/.test(pdf.title) ? "ar" : "en",
         href: `/subjects/${subject.id}?tab=overview`,
         primaryNorm: normalizeSearchText(primary),
         corpusNorm: normalizeSearchText(`${primary} ${pdf.category}`),
@@ -330,7 +365,7 @@ export function getSearchIndex(): SearchItem[] {
 }
 
 const CATEGORY_LIMITS: Record<SearchCategory, number> = {
-  courses: 4,
+  courses: 6,
   lessons: 5,
   questions: 8,
   labs: 4,
@@ -349,8 +384,8 @@ export function querySearchIndex(rawQuery: string): Record<SearchCategory, Searc
 
   const norm = normalizeSearchText(rawQuery);
   if (!norm) {
-    // Default instant state: live courses + top quick actions
-    grouped.courses = index.filter((i) => i.category === "courses").slice(0, 4);
+    // Default instant state: all 6 semester courses + top quick actions
+    grouped.courses = index.filter((i) => i.category === "courses").slice(0, 6);
     grouped.labs = index.filter((i) => i.category === "labs").slice(0, 2);
     grouped.actions = index.filter((i) => i.category === "actions").slice(0, 5);
     return grouped;

@@ -46,6 +46,14 @@ export interface PracticalEvaluationResult {
 }
 
 export const COMPILER_PREFILL_KEY = "raim:compiler:prefill:v1";
+export const COMPILER_HANDOFF_KEY = "raim:compiler:handoff";
+
+export interface CompilerHandoffPayload {
+  language: "csharp" | "cpp" | "cs";
+  code: string;
+  sourceTitle: string;
+  filename?: string;
+}
 
 export const COMPILER_PRESETS: Record<CompilerLanguage, CompilerPreset[]> = {
   cpp: [
@@ -629,37 +637,87 @@ export async function evaluatePracticalLive(
 
 export function setCompilerPrefill(
   code: string,
-  language: CompilerLanguage = "cpp"
-) {
+  language: CompilerLanguage = "cs"
+): void {
+  setCompilerHandoff({
+    language,
+    code,
+    sourceTitle: "CSE014",
+  });
+}
+
+export function setCompilerHandoff(payload: CompilerHandoffPayload): void {
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.setItem(
-      COMPILER_PREFILL_KEY,
-      JSON.stringify({ code, language })
+      COMPILER_HANDOFF_KEY,
+      JSON.stringify(payload)
     );
   } catch {
     // Ignore storage restriction.
   }
 }
 
-export function consumeCompilerPrefill(): {
+export function consumeCompilerHandoff(): {
   code: string;
   language: CompilerLanguage;
+  sourceTitle: string;
+  filename?: string;
 } | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.sessionStorage.getItem(COMPILER_PREFILL_KEY);
-    if (!raw) return null;
+    const raw = window.sessionStorage.getItem(COMPILER_HANDOFF_KEY);
+    if (raw) {
+      window.sessionStorage.removeItem(COMPILER_HANDOFF_KEY);
+      const parsed = JSON.parse(raw) as {
+        code?: unknown;
+        language?: unknown;
+        sourceTitle?: unknown;
+        filename?: unknown;
+      };
+      if (typeof parsed.code === "string") {
+        const language: CompilerLanguage =
+          parsed.language === "cpp" ? "cpp" : "cs";
+        const sourceTitle =
+          typeof parsed.sourceTitle === "string" && parsed.sourceTitle.trim()
+            ? parsed.sourceTitle.trim()
+            : "CSE014";
+        const filename =
+          typeof parsed.filename === "string" && parsed.filename.trim()
+            ? parsed.filename.trim()
+            : undefined;
+        return {
+          code: parsed.code,
+          language,
+          sourceTitle,
+          filename,
+        };
+      }
+    }
+  } catch {
+    // Ignore malformed handoff JSON.
+  }
+
+  try {
+    const legacyRaw = window.sessionStorage.getItem(COMPILER_PREFILL_KEY);
+    if (!legacyRaw) return null;
     window.sessionStorage.removeItem(COMPILER_PREFILL_KEY);
-    const parsed = JSON.parse(raw) as { code?: unknown; language?: unknown };
+    const parsed = JSON.parse(legacyRaw) as {
+      code?: unknown;
+      language?: unknown;
+    };
     if (
       typeof parsed.code === "string" &&
       (parsed.language === "cpp" || parsed.language === "cs")
     ) {
-      return { code: parsed.code, language: parsed.language };
+      return {
+        code: parsed.code,
+        language: parsed.language,
+        sourceTitle: "CSE014",
+      };
     }
-    return null;
   } catch {
-    return null;
+    // Ignore malformed legacy prefill JSON.
   }
+  return null;
 }

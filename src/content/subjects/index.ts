@@ -1,27 +1,38 @@
-import { getSubjectById } from "@/content/registry";
+import { resolveSubjectId } from "@/content/aliases";
+import { SUBJECTS, getSubjectById } from "@/content/registry";
+import { RAW_BUNDLES } from "@/content/subjects/raw-loader";
 import type { SubjectContentBundle } from "@/types/curriculum";
-import { ARABIC_101_CONTENT } from "@/content/subjects/arabic-101";
-import { MGT_101_CONTENT } from "@/content/subjects/mgt-101";
-import { CS_101_CONTENT } from "@/content/subjects/cs-101";
 
-const CONTENT_MAP: Record<string, SubjectContentBundle> = {
-  "arabic-101": ARABIC_101_CONTENT,
-  "mgt-101": MGT_101_CONTENT,
-  "cs-101": CS_101_CONTENT,
-};
+const BUNDLE_MAP: Record<string, SubjectContentBundle> = Object.fromEntries(
+  SUBJECTS.map((subject) => {
+    const raw = RAW_BUNDLES[subject.id];
+    const bundle: SubjectContentBundle = {
+      subject,
+      lectures: raw?.lectures ?? [],
+      pdfs: raw?.pdfs ?? [],
+      ...(raw?.examNightSheet ? { examNightSheet: raw.examNightSheet } : {}),
+      questions: raw?.questions ?? [],
+      ...(raw?.practicalProblems
+        ? { practicalProblems: raw.practicalProblems }
+        : {}),
+    };
+    return [subject.id, bundle];
+  })
+);
 
 export function getAllSubjectBundles(): SubjectContentBundle[] {
-  return Object.values(CONTENT_MAP);
+  return SUBJECTS.map((subject) => BUNDLE_MAP[subject.id]);
 }
 
 export function getSubjectContent(
   subjectId: string
 ): SubjectContentBundle | null {
-  if (CONTENT_MAP[subjectId]) {
-    return CONTENT_MAP[subjectId];
+  const canonicalId = resolveSubjectId(subjectId);
+  if (BUNDLE_MAP[canonicalId]) {
+    return BUNDLE_MAP[canonicalId];
   }
 
-  const subject = getSubjectById(subjectId);
+  const subject = getSubjectById(canonicalId);
   if (!subject) return null;
 
   return {

@@ -3,8 +3,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { getLiveSubjects } from "@/content/registry";
+import { Archive, ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import {
+  getExamScheduleState,
+  getLiveSubjects,
+  isSubjectOpen,
+} from "@/content/registry";
 import { getSubjectContent } from "@/content/subjects";
 import type { WorkspaceTab } from "@/types/curriculum";
 import { useRaim } from "@/lib/providers";
@@ -83,20 +87,25 @@ export function SubjectWorkspaceClient({
       return paramLesson;
     }
     if (
-      lastVisited.subjectId === subjectId &&
+      bundle &&
+      lastVisited.subjectId === bundle.subject.id &&
       lastVisited.lessonId &&
       allLessons.some((l) => l.id === lastVisited.lessonId)
     ) {
       return lastVisited.lessonId;
     }
     return allLessons[0]?.id ?? null;
-  }, [searchParams, allLessons, lastVisited, subjectId]);
+  }, [searchParams, allLessons, lastVisited, bundle]);
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab);
   const [activeLessonId, setActiveLessonId] = useState<string | null>(
     initialLessonId
   );
   const [smartLaunchNonce, setSmartLaunchNonce] = useState(0);
+  const [lectureDrillRequest, setLectureDrillRequest] = useState<{
+    lectureId: string;
+    nonce: number;
+  } | null>(null);
   const [dismissedSharedQId, setDismissedSharedQId] = useState<string | null>(
     null
   );
@@ -157,14 +166,14 @@ export function SubjectWorkspaceClient({
 
   // Persist lastVisited on entry and whenever tab/lesson changes
   useEffect(() => {
-    if (!bundle || bundle.subject.status !== "live") return;
+    if (!bundle || !isSubjectOpen(bundle.subject.status)) return;
     recordVisit(bundle.subject.id, activeTab, activeLessonId ?? undefined);
   }, [bundle, activeTab, activeLessonId, recordVisit]);
 
   const handleSelectTab = useCallback(
     (tab: WorkspaceTab) => {
       setActiveTab(tab);
-      if (bundle && bundle.subject.status === "live") {
+      if (bundle && isSubjectOpen(bundle.subject.status)) {
         recordVisit(bundle.subject.id, tab, activeLessonId ?? undefined);
       }
     },
@@ -174,7 +183,7 @@ export function SubjectWorkspaceClient({
   const handleSelectLesson = useCallback(
     (lessonId: string) => {
       setActiveLessonId(lessonId);
-      if (bundle && bundle.subject.status === "live") {
+      if (bundle && isSubjectOpen(bundle.subject.status)) {
         recordVisit(bundle.subject.id, "learn", lessonId);
       }
     },
@@ -184,7 +193,6 @@ export function SubjectWorkspaceClient({
   const handleContinueLearning = useCallback(() => {
     if (!bundle) return;
     sound.thock();
-    // Pick last visited lesson for this subject, else first unread, else first lesson
     const firstUnread = allLessons.find(
       (lesson) => !isLessonRead(bundle.subject.id, lesson.id)
     );
@@ -203,6 +211,20 @@ export function SubjectWorkspaceClient({
     setSmartLaunchNonce((n) => n + 1);
     recordVisit(bundle.subject.id, "banks", activeLessonId ?? undefined);
   }, [bundle, activeLessonId, recordVisit]);
+
+  const handlePracticeLecture = useCallback(
+    (lectureId: string) => {
+      if (!bundle) return;
+      sound.thock();
+      setActiveTab("banks");
+      setLectureDrillRequest((prev) => ({
+        lectureId,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+      recordVisit(bundle.subject.id, "banks", activeLessonId ?? undefined);
+    },
+    [bundle, activeLessonId, recordVisit]
+  );
 
   if (!bundle) {
     return (
@@ -227,15 +249,18 @@ export function SubjectWorkspaceClient({
   }
 
   const { subject, pdfs } = bundle;
-  const isLive = subject.status === "live";
-  const isNativeAr = subject.lang === "ar";
-  const contentDir = isNativeAr ? "rtl" : "ltr";
-  const nativeTitle = isNativeAr ? subject.titleAr : subject.title;
-  const nativeDescription = isNativeAr
+  const isOpen = isSubjectOpen(subject.status);
+  const isArUi = uiLang === "ar";
+  const displayTitle = isArUi ? subject.titleAr : subject.title;
+  const displayDescription = isArUi
     ? subject.descriptionAr
     : subject.description;
-  const verification =
-    uiLang === "ar" ? subject.verificationBadgeAr : subject.verificationBadge;
+  const titleDir = isArUi ? "rtl" : "ltr";
+  const titleLang = isArUi ? "ar" : "en";
+  const verification = isArUi
+    ? subject.verificationBadgeAr
+    : subject.verificationBadge;
+  const schedule = getExamScheduleState(subject.examDate, subject.status);
 
   const readLessonCount = getReadLessonCount(
     subject.id,
@@ -249,15 +274,47 @@ export function SubjectWorkspaceClient({
 
   const subjectSwitcherOptions = liveSubjects.map((s) => ({
     value: s.id,
-    label:
-      s.id === "cs-101"
-        ? "CS 101 · C++"
-        : s.id === "arabic-101"
-          ? "ARABIC 101 · العربية"
-          : s.id === "mgt-101"
-            ? "MGT 101 · Management"
-            : s.code,
+    label: s.code,
   }));
+
+  const renderExamScheduleBadge = () => {
+    if (subject.status === "coming_soon") return null;
+    if (schedule.kind === "completed") {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-secondary)]">
+          <Archive className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>{copy.curriculum.completedArchive}</span>
+        </span>
+      );
+    }
+    if (schedule.kind === "today") {
+      const timeStr = isArUi ? schedule.timeAr : schedule.timeEn;
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--status-warning)] tabular-nums">
+          <Calendar className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>{copy.curriculum.examToday(timeStr)}</span>
+        </span>
+      );
+    }
+    if (schedule.kind === "tomorrow") {
+      const timeStr = isArUi ? schedule.timeAr : schedule.timeEn;
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--status-warning)] tabular-nums">
+          <Calendar className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>{copy.curriculum.examTomorrow(timeStr)}</span>
+        </span>
+      );
+    }
+    if (schedule.kind === "upcoming") {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--accent)] tabular-nums">
+          <Calendar className="h-3.5 w-3.5" strokeWidth={1.6} />
+          <span>{copy.curriculum.examDaysRemaining(schedule.days)}</span>
+        </span>
+      );
+    }
+    return null;
+  };
 
   return (
     <div
@@ -268,126 +325,141 @@ export function SubjectWorkspaceClient({
       {/* Unified Subject Switcher & Header Card (Hidden in Studio Focus Mode) */}
       {!focusMode && (
         <SpecularCard as="section" className="rounded-[22px] p-5 sm:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
-          <div className="overflow-x-auto max-w-full no-print">
-            <SegmentedControl<string>
-              options={subjectSwitcherOptions}
-              value={subject.id}
-              onChange={(nextId) => {
-                recordVisit(nextId, "overview");
-                router.push(`/subjects/${nextId}`);
-              }}
-              ariaLabel={copy.workspace.switchSubject}
-              size="sm"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium ${
-                isLive
-                  ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
-                  : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-tertiary)]"
-              }`}
-            >
-              {isLive ? (
-                <span aria-hidden="true" className="telemetry-dot" />
-              ) : (
-                <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
-              )}
-              <span>{verification}</span>
-            </span>
-
-            <span className="text-[var(--text-secondary)]">
-              {copy.workspace.updatedLabel}{" "}
-              <span dir="ltr" className="font-mono text-[11px] tabular-nums">
-                {subject.updatedAt}
-              </span>
-            </span>
-
-            {isLive && (
-              <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] tabular-nums">
-                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                  {subject.mcqCount}
-                </span>{" "}
-                {copy.workspace.mcqLabel}
-                {" · "}
-                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                  {subject.tfCount}
-                </span>{" "}
-                {copy.workspace.tfLabel}
-                {" · "}
-                <span dir="ltr" className="font-mono font-medium text-[var(--text-primary)]">
-                  {pdfs.length}
-                </span>{" "}
-                {copy.workspace.pdfsLabel}
-              </span>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
+            {isOpen && (
+              <div dir="ltr" className="overflow-x-auto max-w-full no-print">
+                <SegmentedControl<string>
+                  options={subjectSwitcherOptions}
+                  value={subject.id}
+                  onChange={(nextId) => {
+                    recordVisit(nextId, "overview");
+                    router.push(`/subjects/${nextId}`);
+                  }}
+                  ariaLabel={copy.workspace.switchSubject}
+                  size="sm"
+                />
+              </div>
             )}
-          </div>
-        </div>
 
-        {/* Symmetric UI-Direction Header + Native-Script <bdi> Title + Action Row */}
-        <div className="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="min-w-0 flex-1 text-start">
-            <div className="mb-1 text-[11.5px] text-[var(--text-tertiary)]">
-              <span dir="ltr" className="font-mono tabular-nums">
-                {subject.code}
+            <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
+              {renderExamScheduleBadge()}
+
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium ${
+                  isOpen
+                    ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
+                    : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-tertiary)]"
+                }`}
+              >
+                {isOpen ? (
+                  <span aria-hidden="true" className="telemetry-dot" />
+                ) : (
+                  <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>{verification}</span>
               </span>
-              {" · "}
-              <span>
-                {copy.workspace.levelPrefix}{" "}
-                <span dir="ltr" className="font-mono tabular-nums">
-                  {subject.level}
+
+              <span className="text-[var(--text-secondary)]">
+                {copy.workspace.updatedLabel}{" "}
+                <span dir="ltr" className="font-mono text-[11px] tabular-nums">
+                  {subject.updatedAt}
                 </span>
               </span>
-              {" · "}
-              <span>
-                {copy.workspace.semesterPrefix}{" "}
-                <span dir="ltr" className="font-mono tabular-nums">
-                  {subject.semester}
+
+              {isOpen && (
+                <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] tabular-nums">
+                  <span
+                    dir="ltr"
+                    className="font-mono font-medium text-[var(--text-primary)]"
+                  >
+                    {subject.mcqCount}
+                  </span>{" "}
+                  {copy.workspace.mcqLabel}
+                  {" · "}
+                  <span
+                    dir="ltr"
+                    className="font-mono font-medium text-[var(--text-primary)]"
+                  >
+                    {subject.tfCount}
+                  </span>{" "}
+                  {copy.workspace.tfLabel}
+                  {" · "}
+                  <span
+                    dir="ltr"
+                    className="font-mono font-medium text-[var(--text-primary)]"
+                  >
+                    {pdfs.length}
+                  </span>{" "}
+                  {copy.workspace.pdfsLabel}
                 </span>
-              </span>
+              )}
+            </div>
+          </div>
+
+          {/* Symmetric UI-Direction Header + Bilingual Title + Action Row */}
+          <div className="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="min-w-0 flex-1 text-start">
+              <div className="mb-1 text-[11.5px] text-[var(--text-tertiary)]">
+                <span dir="ltr" className="font-mono tabular-nums">
+                  {subject.code}
+                </span>
+                {" · "}
+                <span>
+                  {copy.workspace.levelPrefix}{" "}
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {subject.level}
+                  </span>
+                </span>
+                {" · "}
+                <span>
+                  {copy.workspace.semesterPrefix}{" "}
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {subject.semester}
+                  </span>
+                </span>
+              </div>
+
+              <h1
+                className={`text-[24px] sm:text-[28px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
+                  isArUi
+                    ? "tracking-normal"
+                    : "ltr:tracking-[-0.025em] rtl:tracking-normal"
+                }`}
+              >
+                <bdi dir={titleDir} lang={titleLang}>
+                  {displayTitle}
+                </bdi>
+              </h1>
+              <p className="mt-1 text-[13.5px] leading-[1.65] text-[var(--text-secondary)] max-w-[68ch]">
+                <bdi dir={titleDir} lang={titleLang}>
+                  {displayDescription}
+                </bdi>
+              </p>
             </div>
 
-            <h1
-              className={`text-[24px] sm:text-[28px] font-semibold leading-[1.2] text-[var(--text-primary)] ${
-                isNativeAr ? "tracking-normal" : "ltr:tracking-[-0.025em] rtl:tracking-normal"
-              }`}
-            >
-              <bdi dir={contentDir} lang={subject.lang}>
-                {nativeTitle}
-              </bdi>
-            </h1>
-            <p className="mt-1 text-[13.5px] leading-[1.65] text-[var(--text-secondary)] max-w-[68ch]">
-              <bdi dir={contentDir} lang={subject.lang}>
-                {nativeDescription}
-              </bdi>
-            </p>
+            {isOpen && allLessons.length > 0 && (
+              <button
+                type="button"
+                onClick={handleContinueLearning}
+                className="inline-flex h-10 shrink-0 self-start sm:self-end items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
+              >
+                <span>
+                  {readLessonCount > 0
+                    ? copy.workspace.continueLesson
+                    : copy.workspace.startLearning}
+                </span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </button>
+            )}
           </div>
-
-          {isLive && allLessons.length > 0 && (
-            <button
-              type="button"
-              onClick={handleContinueLearning}
-              className="inline-flex h-10 shrink-0 self-start sm:self-end items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
-            >
-              <span>
-                {readLessonCount > 0
-                  ? copy.workspace.continueLesson
-                  : copy.workspace.startLearning}
-              </span>
-              <ArrowRight
-                className="h-3.5 w-3.5 rtl:rotate-180"
-                strokeWidth={1.6}
-              />
-            </button>
-          )}
-        </div>
-      </SpecularCard>
+        </SpecularCard>
       )}
 
       {/* Workspace Sub-Navigation Bar (6 Tabs / 5 for non-programming) */}
-      {isLive ? (
+      {isOpen ? (
         <>
           {!focusMode && (
             <div className="overflow-x-auto pb-1 no-print">
@@ -395,7 +467,7 @@ export function SubjectWorkspaceClient({
                 options={tabOptions}
                 value={activeTab}
                 onChange={handleSelectTab}
-                ariaLabel={nativeTitle}
+                ariaLabel={displayTitle}
               />
             </div>
           )}
@@ -414,13 +486,18 @@ export function SubjectWorkspaceClient({
                 bundle={bundle}
                 activeLessonId={activeLessonId}
                 onSelectLesson={handleSelectLesson}
+                onPracticeLecture={handlePracticeLecture}
               />
             )}
 
             {activeTab === "exam-night" && <ExamNightTab bundle={bundle} />}
 
             {activeTab === "banks" && (
-              <BanksTab bundle={bundle} smartLaunchNonce={smartLaunchNonce} />
+              <BanksTab
+                bundle={bundle}
+                smartLaunchNonce={smartLaunchNonce}
+                lectureDrillRequest={lectureDrillRequest}
+              />
             )}
 
             {activeTab === "mistakes" && <MistakesTab bundle={bundle} />}

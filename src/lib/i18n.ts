@@ -10,6 +10,7 @@ export interface UiCopy {
     allSubjects: string;
     termTag: string;
     live: string;
+    archived: string;
     soon: string;
     intro: string;
     replayIntro: string;
@@ -61,6 +62,11 @@ export interface UiCopy {
     masteryLabel: string;
     openSubject: string;
     comingSoon: string;
+    readyForDrop: string;
+    completedArchive: string;
+    examDaysRemaining: (days: number) => string;
+    examTomorrow: (time: string) => string;
+    examToday: (time?: string) => string;
     emptyTermTitle: string;
     emptyTermBody: string;
     updatedLabel: string;
@@ -137,6 +143,7 @@ export interface UiCopy {
     phase2Note: string;
     offlineFallbackNote: string;
     offlinePreviewBadge: string;
+    loadedFromLearn: (source: string) => string;
   };
   leaderboardPage: {
     eyebrow: string;
@@ -183,7 +190,7 @@ export interface UiCopy {
     close: string;
   };
   palette: {
-    placeholder: string;
+    placeholder: (totalQuestions: number) => string;
     emptyTitle: string;
     emptyHint: string;
     tryLabel: string;
@@ -272,7 +279,10 @@ export interface UiCopy {
       categories: Record<PdfCategory, string>;
       viewPdf: string;
       downloadPdf: string;
+      openFullPdf: string;
+      externalLinkBadge: string;
       emptyPdfs: string;
+      emptyFilteredPdfs: string;
       previewTitle: string;
       previewNote: string;
       closePreview: string;
@@ -290,6 +300,18 @@ export interface UiCopy {
       copyCode: string;
       copiedCode: string;
       tryInCompiler: string;
+      openInCompiler: string;
+      keyTakeawaysTitle: string;
+      comparisonTitle: string;
+      formulaSymbolsTitle: string;
+      symbolCol: string;
+      meaningCol: string;
+      unitCol: string;
+      workedExampleTitle: string;
+      givenLabel: string;
+      resultLabel: string;
+      trapsTitle: string;
+      practiceLectureCta: (count: number) => string;
       examNoteTitle: string;
       rememberTitle: string;
       quickSummaryTitle: string;
@@ -587,7 +609,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       leaderboard: "Leaderboard",
       allSubjects: "All courses",
       termTag: "L1 · S1",
-      live: "Live",
+      live: "Active",
+      archived: "Archive",
       soon: "Soon",
       intro: "Intro",
       replayIntro: "Replay intro sequence",
@@ -610,7 +633,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "Computer Science · Level 1 – 4",
       title: "Every lecture, bank, and lab. One quiet home.",
       subtitle:
-        "Structured notes, verified exam banks, mistake mastery, and a live C++ sandbox — built for four years of Computer Science.",
+        "Structured notes, verified exam banks, mistake mastery, and a live C# & C++ sandbox — built for four years of Computer Science.",
       continueLearning: "Continue Learning",
       exploreCourses: "Explore Courses",
       statQuestionsLabel: "Verified Questions",
@@ -641,6 +664,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       masteryLabel: "Mastery",
       openSubject: "Open workspace",
       comingSoon: "Coming soon",
+      readyForDrop: "Workspace ready · Content dropping soon",
+      completedArchive: "Completed · Archive",
+      examDaysRemaining: (days) =>
+        days === 1 ? "1 day to exam" : `${days} days to exam`,
+      examTomorrow: (time) => `Tomorrow · ${time}`,
+      examToday: (time) => (time ? `Exam Today · ${time}` : "Exam Today"),
       emptyTermTitle: "No subjects published for this term yet.",
       emptyTermBody:
         "Level 1, Semester 1 courses are currently active. Additional semesters will appear as materials are verified.",
@@ -725,6 +754,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       offlineFallbackNote:
         "Live compiler is temporarily unreachable — showing deterministic offline preview.",
       offlinePreviewBadge: "Offline Preview",
+      loadedFromLearn: (source) => `Loaded from ${source} Learn`,
     },
     leaderboardPage: {
       eyebrow: "Optional Rankings",
@@ -776,7 +806,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       close: "Done",
     },
     palette: {
-      placeholder: "Search courses, lessons, 363 questions, labs, or actions...",
+      placeholder: (totalQuestions) =>
+        `Search courses, lessons, ${totalQuestions} questions, labs, or actions...`,
       emptyTitle: "No matching results.",
       emptyHint: "Try a course code, concept, or Arabic term without diacritics.",
       tryLabel: "Try",
@@ -870,21 +901,26 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         activeMistakes: "Active Mistakes",
         verifiedMcq: "Verified MCQs",
         verifiedTf: "Verified True / False",
-        vaultTitle: "Organized PDF & Materials Vault",
+        vaultTitle: "PDF & Materials Vault",
         vaultSubtitle:
-          "Official lecture slides, concise summaries, and past papers grouped by lecture.",
+          "Official lectures, summaries, test banks, and sheets auto-indexed for instant preview or download.",
         filterAll: "All",
         categories: {
-          slides: "Slides",
+          lecture: "Lectures",
           summary: "Summaries",
-          "past-exam": "Past Exams",
+          bank: "Test Banks",
+          sheet: "Sheets",
+          resource: "Resources",
         },
-        viewPdf: "View",
+        viewPdf: "Preview",
         downloadPdf: "Download",
-        emptyPdfs: "No materials match this filter.",
-        previewTitle: "Material Preview",
+        openFullPdf: "Open Full PDF",
+        externalLinkBadge: "External Drive",
+        emptyPdfs: "No PDFs uploaded yet — check back soon",
+        emptyFilteredPdfs: "No PDFs match this category.",
+        previewTitle: "PDF Preview",
         previewNote:
-          "Verified document slot ready for direct PDF asset linking inside the workspace.",
+          "Use Open Full PDF if your mobile browser does not render inline PDF frames.",
         closePreview: "Close",
         downloadStartedToast: "Opening material link",
         newBadge: "NEW",
@@ -899,7 +935,20 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         reportMistake: "Report a mistake",
         copyCode: "Copy",
         copiedCode: "Copied",
-        tryInCompiler: "Try in Compiler",
+        tryInCompiler: "Open in Compiler →",
+        openInCompiler: "Open in Compiler →",
+        keyTakeawaysTitle: "Key Takeaways",
+        comparisonTitle: "Side-by-Side Comparison",
+        formulaSymbolsTitle: "Symbol Legend",
+        symbolCol: "Symbol",
+        meaningCol: "Quantity",
+        unitCol: "Unit",
+        workedExampleTitle: "Worked Example",
+        givenLabel: "Given",
+        resultLabel: "Result",
+        trapsTitle: "Professor's Favorite Traps",
+        practiceLectureCta: (count) =>
+          `Practice Lecture Questions (${count} Qs) →`,
         examNoteTitle: "Exam Note",
         rememberTitle: "Remember / Exam Trick",
         quickSummaryTitle: "Quick Summary",
@@ -1206,7 +1255,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       leaderboard: "الترتيب",
       allSubjects: "جميع المواد",
       termTag: "ف1 · ت1",
-      live: "متاح",
+      live: "نشط",
+      archived: "أرشيف",
       soon: "قريبًا",
       intro: "المقدمة",
       replayIntro: "إعادة عرض المقدمة",
@@ -1229,7 +1279,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "علوم الحاسب · الفرق 1 – 4",
       title: "كل محاضرة وبنك ومعمل. في مكان واحد هادئ.",
       subtitle:
-        "شرح منظّم، بنوك أسئلة موثّقة، خزنة أخطاء ذكية، ومعمل C++ مباشر — لأربع سنوات من علوم الحاسب.",
+        "شرح منظّم، بنوك أسئلة موثّقة، خزنة أخطاء ذكية، ومعمل C# و C++ مباشر — لأربع سنوات من علوم الحاسب.",
       continueLearning: "متابعة المذاكرة",
       exploreCourses: "استكشف المواد",
       statQuestionsLabel: "سؤال موثّق",
@@ -1260,6 +1310,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       masteryLabel: "نسبة الإتقان",
       openSubject: "فتح المادة",
       comingSoon: "قريبًا",
+      readyForDrop: "المساحة جاهزة · يُرفع المحتوى قريبًا",
+      completedArchive: "مكتمل · أرشيف",
+      examDaysRemaining: (days) =>
+        days === 1
+          ? "متبقي يوم واحد على الامتحان"
+          : days === 2
+            ? "متبقي يومان على الامتحان"
+            : days >= 3 && days <= 10
+              ? `متبقي ${days} أيام على الامتحان`
+              : `متبقي ${days} يومًا على الامتحان`,
+      examTomorrow: (time) => `غدًا · ${time}`,
+      examToday: (time) =>
+        time ? `الامتحان اليوم · ${time}` : "الامتحان اليوم",
       emptyTermTitle: "لا توجد مواد منشورة لهذا الفصل بعد.",
       emptyTermBody:
         "مواد الفرقة الأولى — الفصل الأول متاحة حاليًا، وستُضاف بقية الفصول فور مراجعة محتواها.",
@@ -1344,6 +1407,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       offlineFallbackNote:
         "تعذّر الوصول لخادم الترجمة المباشر حاليًا — يتم عرض المعاينة المحلية الاحتياطية.",
       offlinePreviewBadge: "معاينة دون اتصال",
+      loadedFromLearn: (source) => `تم التحميل من شرح ${source}`,
     },
     leaderboardPage: {
       eyebrow: "تصنيف اختياري",
@@ -1393,7 +1457,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       close: "تم",
     },
     palette: {
-      placeholder: "ابحث في المواد، الدروس، 363 سؤالًا، المعامل، أو الإجراءات...",
+      placeholder: (totalQuestions) =>
+        `ابحث في المواد، الدروس، ${totalQuestions} سؤالًا، المعامل، أو الإجراءات...`,
       emptyTitle: "لا توجد نتائج مطابقة.",
       emptyHint: "جرّب كود المادة أو مصطلحًا عربيًا دون تشكيل أو همزات.",
       tryLabel: "جرّب",
@@ -1485,19 +1550,24 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         verifiedTf: "أسئلة صح وخطأ",
         vaultTitle: "خزنة الملفات والمحاضرات",
         vaultSubtitle:
-          "سلايدات المحاضرات الرسمية والملخصات والامتحانات السابقة مرتّبة حسب المحاضرة.",
+          "المحاضرات الرسمية والملخصات وبنوك الأسئلة والشيتات مفهرسة تلقائيًا للمعاينة والتنزيل المباشر.",
         filterAll: "الكل",
         categories: {
-          slides: "السلايدات",
+          lecture: "المحاضرات",
           summary: "الملخصات",
-          "past-exam": "امتحانات سابقة",
+          bank: "بنوك الأسئلة",
+          sheet: "الشيتات",
+          resource: "مراجع إضافية",
         },
         viewPdf: "معاينة",
         downloadPdf: "تنزيل",
-        emptyPdfs: "لا توجد ملفات مطابقة لهذا التصنيف.",
-        previewTitle: "معاينة الملف",
+        openFullPdf: "فتح الملف كاملًا",
+        externalLinkBadge: "رابط خارجي",
+        emptyPdfs: "لم يتم رفع ملفات PDF بعد",
+        emptyFilteredPdfs: "لا توجد ملفات مطابقة لهذا التصنيف.",
+        previewTitle: "معاينة ملف PDF",
         previewNote:
-          "معاينة جاهزة لربط ملفات PDF الرسمية مباشرة داخل مساحة المادة.",
+          "اضغط فتح الملف كاملًا إذا لم يدعم متصفح الهاتف العرض المدمج.",
         closePreview: "إغلاق",
         downloadStartedToast: "جارٍ فتح رابط الملف",
         newBadge: "جديد",
@@ -1512,7 +1582,20 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         reportMistake: "الإبلاغ عن خطأ",
         copyCode: "نسخ",
         copiedCode: "تم النسخ",
-        tryInCompiler: "جرّب في المترجم",
+        tryInCompiler: "فتح في المترجم ←",
+        openInCompiler: "فتح في المترجم ←",
+        keyTakeawaysTitle: "أهم النقاط المركّزة",
+        comparisonTitle: "مقارنة تفصيلية",
+        formulaSymbolsTitle: "دليل الرموز والوحدات",
+        symbolCol: "الرمز",
+        meaningCol: "الدلالة",
+        unitCol: "الوحدة",
+        workedExampleTitle: "مثال تطبيقي محلول",
+        givenLabel: "المعطيات",
+        resultLabel: "الناتج",
+        trapsTitle: "أشهر خدع الامتحان",
+        practiceLectureCta: (count) =>
+          `تدرّب على أسئلة المحاضرة (${count} سؤال) ←`,
         examNoteTitle: "ملاحظة امتحان",
         rememberTitle: "تذكّر / خدعة امتحان",
         quickSummaryTitle: "ملخص سريع",

@@ -1,3 +1,4 @@
+import { resolveSubjectId } from "@/content/aliases";
 import type { Lecture, Question } from "@/types/curriculum";
 
 export type QuestionMasteryLevel = "needs_practice" | "improving" | "mastered";
@@ -175,7 +176,8 @@ export function getSubjectMasteryData(
   store: RaimMasteryStore,
   subjectId: string
 ): SubjectMasteryData {
-  return store.subjects[subjectId] ?? EMPTY_SUBJECT_MASTERY;
+  const canonicalId = resolveSubjectId(subjectId);
+  return store.subjects[canonicalId] ?? EMPTY_SUBJECT_MASTERY;
 }
 
 function sanitizeSubjectMastery(raw: unknown): SubjectMasteryData {
@@ -308,13 +310,66 @@ function sanitizeSubjectMastery(raw: unknown): SubjectMasteryData {
   };
 }
 
+function mergeSubjectMastery(
+  a: SubjectMasteryData,
+  b: SubjectMasteryData
+): SubjectMasteryData {
+  const mergedQuestions: Record<string, QuestionMasteryRecord> = {
+    ...a.questions,
+  };
+  for (const [qId, rec] of Object.entries(b.questions)) {
+    const existing = mergedQuestions[qId];
+    if (!existing) {
+      mergedQuestions[qId] = rec;
+    } else {
+      mergedQuestions[qId] =
+        rec.lastAttemptDate >= existing.lastAttemptDate &&
+        rec.attempts >= existing.attempts
+          ? rec
+          : existing;
+    }
+  }
+
+  const seenHistoryIds = new Set<string>();
+  const mergedHistory: AttemptHistoryRecord[] = [];
+  for (const item of [...a.history, ...b.history]) {
+    if (seenHistoryIds.has(item.id)) continue;
+    seenHistoryIds.add(item.id);
+    mergedHistory.push(item);
+  }
+  mergedHistory.sort((x, y) => y.date.localeCompare(x.date));
+
+  return {
+    questions: mergedQuestions,
+    bookmarks: Array.from(new Set([...a.bookmarks, ...b.bookmarks])),
+    solvedPracticalIds: Array.from(
+      new Set([...a.solvedPracticalIds, ...b.solvedPracticalIds])
+    ),
+    streak: Math.max(a.streak, b.streak),
+    bestStreak: Math.max(a.bestStreak, b.bestStreak),
+    quizProgress: { ...a.quizProgress, ...b.quizProgress },
+    history: mergedHistory.slice(0, 60),
+  };
+}
+
 export function sanitizeMasteryStore(raw: unknown): RaimMasteryStore {
   if (!raw || typeof raw !== "object") return DEFAULT_MASTERY_STORE;
   const parsed = raw as Partial<RaimMasteryStore>;
   const subjects: Record<string, SubjectMasteryData> = {};
   if (parsed.subjects && typeof parsed.subjects === "object") {
-    for (const [subjectId, data] of Object.entries(parsed.subjects)) {
-      subjects[subjectId] = sanitizeSubjectMastery(data);
+    for (const [rawSubjectId, data] of Object.entries(parsed.subjects)) {
+      const canonicalId = resolveSubjectId(rawSubjectId);
+      const sanitized = sanitizeSubjectMastery(data);
+      const normalized: SubjectMasteryData = {
+        ...sanitized,
+        history: sanitized.history.map((h) => ({
+          ...h,
+          subjectId: resolveSubjectId(h.subjectId),
+        })),
+      };
+      subjects[canonicalId] = subjects[canonicalId]
+        ? mergeSubjectMastery(subjects[canonicalId], normalized)
+        : normalized;
     }
   }
   const dailyActivity: Record<string, number> = {};
@@ -338,7 +393,12 @@ export function readMasteryStore(): RaimMasteryStore {
   try {
     const raw = window.localStorage.getItem(MASTERY_STORAGE_KEY);
     if (!raw) return DEFAULT_MASTERY_STORE;
-    return sanitizeMasteryStore(JSON.parse(raw));
+    const parsed = JSON.parse(raw) as unknown;
+    const sanitized = sanitizeMasteryStore(parsed);
+    if (JSON.stringify(parsed) !== JSON.stringify(sanitized)) {
+      writeMasteryStore(sanitized);
+    }
+    return sanitized;
   } catch {
     return DEFAULT_MASTERY_STORE;
   }

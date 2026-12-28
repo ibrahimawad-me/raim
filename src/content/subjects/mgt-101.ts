@@ -1,11 +1,9 @@
-import { getSubjectById } from "@/content/registry";
 import type { Question, SubjectContentBundle } from "@/types/curriculum";
 import rawQuestions from "@/content/subjects/mgt-101-questions.json";
 
 const mgtQuestions = rawQuestions as Question[];
 
-export const MGT_101_CONTENT: SubjectContentBundle = {
-  subject: getSubjectById("mgt-101")!,
+export const MGT_101_RAW: Omit<SubjectContentBundle, "subject" | "pdfs"> = {
   lectures: [
     {
       id: "mgt-stakeholders",
@@ -130,64 +128,6 @@ export const MGT_101_CONTENT: SubjectContentBundle = {
           ],
         },
       ],
-    },
-  ],
-  pdfs: [
-    {
-      id: "mgt-pdf-1",
-      title: "Topic 01 — Stakeholders & Organizational Environment",
-      lectureNo: 1,
-      lectureGroup: "Topic 01 · Stakeholders",
-      lectureGroupAr: "المحور 01 · أصحاب المصلحة",
-      category: "slides",
-      url: "/pdfs/mgt-101/topic-01-stakeholders.pdf",
-      size: "1.9 MB",
-      updatedAt: "2026-12-20",
-    },
-    {
-      id: "mgt-pdf-2",
-      title: "Topic 02 — Decision-Making Models & Cognitive Biases",
-      lectureNo: 2,
-      lectureGroup: "Topic 02 · Decision-Making",
-      lectureGroupAr: "المحور 02 · اتخاذ القرارات",
-      category: "slides",
-      url: "/pdfs/mgt-101/topic-02-decision-making.pdf",
-      size: "1.7 MB",
-      updatedAt: "2026-12-23",
-    },
-    {
-      id: "mgt-pdf-3",
-      title: "Topic 03 — Control Process & Balanced Scorecard Summary",
-      lectureNo: 3,
-      lectureGroup: "Topic 03 · Control Process",
-      lectureGroupAr: "المحور 03 · عملية الرقابة",
-      category: "summary",
-      url: "/pdfs/mgt-101/topic-03-control-summary.pdf",
-      size: "620 KB",
-      updatedAt: "2026-12-26",
-      isNew: true,
-    },
-    {
-      id: "mgt-pdf-4",
-      title: "Topic 04 — Negotiation, Power Bases & Emotional Intelligence",
-      lectureNo: 4,
-      lectureGroup: "Topic 04 · Negotiation & Power",
-      lectureGroupAr: "المحور 04 · التفاوض والقوة",
-      category: "slides",
-      url: "/pdfs/mgt-101/topic-04-negotiation-power.pdf",
-      size: "2.1 MB",
-      updatedAt: "2026-12-26",
-    },
-    {
-      id: "mgt-pdf-5",
-      title: "Verified Final Test Bank (100 MCQ with Arabic Hints & Explanations)",
-      lectureGroup: "Exam Archive",
-      lectureGroupAr: "أرشيف الامتحانات",
-      category: "past-exam",
-      url: "/pdfs/mgt-101/final-test-bank-100.pdf",
-      size: "1.3 MB",
-      updatedAt: "2026-12-27",
-      isNew: true,
     },
   ],
   examNightSheet: {

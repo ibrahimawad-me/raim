@@ -9,6 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { resolveSubjectId } from "@/content/aliases";
 import {
   DEFAULT_STATE,
   STORAGE_KEY,
@@ -362,7 +363,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const recordVisit = useCallback(
-    (subjectId: string, tab?: WorkspaceTab, lessonId?: string) => {
+    (rawSubjectId: string, tab?: WorkspaceTab, lessonId?: string) => {
+      const subjectId = resolveSubjectId(rawSubjectId);
       updateState((prev) => {
         const sameSubject = prev.lastVisited.subjectId === subjectId;
         const nextTab =
@@ -397,7 +399,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleLessonRead = useCallback(
-    (subjectId: string, lessonId: string): boolean => {
+    (rawSubjectId: string, lessonId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
       let nowRead = false;
       updateState((prev) => {
         const current = prev.progress[subjectId] ?? {
@@ -429,7 +432,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const isLessonRead = useCallback(
-    (subjectId: string, lessonId: string): boolean => {
+    (rawSubjectId: string, lessonId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
       return (
         state.progress[subjectId]?.completedLessonIds.includes(lessonId) ??
         false
@@ -439,7 +443,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const getReadLessonCount = useCallback(
-    (subjectId: string, validLessonIds?: string[]): number => {
+    (rawSubjectId: string, validLessonIds?: string[]): number => {
+      const subjectId = resolveSubjectId(rawSubjectId);
       const readIds = state.progress[subjectId]?.completedLessonIds ?? [];
       if (!validLessonIds) return readIds.length;
       const validSet = new Set(validLessonIds);

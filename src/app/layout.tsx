@@ -12,6 +12,7 @@ import { IntroOverlay } from "@/components/ui/IntroOverlay";
 import { FocusModePill } from "@/components/ui/FocusModePill";
 import { OfflinePill } from "@/components/ui/OfflinePill";
 import { ToastBar } from "@/components/ui/ToastBar";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Raim — Computer Science Study Platform",
   description:
-    "Structured lecture notes, exam-night summaries, verified question banks, and a live C++ sandbox for a 4-year Computer Science curriculum.",
+    "Structured lecture notes, exam-night summaries, verified question banks, and a live C# & C++ sandbox for a 4-year Computer Science curriculum.",
   manifest: "/manifest.json",
   icons: {
     icon: [

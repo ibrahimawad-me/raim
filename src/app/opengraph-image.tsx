@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SUBJECTS } from "@/content/registry";
+import { TOTAL_VERIFIED_QUESTIONS } from "@/content/registry";
 
 export const alt = "Raim — 4-Year Computer Science Study Platform";
 export const size = {
@@ -9,7 +9,7 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
-  const totalQuestions = SUBJECTS.reduce((sum, s) => sum + s.questionCount, 0);
+  const totalQuestions = TOTAL_VERIFIED_QUESTIONS;
 
   return new ImageResponse(
     (
@@ -217,7 +217,7 @@ export default function OpenGraphImage() {
                 {totalQuestions}+ Verified Questions
               </span>
               <span style={{ color: "rgba(255,255,255,0.28)" }}>·</span>
-              <span>Live C++ Sandbox</span>
+              <span>Live C# &amp; C++ Sandbox</span>
               <span style={{ color: "rgba(255,255,255,0.28)" }}>·</span>
               <span style={{ color: "#30D158" }}>Offline-Ready</span>
             </div>

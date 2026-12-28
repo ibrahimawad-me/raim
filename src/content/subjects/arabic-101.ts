@@ -1,11 +1,9 @@
-import { getSubjectById } from "@/content/registry";
 import type { Question, SubjectContentBundle } from "@/types/curriculum";
 import rawQuestions from "@/content/subjects/arabic-101-questions.json";
 
 const arabicQuestions = rawQuestions as Question[];
 
-export const ARABIC_101_CONTENT: SubjectContentBundle = {
-  subject: getSubjectById("arabic-101")!,
+export const ARABIC_101_RAW: Omit<SubjectContentBundle, "subject" | "pdfs"> = {
   lectures: [
     {
       id: "arb-lec-1",
@@ -253,65 +251,6 @@ export const ARABIC_101_CONTENT: SubjectContentBundle = {
           ],
         },
       ],
-    },
-  ],
-  pdfs: [
-    {
-      id: "arb-pdf-1",
-      title: "المحاضرات 1–4 — الكلمة والكلام وعلامات الاسم والفعل والإعراب والبناء",
-      lectureNo: 1,
-      lectureGroup: "القسم النحوي (محاضرات 1–4)",
-      lectureGroupAr: "القسم النحوي (محاضرات 1–4)",
-      category: "slides",
-      url: "/pdfs/arabic-101/lec-01-04-grammar.pdf",
-      size: "2.2 MB",
-      updatedAt: "2026-12-24",
-    },
-    {
-      id: "arb-pdf-2",
-      title: "ملخص مركّز لعلامات الإعراب الأصلية والفرعية والمبنيات",
-      lectureNo: 4,
-      lectureGroup: "القسم النحوي (محاضرات 1–4)",
-      lectureGroupAr: "القسم النحوي (محاضرات 1–4)",
-      category: "summary",
-      url: "/pdfs/arabic-101/sum-irab-bina.pdf",
-      size: "540 KB",
-      updatedAt: "2026-12-26",
-      isNew: true,
-    },
-    {
-      id: "arb-pdf-3",
-      title: "المحاضرات 5–9 — التواصل والاستماع وتاريخ الكتابة والترقيم والمعاجم",
-      lectureNo: 5,
-      lectureGroup: "المهارات والمعاجم (محاضرات 5–9)",
-      lectureGroupAr: "المهارات والمعاجم (محاضرات 5–9)",
-      category: "slides",
-      url: "/pdfs/arabic-101/lec-05-09-skills-lexicons.pdf",
-      size: "2.6 MB",
-      updatedAt: "2026-12-26",
-    },
-    {
-      id: "arb-pdf-4",
-      title: "خريطة علامات الترقيم ومدارس المعاجم العربية",
-      lectureNo: 8,
-      lectureGroup: "المهارات والمعاجم (محاضرات 5–9)",
-      lectureGroupAr: "المهارات والمعاجم (محاضرات 5–9)",
-      category: "summary",
-      url: "/pdfs/arabic-101/sum-punctuation-lexicons.pdf",
-      size: "490 KB",
-      updatedAt: "2026-12-27",
-      isNew: true,
-    },
-    {
-      id: "arb-pdf-5",
-      title: "بنك الأسئلة الكامل (245 سؤالًا مُراجعًا عبر 9 محاضرات)",
-      lectureGroup: "أرشيف الامتحانات",
-      lectureGroupAr: "أرشيف الامتحانات",
-      category: "past-exam",
-      url: "/pdfs/arabic-101/full-verified-bank-245.pdf",
-      size: "1.4 MB",
-      updatedAt: "2026-12-27",
-      isNew: true,
     },
   ],
   examNightSheet: {

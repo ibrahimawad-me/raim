@@ -1,4 +1,4 @@
-import { DEFAULT_SUBJECT_ID } from "@/content/registry";
+import { resolveSubjectId } from "@/content/aliases";
 import type { WorkspaceTab } from "@/types/curriculum";
 
 export type ThemeMode = "light" | "dark";
@@ -38,6 +38,7 @@ export interface RaimStoredState {
 
 export const STORAGE_KEY = "raim:state:v1";
 export const INTRO_SESSION_KEY = "raim:intro:seen:v1";
+export const FALLBACK_DEFAULT_SUBJECT_ID = "cse014";
 
 export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
@@ -45,7 +46,7 @@ export const DEFAULT_STATE: RaimStoredState = {
   uiLang: "en",
   soundEnabled: true,
   lastVisited: {
-    subjectId: DEFAULT_SUBJECT_ID,
+    subjectId: FALLBACK_DEFAULT_SUBJECT_ID,
     tab: "overview",
     updatedAt: "2026-12-27T00:00:00.000Z",
   },
@@ -85,20 +86,55 @@ function sanitizeStringArray(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === "string");
 }
 
+function mergeUniqueStrings(a: string[], b: string[]): string[] {
+  if (!a.length) return b;
+  if (!b.length) return a;
+  return Array.from(new Set([...a, ...b]));
+}
+
+/**
+ * Sanitizes and idempotently migrates legacy subject IDs
+ * (arabic-101 -> lan011, mgt-101 -> mgt101, cs-101 -> cse014, math-101 -> mat114)
+ * without losing any saved lesson or question progress.
+ */
 function sanitizeProgress(raw: unknown): Record<string, SubjectProgress> {
   if (!raw || typeof raw !== "object") return {};
   const result: Record<string, SubjectProgress> = {};
-  for (const [subjectId, entry] of Object.entries(
+  for (const [rawSubjectId, entry] of Object.entries(
     raw as Record<string, unknown>
   )) {
     if (!entry || typeof entry !== "object") continue;
+    const subjectId = resolveSubjectId(rawSubjectId);
     const record = entry as Record<string, unknown>;
-    result[subjectId] = {
+    const incoming: SubjectProgress = {
       masteredQuestionIds: sanitizeStringArray(record.masteredQuestionIds),
       answeredQuestionIds: sanitizeStringArray(record.answeredQuestionIds),
       completedLectureIds: sanitizeStringArray(record.completedLectureIds),
       completedLessonIds: sanitizeStringArray(record.completedLessonIds),
     };
+    const existing = result[subjectId];
+    if (existing) {
+      result[subjectId] = {
+        masteredQuestionIds: mergeUniqueStrings(
+          existing.masteredQuestionIds,
+          incoming.masteredQuestionIds
+        ),
+        answeredQuestionIds: mergeUniqueStrings(
+          existing.answeredQuestionIds,
+          incoming.answeredQuestionIds
+        ),
+        completedLectureIds: mergeUniqueStrings(
+          existing.completedLectureIds,
+          incoming.completedLectureIds
+        ),
+        completedLessonIds: mergeUniqueStrings(
+          existing.completedLessonIds,
+          incoming.completedLessonIds
+        ),
+      };
+    } else {
+      result[subjectId] = incoming;
+    }
   }
   return result;
 }
@@ -129,7 +165,7 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
   const lastVisited: LastVisitedState =
     lastVisitedRaw && typeof lastVisitedRaw.subjectId === "string"
       ? {
-          subjectId: lastVisitedRaw.subjectId,
+          subjectId: resolveSubjectId(lastVisitedRaw.subjectId),
           tab: isValidTab(lastVisitedRaw.tab)
             ? lastVisitedRaw.tab
             : "overview",
@@ -179,7 +215,13 @@ export function readStoredState(): RaimStoredState {
       };
     }
 
-    return sanitizeStoredState(JSON.parse(raw));
+    const parsed = JSON.parse(raw) as unknown;
+    const sanitized = sanitizeStoredState(parsed);
+    // Persist migrated state idempotently if legacy subject IDs were upgraded
+    if (JSON.stringify(parsed) !== JSON.stringify(sanitized)) {
+      writeStoredState(sanitized);
+    }
+    return sanitized;
   } catch {
     return DEFAULT_STATE;
   }
@@ -200,7 +242,8 @@ export function getMasteryPercent(
   totalQuestions: number
 ): number {
   if (totalQuestions <= 0) return 0;
-  const mastered = progress[subjectId]?.masteredQuestionIds.length ?? 0;
+  const canonicalId = resolveSubjectId(subjectId);
+  const mastered = progress[canonicalId]?.masteredQuestionIds.length ?? 0;
   return Math.min(100, Math.round((mastered / totalQuestions) * 100));
 }
 

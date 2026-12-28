@@ -1,0 +1,542 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, "..");
+const SUBJECTS_DIR = path.join(ROOT_DIR, "src", "content", "subjects");
+const GENERATED_PDFS_PATH = path.join(
+  ROOT_DIR,
+  "src",
+  "content",
+  "generated",
+  "pdfs.json"
+);
+const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+
+const require = createRequire(import.meta.url);
+
+const VALID_PDF_CATEGORIES = new Set([
+  "lecture",
+  "summary",
+  "bank",
+  "sheet",
+  "resource",
+]);
+const VALID_CODE_LANGUAGES = new Set(["csharp", "cpp", "cs"]);
+
+const errors = [];
+const warnings = [];
+
+function addError(scope, message) {
+  errors.push(`[ERROR] ${scope}: ${message}`);
+}
+
+function addWarning(scope, message) {
+  warnings.push(`[WARN]  ${scope}: ${message}`);
+}
+
+/**
+ * Loads a TypeScript data module (such as arabic-101.ts, mgt-101.ts, cs-101.ts)
+ * cleanly in-memory by transpiling with TypeScript and resolving @/* JSON imports.
+ */
+function loadTsDataModule(absFilePath) {
+  const source = fs.readFileSync(absFilePath, "utf8");
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+      esModuleInterop: true,
+      resolveJsonModule: true,
+    },
+    fileName: absFilePath,
+  });
+
+  const moduleExports = {};
+  const moduleObj = { exports: moduleExports };
+
+  const customRequire = (specifier) => {
+    let resolved = specifier;
+    if (specifier.startsWith("@/")) {
+      resolved = path.join(ROOT_DIR, "src", specifier.slice(2));
+    } else if (specifier.startsWith(".")) {
+      resolved = path.resolve(path.dirname(absFilePath), specifier);
+    }
+    if (fs.existsSync(resolved) && resolved.endsWith(".json")) {
+      return JSON.parse(fs.readFileSync(resolved, "utf8"));
+    }
+    if (fs.existsSync(`${resolved}.json`)) {
+      return JSON.parse(fs.readFileSync(`${resolved}.json`, "utf8"));
+    }
+    if (fs.existsSync(`${resolved}.ts`)) {
+      return loadTsDataModule(`${resolved}.ts`);
+    }
+    return require(resolved);
+  };
+
+  const sandbox = {
+    exports: moduleExports,
+    module: moduleObj,
+    require: customRequire,
+    __filename: absFilePath,
+    __dirname: path.dirname(absFilePath),
+  };
+
+  vm.runInNewContext(transpiled.outputText, sandbox, {
+    filename: absFilePath,
+  });
+  return moduleObj.exports;
+}
+
+function isNonEmptyString(val) {
+  return typeof val === "string" && val.trim().length > 0;
+}
+
+function validateQuestionList(questions, sourceLabel, globalSeenIds) {
+  if (!Array.isArray(questions)) {
+    addError(sourceLabel, `Expected questions array, got ${typeof questions}`);
+    return 0;
+  }
+
+  let validCount = 0;
+  questions.forEach((q, idx) => {
+    const qRef =
+      q && typeof q === "object" && isNonEmptyString(q.id)
+        ? `${sourceLabel}#${q.id}`
+        : `${sourceLabel}[index=${idx}]`;
+
+    if (!q || typeof q !== "object") {
+      addError(qRef, "Question entry must be an object.");
+      return;
+    }
+
+    if (!isNonEmptyString(q.id)) {
+      addError(qRef, "Missing or empty question `id`.");
+    } else {
+      const prevSource = globalSeenIds.get(q.id);
+      if (prevSource) {
+        addError(
+          qRef,
+          `Duplicate question ID "${q.id}" (already defined in ${prevSource}).`
+        );
+      } else {
+        globalSeenIds.set(q.id, sourceLabel);
+      }
+    }
+
+    const promptText = q.question ?? q.prompt;
+    if (!isNonEmptyString(promptText)) {
+      addError(qRef, "Question prompt (`question`) must be a non-empty string.");
+    }
+
+    if (!Array.isArray(q.options) || q.options.length < 2) {
+      addError(
+        qRef,
+        `Question \`options\` must be an array with >= 2 choices (got ${
+          Array.isArray(q.options) ? q.options.length : typeof q.options
+        }).`
+      );
+      return;
+    }
+
+    q.options.forEach((opt, optIdx) => {
+      if (!isNonEmptyString(opt)) {
+        addError(qRef, `Option at index ${optIdx} must be a non-empty string.`);
+      }
+    });
+
+    const hasIndex = typeof q.correctIndex === "number";
+    const hasText = isNonEmptyString(q.correctAnswerText);
+
+    if (!hasIndex && !hasText) {
+      addError(
+        qRef,
+        "Question must specify `correctIndex` or `correctAnswerText`."
+      );
+    }
+
+    if (hasIndex) {
+      if (
+        !Number.isInteger(q.correctIndex) ||
+        q.correctIndex < 0 ||
+        q.correctIndex >= q.options.length
+      ) {
+        addError(
+          qRef,
+          `\`correctIndex\` (${q.correctIndex}) is out of bounds for options length ${q.options.length}.`
+        );
+      } else if (hasText && q.options[q.correctIndex] !== q.correctAnswerText) {
+        addError(
+          qRef,
+          `\`correctIndex\` (${q.correctIndex} -> "${q.options[q.correctIndex]}") does not match \`correctAnswerText\` ("${q.correctAnswerText}").`
+        );
+      }
+    } else if (hasText) {
+      const derivedIdx = q.options.indexOf(q.correctAnswerText);
+      if (derivedIdx < 0 || derivedIdx >= q.options.length) {
+        addError(
+          qRef,
+          `\`correctAnswerText\` ("${q.correctAnswerText}") does not match any entry in \`options\`.`
+        );
+      }
+    }
+
+    if (!isNonEmptyString(q.explanation)) {
+      addWarning(qRef, "Question `explanation` is empty.");
+    }
+
+    validCount += 1;
+  });
+
+  return validCount;
+}
+
+function validateLearnBlock(block, blockRef) {
+  if (!block || typeof block !== "object") {
+    addError(blockRef, "Learn block must be an object.");
+    return;
+  }
+
+  switch (block.type) {
+    case "bullets":
+    case "traps": {
+      if (!Array.isArray(block.items) || block.items.length === 0) {
+        addError(
+          blockRef,
+          `\`${block.type}\` block requires a non-empty \`items\` string array.`
+        );
+      } else {
+        block.items.forEach((item, i) => {
+          if (!isNonEmptyString(item)) {
+            addError(
+              blockRef,
+              `\`${block.type}.items[${i}]\` must be a non-empty string.`
+            );
+          }
+        });
+      }
+      break;
+    }
+
+    case "compare": {
+      if (!Array.isArray(block.headers) || block.headers.length < 2) {
+        addError(
+          blockRef,
+          "`compare` block requires `headers` array with at least 2 columns."
+        );
+        return;
+      }
+      if (!Array.isArray(block.rows) || block.rows.length === 0) {
+        addError(
+          blockRef,
+          "`compare` block requires a non-empty `rows` 2D array."
+        );
+        return;
+      }
+      block.rows.forEach((row, rIdx) => {
+        if (!Array.isArray(row) || row.length !== block.headers.length) {
+          addError(
+            blockRef,
+            `\`compare.rows[${rIdx}]\` length (${
+              Array.isArray(row) ? row.length : "non-array"
+            }) must match headers length (${block.headers.length}).`
+          );
+        }
+      });
+      break;
+    }
+
+    case "code": {
+      if (!VALID_CODE_LANGUAGES.has(block.language)) {
+        addError(
+          blockRef,
+          `\`code\` block language must be one of csharp | cpp | cs (got "${block.language}").`
+        );
+      }
+      if (!isNonEmptyString(block.code)) {
+        addError(blockRef, "`code` block requires non-empty `code` string.");
+      }
+      break;
+    }
+
+    case "formula": {
+      if (!isNonEmptyString(block.latex)) {
+        addError(blockRef, "`formula` block requires non-empty `latex` string.");
+      }
+      if (!Array.isArray(block.symbols)) {
+        addError(blockRef, "`formula` block requires `symbols` array.");
+      } else {
+        block.symbols.forEach((sym, sIdx) => {
+          if (
+            !sym ||
+            typeof sym !== "object" ||
+            !isNonEmptyString(sym.symbol) ||
+            !isNonEmptyString(sym.meaning)
+          ) {
+            addError(
+              blockRef,
+              `\`formula.symbols[${sIdx}]\` requires non-empty \`symbol\` and \`meaning\`.`
+            );
+          }
+        });
+      }
+      if (block.workedExample !== undefined) {
+        const we = block.workedExample;
+        if (
+          !we ||
+          typeof we !== "object" ||
+          !isNonEmptyString(we.given) ||
+          !Array.isArray(we.steps) ||
+          we.steps.length === 0 ||
+          !isNonEmptyString(we.result)
+        ) {
+          addError(
+            blockRef,
+            "`formula.workedExample` requires non-empty `given`, `steps[]`, and `result`."
+          );
+        }
+      }
+      break;
+    }
+
+    default:
+      addError(
+        blockRef,
+        `Unknown Learn block type "${String(block.type)}". Expected bullets | compare | code | formula | traps.`
+      );
+  }
+}
+
+function validateLectures(lectures, sourceLabel) {
+  if (!Array.isArray(lectures)) {
+    addError(sourceLabel, `Expected lectures array, got ${typeof lectures}`);
+    return { lectureCount: 0, blockCount: 0 };
+  }
+
+  let blockCount = 0;
+  lectures.forEach((lec, lIdx) => {
+    const lRef =
+      lec && isNonEmptyString(lec.id)
+        ? `${sourceLabel}#${lec.id}`
+        : `${sourceLabel}[lecture=${lIdx}]`;
+
+    if (!lec || typeof lec !== "object") {
+      addError(lRef, "Lecture must be an object.");
+      return;
+    }
+    if (!isNonEmptyString(lec.id) || !isNonEmptyString(lec.title)) {
+      addError(lRef, "Lecture requires non-empty `id` and `title`.");
+    }
+    if (!Array.isArray(lec.sections)) {
+      addError(lRef, "Lecture requires `sections` array.");
+      return;
+    }
+
+    lec.sections.forEach((sec, sIdx) => {
+      const sRef =
+        sec && isNonEmptyString(sec.id)
+          ? `${lRef}/${sec.id}`
+          : `${lRef}[section=${sIdx}]`;
+
+      if (!sec || typeof sec !== "object") {
+        addError(sRef, "Lesson section must be an object.");
+        return;
+      }
+      if (!isNonEmptyString(sec.id) || !isNonEmptyString(sec.title)) {
+        addError(sRef, "Lesson section requires non-empty `id` and `title`.");
+      }
+      const hasBlocks = Array.isArray(sec.blocks) && sec.blocks.length > 0;
+      if (!isNonEmptyString(sec.content) && !hasBlocks) {
+        addError(
+          sRef,
+          "Lesson section must have non-empty `content` or at least one `blocks` item."
+        );
+      }
+      if (Array.isArray(sec.blocks)) {
+        sec.blocks.forEach((block, bIdx) => {
+          blockCount += 1;
+          validateLearnBlock(block, `${sRef}/blocks[${bIdx}]`);
+        });
+      }
+    });
+  });
+
+  return { lectureCount: lectures.length, blockCount };
+}
+
+function validateExamNightJson(sheet, sourceLabel) {
+  if (sheet === null || sheet === undefined) return;
+  if (typeof sheet !== "object" || Array.isArray(sheet)) {
+    addError(sourceLabel, "Exam night JSON must be an object.");
+    return;
+  }
+  for (const key of ["keyNumbers", "distinctions", "keyFormulasOrProofs"]) {
+    if (sheet[key] !== undefined && !Array.isArray(sheet[key])) {
+      addError(sourceLabel, `\`${key}\` must be an array when present.`);
+    }
+  }
+}
+
+function validateGeneratedPdfs() {
+  if (!fs.existsSync(GENERATED_PDFS_PATH)) {
+    addError(
+      "src/content/generated/pdfs.json",
+      "File does not exist. Run `npm run sync:pdfs` first."
+    );
+    return 0;
+  }
+
+  const parsed = JSON.parse(fs.readFileSync(GENERATED_PDFS_PATH, "utf8"));
+  if (!Array.isArray(parsed)) {
+    addError("src/content/generated/pdfs.json", "Root value must be an array.");
+    return 0;
+  }
+
+  parsed.forEach((pdf, idx) => {
+    const pRef = `pdfs.json[${pdf?.id ?? idx}]`;
+    if (!pdf || typeof pdf !== "object") {
+      addError(pRef, "PDF entry must be an object.");
+      return;
+    }
+    if (
+      !isNonEmptyString(pdf.id) ||
+      !isNonEmptyString(pdf.subjectId) ||
+      !isNonEmptyString(pdf.title) ||
+      !isNonEmptyString(pdf.url)
+    ) {
+      addError(pRef, "PDF entry requires non-empty id, subjectId, title, and url.");
+      return;
+    }
+    if (!VALID_PDF_CATEGORIES.has(pdf.category)) {
+      addError(pRef, `Invalid PDF category "${pdf.category}".`);
+    }
+
+    if (!pdf.isExternal && pdf.url.startsWith("/")) {
+      const decodedRel = pdf.url
+        .split("/")
+        .filter(Boolean)
+        .map((seg) => decodeURIComponent(seg))
+        .join(path.sep);
+      const diskPath = path.join(PUBLIC_DIR, decodedRel);
+      if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) {
+        addError(
+          pRef,
+          `Local PDF path "${pdf.url}" does not exist on disk at public/${decodedRel}.`
+        );
+      }
+    }
+  });
+
+  return parsed.length;
+}
+
+function main() {
+  const globalSeenQuestionIds = new Map();
+  let totalQuestions = 0;
+  let totalLectures = 0;
+  let totalBlocks = 0;
+
+  // 1. Validate Base TS Subject Bundles (LAN011, MGT101, CSE014)
+  const baseTsModules = [
+    { file: "arabic-101.ts", exportName: "ARABIC_101_RAW" },
+    { file: "mgt-101.ts", exportName: "MGT_101_RAW" },
+    { file: "cs-101.ts", exportName: "CS_101_RAW" },
+  ];
+
+  for (const mod of baseTsModules) {
+    const absPath = path.join(SUBJECTS_DIR, mod.file);
+    const relLabel = `src/content/subjects/${mod.file}`;
+    const loaded = loadTsDataModule(absPath);
+    const raw = loaded[mod.exportName];
+    if (!raw || typeof raw !== "object") {
+      addError(relLabel, `Missing expected export ${mod.exportName}`);
+      continue;
+    }
+    totalQuestions += validateQuestionList(
+      raw.questions ?? [],
+      relLabel,
+      globalSeenQuestionIds
+    );
+    const lecStats = validateLectures(raw.lectures ?? [], relLabel);
+    totalLectures += lecStats.lectureCount;
+    totalBlocks += lecStats.blockCount;
+    validateExamNightJson(raw.examNightSheet, relLabel);
+  }
+
+  // 2. Validate All Modular Per-Subject JSON Folders under src/content/subjects/<subjectId>/
+  const subjectFolders = fs
+    .readdirSync(SUBJECTS_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith("."))
+    .map((d) => d.name)
+    .sort();
+
+  for (const folder of subjectFolders) {
+    const folderAbs = path.join(SUBJECTS_DIR, folder);
+    const qFile = path.join(folderAbs, "questions.json");
+    const lFile = path.join(folderAbs, "learn.json");
+    const eFile = path.join(folderAbs, "exam-night.json");
+
+    if (fs.existsSync(qFile)) {
+      const rel = `src/content/subjects/${folder}/questions.json`;
+      try {
+        const qJson = JSON.parse(fs.readFileSync(qFile, "utf8"));
+        totalQuestions += validateQuestionList(
+          qJson,
+          rel,
+          globalSeenQuestionIds
+        );
+      } catch (err) {
+        addError(rel, `Invalid JSON: ${err.message}`);
+      }
+    }
+
+    if (fs.existsSync(lFile)) {
+      const rel = `src/content/subjects/${folder}/learn.json`;
+      try {
+        const lJson = JSON.parse(fs.readFileSync(lFile, "utf8"));
+        const stats = validateLectures(lJson, rel);
+        totalLectures += stats.lectureCount;
+        totalBlocks += stats.blockCount;
+      } catch (err) {
+        addError(rel, `Invalid JSON: ${err.message}`);
+      }
+    }
+
+    if (fs.existsSync(eFile)) {
+      const rel = `src/content/subjects/${folder}/exam-night.json`;
+      try {
+        const eJson = JSON.parse(fs.readFileSync(eFile, "utf8"));
+        validateExamNightJson(eJson, rel);
+      } catch (err) {
+        addError(rel, `Invalid JSON: ${err.message}`);
+      }
+    }
+  }
+
+  // 3. Validate Generated PDFs Index
+  const pdfCount = validateGeneratedPdfs();
+
+  for (const w of warnings) {
+    console.warn(w);
+  }
+
+  if (errors.length > 0) {
+    for (const e of errors) {
+      console.error(e);
+    }
+    console.error(
+      `\n[validate:content] FAILED with ${errors.length} error(s) and ${warnings.length} warning(s).`
+    );
+    process.exit(1);
+  }
+
+  console.log(
+    `[validate:content] OK — ${subjectFolders.length} modular subject folders, ${totalLectures} lectures, ${totalBlocks} modular Learn blocks, ${totalQuestions} unique verified questions, ${pdfCount} synced PDFs (${warnings.length} warnings, 0 errors).`
+  );
+}
+
+main();

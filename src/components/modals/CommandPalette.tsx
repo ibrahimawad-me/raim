@@ -13,6 +13,9 @@ import {
   X,
 } from "lucide-react";
 import {
+  TOTAL_VERIFIED_QUESTIONS,
+} from "@/content/registry";
+import {
   querySearchIndex,
   type SearchCategory,
   type SearchItem,
@@ -235,7 +238,7 @@ export function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={copy.palette.placeholder}
+            placeholder={copy.palette.placeholder(TOTAL_VERIFIED_QUESTIONS)}
             aria-label={copy.nav.search}
             className="w-full bg-transparent text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
@@ -286,7 +289,9 @@ export function CommandPalette() {
                     const idx = runningIndex++;
                     const isSelected = idx === clampedIndex;
                     const displayTitle =
-                      item.category === "actions" && uiLang === "ar" && item.titleAr
+                      (item.category === "actions" || item.category === "courses") &&
+                      uiLang === "ar" &&
+                      item.titleAr
                         ? item.titleAr
                         : item.title;
                     const displaySubtitle =
@@ -296,7 +301,7 @@ export function CommandPalette() {
                     const displayBadge =
                       uiLang === "ar" && item.badgeAr ? item.badgeAr : item.badge;
                     const isNativeArTitle =
-                      item.category === "actions"
+                      item.category === "actions" || item.category === "courses"
                         ? uiLang === "ar"
                         : item.nativeLang === "ar";
 

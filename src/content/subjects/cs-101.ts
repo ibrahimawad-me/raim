@@ -1,50 +1,79 @@
-import { getSubjectById } from "@/content/registry";
 import type { SubjectContentBundle } from "@/types/curriculum";
 
-export const CS_101_CONTENT: SubjectContentBundle = {
-  subject: getSubjectById("cs-101")!,
+export const CS_101_RAW: Omit<SubjectContentBundle, "subject" | "pdfs"> = {
   lectures: [
     {
       id: "cs-ch-1",
-      subjectId: "cs-101",
+      subjectId: "cse014",
       number: 1,
-      title: "Memory, Types & Operators",
-      summary: "Integer truncation, implicit type promotion, and prefix/postfix evaluation rules.",
-      updatedAt: "2026-12-27",
+      title: "Types, Operators & Control Flow (C#)",
+      summary: "C# value types, integer truncation, explicit casting, and prefix/postfix evaluation rules.",
+      updatedAt: "2026-12-28",
       sections: [
         {
           id: "cs-1-1",
           number: "1.1",
-          title: "Integer Division & Type Promotion",
+          title: "Integer Division & Type Promotion in C#",
           guidingQuestion:
-            "Why does `double x = 5 / 2;` store `2.0` instead of `2.5` even though `x` is a `double`?",
+            "Why does `double x = 5 / 2;` store `2.0` instead of `2.5` in C# even though `x` is a `double`?",
           isExamFocused: true,
-          updatedAt: "2026-12-27",
+          updatedAt: "2026-12-28",
           content:
-            "In C++, arithmetic operators determine their result type from their operands BEFORE assignment happens. When both operands of `/` are `int`, C++ performs integer division and truncates the fractional part toward zero. Only after `5 / 2` evaluates to `2` is that integer widened to `2.0` for assignment to `double x`. To preserve decimals, at least one operand must be a floating-point type such as `5.0 / 2` or `static_cast<double>(a) / b`.",
-          codeSnippet: {
-            language: "cpp",
-            filename: "division_trace.cpp",
-            code: `#include <iostream>
-using namespace std;
+            "In C# (and C-family structured languages), arithmetic operators determine their result type strictly from their operands BEFORE assignment happens. When both operands of `/` are `int`, C# performs integer division and truncates the fractional part toward zero. Only after `5 / 2` evaluates to `2` is that integer widened to `2.0` for assignment to `double x`. To preserve decimals, promote at least one operand using `5.0 / 2` or an explicit `(double)a / b` cast.",
+          blocks: [
+            {
+              type: "bullets",
+              title: "Key Takeaways",
+              items: [
+                "`int / int` always truncates toward zero before assignment occurs.",
+                "Explicitly cast at least one operand (`(double)sum / count`) to force floating-point division.",
+                "In C#, `decimal` (`128-bit`) is used for exact financial values (`m` suffix), while `double` (`64-bit`) is the default for real literals.",
+              ],
+            },
+            {
+              type: "compare",
+              title: "C# Numeric Division & Casting Behaviour",
+              headers: ["Expression", "Evaluated Type", "Result", "Why"],
+              rows: [
+                ["5 / 2", "int", "2", "Both operands are int; fraction truncated"],
+                ["(double)(5 / 2)", "double", "2.0", "Cast happens too late (after int division)"],
+                ["(double)5 / 2", "double", "2.5", "5 promoted first, then double / int -> 2.5"],
+                ["5 / 2.0", "double", "2.5", "Right literal 2.0 promotes expression to double"],
+              ],
+            },
+            {
+              type: "code",
+              language: "csharp",
+              filename: "DivisionTrace.cs",
+              code: `using System;
 
-int main() {
-    double a = 5 / 2;                    // 2.0 (int / int first)
-    double b = 5.0 / 2;                  // 2.5 (promoted to double)
-    double c = static_cast<double>(5) / 2; // 2.5 (explicit cast)
-    cout << a << " | " << b << " | " << c << endl;
-    return 0;
+class Program {
+    static void Main() {
+        double a = 5 / 2;            // 2 (int / int first, then widened)
+        double b = 5.0 / 2;          // 2.5 (promoted to double)
+        double c = (double)5 / 2;    // 2.5 (explicit C# cast before /)
+        Console.WriteLine($"{a} | {b} | {c}");
+    }
 }`,
-            caption: "Output: 2 | 2.5 | 2.5",
-          },
+              caption: "Output: 2 | 2.5 | 2.5",
+            },
+            {
+              type: "traps",
+              items: [
+                "Writing `(double)(sum / count)` still truncates! Put the cast on one operand: `(double)sum / count`.",
+                "In C#, assigning a `double` literal like `float f = 3.5;` fails to compile without the `f` suffix (`3.5f`).",
+                "Dividing an `int` by `0` throws `DivideByZeroException` at runtime, whereas `5.0 / 0.0` yields `Infinity`.",
+              ],
+            },
+          ],
           examNote:
-            "Watch compound expressions like `(9 / 5) * c + 32`: because `9 / 5` is `1`, the entire Celsius-to-Fahrenheit formula silently breaks unless written as `9.0 / 5.0`.",
+            "Watch compound expressions like `(9 / 5) * c + 32`: because `9 / 5` evaluates to `1`, the Celsius-to-Fahrenheit formula silently breaks unless written as `9.0 / 5.0` or `(double)9 / 5`.",
           rememberBox:
-            "The modulo operator `%` ONLY works on integral types (`int`, `long`, `char`). Applying `%` to a `double` or `float` causes a compile-time error.",
+            "C# forbids implicit narrowing conversions (`int n = 3.9;` is a compile error — you must write `int n = (int)3.9;` or `Convert.ToInt32(...)`).",
           quickSummary: [
             "`int / int` always truncates toward zero before assignment.",
-            "Promote at least one operand (`5.0 / 2` or `static_cast<double>(x)`) for floating-point division.",
-            "`%` is valid strictly for integers; its sign matches the left operand in C++11+.",
+            "Promote at least one operand (`5.0 / 2` or `(double)x / y`) for floating-point division.",
+            "`Convert.ToInt32(2.5)` uses banker's rounding (rounds to nearest even `2`), whereas `(int)2.9` truncates to `2`.",
           ],
         },
         {
@@ -168,65 +197,6 @@ int main() {
           ],
         },
       ],
-    },
-  ],
-  pdfs: [
-    {
-      id: "cs-pdf-1",
-      title: "Lecture 01 — Memory Model, Data Types & Type Casting",
-      lectureNo: 1,
-      lectureGroup: "Lecture 01",
-      lectureGroupAr: "المحاضرة 01",
-      category: "slides",
-      url: "/pdfs/cs-101/lec-01-types-memory.pdf",
-      size: "1.8 MB",
-      updatedAt: "2026-12-19",
-    },
-    {
-      id: "cs-pdf-2",
-      title: "Operators, Precedence Table & Prefix/Postfix Trace Sheet",
-      lectureNo: 1,
-      lectureGroup: "Lecture 01",
-      lectureGroupAr: "المحاضرة 01",
-      category: "summary",
-      url: "/pdfs/cs-101/sum-01-operators-tracing.pdf",
-      size: "640 KB",
-      updatedAt: "2026-12-27",
-      isNew: true,
-    },
-    {
-      id: "cs-pdf-3",
-      title: "Lecture 02 — Functions, Call Stack, Arrays & Pointers",
-      lectureNo: 2,
-      lectureGroup: "Lecture 02",
-      lectureGroupAr: "المحاضرة 02",
-      category: "slides",
-      url: "/pdfs/cs-101/lec-02-functions-pointers.pdf",
-      size: "2.3 MB",
-      updatedAt: "2026-12-25",
-    },
-    {
-      id: "cs-pdf-4",
-      title: "Pointer Arithmetic & Reference Traps — 1-Page Reference",
-      lectureNo: 2,
-      lectureGroup: "Lecture 02",
-      lectureGroupAr: "المحاضرة 02",
-      category: "summary",
-      url: "/pdfs/cs-101/sum-02-pointers.pdf",
-      size: "490 KB",
-      updatedAt: "2026-12-27",
-      isNew: true,
-    },
-    {
-      id: "cs-pdf-5",
-      title: "Verified Past Midterm & Practical Tracing Solutions",
-      lectureGroup: "Exam Archive",
-      lectureGroupAr: "أرشيف الامتحانات",
-      category: "past-exam",
-      url: "/pdfs/cs-101/past-midterm-solutions.pdf",
-      size: "1.2 MB",
-      updatedAt: "2026-12-26",
-      isNew: true,
     },
   ],
   examNightSheet: {

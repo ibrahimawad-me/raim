@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sync:pdfs": "node scripts/sync-pdfs.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "predev": "node scripts/sync-pdfs.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-pdfs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -11,6 +15,7 @@
   "dependencies": {
     "html-to-image": "^2.3.57",
     "jspdf": "^4.2.1",
+    "katex": "^0.19.4",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
@@ -18,6 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
+    "@types/katex": "^0.16.8",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",

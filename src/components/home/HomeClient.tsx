@@ -7,10 +7,11 @@ import {
   ACADEMIC_LEVELS,
   ACADEMIC_SEMESTERS,
   DEFAULT_SUBJECT_ID,
-  SUBJECTS,
+  TOTAL_VERIFIED_QUESTIONS,
   getDaysUntilExam,
   getSubjectById,
   getSubjectsByTerm,
+  isSubjectOpen,
 } from "@/content/registry";
 import { getSubjectContent } from "@/content/subjects";
 import type { AcademicLevel, AcademicSemester } from "@/types/curriculum";
@@ -67,7 +68,7 @@ export function HomeClient() {
 
   const resumeSubject = useMemo(() => {
     const candidate = getSubjectById(lastVisited.subjectId);
-    if (candidate && candidate.status === "live") return candidate;
+    if (candidate && isSubjectOpen(candidate.status)) return candidate;
     return getSubjectById(DEFAULT_SUBJECT_ID)!;
   }, [lastVisited.subjectId]);
 
@@ -112,10 +113,7 @@ export function HomeClient() {
     return formatSmartBreakdown(smartPlan.breakdown, copy);
   }, [smartPlan, copy]);
 
-  const totalVerifiedQuestions = useMemo(
-    () => SUBJECTS.reduce((sum, s) => sum + s.questionCount, 0),
-    []
-  );
+  const totalVerifiedQuestions = TOTAL_VERIFIED_QUESTIONS;
 
   const levelOptions = useMemo(
     () =>

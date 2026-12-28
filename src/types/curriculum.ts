@@ -1,7 +1,7 @@
 export type AcademicLevel = 1 | 2 | 3 | 4;
 export type AcademicSemester = 1 | 2;
 export type ContentLanguage = "ar" | "en";
-export type SubjectStatus = "live" | "coming-soon";
+export type SubjectStatus = "active" | "completed" | "coming_soon";
 
 export type WorkspaceTab =
   | "overview"
@@ -30,9 +30,63 @@ export interface Subject {
   tfCount: number;
   lectureCount: number;
   hasPracticalLab?: boolean;
-  /** Optional ISO date string (e.g. "2027-01-12"); countdown hides cleanly when unset. */
+  /** ISO datetime string with Cairo offset (e.g. "2026-12-30T13:00:00+02:00") */
   examDate?: string;
 }
+
+export interface LearnBulletsBlock {
+  type: "bullets";
+  title?: string;
+  items: string[];
+}
+
+export interface LearnCompareBlock {
+  type: "compare";
+  title?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface LearnCodeBlock {
+  type: "code";
+  language: "csharp" | "cpp" | "cs";
+  filename?: string;
+  code: string;
+  caption?: string;
+}
+
+export interface LearnFormulaSymbol {
+  symbol: string;
+  meaning: string;
+  unit?: string;
+}
+
+export interface LearnFormulaWorkedExample {
+  given: string;
+  steps: string[];
+  result: string;
+}
+
+export interface LearnFormulaBlock {
+  type: "formula";
+  title?: string;
+  latex: string;
+  symbols: LearnFormulaSymbol[];
+  workedExample?: LearnFormulaWorkedExample;
+}
+
+export interface LearnTrapsBlock {
+  type: "traps";
+  title?: string;
+  items: string[];
+}
+
+export type LearnBlock =
+  | LearnBulletsBlock
+  | LearnCompareBlock
+  | LearnCodeBlock
+  | LearnFormulaBlock
+  | LearnTrapsBlock;
 
 export interface LessonSection {
   id: string;
@@ -48,6 +102,7 @@ export interface LessonSection {
     code: string;
     caption?: string;
   };
+  blocks?: LearnBlock[];
   examNote?: string;
   rememberBox?: string;
   quickSummary?: string[];
@@ -63,19 +118,23 @@ export interface Lecture {
   sections: LessonSection[];
 }
 
-export type PdfCategory = "slides" | "summary" | "past-exam";
+export type PdfCategory =
+  | "lecture"
+  | "summary"
+  | "bank"
+  | "sheet"
+  | "resource";
 
 export interface PdfResource {
   id: string;
+  subjectId: string;
   title: string;
-  lectureNo?: number;
-  lectureGroup: string;
-  lectureGroupAr?: string;
+  titleAr?: string;
   category: PdfCategory;
   url: string;
-  size?: string;
-  updatedAt?: string;
-  isNew?: boolean;
+  fileName?: string;
+  sizeLabel?: string;
+  isExternal?: boolean;
 }
 
 export interface ExamNightNumberItem {
@@ -119,6 +178,8 @@ export interface Question {
   code?: string;
   options: string[];
   correctAnswerText: string;
+  /** Optional raw 0-based index supported in JSON drops; normalized to correctAnswerText */
+  correctIndex?: number;
   hintAr?: string;
   explanation: string;
   conflictNote?: string;

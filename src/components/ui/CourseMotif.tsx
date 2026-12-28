@@ -13,8 +13,90 @@ interface CourseMotifProps {
 export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
   const baseClass = `w-24 h-12 max-h-[52px] pointer-events-none select-none text-[var(--text-primary)] opacity-[0.06] group-hover:opacity-[0.11] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`;
 
-  // CS 101: minimal memory-address grid & pointer node
-  if (subjectId === "cs-101") {
+  // PSC101: minimal architectural balance scale & civic column geometry
+  if (subjectId === "psc101") {
+    return (
+      <svg
+        width="96"
+        height="48"
+        viewBox="0 0 96 48"
+        fill="none"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        {/* Civic pediment & central pillar */}
+        <line x1="20" y1="43" x2="76" y2="43" stroke="currentColor" strokeWidth="1" />
+        <line x1="30" y1="40" x2="66" y2="40" stroke="currentColor" strokeWidth="1" />
+        <line x1="48" y1="8" x2="48" y2="40" stroke="currentColor" strokeWidth="1" />
+        <circle cx="48" cy="8" r="2" stroke="currentColor" strokeWidth="1" />
+        {/* Balance beam */}
+        <line x1="18" y1="14" x2="78" y2="14" stroke="currentColor" strokeWidth="1" />
+        {/* Left scale pan */}
+        <line x1="22" y1="14" x2="15" y2="27" stroke="currentColor" strokeWidth="1" />
+        <line x1="22" y1="14" x2="29" y2="27" stroke="currentColor" strokeWidth="1" />
+        <path
+          d="M13 27H31C30 31 26.5 33.5 22 33.5C17.5 33.5 14 31 13 27Z"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        {/* Right scale pan */}
+        <line x1="74" y1="14" x2="67" y2="27" stroke="currentColor" strokeWidth="1" />
+        <line x1="74" y1="14" x2="81" y2="27" stroke="currentColor" strokeWidth="1" />
+        <path
+          d="M65 27H83C82 31 78.5 33.5 74 33.5C69.5 33.5 66 31 65 27Z"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+      </svg>
+    );
+  }
+
+  // PHY211: clean sinusoidal wave & electric-field dipole arc geometry
+  if (subjectId === "phy211") {
+    return (
+      <svg
+        width="96"
+        height="48"
+        viewBox="0 0 96 48"
+        fill="none"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        {/* Horizontal axis */}
+        <line
+          x1="6"
+          y1="26"
+          x2="90"
+          y2="26"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="2 3"
+        />
+        {/* Electric dipole field arcs */}
+        <path
+          d="M24 26C31 10 65 10 72 26"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <path
+          d="M24 26C31 42 65 42 72 26"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        {/* Harmonic wave */}
+        <path
+          d="M8 26C14 14 20 14 26 26C32 38 38 38 44 26C50 14 56 14 62 26C68 38 74 38 80 26C83 20 86 18 89 20"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <circle cx="24" cy="26" r="2.5" stroke="currentColor" strokeWidth="1" />
+        <circle cx="72" cy="26" r="2.5" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
+
+  // CSE014: minimal structured control-flow & memory-address node grid
+  if (subjectId === "cse014" || subjectId === "cs-101") {
     return (
       <svg
         width="96"
@@ -42,8 +124,8 @@ export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
     );
   }
 
-  // Arabic 101: clean geometric calligraphy baseline grid & proportional stroke arc
-  if (subjectId === "arabic-101") {
+  // LAN011: clean geometric calligraphy baseline grid & proportional stroke arc
+  if (subjectId === "lan011" || subjectId === "arabic-101") {
     return (
       <svg
         width="96"
@@ -68,8 +150,8 @@ export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
     );
   }
 
-  // MGT 101: minimal structural hierarchy / organizational lattice
-  if (subjectId === "mgt-101") {
+  // MGT101: minimal structural hierarchy / organizational lattice
+  if (subjectId === "mgt101" || subjectId === "mgt-101") {
     return (
       <svg
         width="96"
@@ -92,7 +174,7 @@ export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
     );
   }
 
-  // MATH 101 / Upcoming: clean truth-table / logic lattice
+  // MAT114 / Calculus & Analytic Geometry: Cartesian axes, smooth curve & tangent/integral lattice
   return (
     <svg
       width="96"
@@ -102,15 +184,21 @@ export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
       aria-hidden="true"
       className={baseClass}
     >
-      <rect x="8" y="5" width="80" height="38" rx="3.5" stroke="currentColor" strokeWidth="1" />
-      <line x1="8" y1="17" x2="88" y2="17" stroke="currentColor" strokeWidth="1" />
-      <line x1="8" y1="30" x2="88" y2="30" stroke="currentColor" strokeWidth="1" />
-      <line x1="35" y1="5" x2="35" y2="43" stroke="currentColor" strokeWidth="1" />
-      <line x1="62" y1="5" x2="62" y2="43" stroke="currentColor" strokeWidth="1" />
-      <circle cx="21.5" cy="23.5" r="1.8" stroke="currentColor" strokeWidth="1" />
-      <circle cx="48.5" cy="23.5" r="1.8" stroke="currentColor" strokeWidth="1" />
-      <circle cx="75" cy="23.5" r="1.8" stroke="currentColor" strokeWidth="1" />
-      <circle cx="75" cy="36.5" r="1.8" stroke="currentColor" strokeWidth="1" />
+      {/* Coordinate axes */}
+      <line x1="10" y1="40" x2="90" y2="40" stroke="currentColor" strokeWidth="1" />
+      <line x1="16" y1="6" x2="16" y2="44" stroke="currentColor" strokeWidth="1" />
+      {/* Riemann integral vertical slices */}
+      <rect x="28" y="29" width="11" height="11" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+      <rect x="39" y="21" width="11" height="19" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+      <rect x="50" y="13" width="11" height="27" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+      {/* Smooth calculus curve & tangent point */}
+      <path
+        d="M12 37C26 36 38 26 52 15C62 7 74 7 88 12"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <line x1="34" y1="30" x2="70" y2="4" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+      <circle cx="50" cy="17" r="2.2" stroke="currentColor" strokeWidth="1" />
     </svg>
   );
 }

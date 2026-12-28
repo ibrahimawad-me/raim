@@ -17,7 +17,12 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { DEFAULT_SUBJECT_ID, SUBJECTS } from "@/content/registry";
+import {
+  DEFAULT_SUBJECT_ID,
+  SUBJECTS,
+  isSubjectOpen,
+  resolveSubjectId,
+} from "@/content/registry";
 import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { RaimLogo } from "@/components/ui/RaimLogo";
@@ -129,7 +134,7 @@ export function Navbar() {
     }`;
 
   const defaultSubjectHref = `/subjects/${
-    lastVisited.subjectId || DEFAULT_SUBJECT_ID
+    resolveSubjectId(lastVisited.subjectId || DEFAULT_SUBJECT_ID)
   }`;
 
   if (focusMode) return null;
@@ -204,20 +209,32 @@ export function Navbar() {
                   </div>
                   <div className="flex flex-col gap-0.5">
                     {SUBJECTS.map((subject) => {
-                      const isLive = subject.status === "live";
-                      const nativeTitle =
-                        subject.lang === "ar" ? subject.titleAr : subject.title;
+                      const isOpen = isSubjectOpen(subject.status);
+                      const isArUi = uiLang === "ar";
+                      const displayTitle = isArUi
+                        ? subject.titleAr
+                        : subject.title;
+                      const badgeText =
+                        subject.status === "active"
+                          ? copy.nav.live
+                          : subject.status === "completed"
+                            ? copy.nav.archived
+                            : copy.nav.soon;
+                      const badgeClass =
+                        subject.status === "active"
+                          ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
+                          : "bg-[var(--surface-subtle)] text-[var(--text-tertiary)]";
                       return (
                         <button
                           key={subject.id}
                           type="button"
                           role="menuitem"
-                          disabled={!isLive}
+                          disabled={!isOpen}
                           onClick={() =>
-                            isLive && handleSelectSubject(subject.id)
+                            isOpen && handleSelectSubject(subject.id)
                           }
-                          className={`w-full rounded-xl px-3 py-2.5 text-start flex items-center justify-between gap-3 transition-colors duration-200 ${
-                            isLive
+                          className={`w-full rounded-xl px-3 py-2 text-start flex items-center justify-between gap-3 transition-colors duration-200 ${
+                            isOpen
                               ? "hover:bg-[var(--surface-subtle)] active:scale-[0.99] cursor-pointer text-[var(--text-primary)]"
                               : "opacity-55 cursor-not-allowed text-[var(--text-secondary)]"
                           }`}
@@ -231,27 +248,23 @@ export function Navbar() {
                             </span>
                             <p
                               className={`text-[13px] font-medium truncate mt-0.5 text-start ${
-                                subject.lang === "ar"
+                                isArUi
                                   ? "tracking-normal"
                                   : "ltr:tracking-[-0.01em] rtl:tracking-normal"
                               }`}
                             >
                               <bdi
-                                dir={subject.lang === "ar" ? "rtl" : "ltr"}
-                                lang={subject.lang}
+                                dir={isArUi ? "rtl" : "ltr"}
+                                lang={isArUi ? "ar" : "en"}
                               >
-                                {nativeTitle}
+                                {displayTitle}
                               </bdi>
                             </p>
                           </div>
                           <span
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                              isLive
-                                ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
-                                : "bg-[var(--surface-subtle)] text-[var(--text-tertiary)]"
-                            }`}
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${badgeClass}`}
                           >
-                            {isLive ? copy.nav.live : copy.nav.soon}
+                            {badgeText}
                           </span>
                         </button>
                       );

@@ -67,9 +67,17 @@ type BrowserMasteryFilter =
 interface BanksTabProps {
   bundle: SubjectContentBundle;
   smartLaunchNonce?: number;
+  lectureDrillRequest?: {
+    lectureId: string;
+    nonce: number;
+  } | null;
 }
 
-export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
+export function BanksTab({
+  bundle,
+  smartLaunchNonce = 0,
+  lectureDrillRequest = null,
+}: BanksTabProps) {
   const { subject, lectures, questions } = bundle;
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -87,6 +95,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
   const paramQuery = searchParams.get("q");
   const paramSmart = searchParams.get("smart");
   const lastHandledSmartNonceRef = useRef(0);
+  const lastHandledLectureNonceRef = useRef(0);
   const handledSmartParamRef = useRef(false);
 
   const [subView, setSubView] = useState<StudioSubView>(
@@ -257,6 +266,38 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
       handleLaunchSmartSession();
     }
   }, [smartLaunchNonce, handleLaunchSmartSession]);
+
+  // Launch targeted Lecture Drill when triggered from LearnTab
+  useEffect(() => {
+    if (
+      lectureDrillRequest &&
+      lectureDrillRequest.nonce > 0 &&
+      lectureDrillRequest.nonce !== lastHandledLectureNonceRef.current
+    ) {
+      lastHandledLectureNonceRef.current = lectureDrillRequest.nonce;
+      const lecQs = questions.filter(
+        (q) => q.lectureId === lectureDrillRequest.lectureId
+      );
+      if (!lecQs.length) return;
+      const lec = lectures.find(
+        (l) => l.id === lectureDrillRequest.lectureId
+      );
+      launchNewSession({
+        title: lec ? `${subject.code} · ${lec.title}` : subject.code,
+        mode: "practice",
+        qs: lecQs,
+        timerMinutes: 0,
+        shuffleQuestions: false,
+        shuffleOptions: true,
+      });
+    }
+  }, [
+    lectureDrillRequest,
+    questions,
+    lectures,
+    subject.code,
+    launchNewSession,
+  ]);
 
   // Launch Smart Session when navigated via ?tab=banks&smart=1 (e.g. from Home)
   useEffect(() => {

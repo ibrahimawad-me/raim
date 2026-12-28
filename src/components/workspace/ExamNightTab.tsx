@@ -36,7 +36,13 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
     }
   };
 
-  if (!examNightSheet) {
+  const hasContent =
+    Boolean(examNightSheet) &&
+    ((examNightSheet?.keyNumbers.length ?? 0) > 0 ||
+      (examNightSheet?.distinctions.length ?? 0) > 0 ||
+      (examNightSheet?.keyFormulasOrProofs.length ?? 0) > 0);
+
+  if (!examNightSheet || !hasContent) {
     return (
       <div className="surface-card rounded-2xl p-8 sm:p-10 text-center">
         <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">

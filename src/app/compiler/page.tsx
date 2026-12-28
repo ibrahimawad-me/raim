@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Loader2, Play, RotateCcw, Terminal } from "lucide-react";
 import {
   COMPILER_PRESETS,
-  consumeCompilerPrefill,
+  consumeCompilerHandoff,
   executeCode,
   type CompilerExecutionResult,
   type CompilerLanguage,
@@ -30,6 +30,10 @@ export default function CompilerPage() {
   const [result, setResult] = useState<CompilerExecutionResult | null>(null);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [handoffFilename, setHandoffFilename] = useState<string | null>(null);
+  const handoffCheckedRef = useRef(false);
+  const copyRef = useRef(copy);
+  copyRef.current = copy;
 
   const presets = COMPILER_PRESETS[language];
   const currentPreset = useMemo(
@@ -37,19 +41,24 @@ export default function CompilerPage() {
     [presets, presetId]
   );
 
-  // Load code passed from LearnTab "Try in Compiler" if present
+  // Auto-load snippet passed from LearnTab "Open in Compiler ->" (raim:compiler:handoff)
   useEffect(() => {
-    const prefill = consumeCompilerPrefill();
-    if (prefill) {
-      setLanguage(prefill.language);
-      setCode(prefill.code);
+    if (handoffCheckedRef.current) return;
+    handoffCheckedRef.current = true;
+    const handoff = consumeCompilerHandoff();
+    if (handoff) {
+      setLanguage(handoff.language);
+      setCode(handoff.code);
+      setHandoffFilename(handoff.filename ?? null);
       setStdin("");
       setResult(null);
+      showToast(copyRef.current.compilerPage.loadedFromLearn(handoff.sourceTitle));
     }
-  }, []);
+  }, [showToast]);
 
   const handleLanguageChange = (nextLang: CompilerLanguage) => {
     setLanguage(nextLang);
+    setHandoffFilename(null);
     const nextPresets = COMPILER_PRESETS[nextLang];
     const match =
       nextPresets.find((p) => p.id === presetId) ?? nextPresets[0];
@@ -61,6 +70,7 @@ export default function CompilerPage() {
 
   const handlePresetChange = (nextId: string) => {
     sound.tick();
+    setHandoffFilename(null);
     setPresetId(nextId);
     const match = presets.find((p) => p.id === nextId) ?? presets[0];
     setCode(match.code);
@@ -70,6 +80,7 @@ export default function CompilerPage() {
 
   const handleReset = () => {
     sound.tick();
+    setHandoffFilename(null);
     setCode(currentPreset.code);
     setStdin(currentPreset.stdin);
     setResult(null);
@@ -197,7 +208,7 @@ export default function CompilerPage() {
                 className="h-3.5 w-3.5 text-[var(--text-tertiary)]"
                 strokeWidth={1.6}
               />
-              <span>{currentPreset.filename}</span>
+              <span>{handoffFilename ?? currentPreset.filename}</span>
             </span>
 
             <div className="flex items-center gap-1.5">

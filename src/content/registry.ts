@@ -1,19 +1,118 @@
+import { LEGACY_SUBJECT_ID_MAP, resolveSubjectId } from "@/content/aliases";
+import { RAW_BUNDLES } from "@/content/subjects/raw-loader";
 import type {
   AcademicLevel,
   AcademicSemester,
   Subject,
+  SubjectStatus,
   UpdateDropItem,
 } from "@/types/curriculum";
+
+export { LEGACY_SUBJECT_ID_MAP, resolveSubjectId };
 
 export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [1, 2, 3, 4] as const;
 export const ACADEMIC_SEMESTERS: readonly AcademicSemester[] = [1, 2] as const;
 
-export const DEFAULT_SUBJECT_ID = "cs-101";
+export const DEFAULT_SUBJECT_ID = "cse014";
 
-export const SUBJECTS: Subject[] = [
+type SubjectSeed = Omit<
+  Subject,
+  "questionCount" | "mcqCount" | "tfCount" | "lectureCount"
+>;
+
+function hydrateSubjectCounts(seed: SubjectSeed): Subject {
+  const payload = RAW_BUNDLES[seed.id];
+  const questions = payload?.questions ?? [];
+  const lectures = payload?.lectures ?? [];
+  const mcqCount = questions.filter((q) => q.type === "mcq").length;
+  const tfCount = questions.filter((q) => q.type === "tf").length;
+  const sampleText =
+    questions[0]?.question ||
+    lectures[0]?.title ||
+    payload?.examNightSheet?.keyNumbers[0]?.label ||
+    "";
+  const detectedLang = sampleText
+    ? /[\u0600-\u06FF]/.test(sampleText)
+      ? "ar"
+      : "en"
+    : seed.lang;
+
+  return {
+    ...seed,
+    lang: detectedLang,
+    questionCount: questions.length,
+    mcqCount,
+    tfCount,
+    lectureCount: lectures.length,
+  };
+}
+
+/**
+ * Official NMU Fall 2026–2027 Level 1 · Semester 1 Curriculum Registry.
+ * Ordered for maximum exam-week utility:
+ *  1–3: Upcoming active exams (PSC101, PHY211, CSE014)
+ *  4–5: Completed exam archives open for revision (LAN011, MGT101)
+ *  6:   Coming soon (MAT114)
+ */
+const SUBJECT_SEEDS: SubjectSeed[] = [
   {
-    id: "arabic-101",
-    code: "ARABIC 101",
+    id: "psc101",
+    code: "PSC101",
+    title: "Introduction to Law and Human Rights",
+    titleAr: "مدخل إلى القانون وحقوق الإنسان",
+    level: 1,
+    semester: 1,
+    lang: "ar",
+    updatedAt: "2026-12-28",
+    verificationBadge: "Workspace ready",
+    verificationBadgeAr: "المساحة جاهزة",
+    status: "active",
+    examDate: "2026-12-30T13:00:00+02:00",
+    description:
+      "Theory of law, legal rules, constitutional principles, and international human rights.",
+    descriptionAr:
+      "نظرية القانون والقاعدة القانونية والمبادئ الدستورية وحقوق الإنسان.",
+  },
+  {
+    id: "phy211",
+    code: "PHY211",
+    title: "Physics II",
+    titleAr: "الفيزياء ٢",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2026-12-28",
+    verificationBadge: "Workspace ready",
+    verificationBadgeAr: "المساحة جاهزة",
+    status: "active",
+    examDate: "2027-01-02T13:00:00+02:00",
+    description:
+      "Electrostatics, Gauss's law, electric potential, capacitance, DC circuits, and magnetism.",
+    descriptionAr:
+      "الكهرباء الساكنة وقانون جاوس والجهد الكهربي والمكثفات ودوائر التيار والمغناطيسية.",
+  },
+  {
+    id: "cse014",
+    code: "CSE014",
+    title: "Structured Programming",
+    titleAr: "البرمجة الهيكلية (C#)",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2026-12-28",
+    verificationBadge: "Syllabus & labs verified",
+    verificationBadgeAr: "مطابق للمنهج والمعامل",
+    status: "active",
+    examDate: "2027-01-04T13:00:00+02:00",
+    description:
+      "C# structured control flow, value types, methods, arrays, and tracing drills.",
+    descriptionAr:
+      "أساسيات C# والتحكم في التدفق والدوال والمصفوفات وتدريبات تتبع الكود.",
+    hasPracticalLab: true,
+  },
+  {
+    id: "lan011",
+    code: "LAN011",
     title: "Arabic Language",
     titleAr: "اللغة العربية",
     level: 1,
@@ -22,83 +121,84 @@ export const SUBJECTS: Subject[] = [
     updatedAt: "2026-12-27",
     verificationBadge: "Verified against lectures",
     verificationBadgeAr: "مُراجع على المحاضرات",
-    status: "live",
-    description: "Grammar, syntax, linguistic communication, punctuation, and Arabic lexicons.",
-    descriptionAr: "الكلمة والكلام والإعراب والبناء والتواصل اللغوي والترقيم والمعاجم.",
-    questionCount: 245,
-    mcqCount: 111,
-    tfCount: 134,
-    lectureCount: 9,
+    status: "completed",
+    examDate: "2026-12-27T13:00:00+02:00",
+    description:
+      "Grammar, syntax, linguistic communication, punctuation, and Arabic lexicons.",
+    descriptionAr:
+      "الكلمة والكلام والإعراب والبناء والتواصل اللغوي والترقيم والمعاجم.",
   },
   {
-    id: "mgt-101",
-    code: "MGT 101",
-    title: "Principles of Management",
-    titleAr: "مبادئ الإدارة",
+    id: "mgt101",
+    code: "MGT101",
+    title: "Introduction to Management",
+    titleAr: "مقدمة في الإدارة",
     level: 1,
     semester: 1,
     lang: "en",
     updatedAt: "2026-12-26",
     verificationBadge: "Doctor test bank verified",
     verificationBadgeAr: "مُراجع من بنك أسئلة المادة",
-    status: "live",
-    description: "Stakeholders, decision-making, control process, negotiation, power, and emotions.",
-    descriptionAr: "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
-    questionCount: 100,
-    mcqCount: 100,
-    tfCount: 0,
-    lectureCount: 4,
+    status: "completed",
+    examDate: "2026-12-26T10:00:00+02:00",
+    description:
+      "Stakeholders, decision-making, control process, negotiation, power, and emotions.",
+    descriptionAr:
+      "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
   },
   {
-    id: "cs-101",
-    code: "CS 101",
-    title: "C++ Structured Programming",
-    titleAr: "البرمجة الهيكلية بلغة C++",
+    id: "mat114",
+    code: "MAT114",
+    title: "Analytical Geometry & Calculus I",
+    titleAr: "الهندسة التحليلية والتفاضل والتكامل ١",
     level: 1,
     semester: 1,
     lang: "en",
-    updatedAt: "2026-12-27",
-    verificationBadge: "Syllabus & labs verified",
-    verificationBadgeAr: "مطابق للمنهج والمعامل",
-    status: "live",
-    description: "Control flow, functions, arrays, pointers, and tracing drills.",
-    descriptionAr: "التحكم في التدفق والدوال والمصفوفات والمؤشرات وتتبع الكود.",
-    questionCount: 18,
-    mcqCount: 13,
-    tfCount: 5,
-    lectureCount: 2,
-    hasPracticalLab: true,
-  },
-  {
-    id: "math-101",
-    code: "MATH 101",
-    title: "Discrete Mathematics",
-    titleAr: "الرياضيات المتقطعة",
-    level: 1,
-    semester: 1,
-    lang: "en",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-28",
     verificationBadge: "In preparation",
     verificationBadgeAr: "قيد الإعداد",
-    status: "coming-soon",
-    description: "Propositional logic, sets, relations, proofs, and graph basics.",
-    descriptionAr: "المنطق الرياضي والمجموعات والعلاقات والإثباتات وأساسيات الرسوم.",
-    questionCount: 0,
-    mcqCount: 0,
-    tfCount: 0,
-    lectureCount: 0,
+    status: "coming_soon",
+    examDate: "2027-01-12T13:00:00+02:00",
+    description:
+      "Conic sections, limits, continuity, derivatives, optimization, and definite integrals.",
+    descriptionAr:
+      "القطوع المخروطية والنهايات والاتصال والاشتقاق وتطبيقات التكامل المحدد.",
   },
 ];
 
+export const SUBJECTS: Subject[] = SUBJECT_SEEDS.map(hydrateSubjectCounts);
+
+export const TOTAL_VERIFIED_QUESTIONS: number = SUBJECTS.reduce(
+  (sum, subject) => sum + subject.questionCount,
+  0
+);
+
+export function isSubjectOpen(status: SubjectStatus): boolean {
+  return status === "active" || status === "completed";
+}
+
 export const LATEST_DROPS: UpdateDropItem[] = [
   {
-    id: "drop-arb101-bank",
-    subjectId: "arabic-101",
+    id: "drop-cse014-csharp",
+    subjectId: "cse014",
+    tab: "learn",
+    courseCode: "CSE014",
+    title: "Structured Programming (C#) · Live .NET 10 handoff & drills",
+    titleAr: "البرمجة الهيكلية (C#) · ربط مباشر بالمترجم وتدريبات التتبع",
+    detail: "Modular Learn tables, one-tap C# compiler launch, and 18 verified drills",
+    detailAr: "جداول مقارنة وإرسال فوري لكود C# إلى المترجم مع 18 سؤال تتبع",
+    date: "Dec 28",
+    dateAr: "28 ديسمبر",
+    isNew: true,
+  },
+  {
+    id: "drop-lan011-bank",
+    subjectId: "lan011",
     tab: "banks",
-    courseCode: "ARABIC 101",
-    title: "245 verified questions across 9 lectures",
-    titleAr: "245 سؤالًا مراجَعًا عبر 9 محاضرات كاملة",
-    detail: "9 balanced exam models, coverage matrix, and Exam Night sheet",
+    courseCode: "LAN011",
+    title: `${RAW_BUNDLES.lan011.questions.length} verified questions across ${RAW_BUNDLES.lan011.lectures.length} lectures`,
+    titleAr: `${RAW_BUNDLES.lan011.questions.length} سؤالًا مراجَعًا عبر ${RAW_BUNDLES.lan011.lectures.length} محاضرات كاملة`,
+    detail: "9 balanced exam models, coverage matrix, and Exam Night PDF sheet",
     detailAr: "9 نماذج امتحانات متوازنة ومصفوفة تغطية وورقة ليلة الامتحان",
     date: "Dec 27",
     dateAr: "27 ديسمبر",
@@ -106,62 +206,53 @@ export const LATEST_DROPS: UpdateDropItem[] = [
   },
   {
     id: "drop-mgt101-bank",
-    subjectId: "mgt-101",
+    subjectId: "mgt101",
     tab: "banks",
-    courseCode: "MGT 101",
-    title: "100-question bilingual final test bank",
-    titleAr: "بنك النهائي الكامل (100 سؤال مع تلميحات وشرح عربي)",
+    courseCode: "MGT101",
+    title: `${RAW_BUNDLES.mgt101.questions.length}-question bilingual final archive`,
+    titleAr: `أرشيف النهائي الكامل (${RAW_BUNDLES.mgt101.questions.length} سؤال مع شرح عربي)`,
     detail: "4 final topics with Arabic hints, explanations, and 4 balanced models",
     detailAr: "4 محاور نهائية بتلميحات وشرح عربي مع 4 نماذج متوازنة",
-    date: "Dec 27",
-    dateAr: "27 ديسمبر",
-    isNew: true,
-  },
-  {
-    id: "drop-cs101-lab",
-    subjectId: "cs-101",
-    tab: "practical",
-    courseCode: "CS 101",
-    title: "C++ reader, 18 drills & Practical Lab",
-    titleAr: "شرح C++ و 18 سؤال تتبّع والمعمل العملي",
-    detail: "Pointers, tracing drills, and interactive C++ practical problems",
-    detailAr: "المؤشرات وتتبع الكود ومسائل الامتحان العملي التفاعلية",
-    date: "Dec 27",
-    dateAr: "27 ديسمبر",
-    isNew: true,
+    date: "Dec 26",
+    dateAr: "26 ديسمبر",
   },
 ];
 
 export const DROPPING_NEXT: UpdateDropItem[] = [
   {
-    id: "next-math101-logic",
-    subjectId: "math-101",
-    courseCode: "MATH 101",
-    title: "Discrete Mathematics — Logic & Proofs",
-    titleAr: "الرياضيات المتقطعة — المنطق والإثباتات",
-    detail: "Truth tables, quantifiers, and induction sheet",
-    detailAr: "جداول الصواب والمكممات وملخص الاستقراء الرياضي",
-    date: "In Review",
-    dateAr: "قيد المراجعة",
+    id: "next-psc101-wave1",
+    subjectId: "psc101",
+    courseCode: "PSC101",
+    title: "Law & Human Rights — Exam Bank & Summary",
+    titleAr: "القانون وحقوق الإنسان — بنك الامتحان والملخص",
+    detail: "Exam Dec 30 · 1:00 PM — workspace active and ready for Wave 1 drop",
+    detailAr: "امتحان 30 ديسمبر · 1:00 م — المساحة مفعّلة لاستقبال الدفعة الأولى",
+    date: "Dec 30",
+    dateAr: "30 ديسمبر",
   },
   {
-    id: "next-cs102-oop",
-    courseCode: "CS 102",
-    title: "Object-Oriented Programming",
-    titleAr: "البرمجة كائنية التوجه",
-    detail: "Classes, inheritance, polymorphism, and lab sheets",
-    detailAr: "الفئات والوراثة وتعدد الأشكال وشيتات المعمل",
-    date: "Sem 2",
-    dateAr: "الفصل 2",
+    id: "next-phy211-wave2",
+    subjectId: "phy211",
+    courseCode: "PHY211",
+    title: "Physics II — KaTeX Formula Cards & Question Bank",
+    titleAr: "الفيزياء ٢ — بطاقات القوانين وبنك المسائل",
+    detail: "Exam Jan 2 · 1:00 PM — Electrostatics, Gauss's Law & DC Circuits",
+    detailAr: "امتحان 2 يناير · 1:00 م — الكهرباء الساكنة وقانون جاوس والدوائر",
+    date: "Jan 2",
+    dateAr: "2 يناير",
   },
 ];
 
 export function getSubjectById(id: string): Subject | undefined {
-  return SUBJECTS.find((subject) => subject.id === id);
+  const canonical = resolveSubjectId(id);
+  return SUBJECTS.find((subject) => subject.id === canonical);
 }
 
+/**
+ * Returns all open subjects (both active upcoming exams and completed archives).
+ */
 export function getLiveSubjects(): Subject[] {
-  return SUBJECTS.filter((subject) => subject.status === "live");
+  return SUBJECTS.filter((subject) => isSubjectOpen(subject.status));
 }
 
 export function getSubjectsByTerm(
@@ -173,26 +264,111 @@ export function getSubjectsByTerm(
   );
 }
 
+export type ExamScheduleState =
+  | { kind: "none" }
+  | { kind: "completed" }
+  | { kind: "today"; days: 0; timeEn: string; timeAr: string }
+  | { kind: "tomorrow"; days: 1; timeEn: string; timeAr: string }
+  | { kind: "upcoming"; days: number; timeEn: string; timeAr: string };
+
+const CAIRO_TZ = "Africa/Cairo";
+
+function getCairoDayStamp(date: Date): number {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: CAIRO_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+
+  const year = Number(parts.find((p) => p.type === "year")?.value ?? 0);
+  const month = Number(parts.find((p) => p.type === "month")?.value ?? 1);
+  const day = Number(parts.find((p) => p.type === "day")?.value ?? 1);
+  return Date.UTC(year, month - 1, day);
+}
+
+function formatCairoTime(date: Date): { timeEn: string; timeAr: string } {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: CAIRO_TZ,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).formatToParts(date);
+
+  const hour = parts.find((p) => p.type === "hour")?.value ?? "1";
+  const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
+  const dayPeriod = (
+    parts.find((p) => p.type === "dayPeriod")?.value ?? "PM"
+  ).toUpperCase();
+
+  const timeEn = `${hour}:${minute} ${dayPeriod}`;
+  const timeAr = `${hour}:${minute} ${dayPeriod === "AM" ? "ص" : "م"}`;
+  return { timeEn, timeAr };
+}
+
 /**
- * Returns non-negative days remaining until an optional ISO examDate (YYYY-MM-DD).
+ * Computes exam schedule state in Cairo (+02:00) calendar days.
+ * Never returns negative days: past exams resolve cleanly to `{ kind: "completed" }`.
+ */
+export function getExamScheduleState(
+  examDate?: string,
+  status?: SubjectStatus,
+  now: Date = new Date()
+): ExamScheduleState {
+  if (status === "completed") {
+    return { kind: "completed" };
+  }
+  if (!examDate) {
+    return { kind: "none" };
+  }
+
+  const trimmed = examDate.trim();
+  const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  const target = dateOnlyMatch
+    ? new Date(`${trimmed}T13:00:00+02:00`)
+    : new Date(trimmed);
+
+  if (Number.isNaN(target.getTime())) {
+    return { kind: "none" };
+  }
+
+  if (target.getTime() < now.getTime()) {
+    return { kind: "completed" };
+  }
+
+  const diffDays = Math.round(
+    (getCairoDayStamp(target) - getCairoDayStamp(now)) / 86_400_000
+  );
+
+  if (diffDays < 0) {
+    return { kind: "completed" };
+  }
+
+  const { timeEn, timeAr } = formatCairoTime(target);
+  if (diffDays === 0) {
+    return { kind: "today", days: 0, timeEn, timeAr };
+  }
+  if (diffDays === 1) {
+    return { kind: "tomorrow", days: 1, timeEn, timeAr };
+  }
+  return { kind: "upcoming", days: diffDays, timeEn, timeAr };
+}
+
+/**
+ * Returns non-negative days remaining until an optional ISO examDate.
  * Returns null cleanly when examDate is unset, invalid, or already passed.
  */
 export function getDaysUntilExam(
   examDate?: string,
   now: Date = new Date()
 ): number | null {
-  if (!examDate) return null;
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(examDate.trim());
-  if (!match) return null;
-  const target = new Date(
-    Number(match[1]),
-    Number(match[2]) - 1,
-    Number(match[3])
-  );
-  if (Number.isNaN(target.getTime())) return null;
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diffMs = target.getTime() - today.getTime();
-  const days = Math.round(diffMs / 86_400_000);
-  if (days < 0) return null;
-  return days;
+  const state = getExamScheduleState(examDate, undefined, now);
+  if (
+    state.kind === "today" ||
+    state.kind === "tomorrow" ||
+    state.kind === "upcoming"
+  ) {
+    return state.days;
+  }
+  return null;
 }
