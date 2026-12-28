@@ -28,6 +28,7 @@ import type {
 } from "@/types/curriculum";
 import { setCompilerPrefill } from "@/lib/compiler";
 import { SpecularCard } from "@/components/ui/SpecularCard";
+import { HighlightedCode } from "@/components/ui/CodeEditor";
 import { RichText } from "@/components/workspace/RichText";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
@@ -559,7 +560,7 @@ export function LearnTab({
                 </div>
 
                 <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)]">
-                  <code>{activeLesson.codeSnippet.code}</code>
+                  <HighlightedCode code={activeLesson.codeSnippet.code} />
                 </pre>
 
                 {activeLesson.codeSnippet.caption && (

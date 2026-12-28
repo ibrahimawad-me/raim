@@ -341,8 +341,8 @@ export function SubjectWorkspaceClient({
             </div>
           )}
 
-          {/* Active Tab Panel */}
-          <div>
+          {/* Active Tab Panel (Optical 160ms Settle) */}
+          <div key={activeTab} className="route-settle">
             {activeTab === "overview" && <OverviewTab bundle={bundle} />}
 
             {activeTab === "learn" && (

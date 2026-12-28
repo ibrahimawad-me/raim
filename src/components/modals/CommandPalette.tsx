@@ -215,11 +215,11 @@ export function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label={copy.nav.search}
-      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[10vh] sm:pt-[12vh] bg-black/45 dark:bg-black/70 backdrop-blur-md no-print"
+      className="anodized-grain fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[10vh] sm:pt-[12vh] bg-black/45 dark:bg-black/70 backdrop-blur-md no-print"
       onClick={closeCommandPalette}
     >
       <div
-        className="w-full max-w-[640px] overflow-hidden rounded-[22px] surface-card shadow-2xl shadow-black/25 dark:shadow-black/70 palette-enter"
+        className="relative z-10 w-full max-w-[640px] overflow-hidden rounded-[22px] surface-card shadow-2xl shadow-black/25 dark:shadow-black/70 palette-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}

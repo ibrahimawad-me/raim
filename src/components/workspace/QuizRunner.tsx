@@ -30,6 +30,7 @@ import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
 import { sound } from "@/lib/sound";
+import { useSwipe } from "@/lib/useSwipe";
 
 export interface ActiveQuizSession {
   subjectId: string;
@@ -323,6 +324,13 @@ export function QuizRunner({
   const goPrev = useCallback(() => {
     setCurrentIndex((idx) => Math.max(0, idx - 1));
   }, []);
+
+  const swipeHandlers = useSwipe({
+    onNext: goNext,
+    onPrev: goPrev,
+    isRtl: isNativeAr,
+    enabled: !confirmFinishOpen && !mobileNavOpen && !commandPaletteOpen,
+  });
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -672,7 +680,7 @@ export function QuizRunner({
 
       {/* Desktop 2-Column Active Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_270px] gap-6 items-start">
-        {/* Main Question Card */}
+        {/* Main Question Card (Touch-Swipe Enabled, RTL-Mirrored) */}
         <SpecularCard
           key={
             lockedInIds[currentQuestion.id] && sweepKey
@@ -680,6 +688,7 @@ export function QuizRunner({
               : currentQuestion.id
           }
           as="section"
+          {...swipeHandlers}
           className={`rounded-2xl p-6 sm:p-8 ${
             lockedInIds[currentQuestion.id] ? "mastery-lockin-card" : ""
           }`}

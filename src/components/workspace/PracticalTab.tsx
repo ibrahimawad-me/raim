@@ -23,6 +23,7 @@ import {
 } from "@/lib/compiler";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { CodeEditor } from "@/components/ui/CodeEditor";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 
@@ -154,7 +155,6 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   // Split-Screen Problem Workspace
   if (activeProblem) {
     const isSolved = solvedSet.has(activeProblem.id);
-    const lineCount = Math.max(14, code.split("\n").length);
 
     return (
       <div className="space-y-4">
@@ -384,27 +384,13 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
               </div>
             </div>
 
-            {/* Code Editor with Line Number Gutter (Always LTR) */}
-            <div
-              dir="ltr"
-              className="grid grid-cols-[44px_1fr] overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-left"
-            >
-              <div
-                aria-hidden="true"
-                className="select-none border-r border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 py-3.5 px-2.5 text-right font-mono text-[12.5px] leading-[1.65] text-[var(--text-tertiary)] tabular-nums"
-              >
-                {Array.from({ length: lineCount }, (_, idx) => (
-                  <div key={idx}>{idx + 1}</div>
-                ))}
-              </div>
-              <textarea
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                spellCheck={false}
-                aria-label="C++ code editor"
-                className="min-h-[280px] w-full resize-y bg-transparent py-3.5 px-4 font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] focus:outline-none whitespace-pre overflow-x-auto"
-              />
-            </div>
+            {/* Synchronized Obsidian Studio Syntax Code Editor (Always LTR) */}
+            <CodeEditor
+              value={code}
+              onChange={setCode}
+              ariaLabel="C++ code editor"
+              minHeightClass="min-h-[290px]"
+            />
 
             <div className="flex flex-wrap items-center gap-2.5">
               <button

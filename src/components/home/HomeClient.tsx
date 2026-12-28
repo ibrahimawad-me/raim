@@ -110,10 +110,10 @@ export function HomeClient() {
   return (
     <div className="w-full">
       {/* Centered, Spacious Apple-Keynote Hero */}
-      <section className="pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
+      <section className="anodized-grain overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
         <div
           ref={heroRecedeRef}
-          className="mx-auto max-w-[900px] text-center flex flex-col items-center will-change-[transform,opacity] origin-top"
+          className="relative z-10 mx-auto max-w-[900px] text-center flex flex-col items-center will-change-[transform,opacity] origin-top"
         >
           <div
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] mb-6 ${

@@ -36,6 +36,7 @@ import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
 import { sound } from "@/lib/sound";
+import { useSwipe } from "@/lib/useSwipe";
 
 type MistakesSubView = "analytics" | "flashcards" | "bookmarks" | "history";
 type FlashcardScope = "all" | "mistakes" | "bookmarked" | `lec:${string}`;
@@ -250,6 +251,13 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
     setFcFlipped(false);
     setFcIndex((i) => (i - 1 + flashcardDeck.length) % flashcardDeck.length);
   }, [flashcardDeck.length]);
+
+  const flashcardSwipeHandlers = useSwipe({
+    onNext: goNextCard,
+    onPrev: goPrevCard,
+    isRtl: subject.lang === "ar",
+    enabled: subView === "flashcards" && !activeDrill && !reviewRecord && Boolean(activeCard),
+  });
 
   // Keyboard shortcuts for 3D Flashcards (Space = flip, Arrows = prev/next)
   useEffect(() => {
@@ -995,9 +1003,10 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                 </div>
               )}
 
-              {/* 3D Flip Card */}
+              {/* 3D Flip Card (Touch-Swipe Enabled, RTL-Mirrored) */}
               <div
                 key={`fc-wrap-${fcLockInPulse}`}
+                {...flashcardSwipeHandlers}
                 className={`flash-scene rounded-[20px] cursor-pointer ${
                   fcLockInPulse > 0 ? "mastery-lockin-card" : ""
                 }`}

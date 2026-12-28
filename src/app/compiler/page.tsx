@@ -11,6 +11,7 @@ import {
 } from "@/lib/compiler";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { CodeEditor } from "@/components/ui/CodeEditor";
 import { useRaim } from "@/lib/providers";
 
 const LANG_OPTIONS = [
@@ -90,8 +91,6 @@ export default function CompilerPage() {
     const output = runLocalSandbox(language, code, stdin);
     setResult(output);
   };
-
-  const lineCount = Math.max(16, code.split("\n").length);
 
   return (
     <div className="mx-auto max-w-[1140px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
@@ -185,26 +184,13 @@ export default function CompilerPage() {
             </div>
           </div>
 
-          <div
-            dir="ltr"
-            className="flex-1 min-h-[380px] grid grid-cols-[44px_1fr] overflow-hidden rounded-[12px] recessed-well text-left"
-          >
-            <div
-              aria-hidden="true"
-              className="select-none border-r border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 py-3.5 px-2.5 text-right font-mono text-[12.5px] leading-[1.65] text-[var(--text-tertiary)] tabular-nums"
-            >
-              {Array.from({ length: lineCount }, (_, i) => (
-                <div key={i}>{i + 1}</div>
-              ))}
-            </div>
-            <textarea
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              spellCheck={false}
-              aria-label="Source code editor"
-              className="h-full min-h-[380px] w-full resize-none bg-transparent py-3.5 px-4 font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] focus:outline-none whitespace-pre overflow-x-auto"
-            />
-          </div>
+          <CodeEditor
+            value={code}
+            onChange={setCode}
+            ariaLabel="Source code editor"
+            minHeightClass="min-h-[380px]"
+            className="flex-1"
+          />
         </SpecularCard>
 
         {/* Right/End Column: stdin + Run + stdout (Full-height match) */}
@@ -260,20 +246,28 @@ export default function CompilerPage() {
               </span>
             </div>
 
-            <pre
-              dir="ltr"
-              className={`flex-1 min-h-[140px] overflow-x-auto rounded-[12px] recessed-well p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
-                result?.status === "compile_error"
-                  ? "text-[var(--status-wrong)]"
-                  : "text-[var(--text-primary)]"
-              }`}
-            >
-              {result
-                ? result.status === "ok"
-                  ? result.stdout
-                  : result.stderr
-                : copy.compilerPage.emptyPrompt}
-            </pre>
+            {result ? (
+              <pre
+                dir="ltr"
+                className={`flex-1 min-h-[140px] overflow-x-auto rounded-[12px] recessed-well p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
+                  result.status === "compile_error"
+                    ? "text-[var(--status-wrong)]"
+                    : "text-[var(--text-primary)]"
+                }`}
+              >
+                {result.status === "ok" ? result.stdout : result.stderr}
+              </pre>
+            ) : (
+              <div
+                dir={uiLang === "ar" ? "rtl" : "ltr"}
+                lang={uiLang}
+                className={`flex-1 min-h-[140px] rounded-[12px] recessed-well p-3.5 text-[12.5px] leading-[1.65] text-[var(--text-tertiary)] text-start ${
+                  uiLang === "ar" ? "tracking-normal" : "font-mono"
+                }`}
+              >
+                {copy.compilerPage.emptyPrompt}
+              </div>
+            )}
 
             <p className="text-[12px] leading-[1.6] text-[var(--text-tertiary)] shrink-0">
               {copy.compilerPage.phase2Note}

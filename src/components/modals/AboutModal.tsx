@@ -54,11 +54,11 @@ export function AboutModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs no-print"
+      className="anodized-grain fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs no-print"
       onClick={closeAboutModal}
     >
       <div
-        className="w-full max-w-lg rounded-[24px] surface-card p-6 sm:p-7 shadow-xl shadow-black/10 dark:shadow-black/50"
+        className="relative z-10 w-full max-w-lg rounded-[24px] surface-card p-6 sm:p-7 shadow-xl shadow-black/10 dark:shadow-black/50"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4">

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import type { Subject } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
+import { CourseMotif } from "@/components/ui/CourseMotif";
 import { useRaim } from "@/lib/providers";
 
 interface SubjectCardProps {
@@ -32,13 +33,18 @@ export function SubjectCard({ subject }: SubjectCardProps) {
   const cardBody = (
     <SpecularCard
       as="article"
-      className={`group flex h-full flex-col justify-between gap-5 rounded-[20px] p-6 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`group relative overflow-hidden flex h-full flex-col justify-between gap-5 rounded-[20px] p-6 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isLive
           ? "hover:border-[var(--border-strong)] active:scale-[0.992] cursor-pointer"
           : "opacity-60"
       }`}
     >
-      <div>
+      <CourseMotif
+        subjectId={subject.id}
+        className="absolute bottom-14 end-3 z-0"
+      />
+
+      <div className="relative z-10">
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <span
             dir="ltr"
@@ -75,7 +81,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[var(--border-hairline)]">
+      <div className="relative z-10 pt-4 border-t border-[var(--border-hairline)]">
         <div className="flex items-center justify-between text-[12px] tabular-nums mb-2">
           <span className="text-[var(--text-secondary)]">
             {isLive ? (

@@ -4,12 +4,16 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  BookOpen,
   ChevronDown,
   HardDrive,
+  Home,
   Moon,
   RotateCcw,
   Search,
   Sun,
+  Terminal,
+  Trophy,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -366,52 +370,101 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Secondary Navigation Strip */}
+      {/* Floating iOS Frosted Glass Bottom Dock (Mobile Thumb Zone) */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden sticky top-[56px] z-30 apple-glass px-4 py-2 no-print"
+        className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-[420px] no-print"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[12px] recessed-well p-[3px] text-center">
-          <Link
-            href="/"
-            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
-              activeRoute === "home"
-                ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
-                : "text-[var(--text-secondary)]"
-            }`}
+        <div className="ios-dock-glass rounded-[22px] p-1.5 flex items-center gap-1">
+          <div className="relative grid flex-1 grid-cols-4 gap-0.5 text-center">
+            {/* Gliding active indicator pill */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 start-0 w-1/4 rounded-[15px] bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: `translateX(${
+                  (uiLang === "ar" ? -1 : 1) *
+                  (activeRoute === "home"
+                    ? 0
+                    : activeRoute === "subjects"
+                      ? 100
+                      : activeRoute === "compiler"
+                        ? 200
+                        : 300)
+                }%)`,
+              }}
+            />
+
+            <Link
+              href="/"
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
+                activeRoute === "home"
+                  ? "text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <Home className="h-4 w-4" strokeWidth={1.6} />
+              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
+                {copy.nav.home}
+              </span>
+            </Link>
+
+            <Link
+              href={defaultSubjectHref}
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
+                activeRoute === "subjects"
+                  ? "text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" strokeWidth={1.6} />
+              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
+                {copy.nav.subjects}
+              </span>
+            </Link>
+
+            <Link
+              href="/compiler"
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
+                activeRoute === "compiler"
+                  ? "text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <Terminal className="h-4 w-4" strokeWidth={1.6} />
+              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
+                {copy.nav.compiler}
+              </span>
+            </Link>
+
+            <Link
+              href="/leaderboard"
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
+                activeRoute === "leaderboard"
+                  ? "text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <Trophy className="h-4 w-4" strokeWidth={1.6} />
+              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
+                {copy.nav.leaderboard}
+              </span>
+            </Link>
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="h-7 w-px shrink-0 bg-[var(--border-hairline)]"
+          />
+
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label={copy.nav.search}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] recessed-well text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-[0.96] transition-colors cursor-pointer"
           >
-            {copy.nav.home}
-          </Link>
-          <Link
-            href={defaultSubjectHref}
-            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
-              activeRoute === "subjects"
-                ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
-                : "text-[var(--text-secondary)]"
-            }`}
-          >
-            {copy.nav.subjects}
-          </Link>
-          <Link
-            href="/compiler"
-            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
-              activeRoute === "compiler"
-                ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
-                : "text-[var(--text-secondary)]"
-            }`}
-          >
-            {copy.nav.compiler}
-          </Link>
-          <Link
-            href="/leaderboard"
-            className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${
-              activeRoute === "leaderboard"
-                ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
-                : "text-[var(--text-secondary)]"
-            }`}
-          >
-            {copy.nav.leaderboard}
-          </Link>
+            <Search className="h-4 w-4" strokeWidth={1.6} />
+          </button>
         </div>
       </nav>
     </>
