@@ -183,7 +183,7 @@ export function SubjectWorkspaceClient({
 
   const handleContinueLearning = useCallback(() => {
     if (!bundle) return;
-    sound.tick();
+    sound.thock();
     // Pick last visited lesson for this subject, else first unread, else first lesson
     const firstUnread = allLessons.find(
       (lesson) => !isLessonRead(bundle.subject.id, lesson.id)

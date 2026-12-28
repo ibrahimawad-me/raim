@@ -1019,7 +1019,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   fcLockInPulse > 0 ? "mastery-lockin-card" : ""
                 }`}
                 onClick={() => {
-                  sound.flip();
+                  sound.cardFlip();
                   setFcFlipped((f) => !f);
                 }}
               >
@@ -1162,7 +1162,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                   <button
                     type="button"
                     onClick={() => {
-                      sound.softError();
+                      sound.wrong();
                       recordFlashcardReview(subject.id, activeCard, false);
                       showToast(copy.workspace.mistakes.flashcards.againToast);
                       goNextCard();
@@ -1182,12 +1182,13 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           prevRec.mastery !== "mastered" &&
                           prevRec.correctStreak === 1
                       );
-                      sound.confirm();
                       recordFlashcardReview(subject.id, activeCard, true);
                       if (isMasteryLockIn) {
+                        sound.masteryLockIn();
                         setFcLockInPulse((n) => n + 1);
                         showToast(copy.lockIn.pillText);
                       } else {
+                        sound.correct(masteryState.streak + 1);
                         showToast(copy.workspace.mistakes.flashcards.gotItToast);
                       }
                       goNextCard();

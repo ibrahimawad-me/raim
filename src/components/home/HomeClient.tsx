@@ -178,7 +178,7 @@ export function HomeClient() {
               <Link
                 href={resumeHref}
                 onClick={() => {
-                  sound.tick();
+                  sound.thock();
                   recordVisit(
                     resumeSubject.id,
                     lastVisited.tab ?? "overview",
@@ -202,7 +202,7 @@ export function HomeClient() {
 
               <a
                 href="#curriculum"
-                onClick={() => sound.tick()}
+                onClick={() => sound.thock()}
                 className="h-11 px-6 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] inline-flex items-center gap-2 text-[14px] font-medium"
               >
                 <span>{copy.hero.exploreCourses}</span>
@@ -214,7 +214,7 @@ export function HomeClient() {
               <Link
                 href={`/subjects/${resumeSubject.id}?tab=banks&smart=1`}
                 onClick={() => {
-                  sound.tick();
+                  sound.thock();
                   recordVisit(resumeSubject.id, "banks");
                 }}
                 className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/85 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] px-4 py-2 text-[12.5px] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"

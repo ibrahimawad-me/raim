@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
-import { AlertTriangle, FileText, Printer } from "lucide-react";
+import React, { useState } from "react";
+import { AlertTriangle, FileDown, FileText, Loader2 } from "lucide-react";
 import type { SubjectContentBundle } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
+import { exportExamNightPdf } from "@/lib/exportPdf";
+import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
 
 interface ExamNightTabProps {
@@ -12,10 +14,27 @@ interface ExamNightTabProps {
 
 export function ExamNightTab({ bundle }: ExamNightTabProps) {
   const { subject, examNightSheet } = bundle;
-  const { copy } = useRaim();
+  const { copy, showToast } = useRaim();
+  const [exporting, setExporting] = useState(false);
 
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
+
+  const handleSavePdf = async () => {
+    if (!examNightSheet || exporting) return;
+    sound.thock();
+    setExporting(true);
+    try {
+      await exportExamNightPdf(subject, examNightSheet, copy);
+      sound.confirm();
+      showToast(copy.workspace.examNight.pdfSavedToast);
+    } catch {
+      sound.wrong();
+      showToast(copy.workspace.examNight.pdfErrorToast);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   if (!examNightSheet) {
     return (
@@ -35,8 +54,8 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
 
   return (
     <div className="space-y-8">
-      {/* Header & Print Trigger */}
-      <SpecularCard className="rounded-[22px] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between print-card">
+      {/* Header & Direct Save-as-PDF Trigger */}
+      <SpecularCard className="rounded-[22px] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
             {copy.workspace.examNight.title}
@@ -48,11 +67,20 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
 
         <button
           type="button"
-          onClick={() => window.print()}
-          className="inline-flex h-10 shrink-0 self-start sm:self-center items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer no-print"
+          onClick={handleSavePdf}
+          disabled={exporting}
+          className="inline-flex h-10 shrink-0 self-start sm:self-center items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-60 px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer"
         >
-          <Printer className="h-4 w-4" strokeWidth={1.6} />
-          <span>{copy.workspace.examNight.printButton}</span>
+          {exporting ? (
+            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.6} />
+          ) : (
+            <FileDown className="h-4 w-4" strokeWidth={1.6} />
+          )}
+          <span>
+            {exporting
+              ? copy.workspace.examNight.generatingPdf
+              : copy.workspace.examNight.savePdfButton}
+          </span>
         </button>
       </SpecularCard>
 

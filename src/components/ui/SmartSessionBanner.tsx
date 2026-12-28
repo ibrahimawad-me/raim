@@ -108,7 +108,7 @@ export function SmartSessionBanner({
         <button
           type="button"
           onClick={() => {
-            sound.tick();
+            sound.thock();
             onStart();
           }}
           className="inline-flex h-9 shrink-0 self-start sm:self-center items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4.5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer"

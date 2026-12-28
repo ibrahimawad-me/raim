@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRaim } from "@/lib/providers";
+import { RaimLogo } from "@/components/ui/RaimLogo";
 
 export function Footer() {
   const {
@@ -21,9 +22,10 @@ export function Footer() {
           <span
             dir="ltr"
             lang="en"
-            className="font-semibold text-[var(--text-primary)]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]"
           >
-            Raim
+            <RaimLogo size={16} />
+            <span>Raim</span>
           </span>
           <span aria-hidden="true" className="text-[var(--text-tertiary)]">
             ·

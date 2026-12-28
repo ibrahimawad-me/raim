@@ -7,9 +7,9 @@ import {
   Bookmark,
   CheckCircle2,
   ClipboardCheck,
+  FileDown,
   Flag,
   Play,
-  Printer,
   RotateCcw,
   Search,
   Table2,
@@ -270,7 +270,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
   }, [paramSmart, handleLaunchSmartSession, router, subject.id]);
 
   const handleStartModel = (model: BalancedExamModel, forceFresh = false) => {
-    sound.tick();
+    sound.thock();
     const saved = masteryState.quizProgress[model.id];
     if (saved && !forceFresh) {
       const qMap = new Map(questions.map((q) => [q.id, q]));
@@ -336,7 +336,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
 
   const handleStartCustomSession = () => {
     if (!builderPool.length) return;
-    sound.tick();
+    sound.thock();
     const ordered = shuffleQ ? shuffleArray(builderPool) : [...builderPool];
     const sliced =
       builderCount === "all" ? ordered : ordered.slice(0, builderCount);
@@ -521,7 +521,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
             <button
               type="button"
               onClick={() => {
-                sound.tick();
+                sound.toggle(!showMatrix);
                 setShowMatrix((v) => !v);
               }}
               className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
@@ -1017,7 +1017,7 @@ export function BanksTab({ bundle, smartLaunchNonce = 0 }: BanksTabProps) {
                 onClick={() => window.print()}
                 className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] px-4 text-[13px] font-medium text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
               >
-                <Printer className="h-4 w-4" strokeWidth={1.6} />
+                <FileDown className="h-4 w-4" strokeWidth={1.6} />
                 <span>{copy.workspace.banks.browser.printPdf}</span>
               </button>
             </div>

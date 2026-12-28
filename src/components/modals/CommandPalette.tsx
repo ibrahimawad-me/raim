@@ -84,7 +84,7 @@ export function CommandPalette() {
 
   const executeItem = useCallback(
     (item: SearchItem) => {
-      sound.tick();
+      sound.thock();
       closeCommandPalette();
       setFocusMode(false);
 
@@ -151,7 +151,7 @@ export function CommandPalette() {
       if (event.key === "ArrowDown") {
         event.preventDefault();
         if (flatItems.length > 0) {
-          sound.tick();
+          sound.detent();
           setActiveIndex((i) => (i + 1) % flatItems.length);
         }
         return;
@@ -159,7 +159,7 @@ export function CommandPalette() {
       if (event.key === "ArrowUp") {
         event.preventDefault();
         if (flatItems.length > 0) {
-          sound.tick();
+          sound.detent();
           setActiveIndex((i) => (i - 1 + flatItems.length) % flatItems.length);
         }
         return;

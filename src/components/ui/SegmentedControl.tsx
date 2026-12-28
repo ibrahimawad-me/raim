@@ -14,6 +14,7 @@ interface SegmentedControlProps<T extends string | number> {
   onChange: (value: T) => void;
   ariaLabel: string;
   size?: "sm" | "md";
+  silent?: boolean;
   className?: string;
 }
 
@@ -26,6 +27,7 @@ export function SegmentedControl<T extends string | number>({
   onChange,
   ariaLabel,
   size = "md",
+  silent = false,
   className = "",
 }: SegmentedControlProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -150,7 +152,7 @@ export function SegmentedControl<T extends string | number>({
             onClick={() => {
               if (option.value !== value) {
                 animateNextRef.current = true;
-                sound.tick();
+                if (!silent) sound.detent();
               }
               onChange(option.value);
             }}

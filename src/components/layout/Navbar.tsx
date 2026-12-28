@@ -20,6 +20,7 @@ import {
 import { DEFAULT_SUBJECT_ID, SUBJECTS } from "@/content/registry";
 import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { RaimLogo } from "@/components/ui/RaimLogo";
 import { sound } from "@/lib/sound";
 import type { UiLanguage } from "@/lib/storage";
 
@@ -114,7 +115,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleSelectSubject = (subjectId: string) => {
-    sound.tick();
+    sound.thock();
     recordVisit(subjectId, "overview");
     setMenuOpen(false);
     router.push(`/subjects/${subjectId}`);
@@ -137,14 +138,15 @@ export function Navbar() {
     <>
       <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print relative">
         <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
-          {/* Start: Minimal Wordmark + v1.0 pill */}
+          {/* Start: Official Folded-Ribbon Mark + Wordmark + v1.0 pill */}
           <Link
             href="/"
-            onClick={() => sound.tick()}
+            onClick={() => sound.detent()}
             dir="ltr"
             lang="en"
             className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md shrink-0"
           >
+            <RaimLogo size={22} />
             <span>Raim</span>
             <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] text-[var(--text-secondary)] tracking-normal tabular-nums">
               v1.0
@@ -158,7 +160,7 @@ export function Navbar() {
           >
             <Link
               href="/"
-              onClick={() => sound.tick()}
+              onClick={() => sound.detent()}
               className={navItemClass(activeRoute === "home")}
             >
               {copy.nav.home}
@@ -168,7 +170,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  sound.tick();
+                  sound.bloom(!menuOpen);
                   setMenuOpen((prev) => !prev);
                 }}
                 aria-expanded={menuOpen}
@@ -261,7 +263,7 @@ export function Navbar() {
 
             <Link
               href="/compiler"
-              onClick={() => sound.tick()}
+              onClick={() => sound.detent()}
               className={navItemClass(activeRoute === "compiler")}
             >
               {copy.nav.compiler}
@@ -269,7 +271,7 @@ export function Navbar() {
 
             <Link
               href="/leaderboard"
-              onClick={() => sound.tick()}
+              onClick={() => sound.detent()}
               className={navItemClass(activeRoute === "leaderboard")}
             >
               {copy.nav.leaderboard}
@@ -302,6 +304,7 @@ export function Navbar() {
                 onChange={setUiLang}
                 ariaLabel={copy.nav.langLabel}
                 size="sm"
+                silent
               />
             </div>
 

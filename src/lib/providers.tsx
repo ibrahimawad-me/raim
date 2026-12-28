@@ -42,9 +42,10 @@ import {
 import { UI_COPY, type UiCopy } from "@/lib/i18n";
 import {
   installAudioUnlockListeners,
-  playTick,
   setSoundEnabledState,
+  sound,
 } from "@/lib/sound";
+import { CursorSpotlight } from "@/components/ui/CursorSpotlight";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
 interface RaimContextValue {
@@ -162,6 +163,23 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     setMasteryStore(storedMastery);
     applyDocumentAttributes(stored.theme, stored.uiLang);
     setHydrated(true);
+
+    // Ensure dev mode NEVER serves stale cached Service Worker assets
+    if (
+      process.env.NODE_ENV !== "production" &&
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator
+    ) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => {
+          for (const reg of registrations) {
+            reg.unregister().catch(() => {});
+          }
+        })
+        .catch(() => {});
+    }
+
     return installAudioUnlockListeners();
   }, []);
 
@@ -175,7 +193,10 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setCommandPaletteOpen((open) => !open);
+        setCommandPaletteOpen((open) => {
+          sound.bloom(!open);
+          return !open;
+        });
         return;
       }
 
@@ -205,6 +226,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         event.preventDefault();
+        sound.bloom(true);
         setCommandPaletteOpen(true);
       }
     };
@@ -270,7 +292,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleTheme = useCallback(() => {
-    playTick();
+    const nextTheme: ThemeMode =
+      stateRef.current.theme === "dark" ? "light" : "dark";
+    sound.toggle(nextTheme === "dark");
     updateState((prev) => ({
       ...prev,
       theme: prev.theme === "dark" ? "light" : "dark",
@@ -279,6 +303,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
 
   const setUiLang = useCallback(
     (uiLang: UiLanguage) => {
+      if (uiLang !== stateRef.current.uiLang) {
+        sound.toggle(uiLang === "ar");
+      }
       updateState((prev) => ({ ...prev, uiLang }));
     },
     [updateState]
@@ -292,7 +319,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     setSoundEnabledState(nextEnabled);
     if (nextEnabled) {
       installAudioUnlockListeners();
-      playTick(true);
+      sound.toggle(true, true);
     }
 
     updateState((prev) => ({ ...prev, soundEnabled: nextEnabled }));
@@ -308,16 +335,18 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleFocusMode = useCallback(() => {
-    playTick();
-    setFocusModeState((prev) => !prev);
+    setFocusModeState((prev) => {
+      sound.toggle(!prev);
+      return !prev;
+    });
   }, []);
 
   const openCommandPalette = useCallback(() => {
-    playTick();
+    sound.bloom(true);
     setCommandPaletteOpen(true);
   }, []);
   const closeCommandPalette = useCallback(() => {
-    playTick();
+    sound.bloom(false);
     setCommandPaletteOpen(false);
   }, []);
 
@@ -629,35 +658,35 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const openBackupModal = useCallback(() => {
-    playTick();
+    sound.bloom(true);
     setBackupModalOpen(true);
   }, []);
   const closeBackupModal = useCallback(() => {
-    playTick();
+    sound.bloom(false);
     setBackupModalOpen(false);
   }, []);
   const openAboutModal = useCallback(() => {
-    playTick();
+    sound.bloom(true);
     setAboutModalOpen(true);
   }, []);
   const closeAboutModal = useCallback(() => {
-    playTick();
+    sound.bloom(false);
     setAboutModalOpen(false);
   }, []);
   const openShortcutsModal = useCallback(() => {
-    playTick();
+    sound.bloom(true);
     setShortcutsModalOpen(true);
   }, []);
   const closeShortcutsModal = useCallback(() => {
-    playTick();
+    sound.bloom(false);
     setShortcutsModalOpen(false);
   }, []);
   const openReportModal = useCallback((context: string) => {
-    playTick();
+    sound.bloom(true);
     setReportContext(context);
   }, []);
   const closeReportModal = useCallback(() => {
-    playTick();
+    sound.bloom(false);
     setReportContext(null);
   }, []);
 
@@ -682,7 +711,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   );
 
   const replayIntro = useCallback(() => {
-    playTick();
+    sound.bloom(true);
     setIntroReplayNonce((n) => n + 1);
   }, []);
 
@@ -794,7 +823,12 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
-  return <RaimContext.Provider value={value}>{children}</RaimContext.Provider>;
+  return (
+    <RaimContext.Provider value={value}>
+      <CursorSpotlight />
+      {children}
+    </RaimContext.Provider>
+  );
 }
 
 export function useRaim(): RaimContextValue {

@@ -133,7 +133,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
     <Link
       href={`/subjects/${subject.id}`}
       onClick={() => {
-        sound.tick();
+        sound.thock();
         recordVisit(subject.id, "overview");
       }}
       className="block h-full rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"

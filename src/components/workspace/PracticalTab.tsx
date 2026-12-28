@@ -117,7 +117,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
   }, [practicalProblems, topicFilter, statusFilter, solvedSet]);
 
   const openProblem = (problem: PracticalProblem) => {
-    sound.tick();
+    sound.thock();
     setActiveProblem(problem);
     setCode(problem.starterCode);
     setShowHint(false);
@@ -145,19 +145,19 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
 
   const handleEvaluate = async (mode: "sample" | "submit") => {
     if (!activeProblem || runningMode) return;
-    sound.tick();
+    sound.compileRun();
     setRunningMode(mode);
     try {
       const res = await evaluatePracticalLive(activeProblem, code, mode);
       setEvaluation(res);
       if (res.passed) {
-        sound.confirm();
+        sound.compilePass();
         if (mode === "submit") {
           markPracticalSolved(subject.id, activeProblem.id, true);
           showToast(copy.workspace.practical.solvedToast);
         }
       } else {
-        sound.softError();
+        sound.wrong();
       }
     } finally {
       setRunningMode(null);

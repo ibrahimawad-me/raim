@@ -43,7 +43,7 @@ export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
   theme: "light",
   uiLang: "en",
-  soundEnabled: false,
+  soundEnabled: true,
   lastVisited: {
     subjectId: DEFAULT_SUBJECT_ID,
     tab: "overview",
@@ -151,7 +151,9 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
     theme: isValidTheme(parsed.theme) ? parsed.theme : DEFAULT_STATE.theme,
     uiLang: isValidLang(parsed.uiLang) ? parsed.uiLang : DEFAULT_STATE.uiLang,
     soundEnabled:
-      typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : false,
+      typeof parsed.soundEnabled === "boolean"
+        ? parsed.soundEnabled
+        : DEFAULT_STATE.soundEnabled,
     displayName:
       typeof parsed.displayName === "string" && parsed.displayName.trim()
         ? parsed.displayName.trim().slice(0, 40)

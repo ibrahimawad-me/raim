@@ -243,7 +243,7 @@ export function OverviewTab({ bundle, onStartSmartSession }: OverviewTabProps) {
                         <button
                           type="button"
                           onClick={() => {
-                            sound.tick();
+                            sound.bloom(true);
                             setPreviewPdf(pdf);
                           }}
                           className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors duration-200 active:scale-[0.985] cursor-pointer"
@@ -286,7 +286,10 @@ export function OverviewTab({ bundle, onStartSmartSession }: OverviewTabProps) {
             aria-modal="true"
             aria-labelledby="pdf-preview-title"
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
-            onClick={() => setPreviewPdf(null)}
+            onClick={() => {
+              sound.bloom(false);
+              setPreviewPdf(null);
+            }}
           >
             <div
               className="relative overflow-hidden w-full max-w-lg rounded-[24px] surface-card anodized-grain p-6 sm:p-7 shadow-2xl shadow-black/25 dark:shadow-black/70"
@@ -298,7 +301,10 @@ export function OverviewTab({ bundle, onStartSmartSession }: OverviewTabProps) {
               </span>
               <button
                 type="button"
-                onClick={() => setPreviewPdf(null)}
+                onClick={() => {
+              sound.bloom(false);
+              setPreviewPdf(null);
+            }}
                 aria-label={copy.workspace.overview.closePreview}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
               >
@@ -344,7 +350,10 @@ export function OverviewTab({ bundle, onStartSmartSession }: OverviewTabProps) {
             <div className="mt-6 flex items-center justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setPreviewPdf(null)}
+                onClick={() => {
+              sound.bloom(false);
+              setPreviewPdf(null);
+            }}
                 className="rounded-xl px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
               >
                 {copy.workspace.overview.closePreview}

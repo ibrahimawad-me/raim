@@ -51,9 +51,10 @@ export function SharedQuestionModal({
 
   useEffect(() => {
     if (!question) return;
+    sound.bloom(true);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        sound.tick();
+        sound.bloom(false);
         onClose();
       }
     };
@@ -76,9 +77,9 @@ export function SharedQuestionModal({
     setSelectedOption(opt);
     setRevealed(true);
     if (gradeAnswer(opt, question)) {
-      sound.confirm();
+      sound.correct(1);
     } else {
-      sound.softError();
+      sound.wrong();
     }
   };
 
@@ -90,7 +91,7 @@ export function SharedQuestionModal({
         aria-labelledby="shared-question-modal-title"
         className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
         onClick={() => {
-          sound.tick();
+          sound.bloom(false);
           onClose();
         }}
       >
@@ -137,7 +138,7 @@ export function SharedQuestionModal({
               <button
                 type="button"
                 onClick={() => {
-                  sound.tick();
+                  sound.bloom(false);
                   onClose();
                 }}
                 aria-label={copy.sharing.close}
@@ -234,7 +235,7 @@ export function SharedQuestionModal({
                 <button
                   type="button"
                   onClick={() => {
-                    sound.tick();
+                    sound.toggle(!showHint);
                     setShowHint((v) => !v);
                   }}
                   className="flex w-full items-center justify-between gap-2 text-[12px] font-semibold text-[var(--status-warning)] cursor-pointer"
@@ -383,7 +384,7 @@ export function SharedQuestionModal({
             <button
               type="button"
               onClick={() => {
-                sound.tick();
+                sound.bloom(false);
                 onClose();
               }}
               className="inline-flex h-9 items-center rounded-full px-4 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
@@ -394,7 +395,7 @@ export function SharedQuestionModal({
             <button
               type="button"
               onClick={() => {
-                sound.tick();
+                sound.thock();
                 onPracticeFullBank();
               }}
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer"

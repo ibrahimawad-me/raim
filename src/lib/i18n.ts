@@ -305,7 +305,10 @@ export interface UiCopy {
     examNight: {
       title: string;
       subtitle: string;
-      printButton: string;
+      savePdfButton: string;
+      generatingPdf: string;
+      pdfSavedToast: string;
+      pdfErrorToast: string;
       keyNumbersTitle: string;
       distinctionsTitle: string;
       formulasTitle: string;
@@ -913,7 +916,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         title: "Exam Night Sheet",
         subtitle:
           "High-yield numbers, subtle distinctions, and core patterns for final pre-exam revision.",
-        printButton: "Print / Save PDF",
+        savePdfButton: "Save as PDF",
+        generatingPdf: "Generating PDF...",
+        pdfSavedToast: "Exam Night PDF downloaded",
+        pdfErrorToast: "Could not generate PDF. Please try again.",
         keyNumbersTitle: "Key Numbers & Rules",
         distinctionsTitle: "Subtle Distinctions & Traps",
         formulasTitle: "Key Formulas & Patterns",
@@ -985,7 +991,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         browser: {
           searchPlaceholder: "Search questions, options, or explanations...",
           clearSearch: "Clear",
-          printPdf: "Print / Save PDF",
+          printPdf: "Save as PDF",
           allLectures: "All Lectures",
           allSources: "All Sources",
           allMastery: "All Status",
@@ -1523,7 +1529,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         title: "ورقة ليلة الامتحان",
         subtitle:
           "أهم الأرقام والقواعد والفروق الدقيقة والأنماط الأساسية للمراجعة السريعة قبل الامتحان.",
-        printButton: "طباعة / حفظ PDF",
+        savePdfButton: "حفظ كـ PDF",
+        generatingPdf: "جارٍ إنشاء ملف PDF...",
+        pdfSavedToast: "تم تنزيل ورقة ليلة الامتحان بصيغة PDF",
+        pdfErrorToast: "تعذّر إنشاء ملف PDF. حاول مرة أخرى.",
         keyNumbersTitle: "أرقام وقواعد محورية",
         distinctionsTitle: "فروق دقيقة وخدع الامتحان",
         formulasTitle: "قواعد وصيغ أساسية",
@@ -1592,7 +1601,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         browser: {
           searchPlaceholder: "ابحث في نص السؤال أو الاختيارات أو الشرح...",
           clearSearch: "مسح",
-          printPdf: "طباعة / حفظ PDF",
+          printPdf: "حفظ كـ PDF",
           allLectures: "كل المحاضرات",
           allSources: "كل المصادر",
           allMastery: "كل الحالات",

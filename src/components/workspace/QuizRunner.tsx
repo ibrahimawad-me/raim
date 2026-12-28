@@ -112,6 +112,7 @@ export function QuizRunner({
   const [elapsedSec, setElapsedSec] = useState(session.initialElapsedSec ?? 0);
 
   const submittedRef = useRef(false);
+  const sessionStreakRef = useRef(0);
   const pulsedIdsRef = useRef<Set<string>>(
     new Set(Object.keys(session.initialAnswers ?? {}))
   );
@@ -164,6 +165,12 @@ export function QuizRunner({
         answers: answersRef.current,
         timeTakenSec: Math.max(1, elapsedRef.current),
       });
+
+      if (record.accuracy >= 80) {
+        sound.masteryLockIn();
+      } else {
+        sound.thock();
+      }
 
       showToast(
         timedOut
@@ -262,24 +269,28 @@ export function QuizRunner({
       }
       if (session.mode === "practice") {
         if (gradeAnswer(optionText, currentQuestion)) {
-          sound.confirm();
+          sessionStreakRef.current += 1;
           const prevRec = masteryState.questions[currentQuestion.id];
           if (
             prevRec?.inMistakeLog &&
             prevRec.mastery !== "mastered" &&
             prevRec.correctStreak === 1
           ) {
+            sound.masteryLockIn();
             setLockedInIds((prev) => ({
               ...prev,
               [currentQuestion.id]: true,
             }));
             setSweepKey(`${currentQuestion.id}-${Date.now()}`);
+          } else {
+            sound.correct(sessionStreakRef.current);
           }
         } else {
-          sound.softError();
+          sessionStreakRef.current = 0;
+          sound.wrong();
         }
       } else {
-        sound.tick();
+        sound.thock();
       }
     },
     [
@@ -294,6 +305,7 @@ export function QuizRunner({
   const handleToggleBookmark = useCallback(() => {
     if (!currentQuestion) return;
     const nowBm = toggleBookmark(subject.id, currentQuestion.id);
+    sound.toggle(nowBm);
     showToast(
       nowBm
         ? copy.workspace.banks.runner.bookmarkAddedToast
@@ -303,10 +315,14 @@ export function QuizRunner({
 
   const handleToggleFlag = useCallback(() => {
     if (!currentQuestion) return;
-    setFlags((prev) => ({
-      ...prev,
-      [currentQuestion.id]: !prev[currentQuestion.id],
-    }));
+    setFlags((prev) => {
+      const next = !prev[currentQuestion.id];
+      sound.toggle(next);
+      return {
+        ...prev,
+        [currentQuestion.id]: next,
+      };
+    });
   }, [currentQuestion]);
 
   const requestFinish = useCallback(() => {
@@ -319,10 +335,12 @@ export function QuizRunner({
   }, [session.questions.length, executeFinalize]);
 
   const goNext = useCallback(() => {
+    sound.detent();
     setCurrentIndex((idx) => Math.min(session.questions.length - 1, idx + 1));
   }, [session.questions.length]);
 
   const goPrev = useCallback(() => {
+    sound.detent();
     setCurrentIndex((idx) => Math.max(0, idx - 1));
   }, []);
 
@@ -365,13 +383,12 @@ export function QuizRunner({
       const key = event.key;
       if (key === "Escape" && focusMode) {
         event.preventDefault();
-        sound.tick();
+        sound.toggle(false);
         setFocusMode(false);
         return;
       }
       if (key.toLowerCase() === "z") {
         event.preventDefault();
-        sound.tick();
         toggleFocusMode();
         return;
       }
@@ -833,7 +850,6 @@ export function QuizRunner({
               <button
                 type="button"
                 onClick={() => {
-                  sound.tick();
                   toggleFocusMode();
                 }}
                 aria-pressed={focusMode}

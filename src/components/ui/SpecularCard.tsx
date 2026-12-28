@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef } from "react";
+import React from "react";
 
 interface SpecularCardProps extends React.HTMLAttributes<HTMLElement> {
   as?: "div" | "article" | "section";
@@ -10,34 +10,18 @@ interface SpecularCardProps extends React.HTMLAttributes<HTMLElement> {
 export function SpecularCard({
   as = "div",
   className = "",
-  onPointerMove,
   children,
   ...rest
 }: SpecularCardProps) {
-  const ref = useRef<HTMLElement | null>(null);
-
-  const handlePointerMove = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      const el = ref.current;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-        el.style.setProperty("--my", `${event.clientY - rect.top}px`);
-      }
-      onPointerMove?.(event);
-    },
-    [onPointerMove]
-  );
-
   const Tag = as;
 
   return (
     <Tag
-      ref={ref as never}
-      onPointerMove={handlePointerMove}
+      data-spotlight="true"
       className={`specular-card surface-card ${className}`}
       {...rest}
     >
+      <span aria-hidden="true" className="spotlight-sheen" />
       {children}
     </Tag>
   );

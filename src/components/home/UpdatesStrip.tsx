@@ -78,7 +78,7 @@ export function UpdatesStrip() {
                 key={item.id}
                 href={href}
                 onClick={() => {
-                  sound.tick();
+                  sound.thock();
                   recordVisit(item.subjectId!, item.tab);
                 }}
                 className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"

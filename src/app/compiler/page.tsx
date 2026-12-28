@@ -94,15 +94,15 @@ export default function CompilerPage() {
 
   const handleRun = async () => {
     if (running) return;
-    sound.tick();
+    sound.compileRun();
     setRunning(true);
     try {
       const output = await executeCode(language, code, stdin);
       setResult(output);
       if (output.status === "ok") {
-        sound.confirm();
+        sound.compilePass();
       } else {
-        sound.softError();
+        sound.wrong();
       }
     } finally {
       setRunning(false);

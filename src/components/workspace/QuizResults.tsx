@@ -167,7 +167,7 @@ export function QuizResults({
 
   const handleSaveResultCard = async () => {
     if (savingCard) return;
-    sound.tick();
+    sound.thock();
     setSavingCard(true);
     try {
       const dateStr = new Intl.DateTimeFormat(
@@ -199,7 +199,7 @@ export function QuizResults({
         },
       });
 
-      sound.confirm();
+      sound.masteryLockIn();
       showToast(
         method === "shared"
           ? copy.sharing.resultCardSharedToast
