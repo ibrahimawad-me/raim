@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookMarked } from "lucide-react";
 import {
@@ -14,12 +14,44 @@ import {
 import type { AcademicLevel, AcademicSemester } from "@/types/curriculum";
 import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { Reveal } from "@/components/ui/Reveal";
 import { UpdatesStrip } from "@/components/home/UpdatesStrip";
 import { SubjectCard } from "@/components/home/SubjectCard";
 import { FounderColophon } from "@/components/home/FounderColophon";
 
 export function HomeClient() {
   const { uiLang, copy, lastVisited, recordVisit } = useRaim();
+  const heroRecedeRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-Driven Hero Recede (0..320px -> scale 1.0..0.965, opacity 1.0..0.45 on GPU)
+  useEffect(() => {
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+    const applyHero = () => {
+      rafId = 0;
+      const el = heroRecedeRef.current;
+      if (!el) return;
+      const p = Math.min(1, Math.max(0, window.scrollY / 320));
+      const scale = 1 - 0.035 * p;
+      const opacity = 1 - 0.55 * p;
+      el.style.transform = `scale(${scale.toFixed(4)})`;
+      el.style.opacity = opacity.toFixed(4);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(applyHero);
+    };
+    applyHero();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const [selectedLevel, setSelectedLevel] = useState<AcademicLevel>(1);
   const [selectedSemester, setSelectedSemester] =
@@ -77,15 +109,19 @@ export function HomeClient() {
     <div className="w-full">
       {/* Centered, Spacious Apple-Keynote Hero */}
       <section className="pt-16 pb-16 sm:pt-24 sm:pb-20 px-5">
-        <div className="mx-auto max-w-[900px] text-center flex flex-col items-center">
+        <div
+          ref={heroRecedeRef}
+          className="mx-auto max-w-[900px] text-center flex flex-col items-center will-change-[transform,opacity] origin-top"
+        >
           <div
-            className={`px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] mb-6 ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] mb-6 ${
               uiLang === "ar"
                 ? "text-[12px] font-medium tracking-normal"
                 : "font-mono text-[11px] uppercase tracking-[0.18em]"
             }`}
           >
-            {copy.hero.eyebrow}
+            <span aria-hidden="true" className="telemetry-dot" />
+            <span>{copy.hero.eyebrow}</span>
           </div>
 
           <h1
@@ -188,54 +224,64 @@ export function HomeClient() {
         </div>
       </section>
 
+      <SectionDivider className="pb-14" />
+
       {/* Latest Drops & Dropping Next */}
-      <div className="px-5 pb-16">
+      <div className="px-5 pb-14">
         <div className="mx-auto max-w-[1100px]">
-          <UpdatesStrip />
+          <Reveal>
+            <UpdatesStrip />
+          </Reveal>
         </div>
       </div>
 
-      {/* 4-Year Curriculum Grid */}
-      <section id="curriculum" className="px-5 pb-20 scroll-mt-20">
-        <div className="mx-auto max-w-[1100px]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-            <div>
-              <div
-                className={`mb-1.5 text-[11px] font-medium text-[var(--text-tertiary)] ${
-                  uiLang === "ar"
-                    ? "tracking-normal"
-                    : "font-mono uppercase tracking-[0.16em]"
-                }`}
-              >
-                {copy.curriculum.sectionEyebrow}
-              </div>
-              <h2 className="text-[26px] sm:text-[32px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.03em] rtl:tracking-normal">
-                {copy.curriculum.sectionTitle}
-              </h2>
-            </div>
+      <SectionDivider className="pb-14" />
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <SegmentedControl<AcademicLevel>
-                options={levelOptions}
-                value={selectedLevel}
-                onChange={setSelectedLevel}
-                ariaLabel={copy.curriculum.levelLabel}
-                size="sm"
-              />
-              <SegmentedControl<AcademicSemester>
-                options={semesterOptions}
-                value={selectedSemester}
-                onChange={setSelectedSemester}
-                ariaLabel={copy.curriculum.semesterLabel}
-                size="sm"
-              />
+      {/* 4-Year Curriculum Grid */}
+      <section id="curriculum" className="px-5 pb-16 scroll-mt-20">
+        <div className="mx-auto max-w-[1100px]">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+              <div>
+                <div
+                  className={`mb-1.5 text-[11px] font-medium text-[var(--text-tertiary)] ${
+                    uiLang === "ar"
+                      ? "tracking-normal"
+                      : "font-mono uppercase tracking-[0.16em]"
+                  }`}
+                >
+                  {copy.curriculum.sectionEyebrow}
+                </div>
+                <h2 className="text-[26px] sm:text-[32px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.03em] rtl:tracking-normal">
+                  {copy.curriculum.sectionTitle}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <SegmentedControl<AcademicLevel>
+                  options={levelOptions}
+                  value={selectedLevel}
+                  onChange={setSelectedLevel}
+                  ariaLabel={copy.curriculum.levelLabel}
+                  size="sm"
+                />
+                <SegmentedControl<AcademicSemester>
+                  options={semesterOptions}
+                  value={selectedSemester}
+                  onChange={setSelectedSemester}
+                  ariaLabel={copy.curriculum.semesterLabel}
+                  size="sm"
+                />
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {filteredSubjects.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredSubjects.map((subject) => (
-                <SubjectCard key={subject.id} subject={subject} />
+              {filteredSubjects.map((subject, idx) => (
+                <Reveal key={subject.id} delayMs={idx * 65} className="h-full">
+                  <SubjectCard subject={subject} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -254,10 +300,14 @@ export function HomeClient() {
         </div>
       </section>
 
+      <SectionDivider className="pb-14" />
+
       {/* Founder Colophon Band */}
       <div className="px-5 pb-20">
         <div className="mx-auto max-w-[1100px]">
-          <FounderColophon />
+          <Reveal>
+            <FounderColophon />
+          </Reveal>
         </div>
       </div>
     </div>

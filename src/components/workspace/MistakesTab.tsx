@@ -24,6 +24,7 @@ import {
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
+import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -462,6 +463,12 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
             <div className="flex flex-col items-center text-center">
               <div className="relative h-40 w-40">
                 <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90">
+                  <WatchBezelTicks
+                    cx={80}
+                    cy={80}
+                    innerRadius={67}
+                    outerRadius={73}
+                  />
                   <circle
                     cx="80"
                     cy="80"
@@ -748,7 +755,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                             : `${item.correct}/${item.attempted} (${pct}%)`}
                         </span>
                       </div>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-canvas)]">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full recessed-well border-0">
                         <div
                           className="h-full rounded-full transition-[width] duration-300"
                           style={{ width: `${pct}%`, backgroundColor: barColor }}

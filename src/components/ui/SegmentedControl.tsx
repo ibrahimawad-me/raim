@@ -115,7 +115,7 @@ export function SegmentedControl<T extends string | number>({
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-flex items-center gap-0.5 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px] ${className}`}
+      className={`relative inline-flex items-center gap-0.5 rounded-[12px] recessed-well p-[3px] ${className}`}
     >
       {/* Fluid sliding active pill indicator */}
       {pillStyle.ready && (

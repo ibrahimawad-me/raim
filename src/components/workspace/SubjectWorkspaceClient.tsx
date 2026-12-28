@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { getLiveSubjects } from "@/content/registry";
 import { getSubjectContent } from "@/content/subjects";
 import type { WorkspaceTab } from "@/types/curriculum";
@@ -220,7 +220,7 @@ export function SubjectWorkspaceClient({
               }`}
             >
               {isLive ? (
-                <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                <span aria-hidden="true" className="telemetry-dot" />
               ) : (
                 <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
               )}

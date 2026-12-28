@@ -415,7 +415,7 @@ export function LearnTab({
               <div
                 dir="ltr"
                 lang="en"
-                className="mt-6 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-left"
+                className="mt-6 overflow-hidden rounded-[14px] recessed-well text-left"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 px-4 py-2.5">
                   <span className="font-mono text-[11.5px] font-medium text-[var(--text-secondary)]">

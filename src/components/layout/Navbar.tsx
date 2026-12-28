@@ -39,6 +39,35 @@ export function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
+  // 1.5px Reading-Depth Hairline via rAF (zero React re-renders)
+  useEffect(() => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const bar = progressBarRef.current;
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const ratio =
+        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const schedule = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
 
   const activeRoute: NavRouteKey = pathname.startsWith("/subjects")
     ? "subjects"
@@ -91,7 +120,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print">
+      <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print relative">
         <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
           {/* Start: Minimal Wordmark + v1.0 pill */}
           <Link
@@ -109,7 +138,7 @@ export function Navbar() {
           {/* Center: 4-Tab Apple-Keynote Navigation (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-0.5 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px]"
+            className="hidden md:flex items-center gap-0.5 rounded-[12px] recessed-well p-[3px]"
           >
             <Link href="/" className={navItemClass(activeRoute === "home")}>
               {copy.nav.home}
@@ -278,6 +307,18 @@ export function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Reading-Depth 1.5px Scroll Progress Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden"
+        >
+          <div
+            ref={progressBarRef}
+            className="h-full w-full bg-[var(--accent)]/85 origin-left rtl:origin-right"
+            style={{ transform: "scaleX(0)" }}
+          />
+        </div>
       </header>
 
       {/* Mobile Secondary Navigation Strip */}
@@ -285,7 +326,7 @@ export function Navbar() {
         aria-label="Mobile navigation"
         className="md:hidden sticky top-[56px] z-30 apple-glass px-4 py-2 no-print"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-[3px] text-center">
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[12px] recessed-well p-[3px] text-center">
           <Link
             href="/"
             className={`rounded-[9px] py-1.5 text-[12px] font-medium transition-colors ${

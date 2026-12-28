@@ -74,6 +74,13 @@ export interface UiCopy {
     name: string;
     role: string;
     body: string;
+    directChannelsTitle: string;
+    linkedinLabel: string;
+    emailLabel: string;
+    whatsappLabel: string;
+    copyEmail: string;
+    copiedEmail: string;
+    emailCopiedToast: string;
     close: string;
   };
   report: {
@@ -569,6 +576,13 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       name: "Ibrahim Awad",
       role: "Founder & Architect · Computer Science",
       body: "Raim was engineered to replace buried WhatsApp PDFs and fragmented single-use quiz files with one calm, permanent academic home built to last all four years.",
+      directChannelsTitle: "Direct Channels",
+      linkedinLabel: "LinkedIn",
+      emailLabel: "Email",
+      whatsappLabel: "WhatsApp",
+      copyEmail: "Copy",
+      copiedEmail: "Copied",
+      emailCopiedToast: "Email copied to clipboard",
       close: "Close",
     },
     report: {
@@ -1098,6 +1112,13 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       name: "إبراهيم عوض",
       role: "المؤسس ومهندس المنصة · علوم الحاسب",
       body: "صُممت Raim لتحلّ محل ملفات PDF التائهة في محادثات واتساب وملفات الاختبارات المتفرقة، وتجمعها في منصة أكاديمية هادئة ودائمة مبنية لتستمر طوال سنوات الدراسة الأربع.",
+      directChannelsTitle: "التواصل المباشر",
+      linkedinLabel: "لينكدإن",
+      emailLabel: "البريد الإلكتروني",
+      whatsappLabel: "واتساب",
+      copyEmail: "نسخ",
+      copiedEmail: "تم النسخ",
+      emailCopiedToast: "تم نسخ البريد الإلكتروني",
       close: "إغلاق",
     },
     report: {

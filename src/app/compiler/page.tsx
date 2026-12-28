@@ -187,7 +187,7 @@ export default function CompilerPage() {
 
           <div
             dir="ltr"
-            className="flex-1 min-h-[380px] grid grid-cols-[44px_1fr] overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-left"
+            className="flex-1 min-h-[380px] grid grid-cols-[44px_1fr] overflow-hidden rounded-[12px] recessed-well text-left"
           >
             <div
               aria-hidden="true"
@@ -225,7 +225,7 @@ export default function CompilerPage() {
               value={stdin}
               onChange={(e) => setStdin(e.target.value)}
               spellCheck={false}
-              className="w-full rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] p-3 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] resize-none text-left"
+              className="w-full rounded-[12px] recessed-well p-3 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] resize-none text-left"
             />
 
             <button
@@ -262,7 +262,7 @@ export default function CompilerPage() {
 
             <pre
               dir="ltr"
-              className={`flex-1 min-h-[140px] overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
+              className={`flex-1 min-h-[140px] overflow-x-auto rounded-[12px] recessed-well p-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap ${
                 result?.status === "compile_error"
                   ? "text-[var(--status-wrong)]"
                   : "text-[var(--text-primary)]"

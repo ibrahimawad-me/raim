@@ -14,6 +14,7 @@ import type { Lecture, Question, Subject } from "@/types/curriculum";
 import { gradeAnswer, type AttemptHistoryRecord } from "@/lib/mastery";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -166,6 +167,12 @@ export function QuizResults({
             {/* SVG Score Ring */}
             <div className="relative h-32 w-32 shrink-0">
               <svg viewBox="0 0 140 140" className="h-full w-full -rotate-90">
+                <WatchBezelTicks
+                  cx={70}
+                  cy={70}
+                  innerRadius={59}
+                  outerRadius={64}
+                />
                 <circle
                   cx="70"
                   cy="70"
