@@ -1,1 +1,2106 @@
-[]
+[
+  {
+    "id": "phy211-d1-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A plastic rod is rubbed with a piece of animal fur. The plastic rod acquires a negative charge during this process. Which of the following is true about the charge on the piece of fur?",
+    "options": [
+      "It acquires a positive charge but greater in magnitude than the rod",
+      "It acquires a positive charge but less in magnitude than the rod",
+      "It acquires a positive charge with the same magnitude as the rod",
+      "Does not acquire any charge"
+    ],
+    "correctAnswerText": "It acquires a positive charge with the same magnitude as the rod",
+    "explanation": "[Deck 1 · Assignment 1 · Q1] By conservation of electric charge, charge is only transferred (electrons move from the fur to the rod), never created or destroyed. Therefore, the fur loses the exact same number of electrons and acquires an equal magnitude of positive charge."
+  },
+  {
+    "id": "phy211-d1-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two positive charges with magnitudes 4Q and Q are separated by a distance r. Which of the following statements is true?",
+    "options": [
+      "The charge with a greater magnitude exerts a larger force on the small charge",
+      "The charge with a greater magnitude exerts a smaller force on the small charge",
+      "The forces on each charge are the same in magnitude and opposite in direction",
+      "The forces on each charge are the same in magnitude and pointing in the same direction"
+    ],
+    "correctAnswerText": "The forces on each charge are the same in magnitude and opposite in direction",
+    "explanation": "[Deck 1 · Assignment 1 · Q2] By Coulomb's law and Newton's third law, F₁₂ = −F₂₁ with equal magnitude F = k(4Q)(Q)/r² = 4kQ²/r², pointing away from each other (opposite directions)."
+  },
+  {
+    "id": "phy211-d1-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two positive charges Q₁ and Q₂ are separated by a distance r. The charges repel each other with a force F. If the magnitude of each charge is doubled and the distance stays unchanged, what is the new force between the charges?",
+    "options": [
+      "F",
+      "2 F",
+      "4 F",
+      "F / 4"
+    ],
+    "correctAnswerText": "4 F",
+    "explanation": "[Deck 1 · Assignment 1 · Q3] Using Coulomb's law F = k|Q₁Q₂|/r²: doubling both charges gives F' = k(2Q₁)(2Q₂)/r² = 4(kQ₁Q₂/r²) = 4 F."
+  },
+  {
+    "id": "phy211-d1-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two positive charges Q₁ and Q₂ are separated by a distance r. The charges repel each other with a force F. If the distance between the charges is cut to one-fourth, what is the new force acting on each charge?",
+    "options": [
+      "16 F",
+      "2 F",
+      "4 F",
+      "F / 4"
+    ],
+    "correctAnswerText": "16 F",
+    "explanation": "[Deck 1 · Assignment 1 · Q4] From F = k|Q₁Q₂|/r²: setting r' = r/4 yields F' = k|Q₁Q₂|/(r/4)² = 16(k|Q₁Q₂|/r²) = 16 F."
+  },
+  {
+    "id": "phy211-d1-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two charges Q₁ and −Q₂ are separated by a distance r. The charges attract each other with a force F. What is the new force between the charges if the distance is tripled?",
+    "options": [
+      "3 F",
+      "9 F",
+      "F / 6",
+      "F / 9"
+    ],
+    "correctAnswerText": "F / 9",
+    "explanation": "[Deck 1 · Assignment 1 · Q5] Since F ∝ 1/r², tripling the separation (r' = 3r) gives F' = F / 3² = F / 9."
+  },
+  {
+    "id": "phy211-d1-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two charges Q₁ and −Q₂ are separated by a distance r. The charges attract each other with a force F. What is the new force between the charges if the distance is cut to one-fourth and the magnitude of each charge is doubled?",
+    "options": [
+      "16 F",
+      "64 F",
+      "48 F",
+      "F / 16"
+    ],
+    "correctAnswerText": "64 F",
+    "explanation": "[Deck 1 · Assignment 1 · Q6] Combining both changes in F = k|Q₁Q₂|/r²: F' = k(2Q₁)(2Q₂)/(r/4)² = (4 × 16) F = 64 F."
+  },
+  {
+    "id": "phy211-d1-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A positively charged sphere with a charge of +8Q is separated from a negatively charged sphere −2Q by a distance r. The spheres briefly touch each other and move to the original distance r. What is the new charge on each sphere after they move to the distance r?",
+    "options": [
+      "Q",
+      "2 Q",
+      "3 Q",
+      "Q / 4"
+    ],
+    "correctAnswerText": "3 Q",
+    "explanation": "[Deck 1 · Assignment 1 · Q7] When two identical conducting spheres touch, total charge is conserved and shared equally: q_new = (+8Q + (−2Q)) / 2 = +6Q / 2 = 3 Q on each sphere."
+  },
+  {
+    "id": "phy211-d1-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "SI unit of permittivity of free space is",
+    "options": [
+      "C² N⁻² m⁻¹",
+      "C² N⁻¹ m⁻²",
+      "C² N m²",
+      "C N⁻¹ m⁻²"
+    ],
+    "correctAnswerText": "C² N⁻¹ m⁻²",
+    "explanation": "[Deck 1 · Assignment 1 · Q8] From F = (1 / 4πε₀)(q₁q₂ / r²), solving for ε₀ gives ε₀ = q₁q₂ / (4πFr²), so its SI unit is C² / (N·m²) = C² N⁻¹ m⁻² (value: 8.854 × 10⁻¹²)."
+  },
+  {
+    "id": "phy211-d1-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Where an electric charge experiences a force, there is an ......",
+    "options": [
+      "Electric Field",
+      "Magnetic Field",
+      "Electric current",
+      "Conventional current"
+    ],
+    "correctAnswerText": "Electric Field",
+    "explanation": "[Deck 1 · Assignment 1 · Q9] By definition (Lecture 1, p. 4), an electric field E is the region of space around a charged particle within which an electric force F = qE is exerted on other charged particles."
+  },
+  {
+    "id": "phy211-d1-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The force between two charges is 120 N. If the distance between the charges is doubled, the force will be",
+    "options": [
+      "60 N",
+      "30 N",
+      "40 N",
+      "15 N"
+    ],
+    "correctAnswerText": "30 N",
+    "explanation": "[Deck 1 · Assignment 1 · Q10] Since F ∝ 1/r², doubling the distance (r' = 2r) divides the force by 2² = 4: F' = 120 N / 4 = 30 N."
+  },
+  {
+    "id": "phy211-d2-a2-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which one of the following is the unit of electric field?",
+    "options": [
+      "Coulomb",
+      "Newton",
+      "Volt",
+      "N/C"
+    ],
+    "correctAnswerText": "N/C",
+    "explanation": "[Deck 2 · Assignment 2 · Q1] Electric field is defined as electric force per unit test charge: E = F / q₀, so its SI unit is Newton per Coulomb (N/C), also equivalent to V/m."
+  },
+  {
+    "id": "phy211-d2-a2-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Three charges +3q, +q, and Q are placed on a straight line with equal separation. In order to make the net force on q to be zero, the value of Q will be:",
+    "options": [
+      "+3q",
+      "+2q",
+      "−3q",
+      "−4q"
+    ],
+    "correctAnswerText": "+3q",
+    "explanation": "[Deck 2 · Assignment 2 · Q2] With +q midway at equal distance d from +3q and Q, the repulsive forces cancel when k(3q)(q)/d² = k(Q)(q)/d² in opposite directions, which requires Q = +3q."
+  },
+  {
+    "id": "phy211-d2-a2-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The conventional direction of electric field is ......",
+    "options": [
+      "Positive to negative",
+      "Negative to positive",
+      "No specific direction",
+      "Direction cannot be determined"
+    ],
+    "correctAnswerText": "Positive to negative",
+    "explanation": "[Deck 2 · Assignment 2 · Q3] Electric field direction is defined as the direction of force on a positive test charge, so field lines point away from positive charges and toward negative charges (positive to negative)."
+  },
+  {
+    "id": "phy211-d2-a2-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Electric field originates at ......",
+    "options": [
+      "Positive charge",
+      "Negative charge",
+      "Neither positive nor negative",
+      "Both positive and negative"
+    ],
+    "correctAnswerText": "Positive charge",
+    "explanation": "[Deck 2 · Assignment 2 · Q4] Electric field lines radiate outward from (originate at) positive source charges."
+  },
+  {
+    "id": "phy211-d2-a2-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Electric field terminates at ......",
+    "options": [
+      "Positive charge",
+      "Negative charge",
+      "Neither positive nor negative",
+      "Both positive and negative"
+    ],
+    "correctAnswerText": "Negative charge",
+    "explanation": "[Deck 2 · Assignment 2 · Q5] Electric field lines radiate inward into (terminate at) negative charges."
+  },
+  {
+    "id": "phy211-d2-a2-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which among the following statements is true with regard to electric field lines?",
+    "options": [
+      "Electric field lines always intersect",
+      "Electric field lines may or may not intersect",
+      "Electric field lines can be seen",
+      "Electric field lines never intersect"
+    ],
+    "correctAnswerText": "Electric field lines never intersect",
+    "explanation": "[Deck 2 · Assignment 2 · Q6] Electric field lines never cross because if two lines intersected, the electric field would have two different directions at the same point, which is physically impossible."
+  },
+  {
+    "id": "phy211-d2-a2-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In uniform fields, all points have ...... field strength.",
+    "options": [
+      "Zero",
+      "Same",
+      "Infinity",
+      "Different"
+    ],
+    "correctAnswerText": "Same",
+    "explanation": "[Deck 2 · Assignment 2 · Q7] A uniform electric field has constant magnitude and direction at every point, represented by equally spaced parallel field lines."
+  },
+  {
+    "id": "phy211-d2-a2-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which, among the following, is the correct expression for an electric field?",
+    "options": [
+      "E = F / C",
+      "E = F * C",
+      "E = F / Q",
+      "E = F * Q"
+    ],
+    "correctAnswerText": "E = F / Q",
+    "explanation": "[Deck 2 · Assignment 2 · Q8] By definition, electric field magnitude equals the electrostatic force divided by the test charge: E = F / Q."
+  },
+  {
+    "id": "phy211-d2-a2-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Which of the following statements is not true about Gauss's law?",
+    "options": [
+      "Gauss's law is true for any closed surface.",
+      "The term q on the right side of Gauss's law includes the sum of all charges enclosed by the surface.",
+      "Gauss's law is not much useful in calculating electrostatic field when the system has some symmetry.",
+      "Gauss's law is based on the inverse square dependence on distance contained in Coulomb's law."
+    ],
+    "correctAnswerText": "Gauss's law is not much useful in calculating electrostatic field when the system has some symmetry.",
+    "explanation": "[Deck 2 · Assignment 2 · Q9] Statement (c) is FALSE: Gauss's law is specifically MOST useful for calculating E when the charge distribution has high symmetry (spherical, cylindrical, or planar)."
+  },
+  {
+    "id": "phy211-d2-a2-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Electric field lines provide information about ......",
+    "options": [
+      "field strength",
+      "direction",
+      "nature of charge",
+      "all of these"
+    ],
+    "correctAnswerText": "all of these",
+    "explanation": "[Deck 2 · Assignment 2 · Q10] Line density indicates field strength, arrowheads give field direction, and whether lines originate (outward) or terminate (inward) reveals the sign/nature of the charge."
+  },
+  {
+    "id": "phy211-d2-a2-11",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The SI unit of electric flux is ......",
+    "options": [
+      "N C⁻¹ m⁻²",
+      "N C m⁻²",
+      "N C⁻² m²",
+      "N C⁻¹ m²"
+    ],
+    "correctAnswerText": "N C⁻¹ m²",
+    "explanation": "[Deck 2 · Assignment 2 · Q11] Electric flux is Φ = E·A·cos θ, so its SI unit is (N/C) × m² = N·m²/C = N C⁻¹ m²."
+  },
+  {
+    "id": "phy211-d2-a2-12",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Consider a region inside which there are various types of charges, but the total charge is zero. At points outside the region",
+    "options": [
+      "the electric field is necessarily zero.",
+      "the electric field is due to the dipole moment of the charge distribution only.",
+      "the dominant electric field is inversely proportional to r³, (distance from origin).",
+      "the work done to move a charged particle along a closed path, away from the region will not be zero."
+    ],
+    "correctAnswerText": "the dominant electric field is inversely proportional to r³, (distance from origin).",
+    "explanation": "[Deck 2 · Assignment 2 · Q12] When net charge Q_net = 0, the monopole (1/r²) field vanishes, so at large distances r the leading (dominant) field behaves like an electric dipole field proportional to 1/r³."
+  },
+  {
+    "id": "phy211-d2-a2-13",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "SI unit of permittivity of free space is ......",
+    "options": [
+      "Farad",
+      "Weber",
+      "C² N⁻¹ m⁻²",
+      "N m² C⁻²"
+    ],
+    "correctAnswerText": "C² N⁻¹ m⁻²",
+    "explanation": "[Deck 2 · Assignment 2 · Q13] From Gauss's law Φ = q_in / ε₀, ε₀ = q_in / Φ has units C / (N·m²/C) = C² / (N·m²) = C² N⁻¹ m⁻²."
+  },
+  {
+    "id": "phy211-d2-a2-14",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A point charge Q is far from all other charges. At a distance of 2 m from Q, the electric field is 20 N/C. What is the force a charge of 5 Coulombs feels?",
+    "options": [
+      "4 N",
+      "100 N",
+      "40 N",
+      "10 N"
+    ],
+    "correctAnswerText": "100 N",
+    "explanation": "[Deck 2 · Assignment 2 · Q14] Using F = qE: F = (5 C)(20 N/C) = 100 N. The 2 m distance is extra information since E at that point is already given."
+  },
+  {
+    "id": "phy211-d2-a2-15",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An electrostatic force of 2 × 10² newtons is exerted on a charge of 4 coulomb at point P in an electric field. The magnitude of the electric field intensity at P is",
+    "options": [
+      "8 × 10² N/C",
+      "5 N/C",
+      "2 × 10⁻² N/C",
+      "50 N/C"
+    ],
+    "correctAnswerText": "50 N/C",
+    "explanation": "[Deck 2 · Assignment 2 · Q15] Using E = F / q: E = (200 N) / (4 C) = 50 N/C."
+  },
+  {
+    "id": "phy211-d2-a2-16",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[Diagram: Assignment (2) Answer.pdf, p. 4 — electric field lines radiate outward from Q_A and inward into Q_B] Q_A and Q_B are two charges creating an electric field. Based on the electric field lines, we can conclude",
+    "options": [
+      "Q_A and Q_B are both positive",
+      "Q_A and Q_B are both negative",
+      "Q_A is positive and Q_B is negative",
+      "Q_A is negative and Q_B is positive"
+    ],
+    "correctAnswerText": "Q_A is positive and Q_B is negative",
+    "explanation": "[Deck 2 · Assignment 2 · Q16] In the figure on page 4 of Assignment (2) Answer.pdf, the field line arrows leave Q_A (positive source) and terminate on Q_B (negative sink), so Q_A is positive and Q_B is negative.",
+    "conflictNote": "Requires viewing the electric field-line figure in Assignment (2) Answer.pdf, page 4 (arrows point away from Q_A and into Q_B)."
+  },
+  {
+    "id": "phy211-d2-a2-17",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Gauss Law states that the total electric flux out of a closed surface is equal to the charge enclosed divided by the permittivity.",
+    "options": [
+      "True",
+      "False",
+      "Can be true or false",
+      "Can not say"
+    ],
+    "correctAnswerText": "True",
+    "explanation": "[Deck 2 · Assignment 2 · Q17] True. Mathematically, Gauss's law is Φ_E = ∮ E · dA = q_in / ε₀."
+  },
+  {
+    "id": "phy211-d2-a2-18",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In Gauss law formula, Q stands for?",
+    "options": [
+      "The electric constant",
+      "Total charge within the given surface",
+      "Magnetic field",
+      "None of these"
+    ],
+    "correctAnswerText": "Total charge within the given surface",
+    "explanation": "[Deck 2 · Assignment 2 · Q18] In Φ = Q_in / ε₀, Q (or q_in) represents the net algebraic sum of all charges enclosed inside the closed Gaussian surface."
+  },
+  {
+    "id": "phy211-d2-a2-19",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If there are no charges enclosed by a surface, then the net electric flux is?",
+    "options": [
+      "1",
+      "−1",
+      "0",
+      "infinite"
+    ],
+    "correctAnswerText": "0",
+    "explanation": "[Deck 2 · Assignment 2 · Q19] From Φ = q_in / ε₀: when q_in = 0, the net electric flux through the closed surface is Φ = 0."
+  },
+  {
+    "id": "phy211-d2-a2-20",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The Gaussian surface for a line charge will be ......",
+    "options": [
+      "Sphere",
+      "Cube",
+      "Cylinder",
+      "Rectangle"
+    ],
+    "correctAnswerText": "Cylinder",
+    "explanation": "[Deck 2 · Assignment 2 · Q20] A coaxial cylinder matches the cylindrical symmetry of an infinite line charge (E is perpendicular to the curved wall and parallel to the end caps), giving E = λ / (2πε₀r)."
+  },
+  {
+    "id": "phy211-d2-a2-21",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In Gauss Theorem, the number of electric field lines entering the surface is ...... the field lines leaving the surface.",
+    "options": [
+      "Greater than",
+      "Less than",
+      "Equal to",
+      "None of these"
+    ],
+    "correctAnswerText": "Equal to",
+    "explanation": "[Deck 2 · Assignment 2 · Q21] Official key: Equal to (specifically for a closed surface enclosing zero net charge in a uniform external field, as in Lecture 3's cube example where Φ_in = −EL² and Φ_out = +EL², so net flux = 0).",
+    "conflictNote": "Doctor's official highlighted answer is 'Equal to' (assumes no net charge is enclosed inside the closed surface)."
+  },
+  {
+    "id": "phy211-d2-a2-22",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A uniformly charged conducting sphere of 4.4 m diameter has a surface charge density of 60 μC m⁻². The charge on the sphere is",
+    "options": [
+      "7.3 × 10⁻³ C",
+      "3.7 × 10⁻⁶ C",
+      "7.3 × 10⁻⁶ C",
+      "3.7 × 10⁻³ C"
+    ],
+    "correctAnswerText": "3.7 × 10⁻³ C",
+    "explanation": "[Deck 2 · Assignment 2 · Q22] Radius r = d / 2 = 4.4 / 2 = 2.2 m. Surface area A = 4πr² = 4π(2.2)² = 60.82 m². Charge Q = σA = (60 × 10⁻⁶ C/m²)(60.82 m²) = 3.65 × 10⁻³ C ≈ 3.7 × 10⁻³ C."
+  },
+  {
+    "id": "phy211-d2-a2-23",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A point charge 2 nC is located at the origin. What is the potential at (1, 0, 0) m?",
+    "options": [
+      "12 V",
+      "14 V",
+      "16 V",
+      "18 V"
+    ],
+    "correctAnswerText": "18 V",
+    "explanation": "[Deck 2 · Assignment 2 · Q23] Using V = kq / r with r = 1 m and q = 2 × 10⁻⁹ C: V = (9 × 10⁹)(2 × 10⁻⁹) / 1 = 18 V."
+  },
+  {
+    "id": "phy211-d2-a2-24",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "How much work is done in moving a charge of 2 C across two points having a potential difference of 5 V?",
+    "options": [
+      "0.4 J",
+      "2.5 J",
+      "10 J",
+      "20 J"
+    ],
+    "correctAnswerText": "10 J",
+    "explanation": "[Deck 2 · Assignment 2 · Q24] Using W = ΔU = qΔV: W = (2 C)(5 V) = 10 J."
+  },
+  {
+    "id": "phy211-d2-a2-25",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "1 volt is equivalent to ......",
+    "options": [
+      "Newton/sec",
+      "Newton/Coulomb",
+      "Joule/Coulomb",
+      "Joule/sec"
+    ],
+    "correctAnswerText": "Joule/Coulomb",
+    "explanation": "[Deck 2 · Assignment 2 · Q25] Since ΔV = ΔU / q, 1 Volt (V) = 1 Joule / Coulomb (1 J/C)."
+  },
+  {
+    "id": "phy211-d2-a2-26",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If the charge is placed at infinity, its potential is",
+    "options": [
+      "zero",
+      "infinite",
+      "1",
+      "−1"
+    ],
+    "correctAnswerText": "zero",
+    "explanation": "[Deck 2 · Assignment 2 · Q26] By standard reference convention (Lecture 4, p. 5 & 11), V(∞) = 0 because V = kq/r → 0 as r → ∞."
+  },
+  {
+    "id": "phy211-d2-a2-27",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If we move a positive charge to a positive plate, then the potential energy of the charge is ......",
+    "options": [
+      "decreased",
+      "increased",
+      "remains constant",
+      "dissipated"
+    ],
+    "correctAnswerText": "increased",
+    "explanation": "[Deck 2 · Assignment 2 · Q27] Moving a positive charge toward a positive plate requires positive external work against the repulsive electric force (moving against E toward higher V), so ΔU = qΔV > 0 (potential energy increases)."
+  },
+  {
+    "id": "phy211-d2-a2-28",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Two isolated metallic spheres, one with a radius R and another with a radius 3R, each carries a charge Q uniformly distributed over the entire surface. Which sphere stores more electric energy (U)?",
+    "options": [
+      "the smaller sphere",
+      "the larger sphere",
+      "both have the same energy",
+      "needs more information"
+    ],
+    "correctAnswerText": "the smaller sphere",
+    "explanation": "[Deck 2 · Assignment 2 · Q28] An isolated sphere of radius r has capacitance C = 4πε₀r and stored energy U = Q²/(2C) = kQ²/(2r). Since Q is equal and U ∝ 1/r, the smaller sphere (radius R) stores 3× more energy than the 3R sphere."
+  },
+  {
+    "id": "phy211-d2-a2-29",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The energy a charge-field system gains or loses when a charge of magnitude e is moved through a potential difference of 1 volt is called:",
+    "options": [
+      "Potential energy",
+      "Kinetic energy",
+      "Electron-volt",
+      "Electrical power"
+    ],
+    "correctAnswerText": "Electron-volt",
+    "explanation": "[Deck 2 · Assignment 2 · Q29] By definition (Lecture 4, p. 5), 1 electron-volt (1 eV) = e × (1 V) = 1.60 × 10⁻¹⁹ J."
+  },
+  {
+    "id": "phy211-d2-a2-30",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Gauss's Law can be represented as ......",
+    "options": [
+      "∮ E · dA = q_in / ε₀",
+      "∮ E · dA = ε₀ / q_in",
+      "∮ φ · dA = q_in / ε₀",
+      "∮ φ · dA = ε₀ / q_in"
+    ],
+    "correctAnswerText": "∮ E · dA = q_in / ε₀",
+    "explanation": "[Deck 2 · Assignment 2 · Q30] Gauss's law states that the closed surface integral of the electric field equals the enclosed charge divided by the permittivity of free space: ∮ E · dA = q_in / ε₀."
+  },
+  {
+    "id": "phy211-d2-tb-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "What is the magnitude of the electric field 30.0 cm from a point charge of 0.35 μC?",
+    "options": [
+      "1.2 × 10⁻² N/C",
+      "9.5 × 10⁴ N/C",
+      "9.5 × 10⁻⁴ N/C",
+      "3.5 × 10⁴ N/C",
+      "1.1 × 10⁴ N/C"
+    ],
+    "correctAnswerText": "3.5 × 10⁴ N/C",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q1] Convert r = 30.0 cm = 0.300 m and q = 0.35 × 10⁻⁶ C. E = kq / r² = (8.99 × 10⁹)(0.35 × 10⁻⁶) / (0.300)² = 3.146 × 10³ / 0.090 = 3.5 × 10⁴ N/C."
+  },
+  {
+    "id": "phy211-d2-tb-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "The electric field has a magnitude of 3.00 N/C at a distance of 60.0 cm from a point charge. What is the charge?",
+    "options": [
+      "3.00 nC",
+      "1.40 nC",
+      "120 pC",
+      "12.0 μC",
+      "36.0 mC"
+    ],
+    "correctAnswerText": "120 pC",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q2] Convert r = 60.0 cm = 0.600 m. From E = kq / r², q = Er² / k = (3.00)(0.600)² / (8.99 × 10⁹) = 1.08 / (8.99 × 10⁹) = 1.20 × 10⁻¹⁰ C = 120 pC."
+  },
+  {
+    "id": "phy211-d2-tb-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "A 3.7 pC charge experiences a force of 8.1 × 10⁻⁷ N in an electric field. What is the magnitude of the electric field?",
+    "options": [
+      "1.2 × 10⁻³ N/C",
+      "3.00 × 10⁵ N/C",
+      "12 N/C",
+      "4.3 × 10⁻⁶ N/C",
+      "2.2 × 10⁵ N/C"
+    ],
+    "correctAnswerText": "2.2 × 10⁵ N/C",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q3] Using E = F / q with q = 3.7 × 10⁻¹² C: E = (8.1 × 10⁻⁷ N) / (3.7 × 10⁻¹² C) = 2.19 × 10⁵ N/C ≈ 2.2 × 10⁵ N/C."
+  },
+  {
+    "id": "phy211-d2-tb-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "In a diagram of electric field lines, what is represented by lines that are drawn closer together?",
+    "options": [
+      "a more positive field",
+      "a more negative field",
+      "nothing (artistic license)",
+      "a stronger field",
+      "a weaker field"
+    ],
+    "correctAnswerText": "a stronger field",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q4] The number of field lines per unit perpendicular area is proportional to |E|, so closely spaced lines represent a stronger electric field."
+  },
+  {
+    "id": "phy211-d2-tb-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "In a diagram of electric field lines, q₁ has 9 lines going into it and q₂ has 27 lines going out of it. If one of the charges is −40 mC, which of the following could be the other one?",
+    "options": [
+      "18.0 mC",
+      "120 mC",
+      "−120 mC",
+      "−18.0 mC",
+      "none of these choices are correct"
+    ],
+    "correctAnswerText": "120 mC",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q5] Lines enter negative charges and leave positive charges, so q₁ < 0 (must be −40 mC) and q₂ > 0. Since N ∝ |q|, |q₂| / |q₁| = 27 / 9 = 3 ⇒ q₂ = +3 × 40 mC = +120 mC."
+  },
+  {
+    "id": "phy211-d2-tb-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "A proton is moving in an electric field. The direction of the acceleration of the proton is",
+    "options": [
+      "in the direction the proton is moving.",
+      "perpendicular to the direction the proton is moving.",
+      "in the direction of the electric field.",
+      "opposite the direction of the electric field.",
+      "opposite the direction the proton is moving."
+    ],
+    "correctAnswerText": "in the direction of the electric field.",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q6] From a = F / m = qE / m: because a proton has positive charge (+e), its electric force and acceleration are always in the direction of E."
+  },
+  {
+    "id": "phy211-d2-tb-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "A long wire with uniform linear charge density 1.35 nC/m is surrounded by a concentric cylindrical surface of length 1.60 m and radius 23.6 cm. What is the magnitude of the electric field at the curved surface of the cylinder?",
+    "options": [
+      "51.5 N/C",
+      "103 N/C",
+      "0.0",
+      "436 N/C",
+      "135 N/C"
+    ],
+    "correctAnswerText": "103 N/C",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q7] By Gauss's law for a long line charge, E = λ / (2πε₀r) = 2kλ / r (independent of cylinder length L). With λ = 1.35 × 10⁻⁹ C/m and r = 0.236 m: E = 2(8.99 × 10⁹)(1.35 × 10⁻⁹) / 0.236 = 102.8 N/C ≈ 103 N/C."
+  },
+  {
+    "id": "phy211-d2-tb-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "A conducting sphere of radius 10.0 cm holds a net charge of 4.4 μC. What is the surface charge density?",
+    "options": [
+      "1.1 × 10⁻⁵ C/m²",
+      "5.6 × 10⁻³ C/m²",
+      "3.5 × 10⁻⁵ C/m²",
+      "0.0",
+      "2.2 × 10⁻⁴ C/m²"
+    ],
+    "correctAnswerText": "3.5 × 10⁻⁵ C/m²",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q8] Surface area A = 4πr² = 4π(0.100 m)² = 0.1257 m². Surface charge density σ = Q / A = (4.4 × 10⁻⁶ C) / 0.1257 m² = 3.50 × 10⁻⁵ C/m²."
+  },
+  {
+    "id": "phy211-d2-tb-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "What is the total electric flux through a closed surface containing a 2.0 μC charge?",
+    "options": [
+      "0",
+      "1.8 × 10⁴ N·m²/C",
+      "2.3 × 10⁵ N·m²/C",
+      "1.4 × 10⁵ N·m²/C",
+      "4.5 × 10³ N·m²/C"
+    ],
+    "correctAnswerText": "2.3 × 10⁵ N·m²/C",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q9] By Gauss's law, Φ_E = q_in / ε₀ = (2.0 × 10⁻⁶ C) / (8.854 × 10⁻¹² C²/(N·m²)) = 2.26 × 10⁵ N·m²/C ≈ 2.3 × 10⁵ N·m²/C."
+  },
+  {
+    "id": "phy211-d2-tb-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "We find from Gauss's law that the flux through a closed surface",
+    "options": [
+      "is zero.",
+      "is less the larger the closed surface.",
+      "is proportional to the net charge enclosed.",
+      "is proportional to the square root of the charge enclosed.",
+      "is inversely proportional to the net charge enclosed."
+    ],
+    "correctAnswerText": "is proportional to the net charge enclosed.",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q10] Gauss's law Φ = q_in / ε₀ shows that net flux depends only on q_in (linearly proportional) and is independent of the size or shape of the closed surface."
+  },
+  {
+    "id": "phy211-d2-tb-11",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-3",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "An electric dipole is surrounded by a closed surface with the surface nearer to the negative end of the dipole than the positive end. The flux through the surface is",
+    "options": [
+      "inversely proportional to the positive charge.",
+      "negative.",
+      "proportional to the negative charge.",
+      "positive.",
+      "zero."
+    ],
+    "correctAnswerText": "zero.",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q11] An electric dipole consists of +q and −q, so the net enclosed charge is q_in = +q + (−q) = 0. By Gauss's law, Φ = 0 / ε₀ = 0 regardless of the surface's position or shape."
+  },
+  {
+    "id": "phy211-d2-tb-12",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-2",
+    "type": "mcq",
+    "sourceBadge": "past-exam",
+    "question": "The symbols ρ, λ, and σ are used to represent, respectively, the charge density per unit",
+    "options": [
+      "area, length, and volume.",
+      "length, volume, and area.",
+      "volume, length, and area.",
+      "volume, area, and length.",
+      "area, volume, and length."
+    ],
+    "correctAnswerText": "volume, length, and area.",
+    "explanation": "[Deck 2 · Assignment 2 Test Bank · Q12] Lecture 2 definitions: ρ = Q/V (volume charge density, C/m³), λ = Q/L (linear charge density, C/m), and σ = Q/A (surface charge density, C/m²)."
+  },
+  {
+    "id": "phy211-d3-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Doubling both charges changes the potential energy for a pair of point charges by a factor of",
+    "options": [
+      "4.",
+      "1/4.",
+      "2.",
+      "1/2.",
+      "1 (no change)."
+    ],
+    "correctAnswerText": "4.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q1] Potential energy of a pair is U = k q₁ q₂ / r. Doubling both gives U' = k(2q₁)(2q₂)/r = 4 U."
+  },
+  {
+    "id": "phy211-d3-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Tripling the separation between charges changes the potential energy of a pair of point charges by a factor of",
+    "options": [
+      "3.",
+      "9.",
+      "1 (no change).",
+      "1/9.",
+      "1/3."
+    ],
+    "correctAnswerText": "1/3.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q2] Potential energy is inversely proportional to r (NOT r²!): U = k q₁ q₂ / r. Tripling r gives U' = U / 3."
+  },
+  {
+    "id": "phy211-d3-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The potential energy of a 3.5 pC charge separated by 6.2 cm from a 1.6 μC charge is",
+    "options": [
+      "8.1 × 10⁻⁵ J.",
+      "1.3 × 10⁻⁷ J.",
+      "1.2 × 10⁻⁵ J.",
+      "1.0 × 10⁻⁵ J.",
+      "8.1 × 10⁻⁷ J."
+    ],
+    "correctAnswerText": "8.1 × 10⁻⁷ J.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q3] Convert q₁ = 3.5 × 10⁻¹² C, q₂ = 1.6 × 10⁻⁶ C, r = 0.062 m. U = kq₁q₂ / r = (8.99 × 10⁹)(3.5 × 10⁻¹²)(1.6 × 10⁻⁶) / 0.062 = 8.1 × 10⁻⁷ J."
+  },
+  {
+    "id": "phy211-d3-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The SI unit for electric potential energy is equivalent to",
+    "options": [
+      "C·m².",
+      "V·C.",
+      "N·m².",
+      "N/m.",
+      "none of these choices are correct"
+    ],
+    "correctAnswerText": "V·C.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q4] Since ΔU = qΔV, 1 Joule (J) = 1 Volt × Coulomb = V·C."
+  },
+  {
+    "id": "phy211-d3-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Three point charges, q₁ = 2.0 μC, q₂ = 2.0 μC, and q₃ = −1.0 μC, are located at the vertices of an equilateral triangle of side length 30 cm. What is the potential energy of this arrangement?",
+    "options": [
+      "0.12 J",
+      "0.24 J",
+      "0",
+      "−0.12 J",
+      "−0.24 J"
+    ],
+    "correctAnswerText": "0",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q5] Summing all three pairs with equal side r: U = (k/r)(q₁q₂ + q₁q₃ + q₂q₃) = (k/r)[(2)(2) + (2)(−1) + (2)(−1)] μC² = (k/r)(4 − 2 − 2) = 0."
+  },
+  {
+    "id": "phy211-d3-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Three point charges, q₁, q₂, and q₃, are located at the vertices of an equilateral triangle. If q₁ = q₂, what value must q₃ have so that the total potential energy of the arrangement is zero?",
+    "options": [
+      "q₁",
+      "(q₁ + q₂)/2",
+      "−0.5 q₁",
+      "0.5 q₁",
+      "no value will have this result"
+    ],
+    "correctAnswerText": "−0.5 q₁",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q6] Set U = (k/r)(q₁q₂ + q₁q₃ + q₂q₃) = 0. Substituting q₂ = q₁ gives q₁² + 2q₁q₃ = 0 ⇒ q₃ = −q₁ / 2 = −0.5 q₁."
+  },
+  {
+    "id": "phy211-d3-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The unit of electric potential, the volt, is equal to a",
+    "options": [
+      "C²·N/s.",
+      "C·N.",
+      "J/C.",
+      "J/C².",
+      "J²/C."
+    ],
+    "correctAnswerText": "J/C.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q7] Electric potential is potential energy per unit charge: V = U / q, so 1 V = 1 J/C."
+  },
+  {
+    "id": "phy211-d3-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 2.5-mC charge is on the y-axis at y = 3.0 m, and a 6.3-mC charge is on the x-axis at x = 3.0 m. What is the direction of the electric potential at the origin?",
+    "options": [
+      "22.0°",
+      "332°",
+      "292°",
+      "168°",
+      "potential has no direction"
+    ],
+    "correctAnswerText": "potential has no direction",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q8] Classic exam trap: electric potential V is a SCALAR quantity (unlike electric field E, which is a vector), so potential has magnitude and sign only—no direction."
+  },
+  {
+    "id": "phy211-d3-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 3.6 μC charge is moved from a position where its electric potential energy is 7.2 mJ to a position where its potential energy is 1.8 mJ. What is the potential at the first position?",
+    "options": [
+      "1500 V",
+      "2000 V",
+      "−1500 V",
+      "−2000 V",
+      "3500 V"
+    ],
+    "correctAnswerText": "2000 V",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q9] Potential at the first position is V₁ = U₁ / q = (7.2 × 10⁻³ J) / (3.6 × 10⁻⁶ C) = 2000 V. (Watch out: do not subtract 1.8 mJ, which would give ΔV instead of V₁.)"
+  },
+  {
+    "id": "phy211-d3-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the potential at a distance of 0.0529 nm from a proton?",
+    "options": [
+      "−13.6 V",
+      "−27.2 V",
+      "13.6 V",
+      "27.2 V",
+      "9.11 pC"
+    ],
+    "correctAnswerText": "27.2 V",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q10] With q = +e = +1.60 × 10⁻¹⁹ C and r = 0.0529 × 10⁻⁹ m: V = kq / r = (8.99 × 10⁹)(1.60 × 10⁻¹⁹) / (5.29 × 10⁻¹¹) = +27.2 V."
+  },
+  {
+    "id": "phy211-d3-11",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "How much charge is on a conducting sphere of diameter 20 μm if its surface potential is 50 mV?",
+    "options": [
+      "32 × 10⁻¹⁶ C",
+      "14 × 10⁻¹⁷ C",
+      "1.6 × 10⁻¹⁹ C",
+      "50 × 10⁻¹⁹ C",
+      "56 × 10⁻¹⁸ C"
+    ],
+    "correctAnswerText": "56 × 10⁻¹⁸ C",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q11] Radius R = diameter / 2 = 10 μm = 1.0 × 10⁻⁵ m; V = 50 mV = 0.050 V. From V = kQ / R, Q = VR / k = (0.050)(1.0 × 10⁻⁵) / (8.99 × 10⁹) = 5.56 × 10⁻¹⁷ C = 56 × 10⁻¹⁸ C."
+  },
+  {
+    "id": "phy211-d3-12",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An air-filled parallel plate capacitor has plates of area 100 cm² and separation 0.25 mm. What is its capacitance?",
+    "options": [
+      "4.4 μF",
+      "0.35 nF",
+      "88 μF",
+      "40 nF",
+      "88 pF"
+    ],
+    "correctAnswerText": "0.35 nF",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q12] Convert A = 100 cm² = 100 × 10⁻⁴ m² = 0.010 m² and d = 0.25 mm = 2.5 × 10⁻⁴ m. C = ε₀A / d = (8.854 × 10⁻¹²)(0.010) / (2.5 × 10⁻⁴) = 3.54 × 10⁻¹⁰ F = 0.35 nF."
+  },
+  {
+    "id": "phy211-d3-13",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A parallel plate capacitor has a paper dielectric having dielectric strength 8.0 kV/mm and dielectric constant 3.0. The plate area is 3000 cm² and the plate separation is 0.50 mm. What is the capacitance?",
+    "options": [
+      "5.3 nF",
+      "4.2 pF",
+      "4.2 nF",
+      "16 nF",
+      "1.6 nF"
+    ],
+    "correctAnswerText": "16 nF",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q13] Convert A = 3000 cm² = 0.30 m² and d = 0.50 mm = 5.0 × 10⁻⁴ m. C = κε₀A / d = (3.0)(8.854 × 10⁻¹²)(0.30) / (5.0 × 10⁻⁴) = 1.594 × 10⁻⁸ F ≈ 16 nF."
+  },
+  {
+    "id": "phy211-d3-14",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A parallel plate capacitor has a paper dielectric having dielectric strength 8.00 kV/mm and dielectric constant 3.00. The plate area is 3000 cm² and the plate separation is 0.500 mm. If 10.0 V are applied to this capacitor, what is the charge on the capacitor?",
+    "options": [
+      "16.0 nC",
+      "42.0 μC",
+      "50.0 μC",
+      "159 nC",
+      "42.0 nC"
+    ],
+    "correctAnswerText": "159 nC",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q14] First find C = κε₀A / d = (3.00)(8.854 × 10⁻¹²)(0.300) / (5.00 × 10⁻⁴) = 15.94 nF. Then Q = CΔV = (15.94 nF)(10.0 V) = 159.4 nC ≈ 159 nC."
+  },
+  {
+    "id": "phy211-d3-15",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The unit F, the farad, is equal to which of the following?",
+    "options": [
+      "C/V²",
+      "V/m",
+      "V/C",
+      "V²/C",
+      "C/V"
+    ],
+    "correctAnswerText": "C/V",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q15] From C = Q / ΔV, 1 Farad (1 F) = 1 Coulomb per Volt (1 C/V)."
+  },
+  {
+    "id": "phy211-d3-16",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If the area of the plates of a parallel plate capacitor is tripled and the plate separation is halved, by what factor does the capacitance change?",
+    "options": [
+      "It increases 1.5 times.",
+      "It doubles.",
+      "It increases by a factor of 6.",
+      "It triples.",
+      "It decreases to 2/3 the original."
+    ],
+    "correctAnswerText": "It increases by a factor of 6.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q16] From C = ε₀A / d: C' = ε₀(3A) / (d/2) = 6(ε₀A / d) = 6 C."
+  },
+  {
+    "id": "phy211-d3-17",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If the plate area, plate separation, and dielectric constant all are doubled for a parallel plate capacitor, what happens to the capacitance?",
+    "options": [
+      "It quarters.",
+      "It stays the same.",
+      "It doubles.",
+      "It halves.",
+      "It quadruples."
+    ],
+    "correctAnswerText": "It doubles.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q17] From C = κε₀A / d: C' = (2κ)ε₀(2A) / (2d) = 2(κε₀A / d) = 2 C, so the capacitance doubles."
+  },
+  {
+    "id": "phy211-d3-18",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If the potential difference across the plates of a capacitor is doubled, what happens to the energy stored?",
+    "options": [
+      "It quadruples.",
+      "It stays the same.",
+      "It halves.",
+      "It increases by a factor of 1.414.",
+      "It doubles."
+    ],
+    "correctAnswerText": "It quadruples.",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q18] Stored energy is U = ½ C(ΔV)². Doubling ΔV yields U' = ½ C(2ΔV)² = 4 U (quadruples)."
+  },
+  {
+    "id": "phy211-d3-19",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 22 μF capacitor is charged to 100 V. What is the energy stored in the capacitor?",
+    "options": [
+      "0.22 J",
+      "0.11 J",
+      "11 J",
+      "44 mJ",
+      "22 J"
+    ],
+    "correctAnswerText": "0.11 J",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q19] U = ½ C(ΔV)² = ½ (22 × 10⁻⁶ F)(100 V)² = (11 × 10⁻⁶)(10⁴) = 0.11 J."
+  },
+  {
+    "id": "phy211-d3-20",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "To store 80 mJ of energy in a 100 μF capacitor, what voltage is necessary?",
+    "options": [
+      "10 V",
+      "45 V",
+      "40 V",
+      "more than 120 V",
+      "4.0 V"
+    ],
+    "correctAnswerText": "40 V",
+    "explanation": "[Deck 3 · Assignments 3 & 4 · Q20] From U = ½ C(ΔV)², ΔV = √(2U / C) = √(2 × 80 × 10⁻³ / 100 × 10⁻⁶) = √(1600) = 40 V."
+  },
+  {
+    "id": "phy211-d4-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If 64 coulombs flow along a wire in 4.0 seconds, what is the average current?",
+    "options": [
+      "64 A",
+      "16 A",
+      "32 A",
+      "4.0 A",
+      "none of these choices are correct"
+    ],
+    "correctAnswerText": "16 A",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q1] Average current I_avg = ΔQ / Δt = 64 C / 4.0 s = 16 A."
+  },
+  {
+    "id": "phy211-d4-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An ampere, A, is equivalent to a",
+    "options": [
+      "V·C.",
+      "N/V.",
+      "V/m.",
+      "C/s.",
+      "C·s."
+    ],
+    "correctAnswerText": "C/s.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q2] From I = ΔQ / Δt, 1 Ampere (A) = 1 Coulomb per second (C/s)."
+  },
+  {
+    "id": "phy211-d4-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "When current flows through a wire",
+    "options": [
+      "protons are moving in the direction of the current.",
+      "electrons are moving in the direction of the current.",
+      "both protons and electrons are moving in the direction of the current.",
+      "electrons are moving opposite the direction of the current.",
+      "protons are moving opposite the direction of the current."
+    ],
+    "correctAnswerText": "electrons are moving opposite the direction of the current.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q3] Conventional current is defined in the direction positive charge would flow. In a metal wire, mobile charge carriers are negatively charged electrons drifting opposite to conventional current."
+  },
+  {
+    "id": "phy211-d4-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An ohm is equivalent to which of the following?",
+    "options": [
+      "volt/ampere",
+      "ampere/coulomb",
+      "ampere·coulomb",
+      "coulomb/volt",
+      "volt/meter"
+    ],
+    "correctAnswerText": "volt/ampere",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q4] From R = ΔV / I, 1 Ohm (1 Ω) = 1 V / A = volt/ampere."
+  },
+  {
+    "id": "phy211-d4-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Aluminum has a resistivity of 2.65 × 10⁻⁸ Ω·m. What is the resistance of 15 m of aluminum wire with cross-sectional area 1.0 mm²?",
+    "options": [
+      "0.13 Ω",
+      "1.6 Ω",
+      "56 Ω",
+      "1.3 × 10² Ω",
+      "0.40 Ω"
+    ],
+    "correctAnswerText": "0.40 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q5] Convert A = 1.0 mm² = 1.0 × 10⁻⁶ m². Using R = ρL / A: R = (2.65 × 10⁻⁸)(15) / (1.0 × 10⁻⁶) = 0.3975 Ω ≈ 0.40 Ω."
+  },
+  {
+    "id": "phy211-d4-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 12.0 V battery is connected across a 4.00-Ω resistor. If the current through the resistor is 2.80 A, what is the internal resistance of the battery?",
+    "options": [
+      "0.200 Ω",
+      "0.800 Ω",
+      "0.286 Ω",
+      "3.71 Ω",
+      "4.29 Ω"
+    ],
+    "correctAnswerText": "0.286 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q6] By Kirchhoff's loop rule, ε = I(R + r) ⇒ r = (ε / I) − R = (12.0 / 2.80) − 4.00 = 4.286 − 4.00 = 0.286 Ω."
+  },
+  {
+    "id": "phy211-d4-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Four 12 Ω resistors are connected together. What is the maximum resistance that can be attained with these resistors by connecting them in various ways?",
+    "options": [
+      "24 Ω",
+      "12 Ω",
+      "48 Ω",
+      "36 Ω",
+      "44 Ω"
+    ],
+    "correctAnswerText": "48 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q7] Maximum equivalent resistance occurs when all resistors are in series: R_max = 12 + 12 + 12 + 12 = 48 Ω."
+  },
+  {
+    "id": "phy211-d4-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Four 12 Ω resistors are connected together. What is the least resistance that can be attained with these resistors by connecting them in various ways?",
+    "options": [
+      "6.0 Ω",
+      "2.0 Ω",
+      "12 Ω",
+      "3.0 Ω",
+      "1.0 Ω"
+    ],
+    "correctAnswerText": "3.0 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q8] Minimum equivalent resistance occurs when all resistors are in parallel: 1/R_min = 4/12 ⇒ R_min = 12 / 4 = 3.0 Ω."
+  },
+  {
+    "id": "phy211-d4-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 6.0 Ω resistor and a 3.0 Ω resistor are connected in series to a 1.5 V battery of negligible internal resistance. What is the current in the 3.0 Ω resistor?",
+    "options": [
+      "0.17 A",
+      "0.75 A",
+      "0.25 A",
+      "0.50 A",
+      "2.0 A"
+    ],
+    "correctAnswerText": "0.17 A",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q9] In series, the same current flows through every resistor. R_eq = 6.0 + 3.0 = 9.0 Ω, so I = V / R_eq = 1.5 V / 9.0 Ω = 0.167 A ≈ 0.17 A."
+  },
+  {
+    "id": "phy211-d4-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 6.0 Ω resistor and a 3.0 Ω resistor are connected in parallel to a 1.5 V battery of negligible internal resistance. What is the current in the 3.0 Ω resistor?",
+    "options": [
+      "2.0 A",
+      "0.50 A",
+      "0.75 A",
+      "0.25 A",
+      "0.17 A"
+    ],
+    "correctAnswerText": "0.50 A",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q10] In parallel, each branch gets the full battery voltage ΔV = 1.5 V. Therefore, I₃ = ΔV / R₃ = 1.5 V / 3.0 Ω = 0.50 A."
+  },
+  {
+    "id": "phy211-d4-11",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The SI unit of magnetic field is the tesla, which is equivalent to a",
+    "options": [
+      "magnon.",
+      "A/m.",
+      "N/(A·m).",
+      "N/C.",
+      "None of these choices are correct."
+    ],
+    "correctAnswerText": "N/(A·m).",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q11] From F_B = ILB, B = F_B / (IL), so 1 Tesla (T) = 1 N / (A·m) = 1 Wb/m²."
+  },
+  {
+    "id": "phy211-d4-12",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The magnitude of the magnetic force on a charge depends on all of the following except for which one?",
+    "options": [
+      "the magnitude of the magnetic field",
+      "the magnitude of the velocity",
+      "the magnitude of the charge",
+      "the sign of the charge",
+      "the angle between the velocity and the magnetic field",
+      "the velocity component perpendicular to the magnetic field"
+    ],
+    "correctAnswerText": "the sign of the charge",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q12] Magnitude is F_B = |q|vB sin θ = |q|v_⊥ B. The sign of the charge flips the DIRECTION of F_B (opposite to the right-hand rule thumb), not its magnitude."
+  },
+  {
+    "id": "phy211-d4-13",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A proton is moving perpendicular to a magnetic field at 3.0 × 10⁶ m/s and experiences a magnetic force of magnitude 2.5 × 10⁻¹⁶ N. What is the magnitude of the magnetic field?",
+    "options": [
+      "3.8 × 10⁻² T",
+      "2.6 × 10⁻⁴ T",
+      "0.52 T",
+      "1.9 × 10⁻³ T",
+      "5.2 × 10⁻⁴ T"
+    ],
+    "correctAnswerText": "5.2 × 10⁻⁴ T",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q13] With θ = 90° (sin 90° = 1) and q = 1.60 × 10⁻¹⁹ C: B = F / (qv) = (2.5 × 10⁻¹⁶) / [(1.60 × 10⁻¹⁹)(3.0 × 10⁶)] = 5.21 × 10⁻⁴ T ≈ 5.2 × 10⁻⁴ T."
+  },
+  {
+    "id": "phy211-d4-14",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An electron is moving at 2.5 × 10⁶ m/s perpendicular to a uniform 3.5 mT magnetic field. What is the radius of its path?",
+    "options": [
+      "3.9 cm",
+      "2.0 mm",
+      "5.1 cm",
+      "4.1 mm",
+      "1.6 cm"
+    ],
+    "correctAnswerText": "4.1 mm",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q14] Using r = mv / (qB) with m_e = 9.11 × 10⁻³¹ kg, e = 1.60 × 10⁻¹⁹ C, B = 3.5 × 10⁻³ T: r = (9.11 × 10⁻³¹ × 2.5 × 10⁶) / (1.60 × 10⁻¹⁹ × 3.5 × 10⁻³) = 4.07 × 10⁻³ m ≈ 4.1 mm."
+  },
+  {
+    "id": "phy211-d4-15",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An electron is moving at 3.0 × 10⁶ m/s perpendicular to a uniform magnetic field. If the radius of the motion is 18 mm, what is the magnitude of the magnetic field?",
+    "options": [
+      "1.6 μT",
+      "8.9 nT",
+      "70 mT",
+      "9.3 mT",
+      "0.95 mT"
+    ],
+    "correctAnswerText": "0.95 mT",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q15] From r = mv / (qB), B = mv / (qr) = (9.11 × 10⁻³¹ × 3.0 × 10⁶) / (1.60 × 10⁻¹⁹ × 18 × 10⁻³) = 9.49 × 10⁻⁴ T ≈ 0.95 mT."
+  },
+  {
+    "id": "phy211-d4-16",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An electron is moving at 3.0 × 10⁶ m/s at an angle of 40° to a 0.80 T magnetic field. What is the magnitude of the force on the electron?",
+    "options": [
+      "2.9 × 10⁻¹³ N",
+      "1.2 × 10⁻¹³ N",
+      "4.8 × 10⁻¹³ N",
+      "3.8 × 10⁻¹³ N",
+      "2.5 × 10⁻¹³ N"
+    ],
+    "correctAnswerText": "2.5 × 10⁻¹³ N",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q16] F_B = |q|vB sin θ = (1.60 × 10⁻¹⁹)(3.0 × 10⁶)(0.80) sin(40°) = (3.84 × 10⁻¹³)(0.6428) = 2.47 × 10⁻¹³ N ≈ 2.5 × 10⁻¹³ N."
+  },
+  {
+    "id": "phy211-d4-17",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "If a charged particle is moving through a magnetic field with its velocity at an angle of 45 degrees with respect to the field, what happens to the magnetic force on it if both the speed and magnetic field are doubled?",
+    "options": [
+      "It stays the same.",
+      "It halves.",
+      "It increases by a factor of 5.66.",
+      "It quadruples.",
+      "It doubles."
+    ],
+    "correctAnswerText": "It quadruples.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q17] Since F_B = qvB sin θ and θ = 45° stays unchanged, doubling both v and B multiplies F_B by 2 × 2 = 4 (it quadruples)."
+  },
+  {
+    "id": "phy211-d4-18",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 3.0 cm section of a horizontal wire, carrying a 6.7 A current from east to west, is placed in a horizontal north-to-south 0.42 T uniform magnetic field in the lab. What is the magnitude of the force on the 3.0 cm section of the wire?",
+    "options": [
+      "0.17 N",
+      "0.084 N",
+      "0.0017 N",
+      "0.0025 N",
+      "0.25 N"
+    ],
+    "correctAnswerText": "0.084 N",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q18] East-west and north-south are perpendicular (θ = 90°), L = 0.030 m. F_B = ILB sin 90° = (6.7 A)(0.030 m)(0.42 T) = 0.0844 N ≈ 0.084 N."
+  },
+  {
+    "id": "phy211-d4-19",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The emf produced by an ac generator is given by ε = ωNBA sin(ωt). In SI units, what is the value of ω for a frequency of 60.0 Hz?",
+    "options": [
+      "2.00π rad/s",
+      "60.0 Hz",
+      "377 Hz",
+      "120 rad/s",
+      "377 rad/s"
+    ],
+    "correctAnswerText": "377 rad/s",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q19] Angular frequency ω = 2πf = 2π(60.0 Hz) = 376.99 rad/s ≈ 377 rad/s. (Notice the unit trap: ω is in rad/s, not Hz!)"
+  },
+  {
+    "id": "phy211-d4-20",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The SI unit H (the henry) is equal to a",
+    "options": [
+      "V·s.",
+      "V/m.",
+      "V·s/A.",
+      "V·A/s.",
+      "V/A."
+    ],
+    "correctAnswerText": "V·s/A.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q20] From self-inductance ε_L = −L(dI/dt), L = |ε_L| / |dI/dt|, so 1 Henry (1 H) = 1 V / (A/s) = 1 V·s/A."
+  },
+  {
+    "id": "phy211-d4-21",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Faraday's law of induction states that the emf induced in a rectangular loop of wire is proportional to",
+    "options": [
+      "the rate of change of the magnetic flux.",
+      "the magnetic flux density times the area of the loop.",
+      "the magnetic flux.",
+      "current divided by the time."
+    ],
+    "correctAnswerText": "the rate of change of the magnetic flux.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q21] Faraday's law: ε = −N (dΦ_B / dt). A static magnetic flux induces zero emf; only the time rate of change dΦ_B/dt induces emf."
+  },
+  {
+    "id": "phy211-d4-22",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 20 turn coil of area 10 cm² is placed in a magnetic field so that the normal to the coil's area is in the same direction as the field. If the field has a value of 0.25 T, what is the total flux through the coil?",
+    "options": [
+      "5.0 × 10⁻³ T·m²",
+      "25 × 10⁻⁵ T·m²",
+      "50 T·m²",
+      "25 T·m²",
+      "0.0"
+    ],
+    "correctAnswerText": "5.0 × 10⁻³ T·m²",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q22] Convert A = 10 cm² = 10 × 10⁻⁴ m² = 1.0 × 10⁻³ m², θ = 0° (normal parallel to B). Total flux linkage Φ_total = N·B·A·cos 0° = 20 × 0.25 × 1.0 × 10⁻³ = 5.0 × 10⁻³ T·m²."
+  },
+  {
+    "id": "phy211-d4-23",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A 33 mH inductor has a current going through it that is increasing at a rate of 2.3 A/s. What is the magnitude of the induced emf in this coil?",
+    "options": [
+      "2.5 V",
+      "95 mV",
+      "33 mV",
+      "13 mV",
+      "76 mV"
+    ],
+    "correctAnswerText": "76 mV",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q23] Using |ε_L| = L |dI/dt| = (33 × 10⁻³ H)(2.3 A/s) = 0.0759 V = 75.9 mV ≈ 76 mV."
+  },
+  {
+    "id": "phy211-d4-24",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A generator is designed to produce a maximum emf of 170 V while rotating at 3200 rpm. The 1531 coils of the generator are circular with diameter 7.5 cm. What is the necessary magnetic field for the generator?",
+    "options": [
+      "0.30 T",
+      "0.24 T",
+      "0.0079 T",
+      "0.075 T"
+    ],
+    "correctAnswerText": "0.075 T",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q24] Convert ω = 3200 × (2π / 60) = 335.1 rad/s; r = 7.5 / 2 = 3.75 cm = 0.0375 m ⇒ A = πr² = 4.418 × 10⁻³ m². From ε_max = NBAω: B = 170 / (1531 × 4.418 × 10⁻³ × 335.1) = 0.075 T."
+  },
+  {
+    "id": "phy211-d4-25",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the period for a frequency of 60 Hz?",
+    "options": [
+      "120 s",
+      "60 s",
+      "(1/60) s",
+      "(1/120) s",
+      "(1/377) s"
+    ],
+    "correctAnswerText": "(1/60) s",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q25] Period is the reciprocal of frequency: T = 1 / f = (1/60) s."
+  },
+  {
+    "id": "phy211-d4-26",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The voltage supplied to an ac circuit is given by v(t) = (120 V) sin(377t). What is the voltage at t = 3.00 × 10⁻³ s?",
+    "options": [
+      "0.00 V",
+      "2.37 V",
+      "119 V",
+      "109 V",
+      "63.0 V"
+    ],
+    "correctAnswerText": "109 V",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q26] RADIAN TRAP: ωt = (377 rad/s)(3.00 × 10⁻³ s) = 1.131 radians (≈ 64.8°). Then v = 120 × sin(1.131 rad) = 120 × 0.9048 = 108.6 V ≈ 109 V. (Leaving calculator in DEG gives the 2.37 V distractor!)"
+  },
+  {
+    "id": "phy211-d4-27",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The voltage supplied to an ac circuit is given by v(t) = (120 V) sin(60t). What are the rms voltage and the frequency?",
+    "options": [
+      "85 V, 9.5 Hz",
+      "120 V, 60 Hz",
+      "170 V, 9.5 Hz",
+      "240 V, 30 Hz",
+      "120 V, 380 Hz"
+    ],
+    "correctAnswerText": "85 V, 9.5 Hz",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q27] Comparing with v(t) = V_max sin(ωt): V_max = 120 V ⇒ V_rms = 120 / √2 = 84.9 V ≈ 85 V. Also ω = 60 rad/s = 2πf ⇒ f = 60 / (2π) = 9.55 Hz ≈ 9.5 Hz."
+  },
+  {
+    "id": "phy211-d4-28",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the capacitive reactance of an 8.00 μF capacitor attached to 120 V rms at 60.0 Hz?",
+    "options": [
+      "332 Ω",
+      "166 Ω",
+      "960 Ω",
+      "480 Ω",
+      "663 Ω"
+    ],
+    "correctAnswerText": "332 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q28] X_C = 1 / (ωC) = 1 / (2πfC) = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω."
+  },
+  {
+    "id": "phy211-d4-29",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the rms current for an 8.0 μF capacitor attached to a 120 V rms 60 Hz source?",
+    "options": [
+      "0.36 A",
+      "0.18 A",
+      "1.4 A",
+      "2.8 A",
+      "0.72 A"
+    ],
+    "correctAnswerText": "0.36 A",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q29] From Q28, X_C = 1 / [2π(60)(8.0 × 10⁻⁶)] = 331.6 Ω. Therefore I_rms = V_rms / X_C = 120 V / 331.6 Ω = 0.362 A ≈ 0.36 A."
+  },
+  {
+    "id": "phy211-d4-30",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "In an ac circuit, the current in a capacitor",
+    "options": [
+      "leads the voltage by 90°.",
+      "lags the voltage by π radians.",
+      "leads the voltage by π radians.",
+      "is in phase with the voltage.",
+      "lags the voltage by 90°."
+    ],
+    "correctAnswerText": "leads the voltage by 90°.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q30] In a pure capacitor, i_C = I_max sin(ωt + π/2), so current LEADS voltage by 90° (remember ICE: I before E in C; ELI: E before I in L)."
+  },
+  {
+    "id": "phy211-d4-31",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "At what frequency is the reactance of a 20.0 mH inductor equal to 18.8 Ω?",
+    "options": [
+      "150 Hz",
+      "75.0 Hz",
+      "1500 Hz",
+      "15.0 Hz"
+    ],
+    "correctAnswerText": "150 Hz",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q31] From X_L = 2πfL: f = X_L / (2πL) = 18.8 / [2π(20.0 × 10⁻³)] = 149.6 Hz ≈ 150 Hz."
+  },
+  {
+    "id": "phy211-d4-32",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the rms current in a 200 mH inductor attached to a 120 V rms, 60.0 Hz source?",
+    "options": [
+      "1.00 A",
+      "600 A",
+      "12.0 A",
+      "100 A",
+      "1.59 A"
+    ],
+    "correctAnswerText": "1.59 A",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q32] First find X_L = 2πfL = 2π(60.0)(0.200 H) = 75.40 Ω. Then I_rms = V_rms / X_L = 120 / 75.40 = 1.59 A."
+  },
+  {
+    "id": "phy211-d4-33",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A series RLC ac circuit has a capacitive reactance of 55 Ω, an inductive reactance of 25 Ω, and a resistance of 40 Ω. What is the impedance of this circuit?",
+    "options": [
+      "50 Ω",
+      "12 Ω",
+      "10 Ω",
+      "70 Ω",
+      "95 Ω"
+    ],
+    "correctAnswerText": "50 Ω",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q33] Z = √[R² + (X_L − X_C)²] = √[40² + (25 − 55)²] = √[1600 + 900] = √2500 = 50 Ω (a 3–4–5 triangle)."
+  },
+  {
+    "id": "phy211-d4-34",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A series RLC ac circuit has a capacitive reactance of 55 Ω, an inductive reactance of 25 Ω, and a resistance of 40 Ω. What is the phase constant of this circuit?",
+    "options": [
+      "37°",
+      "−37°",
+      "66°",
+      "53°",
+      "−53°"
+    ],
+    "correctAnswerText": "−37°",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q34] φ = tan⁻¹[(X_L − X_C) / R] = tan⁻¹[(25 − 55) / 40] = tan⁻¹(−0.75) = −36.9° ≈ −37°. Since X_C > X_L, the circuit is capacitive and φ < 0."
+  },
+  {
+    "id": "phy211-d4-35",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Specular reflection occurs whenever",
+    "options": [
+      "rays reflect in all directions from a surface.",
+      "parallel rays all reflect at the same angle from a surface.",
+      "rays reflect from a surface.",
+      "rays reflect at only one angle from a surface.",
+      "visible light rays reflect."
+    ],
+    "correctAnswerText": "parallel rays all reflect at the same angle from a surface.",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q35] Specular reflection occurs from a smooth surface so that parallel incident rays reflect parallel to one another (at the same angle)."
+  },
+  {
+    "id": "phy211-d4-36",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A light ray reflects from a surface. If the angle of incidence is 24°, what is the angle between the reflected ray and the incident ray at the surface?",
+    "options": [
+      "48°",
+      "66°",
+      "102°",
+      "24°",
+      "12°"
+    ],
+    "correctAnswerText": "48°",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q36] By the law of reflection, θ₁' = θ₁ = 24° (both measured from the normal). The total angle between the incident and reflected rays is θ₁ + θ₁' = 24° + 24° = 48°."
+  },
+  {
+    "id": "phy211-d4-37",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the critical angle for diamond (n = 2.42) in air?",
+    "options": [
+      "65.6°",
+      "67.5°",
+      "37.1°",
+      "2.42°",
+      "24.4°"
+    ],
+    "correctAnswerText": "24.4°",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q37] Using sin θ_c = n₂ / n₁ (with n₁ = 2.42 > n₂ = 1.00): θ_c = sin⁻¹(1.00 / 2.42) = sin⁻¹(0.4132) = 24.4°."
+  },
+  {
+    "id": "phy211-d4-38",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A convex mirror has a radius of 10 cm. What is its focal length?",
+    "options": [
+      "20 cm",
+      "−10 cm",
+      "5.0 cm",
+      "10 cm",
+      "−5.0 cm"
+    ],
+    "correctAnswerText": "−5.0 cm",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q38] For a spherical mirror, |f| = R / 2 = 10 / 2 = 5.0 cm. Because a convex mirror is diverging, its focal length is negative: f = −5.0 cm."
+  },
+  {
+    "id": "phy211-d4-39",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "A mirror has a focal length −20 cm. If an object is placed 10 cm in front of the mirror, where will the image form?",
+    "options": [
+      "6.7 cm behind the mirror",
+      "20 cm in front of the mirror",
+      "6.7 cm in front of the mirror",
+      "20 cm behind the mirror",
+      "no image will form"
+    ],
+    "correctAnswerText": "6.7 cm behind the mirror",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q39] Mirror equation: 1/x_o + 1/x_i = 1/f ⇒ 1/10 + 1/x_i = 1/(−20) ⇒ 1/x_i = −1/20 − 2/20 = −3/20 ⇒ x_i = −6.67 cm ≈ −6.7 cm. Negative x_i for a mirror means 6.7 cm behind the mirror (virtual)."
+  },
+  {
+    "id": "phy211-d4-40",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "An object is placed 60 cm in front of a mirror and the image is upright and 1/4 the size of the object. What is the focal length of the mirror?",
+    "options": [
+      "−75 cm",
+      "−20 cm",
+      "−45 cm",
+      "−12 cm",
+      "some positive value not given"
+    ],
+    "correctAnswerText": "−20 cm",
+    "explanation": "[Deck 4 · Assignments 6–9 · Q40] Upright & 1/4 size ⇒ M = +1/4 = −x_i / x_o ⇒ x_i = −(1/4)(60) = −15 cm. Then 1/f = 1/x_o + 1/x_i = 1/60 + 1/(−15) = (1 − 4)/60 = −3/60 = −1/20 ⇒ f = −20 cm."
+  },
+  {
+    "id": "phy211-d5-01",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Electromagnetic waves are classified as transverse waves because",
+    "options": [
+      "they require a solid or liquid medium to propagate.",
+      "their electric and magnetic fields are parallel to the direction of propagation.",
+      "their electric and magnetic fields are perpendicular to each other and to the direction of propagation.",
+      "their speed depends only on their frequency in vacuum."
+    ],
+    "correctAnswerText": "their electric and magnetic fields are perpendicular to each other and to the direction of propagation.",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q1] Lecture 10, p. 3: Plane electromagnetic waves propagate through empty space at c = 3.00 × 10⁸ m/s with E ⊥ B ⊥ direction of propagation, making them transverse waves."
+  },
+  {
+    "id": "phy211-d5-02",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "In the electromagnetic spectrum, visible light detected by the human eye spans approximately from",
+    "options": [
+      "red (λ ≈ 4 × 10⁻⁷ m) to violet (λ ≈ 7 × 10⁻⁷ m)",
+      "red (λ ≈ 7 × 10⁻⁷ m) to violet (λ ≈ 4 × 10⁻⁷ m)",
+      "radio (λ ≈ 10⁴ m) to infrared (λ ≈ 10⁻³ m)",
+      "ultraviolet (λ ≈ 10⁻⁸ m) to gamma rays (λ ≈ 10⁻¹⁴ m)"
+    ],
+    "correctAnswerText": "red (λ ≈ 7 × 10⁻⁷ m) to violet (λ ≈ 4 × 10⁻⁷ m)",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q2] Lecture 10, p. 4: Visible light ranges from red (longer wavelength, λ ≈ 7 × 10⁻⁷ m = 700 nm) to violet (shorter wavelength, λ ≈ 4 × 10⁻⁷ m = 400 nm)."
+  },
+  {
+    "id": "phy211-d5-03",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Which phenomenon could NOT be explained by the classical wave model of light and led Einstein to propose light quantization (photons, E = hf)?",
+    "options": [
+      "Specular reflection",
+      "Snell's law of refraction",
+      "The photoelectric effect",
+      "Interference of light rays"
+    ],
+    "correctAnswerText": "The photoelectric effect",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q3] Lecture 10, p. 6: Young demonstrated interference (wave nature), while Einstein explained the photoelectric effect using photons of quantized energy E = hf (h = 6.63 × 10⁻³⁴ J·s)."
+  },
+  {
+    "id": "phy211-d5-04",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "When a light ray travels from air into glass (higher refractive index), which of the following quantities stays CONSTANT across the boundary?",
+    "options": [
+      "Wave speed v",
+      "Wavelength λ",
+      "Frequency f",
+      "Direction of propagation"
+    ],
+    "correctAnswerText": "Frequency f",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q4] Lecture 10, p. 11–12: Wavefronts are neither created nor destroyed at the boundary, so frequency f₁ = f₂ stays constant while both speed (v = c/n) and wavelength (λ_n = λ/n) decrease."
+  },
+  {
+    "id": "phy211-d5-05",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "A light ray is incident from air (n₁ = 1.00) onto water (n₂ = 1.333) at an angle of incidence of 25°. What is the angle of refraction in water?",
+    "options": [
+      "34.3°",
+      "25.0°",
+      "18.5°",
+      "12.2°"
+    ],
+    "correctAnswerText": "18.5°",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q5] Lecture 10, Example 1(a), p. 25: By Snell's law n₁ sin θ₁ = n₂ sin θ₂ ⇒ (1.00) sin 25° = 1.333 sin θ₂ ⇒ θ₂ = sin⁻¹(sin 25° / 1.333) = 18.5° (bends toward the normal)."
+  },
+  {
+    "id": "phy211-d5-06",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "A light ray travels from water (n₁ = 1.333) toward air (n₂ = 1.00) at an angle of incidence of 25°. What is the angle of refraction in air?",
+    "options": [
+      "18.5°",
+      "25.0°",
+      "34.3°",
+      "48.6°"
+    ],
+    "correctAnswerText": "34.3°",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q6] Lecture 10, Example 1(b), p. 26: By Snell's law, 1.333 sin 25° = (1.00) sin θ₂ ⇒ θ₂ = sin⁻¹(1.333 × sin 25°) = 34.3° (bends away from the normal)."
+  },
+  {
+    "id": "phy211-d5-07",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Total internal reflection can occur ONLY when light travels from a medium with refractive index n₁ toward a medium with refractive index n₂ such that",
+    "options": [
+      "n₁ < n₂ and θ₁ < θ_c",
+      "n₁ > n₂ and θ₁ > θ_c",
+      "n₁ > n₂ and θ₁ < θ_c",
+      "n₁ = n₂ and θ₁ = 90°"
+    ],
+    "correctAnswerText": "n₁ > n₂ and θ₁ > θ_c",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q7] Lecture 10, p. 14–15: Total internal reflection requires moving from a higher-index medium to a lower-index medium (n₁ > n₂) at an angle of incidence exceeding the critical angle θ_c = sin⁻¹(n₂/n₁)."
+  },
+  {
+    "id": "phy211-d5-08",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the critical angle θ_c for a Lucite (n = 1.4913) to water (n = 1.333) boundary?",
+    "options": [
+      "48.6°",
+      "63.4°",
+      "42.1°",
+      "26.6°"
+    ],
+    "correctAnswerText": "63.4°",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q8] Lecture 10, Example 2, p. 26–27: Light must start in the denser medium (n₁ = 1.4913, n₂ = 1.333). θ_c = sin⁻¹(1.333 / 1.4913) = sin⁻¹(0.89385) = 63.4°."
+  },
+  {
+    "id": "phy211-d5-09",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "In fiber optics (used in medical endoscopy and telecommunications), how must the refractive index of the cladding compare to the core to trap light by total internal reflection?",
+    "options": [
+      "The cladding must have a higher refractive index than the core.",
+      "The cladding must have a lower refractive index than the core.",
+      "The cladding and core must have identical refractive indices.",
+      "The cladding must be completely opaque metal."
+    ],
+    "correctAnswerText": "The cladding must have a lower refractive index than the core.",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q9] Lecture 10, p. 15: To achieve total internal reflection at the core-cladding boundary, the outer cladding must have a lower refractive index than the inner core (n_core > n_cladding)."
+  },
+  {
+    "id": "phy211-d5-10",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "What is the optical power F (in diopters, m⁻¹) of a converging lens whose focal length is f = +25 cm?",
+    "options": [
+      "+0.25 m⁻¹",
+      "+2.5 m⁻¹",
+      "+4.0 m⁻¹",
+      "−4.0 m⁻¹"
+    ],
+    "correctAnswerText": "+4.0 m⁻¹",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q10] Lecture 10, p. 21: With f in centimeters, lens power is F = 100 / f = 100 / 25 = +4.0 m⁻¹ (or 1 / 0.25 m = +4.0 diopters)."
+  },
+  {
+    "id": "phy211-d5-11",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "Which optical device ALWAYS forms a virtual, upright, and reduced image regardless of where the real object is placed?",
+    "options": [
+      "Concave mirror only",
+      "Convex lens only",
+      "Convex mirror or concave (diverging) lens",
+      "Concave mirror or convex (converging) lens"
+    ],
+    "correctAnswerText": "Convex mirror or concave (diverging) lens",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q11] Lecture 10, p. 19 & 22: Both diverging optical elements (convex mirror and concave lens, f < 0) never form a real image—they always produce a virtual, upright image."
+  },
+  {
+    "id": "phy211-d5-12",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "An object is placed 12 cm to the left of a converging lens with focal length f = +8 cm. What are the image distance x_i, magnification M, and nature of the image?",
+    "options": [
+      "x_i = +24 cm, M = −2, Real & Inverted",
+      "x_i = −24 cm, M = +2, Virtual & Upright",
+      "x_i = +4.8 cm, M = −0.4, Real & Inverted",
+      "x_i = +24 cm, M = +2, Real & Upright"
+    ],
+    "correctAnswerText": "x_i = +24 cm, M = −2, Real & Inverted",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q12] Lecture 10, Example 3, p. 27: 1/x_i = 1/8 − 1/12 = (3−2)/24 = 1/24 ⇒ x_i = +24 cm (Real). M = −x_i / x_o = −24 / 12 = −2 (Inverted, 2× enlarged)."
+  },
+  {
+    "id": "phy211-d5-13",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "An object is placed 6 cm to the left of a converging lens with focal length f = +8 cm (inside the focal point). What are the image distance x_i, magnification M, and nature of the image?",
+    "options": [
+      "x_i = +24 cm, M = −4, Real & Inverted",
+      "x_i = −24 cm, M = +4, Virtual & Upright",
+      "x_i = −3.4 cm, M = +0.57, Virtual & Upright",
+      "x_i = +3.4 cm, M = −0.57, Real & Inverted"
+    ],
+    "correctAnswerText": "x_i = −24 cm, M = +4, Virtual & Upright",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q13] Lecture 10, Example 4, p. 28: 1/x_i = 1/8 − 1/6 = (3−4)/24 = −1/24 ⇒ x_i = −24 cm (Virtual, same side as object). M = −(−24)/6 = +4 (Upright, 4× enlarged)."
+  },
+  {
+    "id": "phy211-d5-14",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "For a thin lens, a POSITIVE image distance (x_i > 0) indicates that the image is formed",
+    "options": [
+      "on the same side of the lens as the object and is virtual.",
+      "on the side of the lens opposite the object and is real.",
+      "on the same side of the lens as the object and is real.",
+      "at infinity with zero magnification."
+    ],
+    "correctAnswerText": "on the side of the lens opposite the object and is real.",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q14] Lecture 10, p. 23: For a lens, x_i > 0 means the image lies on the opposite (transmitted) side of the lens and is REAL; x_i < 0 means it lies on the same side as the object and is VIRTUAL."
+  },
+  {
+    "id": "phy211-d5-15",
+    "subjectId": "phy211",
+    "lectureId": "phy211-lec-10",
+    "type": "mcq",
+    "sourceBadge": "ai-practice",
+    "question": "In the magnification equation M = h_i / h_o = −x_i / x_o, a negative value of M (M < 0) always means the image is",
+    "options": [
+      "virtual and upright.",
+      "reduced in size.",
+      "inverted (upside down relative to the object).",
+      "located behind the lens on the object side."
+    ],
+    "correctAnswerText": "inverted (upside down relative to the object).",
+    "explanation": "[Deck 5 · Lecture 10 Optics · Q15] Lecture 10, p. 24: The SIGN of M gives orientation (M < 0 ⇒ inverted / مقلوبة; M > 0 ⇒ upright / معتدلة), while |M| gives size scaling (|M| > 1 enlarged, |M| < 1 reduced)."
+  }
+]

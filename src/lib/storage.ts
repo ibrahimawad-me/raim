@@ -38,7 +38,7 @@ export interface RaimStoredState {
 
 export const STORAGE_KEY = "raim:state:v1";
 export const INTRO_SESSION_KEY = "raim:intro:seen:v1";
-export const FALLBACK_DEFAULT_SUBJECT_ID = "cse014";
+export const FALLBACK_DEFAULT_SUBJECT_ID = "phy211";
 
 export const DEFAULT_STATE: RaimStoredState = {
   version: 1,

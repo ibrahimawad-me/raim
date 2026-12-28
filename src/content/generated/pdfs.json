@@ -1,5 +1,155 @@
 [
   {
+    "id": "phy211-pdf-lec-01",
+    "subjectId": "phy211",
+    "title": "Lecture 01",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-01.pdf",
+    "fileName": "lec-01.pdf",
+    "sizeLabel": "821 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-02",
+    "subjectId": "phy211",
+    "title": "Lecture 02",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-02.pdf",
+    "fileName": "lec-02.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-03",
+    "subjectId": "phy211",
+    "title": "Lecture 03",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-03.pdf",
+    "fileName": "lec-03.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-04",
+    "subjectId": "phy211",
+    "title": "Lecture 04",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-04.pdf",
+    "fileName": "lec-04.pdf",
+    "sizeLabel": "751 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-05",
+    "subjectId": "phy211",
+    "title": "Lecture 05",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-05.pdf",
+    "fileName": "lec-05.pdf",
+    "sizeLabel": "1.1 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-06",
+    "subjectId": "phy211",
+    "title": "Lecture 06",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-06.pdf",
+    "fileName": "lec-06.pdf",
+    "sizeLabel": "1018 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-07",
+    "subjectId": "phy211",
+    "title": "Lecture 07",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-07.pdf",
+    "fileName": "lec-07.pdf",
+    "sizeLabel": "601 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-08",
+    "subjectId": "phy211",
+    "title": "Lecture 08",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-08.pdf",
+    "fileName": "lec-08.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-09",
+    "subjectId": "phy211",
+    "title": "Lecture 09",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-09.pdf",
+    "fileName": "lec-09.pdf",
+    "sizeLabel": "1.3 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-lec-10",
+    "subjectId": "phy211",
+    "title": "Lecture 10",
+    "category": "lecture",
+    "url": "/pdfs/phy211/lec-10.pdf",
+    "fileName": "lec-10.pdf",
+    "sizeLabel": "2.1 MB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-bank-01-assignment-2-test-bank",
+    "subjectId": "phy211",
+    "title": "Test Bank 01 — assignment 2 test bank",
+    "category": "bank",
+    "url": "/pdfs/phy211/bank-01-assignment-2-test-bank.pdf",
+    "fileName": "bank-01-assignment-2-test-bank.pdf",
+    "sizeLabel": "51 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-sheet-01-assignment-1-answers",
+    "subjectId": "phy211",
+    "title": "Sheet 01 — assignment 1 answers",
+    "category": "sheet",
+    "url": "/pdfs/phy211/sheet-01-assignment-1-answers.pdf",
+    "fileName": "sheet-01-assignment-1-answers.pdf",
+    "sizeLabel": "195 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-sheet-02-assignment-2-answers",
+    "subjectId": "phy211",
+    "title": "Sheet 02 — assignment 2 answers",
+    "category": "sheet",
+    "url": "/pdfs/phy211/sheet-02-assignment-2-answers.pdf",
+    "fileName": "sheet-02-assignment-2-answers.pdf",
+    "sizeLabel": "324 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-sheet-03-assignments-3-4-answers",
+    "subjectId": "phy211",
+    "title": "Sheet 03 — assignments 3 4 answers",
+    "category": "sheet",
+    "url": "/pdfs/phy211/sheet-03-assignments-3-4-answers.pdf",
+    "fileName": "sheet-03-assignments-3-4-answers.pdf",
+    "sizeLabel": "223 KB",
+    "isExternal": false
+  },
+  {
+    "id": "phy211-pdf-sheet-04-assignments-6-7-8-9",
+    "subjectId": "phy211",
+    "title": "Sheet 04 — assignments 6 7 8 9",
+    "category": "sheet",
+    "url": "/pdfs/phy211/sheet-04-assignments-6-7-8-9.pdf",
+    "fileName": "sheet-04-assignments-6-7-8-9.pdf",
+    "sizeLabel": "211 KB",
+    "isExternal": false
+  },
+  {
     "id": "psc101-pdf-lec-01-introduction-to-law",
     "subjectId": "psc101",
     "title": "Lecture 01 — Introduction to Law",

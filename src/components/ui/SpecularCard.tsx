@@ -17,11 +17,9 @@ export function SpecularCard({
 
   return (
     <Tag
-      data-spotlight="true"
       className={`specular-card surface-card ${className}`}
       {...rest}
     >
-      <span aria-hidden="true" className="spotlight-sheen" />
       {children}
     </Tag>
   );

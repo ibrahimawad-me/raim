@@ -13,7 +13,7 @@ export { LEGACY_SUBJECT_ID_MAP, resolveSubjectId };
 export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [1, 2, 3, 4] as const;
 export const ACADEMIC_SEMESTERS: readonly AcademicSemester[] = [1, 2] as const;
 
-export const DEFAULT_SUBJECT_ID = "cse014";
+export const DEFAULT_SUBJECT_ID = "phy211";
 
 type SubjectSeed = Omit<
   Subject,
@@ -50,9 +50,9 @@ function hydrateSubjectCounts(seed: SubjectSeed): Subject {
 /**
  * Official NMU Fall 2026–2027 Level 1 · Semester 1 Curriculum Registry.
  * Ordered for maximum exam-week utility:
- *  1–3: Upcoming active exams (PSC101, PHY211, CSE014)
- *  4–5: Completed exam archives open for revision (LAN011, MGT101)
- *  6:   Coming soon (MAT114)
+ *  1–2: Upcoming active exams (PSC101, PHY211)
+ *  3–4: Completed exam archives open for revision (LAN011, MGT101)
+ *  5–6: Coming soon (CSE014, MAT114)
  */
 const SUBJECT_SEEDS: SubjectSeed[] = [
   {
@@ -82,33 +82,14 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     semester: 1,
     lang: "en",
     updatedAt: "2026-12-28",
-    verificationBadge: "Workspace ready",
-    verificationBadgeAr: "المساحة جاهزة",
+    verificationBadge: "10 lectures & 5 banks verified",
+    verificationBadgeAr: "10 محاضرات و 5 بنوك مراجَعة",
     status: "active",
     examDate: "2027-01-02T13:00:00+02:00",
     description:
-      "Electrostatics, Gauss's law, electric potential, capacitance, DC circuits, and magnetism.",
+      "Electrostatics, Gauss's law, electric potential, capacitance, DC/AC circuits, magnetism, and geometric optics.",
     descriptionAr:
-      "الكهرباء الساكنة وقانون جاوس والجهد الكهربي والمكثفات ودوائر التيار والمغناطيسية.",
-  },
-  {
-    id: "cse014",
-    code: "CSE014",
-    title: "Structured Programming",
-    titleAr: "البرمجة الهيكلية (C#)",
-    level: 1,
-    semester: 1,
-    lang: "en",
-    updatedAt: "2026-12-28",
-    verificationBadge: "Syllabus & labs verified",
-    verificationBadgeAr: "مطابق للمنهج والمعامل",
-    status: "active",
-    examDate: "2027-01-04T13:00:00+02:00",
-    description:
-      "C# structured control flow, value types, methods, arrays, and tracing drills.",
-    descriptionAr:
-      "أساسيات C# والتحكم في التدفق والدوال والمصفوفات وتدريبات تتبع الكود.",
-    hasPracticalLab: true,
+      "الكهرباء الساكنة وقانون جاوس والجهد والمكثفات ودوائر التيار المستمر والمتردد والمغناطيسية والبصريات الهندسية.",
   },
   {
     id: "lan011",
@@ -147,6 +128,24 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
       "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
   },
   {
+    id: "cse014",
+    code: "CSE014",
+    title: "Structured Programming (C#)",
+    titleAr: "البرمجة الهيكلية (C#)",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2026-12-28",
+    verificationBadge: "Coming Soon · C#",
+    verificationBadgeAr: "قريبًا · C#",
+    status: "coming_soon",
+    examDate: "2027-01-04T13:00:00+02:00",
+    description:
+      "Coming Soon — Structured Programming (C#): control flow, value types, methods, arrays, and exam drills.",
+    descriptionAr:
+      "قريبًا — البرمجة الهيكلية (C#): التحكم في التدفق والأنواع والدوال والمصفوفات وتدريبات الامتحان.",
+  },
+  {
     id: "mat114",
     code: "MAT114",
     title: "Analytical Geometry & Calculus I",
@@ -179,6 +178,19 @@ export function isSubjectOpen(status: SubjectStatus): boolean {
 
 export const LATEST_DROPS: UpdateDropItem[] = [
   {
+    id: "drop-phy211-wave2",
+    subjectId: "phy211",
+    tab: "banks",
+    courseCode: "PHY211",
+    title: `${RAW_BUNDLES.phy211.questions.length} verified MCQs, ${RAW_BUNDLES.phy211.lectures.length} formula modules & ${RAW_BUNDLES.phy211.pdfs.length} PDFs`,
+    titleAr: `${RAW_BUNDLES.phy211.questions.length} سؤالًا مراجَعًا و ${RAW_BUNDLES.phy211.lectures.length} وحدات قوانين و ${RAW_BUNDLES.phy211.pdfs.length} ملف PDF`,
+    detail: "All 5 assignments solved verbatim, Lecture 10 Optics MCQs, and 5-mark Essay Blueprint PDF",
+    detailAr: "حل جميع الشيتات الخمسة نصًا وبنك البصريات ومخطط سؤال الـ 5 درجات المضمون لليلة الامتحان",
+    date: "Dec 28",
+    dateAr: "28 ديسمبر",
+    isNew: true,
+  },
+  {
     id: "drop-psc101-wave1",
     subjectId: "psc101",
     tab: "banks",
@@ -187,19 +199,6 @@ export const LATEST_DROPS: UpdateDropItem[] = [
     titleAr: `${RAW_BUNDLES.psc101.questions.length} سؤالًا موثّقًا و ${RAW_BUNDLES.psc101.lectures.length} وحدات شرح و ${RAW_BUNDLES.psc101.pdfs.length} ملف PDF`,
     detail: "Full Dr. Abdellatif Questions Bank, weekly quizzes, legal terminology, and Exam Night PDF",
     detailAr: "بنك د. محمد عبد اللطيف الكامل واختبارات المحاضرات والمصطلحات القانونية وورقة ليلة الامتحان",
-    date: "Dec 28",
-    dateAr: "28 ديسمبر",
-    isNew: true,
-  },
-  {
-    id: "drop-cse014-csharp",
-    subjectId: "cse014",
-    tab: "learn",
-    courseCode: "CSE014",
-    title: "Structured Programming (C#) · Live .NET 10 handoff & drills",
-    titleAr: "البرمجة الهيكلية (C#) · ربط مباشر بالمترجم وتدريبات التتبع",
-    detail: "Modular Learn tables, one-tap C# compiler launch, and 18 verified drills",
-    detailAr: "جداول مقارنة وإرسال فوري لكود C# إلى المترجم مع 18 سؤال تتبع",
     date: "Dec 28",
     dateAr: "28 ديسمبر",
     isNew: true,
@@ -220,18 +219,18 @@ export const LATEST_DROPS: UpdateDropItem[] = [
 
 export const DROPPING_NEXT: UpdateDropItem[] = [
   {
-    id: "next-phy211-wave2",
-    subjectId: "phy211",
-    courseCode: "PHY211",
-    title: "Physics II — KaTeX Formula Cards & Question Bank",
-    titleAr: "الفيزياء ٢ — بطاقات القوانين وبنك المسائل",
-    detail: "Exam Jan 2 · 1:00 PM — Electrostatics, Gauss's Law & DC Circuits",
-    detailAr: "امتحان 2 يناير · 1:00 م — الكهرباء الساكنة وقانون جاوس والدوائر",
-    date: "Jan 2",
-    dateAr: "2 يناير",
+    id: "next-cse014-wave3",
+    subjectId: "cse014",
+    courseCode: "CSE014",
+    title: "Coming Soon — Structured Programming (C#)",
+    titleAr: "قريبًا — البرمجة الهيكلية (C#)",
+    detail: "Exam Jan 4 · 1:00 PM — C# lectures, verified question bank & exam drills",
+    detailAr: "امتحان 4 يناير · 1:00 م — محاضرات C# وبنك الأسئلة المراجَع وتدريبات الامتحان",
+    date: "Jan 4",
+    dateAr: "4 يناير",
   },
   {
-    id: "next-mat114-wave3",
+    id: "next-mat114-wave4",
     subjectId: "mat114",
     courseCode: "MAT114",
     title: "Analytical Geometry & Calculus I — Formula Vault",

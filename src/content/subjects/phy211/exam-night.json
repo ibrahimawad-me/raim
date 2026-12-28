@@ -1,5 +1,139 @@
 {
-  "keyNumbers": [],
-  "distinctions": [],
-  "keyFormulasOrProofs": []
+  "keyNumbers": [
+    {
+      "label": "Final Exam Blueprint (Total: 40 Marks)",
+      "value": "35 MCQs + 1 Essay",
+      "isNumeric": false,
+      "note": "35 MCQs (35 marks, heavily pulled from Assignments 1–9) + 1 Written Problem (5 marks, guaranteed from Lecture 10 Light & Geometric Optics)"
+    },
+    {
+      "label": "5-Mark Essay Checklist (Optics)",
+      "value": "4 Required Parts",
+      "isNumeric": false,
+      "note": "(a) Image position x_i · (b) Magnification M · (c) Orientation (Inverted vs. Upright — مقلوبة أم معتدلة) · (d) Nature (Real vs. Virtual — حقيقية أم تخيلية)"
+    },
+    {
+      "label": "Coulomb Constant (k)",
+      "value": "8.99 × 10⁹ N·m²/C²",
+      "isNumeric": true,
+      "note": "k = 1 / (4πε₀) ≈ 9 × 10⁹ N·m²/C² (Lectures 1, 2, 4)"
+    },
+    {
+      "label": "Permittivity of Free Space (ε₀)",
+      "value": "8.854 × 10⁻¹² C²/(N·m²)",
+      "isNumeric": true,
+      "note": "SI unit: C² N⁻¹ m⁻² — used in Gauss's Law and Capacitors (Lectures 1, 3, 5)"
+    },
+    {
+      "label": "Elementary Charge (e) & 1 eV",
+      "value": "1.60 × 10⁻¹⁹ C",
+      "isNumeric": true,
+      "note": "Proton = +e, Electron = −e · 1 eV = 1.60 × 10⁻¹⁹ J (Lectures 1, 4, 8)"
+    },
+    {
+      "label": "Electron & Proton Mass",
+      "value": "9.11 × 10⁻³¹ kg",
+      "isNumeric": true,
+      "note": "m_e = 9.11 × 10⁻³¹ kg · m_p = 1.67 × 10⁻²⁷ kg — needed for r = mv/(qB) (Lecture 8)"
+    },
+    {
+      "label": "Speed of Light (c) & Planck (h)",
+      "value": "3.00 × 10⁸ m/s",
+      "isNumeric": true,
+      "note": "c = 3.00 × 10⁸ m/s · h = 6.63 × 10⁻³⁴ J·s · Visible λ: 400 nm (violet) to 700 nm (red) (Lecture 10)"
+    },
+    {
+      "label": "Standard 60 Hz AC Angular Freq (ω)",
+      "value": "377 rad/s",
+      "isNumeric": true,
+      "note": "ω = 2π(60 Hz) = 377 rad/s · Period T = 1/60 s · V_rms = 0.707 V_max (Lectures 8–9)"
+    }
+  ],
+  "distinctions": [
+    {
+      "leftLabel": "5-Mark Essay Blueprint · Lecture 10 Exact Final Problem (Examples 3 & 4)",
+      "rightLabel": "Strict 4-Point Full-Credit Solution Walkthrough",
+      "leftDetail": "EXACT SLIDE PROBLEM (Lecture 10, pp. 27–28): A converging lens has focal length f = +8 cm. Part 1 (Ex. 3): An object is placed x_o = 12 cm to the left of the lens. Part 2 (Ex. 4): The object is moved closer to x_o = 6 cm. Find (a) x_i, (b) M, (c) Orientation, and (d) Nature.",
+      "rightDetail": "PART 1 (x_o = 12 cm): (a) 1/x_i = 1/8 − 1/12 = (3−2)/24 = 1/24 → x_i = +24 cm (opposite side). (b) M = −x_i/x_o = −24/12 = −2 (enlarged 2×). (c) M < 0 → Inverted (مقلوبة). (d) x_i > 0 → Real (حقيقية). || PART 2 (x_o = 6 cm): (a) 1/x_i = 1/8 − 1/6 = (3−4)/24 = −1/24 → x_i = −24 cm (same side as object). (b) M = −(−24)/6 = +4 (enlarged 4×). (c) M > 0 → Upright / Erect (معتدلة). (d) x_i < 0 → Virtual (تخيلية).",
+      "examTrap": "NEVER stop after finding x_i! Always write all 4 labeled lines clearly: (a) x_i with sign & cm unit, (b) M = −x_i/x_o with sign, (c) Inverted/Upright, and (d) Real/Virtual to lock in 5/5 marks."
+    },
+    {
+      "leftLabel": "Optics Sign-Convention Quick Table · Lenses vs. Spherical Mirrors",
+      "rightLabel": "Real vs. Virtual & Inverted vs. Upright Rules",
+      "leftDetail": "FOCAL LENGTH f: (+) for Convex (converging) lens & Concave (converging) mirror; (−) for Concave (diverging) lens & Convex (diverging) mirror (|f| = R/2). OBJECT x_o: Always (+) for a single lens/mirror.",
+      "rightDetail": "IMAGE x_i: (+) = REAL (opposite side of lens / same front side of mirror); (−) = VIRTUAL (same side as object for lens / behind mirror). MAGNIFICATION M = −x_i/x_o: M < 0 ⇒ Inverted (مقلوبة); M > 0 ⇒ Upright (معتدلة); |M| > 1 enlarged, |M| < 1 reduced, |M| = 1 same size.",
+      "examTrap": "Mirror vs. Lens flip: Concave MIRROR is converging (f > 0), whereas Concave LENS is diverging (f < 0). Convex MIRROR is diverging (f < 0), whereas Convex LENS is converging (f > 0)!"
+    },
+    {
+      "leftLabel": "Essay Practice Variation 1 (Object Beyond 2f) & Variation 2 (Between f and 2f)",
+      "rightLabel": "Essay Practice Variation 3 (Object Inside f) — Converging Lens f = +10 cm",
+      "leftDetail": "VARIATION 1 (Beyond 2f: f = +10 cm, x_o = 30 cm): (a) 1/x_i = 1/10 − 1/30 = 2/30 → x_i = +15 cm. (b) M = −15/30 = −0.5 (reduced). (c) Inverted (مقلوبة). (d) Real (حقيقية). || VARIATION 2 (Between f & 2f: f = +10 cm, x_o = 15 cm): (a) 1/x_i = 1/10 − 1/15 = 1/30 → x_i = +30 cm. (b) M = −30/15 = −2 (enlarged). (c) Inverted (مقلوبة). (d) Real (حقيقية).",
+      "rightDetail": "VARIATION 3 (Inside f: f = +10 cm, x_o = 6 cm): (a) 1/x_i = 1/10 − 1/6 = (3−5)/30 = −2/30 → x_i = −15 cm (same side as object). (b) M = −(−15)/6 = +2.5 (enlarged). (c) Upright (معتدلة). (d) Virtual (تخيلية). || BONUS CHECK (At 2f: x_o = 20 cm): x_i = +20 cm, M = −1 (Real, Inverted, Same size).",
+      "examTrap": "Quick sanity check before handing in: for a single lens/mirror with real object (x_o > 0), a Real image (x_i > 0) is ALWAYS Inverted (M < 0), and a Virtual image (x_i < 0) is ALWAYS Upright (M > 0)."
+    },
+    {
+      "leftLabel": "Capacitors vs. Resistors (Series & Parallel Flip)",
+      "rightLabel": "Electric Field (Vector) vs. Electric Potential (Scalar)",
+      "leftDetail": "CAPACITORS: Parallel adds directly (C_eq = C₁ + C₂, same ΔV); Series uses reciprocals (1/C_eq = 1/C₁ + 1/C₂, same Q). RESISTORS: Series adds directly (R_eq = R₁ + R₂, same I); Parallel uses reciprocals (1/R_eq = 1/R₁ + 1/R₂, same ΔV).",
+      "rightDetail": "E = kq/r² (vector, 1/r², points away from + and toward −, unit N/C = V/m). V = kq/r (scalar, 1/r, NO direction, keep ± sign of q, unit V = J/C). U = kq₁q₂/r (scalar, 1/r, unit J = V·C).",
+      "examTrap": "Two classic traps: (1) Asking for 'direction of electric potential' → trick answer: potential has NO direction. (2) Tripling r divides F and E by 9 (1/r²), but divides V and U by 3 (1/r)."
+    },
+    {
+      "leftLabel": "AC Phase Rules: Resistor vs. Inductor vs. Capacitor",
+      "rightLabel": "Unit Conversions & Calculator Traps (High-Yield)",
+      "leftDetail": "RESISTOR (R): Current and voltage are IN PHASE (φ = 0°). INDUCTOR (L): Current LAGS voltage by 90° (X_L = ωL, increases with f). CAPACITOR (C): Current LEADS voltage by 90° (X_C = 1/(ωC), decreases with f). Memory key: ELI the ICE man.",
+      "rightDetail": "PREFIXES: m = 10⁻³, μ = 10⁻⁶, n = 10⁻⁹, p = 10⁻¹². AREAS: 1 cm² = 10⁻⁴ m², 1 mm² = 10⁻⁶ m² (NEVER 10⁻² or 10⁻³!). DIAMETER vs RADIUS: always halve d before computing A = πr² or 4πr²! RPM → rad/s: multiply by 2π/60.",
+      "examTrap": "CALCULATOR RADIANS TRAP: In v(t) = V_max sin(ωt), ωt is in RADIANS! Set calculator to RAD (e.g. 120 sin(377 × 0.003) = 120 sin(1.131 rad) = 109 V, NOT 2.37 V). Also in sin θ_c = n₂/n₁, ALWAYS put the smaller n on top (n₂ < n₁)."
+    }
+  ],
+  "keyFormulasOrProofs": [
+    {
+      "title": "L.1 & L.2 — Electrostatics, Coulomb's Law & Electric Field",
+      "expression": "q = ±Ne  |  F = k|q₁q₂|/r²  |  E = F/q₀ = kq/r²  |  ρ = Q/V,  σ = Q/A,  λ = Q/L",
+      "isCode": false,
+      "note": "k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C². Identical spheres touching share average charge: q_new = (q₁ + q₂)/2."
+    },
+    {
+      "title": "L.3 — Electric Flux & Gauss's Law",
+      "expression": "Φ_E = EA cos θ  |  ∮ E·dA = q_in / ε₀  |  Line: E = λ/(2πε₀r) = 2kλ/r  |  Plane: E = σ/(2ε₀)  |  Sphere (r < a): E = ρr/(3ε₀)",
+      "isCode": false,
+      "note": "Flux unit: N·m²/C = N C⁻¹ m². Zero net enclosed charge (e.g., dipole or empty box) ⇒ Φ_net = 0."
+    },
+    {
+      "title": "L.4 — Electric Potential & Potential Energy",
+      "expression": "ΔV = ΔU/q = −E·d  |  V = kq/r  |  U = kq₁q₂/r  |  W = qΔV  |  1 V = 1 J/C  |  1 eV = 1.60 × 10⁻¹⁹ J",
+      "isCode": false,
+      "note": "Electric field lines ALWAYS point toward decreasing potential. Isolated metallic sphere stores U = kQ²/(2R) (smaller R stores more U)."
+    },
+    {
+      "title": "L.5 — Capacitance & Dielectrics",
+      "expression": "C = Q/ΔV = κε₀A/d  |  U = ½C(ΔV)² = ½QΔV = Q²/(2C)  |  u = ½ε₀E²  |  C_par = C₁ + C₂  |  1/C_ser = 1/C₁ + 1/C₂",
+      "isCode": false,
+      "note": "1 F = 1 C/V. Dielectric increases C by factor κ = E₀/E and lowers E and ΔV for fixed Q."
+    },
+    {
+      "title": "L.6 & L.7 — Current, Resistance, DC Power & Kirchhoff's Rules",
+      "expression": "I = ΔQ/Δt = nAv_d q  |  J = I/A = σE  |  R = ΔV/I = ρL/A  |  P = IΔV = I²R = (ΔV)²/R  |  ε = I(R + r),  ΔV_term = ε − Ir",
+      "isCode": false,
+      "note": "Kirchhoff: ΣI_junction = 0 (charge conservation) and ΣΔV_loop = 0 (energy conservation). Across resistor with I: −IR; from − to + of battery: +ε."
+    },
+    {
+      "title": "L.8 — Magnetism, Circular Orbits & Faraday's Law",
+      "expression": "F_B = qvB sin θ  |  r = mv/(qB)  |  F_wire = ILB sin θ  |  Φ_B = BA cos θ  |  ε = −N(dΦ_B/dt)  |  ε_max = NBAω  |  ε_L = −L(dI/dt)",
+      "isCode": false,
+      "note": "1 T = 1 N/(A·m) = 1 Wb/m² = 10⁴ G. 1 H = 1 V·s/A. Magnetic force does ZERO work and only acts on moving charges (θ ≠ 0°, 180°)."
+    },
+    {
+      "title": "L.9 — Alternating Current (AC) & Series RLC Circuits",
+      "expression": "v(t) = V_max sin(ωt),  ω = 2πf = 2π/T  |  V_rms = V_max/√2  |  X_L = ωL,  X_C = 1/(ωC)  |  Z = √(R² + (X_L − X_C)²)  |  φ = tan⁻¹((X_L − X_C)/R)",
+      "isCode": false,
+      "note": "I_rms = V_rms / Z. Resonance when X_L = X_C ⇒ Z_min = R, φ = 0°, ω₀ = 1/√(LC)."
+    },
+    {
+      "title": "L.10 — Electromagnetic Waves & Geometric Optics (5-Mark Essay Core)",
+      "expression": "c = fλ,  E = hf  |  n = c/v = λ/λ_n  |  n₁ sin θ₁ = n₂ sin θ₂  |  sin θ_c = n₂/n₁ (n₁ > n₂)  |  1/x_o + 1/x_i = 1/f  |  M = h_i/h_o = −x_i/x_o  |  F = 100/f(cm)",
+      "isCode": false,
+      "note": "Law of reflection: θ₁' = θ₁ (angle between incident & reflected rays = 2θ₁). Spherical mirror: |f| = R/2."
+    }
+  ]
 }

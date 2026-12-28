@@ -41,7 +41,7 @@ function addWarning(scope, message) {
 }
 
 /**
- * Loads a TypeScript data module (such as arabic-101.ts, mgt-101.ts, cs-101.ts)
+ * Loads a TypeScript data module (such as arabic-101.ts, mgt-101.ts)
  * cleanly in-memory by transpiling with TypeScript and resolving @/* JSON imports.
  */
 function loadTsDataModule(absFilePath) {
@@ -440,11 +440,10 @@ function main() {
   let totalLectures = 0;
   let totalBlocks = 0;
 
-  // 1. Validate Base TS Subject Bundles (LAN011, MGT101, CSE014)
+  // 1. Validate Base TS Subject Bundles (LAN011, MGT101)
   const baseTsModules = [
     { file: "arabic-101.ts", exportName: "ARABIC_101_RAW" },
     { file: "mgt-101.ts", exportName: "MGT_101_RAW" },
-    { file: "cs-101.ts", exportName: "CS_101_RAW" },
   ];
 
   for (const mod of baseTsModules) {

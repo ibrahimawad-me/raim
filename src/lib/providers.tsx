@@ -46,7 +46,6 @@ import {
   setSoundEnabledState,
   sound,
 } from "@/lib/sound";
-import { CursorSpotlight } from "@/components/ui/CursorSpotlight";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
 interface RaimContextValue {
@@ -830,7 +829,6 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <RaimContext.Provider value={value}>
-      <CursorSpotlight />
       {children}
     </RaimContext.Provider>
   );

@@ -11,7 +11,6 @@ import type {
 } from "@/types/curriculum";
 import { ARABIC_101_RAW } from "@/content/subjects/arabic-101";
 import { MGT_101_RAW } from "@/content/subjects/mgt-101";
-import { CS_101_RAW } from "@/content/subjects/cs-101";
 import generatedPdfsRaw from "@/content/generated/pdfs.json";
 
 import psc101Questions from "@/content/subjects/psc101/questions.json";
@@ -225,7 +224,6 @@ export const RAW_BUNDLES: Record<string, RawSubjectPayload> = {
     jsonExamNight: phy211ExamNight,
   }),
   cse014: buildPayload("cse014", {
-    base: CS_101_RAW,
     jsonQuestions: cse014Questions,
     jsonLearn: cse014Learn,
     jsonExamNight: cse014ExamNight,
