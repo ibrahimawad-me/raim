@@ -135,6 +135,7 @@ export interface UiCopy {
     stdoutTitle: string;
     runCode: string;
     running: string;
+    runningPrefix: string;
     ready: string;
     compiledOk: string;
     compileError: string;
@@ -144,6 +145,23 @@ export interface UiCopy {
     offlineFallbackNote: string;
     offlinePreviewBadge: string;
     loadedFromLearn: (source: string) => string;
+    tabCode: string;
+    tabInput: string;
+    tabOutput: string;
+    copyOutput: string;
+    outputCopied: string;
+    clearOutput: string;
+    expandPane: string;
+    restorePane: string;
+    cachedBadge: string;
+    emptyStdinWarning: string;
+    stdinPlaceholder: string;
+    linesCount: (count: number) => string;
+    resizeEditorAria: string;
+    resizeIoAria: string;
+    cancelRun: string;
+    postRunEmptyStdinHint: string;
+    focusInputBtn: string;
   };
   leaderboardPage: {
     eyebrow: string;
@@ -763,21 +781,40 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       copy: "Copy",
       copied: "Copied",
       reset: "Reset",
-      stdinTitle: "Custom Input (stdin)",
+      stdinTitle: "Input (stdin)",
       stdoutTitle: "Output (stdout)",
-      runCode: "Run Code",
+      runCode: "Run",
       running: "Compiling & Running...",
+      runningPrefix: "Running…",
       ready: "Ready",
       compiledOk: "Executed",
       compileError: "Compile Error",
       runtimeError: "Runtime Error",
-      emptyPrompt: "Click Run Code to compile and execute your snippet.",
+      emptyPrompt: "Press Run (⌘↵ / Ctrl↵) to compile and execute your code.",
       phase2Note:
-        "Live execution via Compiler Explorer (.NET 10 & GCC 14), Wandbox, and Judge0 CE, with automatic offline fallback.",
+        "Edge execution via Compiler Explorer (.NET 10 & GCC 14) with 3s hedged Wandbox fallback and instant LRU cache.",
       offlineFallbackNote:
         "Live compiler is temporarily unreachable — showing deterministic offline preview.",
       offlinePreviewBadge: "Offline Preview",
       loadedFromLearn: (source) => `Loaded from ${source} Learn`,
+      tabCode: "Code",
+      tabInput: "Input",
+      tabOutput: "Output",
+      copyOutput: "Copy Output",
+      outputCopied: "Output copied",
+      clearOutput: "Clear",
+      expandPane: "Expand pane",
+      restorePane: "Restore split",
+      cachedBadge: "0 ms · Cached",
+      emptyStdinWarning: "Reads input — stdin is empty",
+      stdinPlaceholder: "Provide program stdin values here (one line or token per read)...",
+      linesCount: (count) => `${count} lines`,
+      resizeEditorAria: "Drag to resize editor and console width",
+      resizeIoAria: "Drag to resize input and output height",
+      cancelRun: "Cancel",
+      postRunEmptyStdinHint:
+        "Your program asked for input, but the Input box is empty — enter each input on its own line above, then click Run.",
+      focusInputBtn: "Focus Input",
     },
     leaderboardPage: {
       eyebrow: "Optional Rankings",
@@ -1439,21 +1476,40 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       copy: "نسخ",
       copied: "تم النسخ",
       reset: "إعادة ضبط",
-      stdinTitle: "المدخلات المخصصة (stdin)",
+      stdinTitle: "المدخلات (stdin)",
       stdoutTitle: "المخرجات (stdout)",
-      runCode: "تشغيل الكود",
+      runCode: "تشغيل",
       running: "جارٍ الترجمة والتشغيل...",
+      runningPrefix: "جارٍ التشغيل…",
       ready: "جاهز",
       compiledOk: "تم التنفيذ",
       compileError: "خطأ في الترجمة",
       runtimeError: "خطأ أثناء التشغيل",
-      emptyPrompt: "اضغط تشغيل الكود لترجمة وتنفيذ البرنامج.",
+      emptyPrompt: "اضغط تشغيل (⌘↵ / Ctrl↵) لترجمة وتنفيذ البرنامج.",
       phase2Note:
-        "تنفيذ سحابي مباشر عبر Compiler Explorer (.NET 10 و GCC 14) و Wandbox و Judge0 CE مع معاينة احتياطية عند انقطاع الاتصال.",
+        "تنفيذ سحابي سريع عبر Compiler Explorer (.NET 10 و GCC 14) مع إسناد فوري عبر Wandbox وذاكرة تخزين مؤقتة.",
       offlineFallbackNote:
         "تعذّر الوصول لخادم الترجمة المباشر حاليًا — يتم عرض المعاينة المحلية الاحتياطية.",
       offlinePreviewBadge: "معاينة دون اتصال",
       loadedFromLearn: (source) => `تم التحميل من شرح ${source}`,
+      tabCode: "الكود",
+      tabInput: "المدخلات",
+      tabOutput: "المخرجات",
+      copyOutput: "نسخ المخرجات",
+      outputCopied: "تم نسخ المخرجات",
+      clearOutput: "مسح",
+      expandPane: "تكبير اللوحة",
+      restorePane: "استعادة التقسيم",
+      cachedBadge: "فوري · مخزّن",
+      emptyStdinWarning: "الكود يقرأ مدخلات — الحقل فارغ",
+      stdinPlaceholder: "أدخل قيم الإدخال للبرنامج هنا (سطر لكل عملية قراءة)...",
+      linesCount: (count) => `${count} سطر`,
+      resizeEditorAria: "اسحب لتغيير عرض المحرر والطرفية",
+      resizeIoAria: "اسحب لتغيير ارتفاع المدخلات والمخرجات",
+      cancelRun: "إلغاء",
+      postRunEmptyStdinHint:
+        "طلب برنامجك قراءة مدخلات، لكن صندوق المدخلات فارغ — أدخل كل قيمة في سطر مستقل بالأعلى، ثم اضغط تشغيل.",
+      focusInputBtn: "الانتقال للمدخلات",
     },
     leaderboardPage: {
       eyebrow: "تصنيف اختياري",

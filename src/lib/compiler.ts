@@ -21,6 +21,12 @@ export interface CompilerExecutionResult {
   runtimeMs: number;
   provider: ExecutionProvider;
   engineLabel: string;
+  cached?: boolean;
+}
+
+export interface ExecuteCodeOptions {
+  signal?: AbortSignal;
+  skipCache?: boolean;
 }
 
 export interface PracticalCaseResult {
@@ -47,12 +53,102 @@ export interface PracticalEvaluationResult {
 
 export const COMPILER_PREFILL_KEY = "raim:compiler:prefill:v1";
 export const COMPILER_HANDOFF_KEY = "raim:compiler:handoff";
+export const COMPILER_DRAFT_KEY = "raim:compiler:draft:v1";
 
 export interface CompilerHandoffPayload {
   language: "csharp" | "cpp" | "cs";
   code: string;
   sourceTitle: string;
   filename?: string;
+}
+
+const MAX_LRU_CACHE_ENTRIES = 25;
+const COMPILE_LRU_CACHE = new Map<string, CompilerExecutionResult>();
+
+function makeCacheKey(
+  language: CompilerLanguage,
+  code: string,
+  stdin: string
+): string {
+  return `${language}\u0000${code}\u0000${stdin}`;
+}
+
+function readCompileCache(
+  language: CompilerLanguage,
+  code: string,
+  stdin: string
+): CompilerExecutionResult | null {
+  const key = makeCacheKey(language, code, stdin);
+  const hit = COMPILE_LRU_CACHE.get(key);
+  if (!hit) return null;
+  // Refresh MRU order
+  COMPILE_LRU_CACHE.delete(key);
+  COMPILE_LRU_CACHE.set(key, hit);
+  return {
+    ...hit,
+    runtimeMs: 0,
+    cached: true,
+  };
+}
+
+function writeCompileCache(
+  language: CompilerLanguage,
+  code: string,
+  stdin: string,
+  result: CompilerExecutionResult
+): void {
+  if (result.provider !== "live") return;
+  const key = makeCacheKey(language, code, stdin);
+  if (COMPILE_LRU_CACHE.has(key)) {
+    COMPILE_LRU_CACHE.delete(key);
+  } else if (COMPILE_LRU_CACHE.size >= MAX_LRU_CACHE_ENTRIES) {
+    const oldestKey = COMPILE_LRU_CACHE.keys().next().value;
+    if (oldestKey !== undefined) {
+      COMPILE_LRU_CACHE.delete(oldestKey);
+    }
+  }
+  COMPILE_LRU_CACHE.set(key, { ...result, cached: false });
+}
+
+export function isAbortError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  return (err as { name?: string }).name === "AbortError";
+}
+
+export function hasCachedCompileResult(
+  language: CompilerLanguage,
+  code: string,
+  stdin: string
+): boolean {
+  return COMPILE_LRU_CACHE.has(makeCacheKey(language, code, stdin));
+}
+
+/**
+ * Extracts unique, sorted 1-based line numbers from cleaned (`Line 14, Col 9:`)
+ * and raw C# / C++ compiler and stack-trace diagnostic strings.
+ */
+export function parseCompilerErrorLines(diagnosticText: string): number[] {
+  if (!diagnosticText) return [];
+  const lineSet = new Set<number>();
+
+  const patterns: RegExp[] = [
+    /\bLine\s+(\d+)(?:\s*,\s*Col\s+\d+)?\s*:/gi,
+    /\(Line\s+(\d+)\)/gi,
+    /\.cs\((\d+)(?:\s*,\s*\d+)?\)\s*:/gi,
+    /\.cs:line\s+(\d+)\b/gi,
+    /(?:<source>|\.(?:cpp|cc|cxx|c\+\+|c|hpp|h)):(\d+)(?::\d+)?:/gi,
+  ];
+
+  for (const re of patterns) {
+    for (const match of diagnosticText.matchAll(re)) {
+      const parsed = Number.parseInt(match[1], 10);
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 50000) {
+        lineSet.add(parsed);
+      }
+    }
+  }
+
+  return Array.from(lineSet).sort((a, b) => a - b);
 }
 
 export const COMPILER_PRESETS: Record<CompilerLanguage, CompilerPreset[]> = {
@@ -173,6 +269,90 @@ class Program {
     }
 }`,
       stdin: "12 48",
+    },
+    {
+      id: "matrix2d",
+      label: "2D Array Matrix",
+      labelAr: "مصفوفة ثنائية الأبعاد 2D",
+      filename: "Matrix2D.cs",
+      code: `using System;
+
+class Program {
+    static void Main() {
+        int[,] matrix = {
+            { 4, 7, 2 },
+            { 9, 5, 1 },
+            { 3, 8, 6 }
+        };
+        int diagSum = 0;
+
+        for (int r = 0; r < matrix.GetLength(0); r++) {
+            int rowSum = 0;
+            for (int c = 0; c < matrix.GetLength(1); c++) {
+                rowSum += matrix[r, c];
+                if (r == c) diagSum += matrix[r, c];
+            }
+            Console.WriteLine($"Row {r}: sum = {rowSum}");
+        }
+        Console.WriteLine($"Main diagonal = {diagSum}");
+    }
+}`,
+      stdin: "",
+    },
+    {
+      id: "star-pattern",
+      label: "Nested Star Pattern",
+      labelAr: "نمط النجوم المتداخل",
+      filename: "StarPattern.cs",
+      code: `using System;
+
+class Program {
+    static void Main() {
+        int rows = int.Parse(Console.ReadLine() ?? "5");
+
+        for (int r = 1; r <= rows; r++) {
+            for (int s = 1; s <= rows - r; s++)
+                Console.Write(" ");
+            for (int k = 1; k <= 2 * r - 1; k++)
+                Console.Write("*");
+            Console.WriteLine();
+        }
+    }
+}`,
+      stdin: "5",
+    },
+    {
+      id: "unsafe-pointers",
+      label: "Ch. 9 Unsafe Pointers",
+      labelAr: "فصل 9 · المؤشرات unsafe",
+      filename: "UnsafePointers.cs",
+      code: `using System;
+
+class Program {
+    unsafe static int PointerSum(int[] arr) {
+        int total = 0;
+        fixed (int* p = arr) {
+            for (int i = 0; i < arr.Length; i++) {
+                total += *(p + i);
+            }
+        }
+        return total;
+    }
+
+    static void Main() {
+        unsafe {
+            int x = 10;
+            int* px = &x;
+            Console.WriteLine($"*px = {*px}");
+            *px = 25;
+            Console.WriteLine($"Updated x = {x}");
+        }
+
+        int[] scores = { 10, 20, 30, 40 };
+        Console.WriteLine($"Fixed array sum = {PointerSum(scores)}");
+    }
+}`,
+      stdin: "",
     },
   ],
 };
@@ -325,6 +505,44 @@ export function runLocalSandbox(
     };
   }
 
+  if (/Main diagonal =/i.test(trimmed)) {
+    return {
+      status: "ok",
+      stdout: "Row 0: sum = 13\nRow 1: sum = 15\nRow 2: sum = 17\nMain diagonal = 15",
+      exitCode: 0,
+      runtimeMs: 14,
+      provider: "local-preview",
+      engineLabel,
+    };
+  }
+
+  if (/2\s*\*\s*r\s*-\s*1/.test(trimmed) && /Console\.Write\("\*"\)/.test(trimmed)) {
+    const rows = Math.min(15, Math.max(1, parseInt(tokens[0] ?? "5", 10) || 5));
+    const lines: string[] = [];
+    for (let r = 1; r <= rows; r++) {
+      lines.push(`${" ".repeat(rows - r)}${"*".repeat(2 * r - 1)}`);
+    }
+    return {
+      status: "ok",
+      stdout: lines.join("\n"),
+      exitCode: 0,
+      runtimeMs: 15,
+      provider: "local-preview",
+      engineLabel,
+    };
+  }
+
+  if (/PointerSum/.test(trimmed) && /Fixed array sum =/.test(trimmed)) {
+    return {
+      status: "ok",
+      stdout: "*px = 10\nUpdated x = 25\nFixed array sum = 100",
+      exitCode: 0,
+      runtimeMs: 14,
+      provider: "local-preview",
+      engineLabel,
+    };
+  }
+
   if (/5\s*\/\s*2/.test(trimmed) && /5\.0\s*\/\s*2/.test(trimmed)) {
     return {
       status: "ok",
@@ -396,14 +614,27 @@ interface CompileApiPayload {
 }
 
 /**
- * Compiles and executes real C++ 20 or C# code through /api/compile
- * (Wandbox GCC / Judge0 CE), with automatic graceful fallback to local preview.
+ * Compiles and executes real C++ 20 or C# (.NET 10, including unsafe pointers)
+ * through /api/compile, backed by a 25-entry in-memory LRU cache for instant
+ * 0ms re-runs and AbortSignal cancellation for stale in-flight executions.
  */
 export async function executeCode(
   language: CompilerLanguage,
   code: string,
-  stdin: string
+  stdin: string,
+  options?: ExecuteCodeOptions
 ): Promise<CompilerExecutionResult> {
+  if (options?.signal?.aborted) {
+    throw new DOMException("Compilation aborted.", "AbortError");
+  }
+
+  if (!options?.skipCache) {
+    const cachedHit = readCompileCache(language, code, stdin);
+    if (cachedHit) {
+      return cachedHit;
+    }
+  }
+
   const apiLang = language === "cs" ? "csharp" : "cpp";
 
   try {
@@ -415,6 +646,7 @@ export async function executeCode(
         code,
         stdin,
       }),
+      signal: options?.signal,
     });
 
     const data = (await res.json()) as CompileApiPayload;
@@ -443,7 +675,7 @@ export async function executeCode(
           ? "compile_error"
           : "runtime_error";
 
-      return {
+      const liveResult: CompilerExecutionResult = {
         status,
         stdout,
         stderr: stderr || undefined,
@@ -454,9 +686,16 @@ export async function executeCode(
         engineLabel:
           data.engineLabel ||
           (language === "cpp" ? "Live GCC 14 C++20" : "Live .NET 10 C#"),
+        cached: false,
       };
+
+      writeCompileCache(language, code, stdin, liveResult);
+      return liveResult;
     }
-  } catch {
+  } catch (err) {
+    if (options?.signal?.aborted || isAbortError(err)) {
+      throw err;
+    }
     // Network unreachable -> fall back cleanly below
   }
 

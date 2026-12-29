@@ -13,54 +13,77 @@ export interface SyntaxToken {
 }
 
 const CPP_CS_KEYWORDS = new Set([
-  // C++ & C# core keywords
+  // C++ & C# core keywords + CSE014 Chapter 1–10 (including Ch. 9 unsafe pointers)
+  "abstract",
+  "as",
   "auto",
+  "base",
   "bool",
   "break",
+  "byte",
   "case",
   "catch",
   "char",
+  "checked",
   "class",
   "const",
   "constexpr",
   "continue",
+  "decimal",
   "default",
+  "delegate",
   "delete",
   "do",
   "double",
   "else",
   "enum",
+  "event",
   "explicit",
   "extern",
   "false",
+  "finally",
+  "fixed",
   "float",
   "for",
   "foreach",
   "friend",
+  "get",
   "goto",
   "if",
+  "implicit",
   "in",
   "inline",
   "int",
   "interface",
   "internal",
+  "is",
+  "lock",
   "long",
+  "nameof",
   "namespace",
   "new",
+  "nint",
+  "nuint",
   "null",
   "nullptr",
+  "object",
   "operator",
   "out",
   "override",
+  "params",
   "private",
   "protected",
   "public",
   "readonly",
   "ref",
   "return",
+  "sbyte",
+  "sealed",
+  "set",
   "short",
   "signed",
   "sizeof",
+  "stackalloc",
   "static",
   "static_cast",
   "string",
@@ -73,12 +96,28 @@ const CPP_CS_KEYWORDS = new Set([
   "try",
   "typedef",
   "typename",
+  "typeof",
+  "uint",
+  "ulong",
+  "unchecked",
+  "unsafe",
   "unsigned",
+  "ushort",
   "using",
+  "value",
   "var",
   "virtual",
   "void",
+  "volatile",
+  "when",
   "while",
+  "yield",
+  // Common CSE014 .NET BCL entry types
+  "Array",
+  "Console",
+  "Convert",
+  "Math",
+  "String",
 ]);
 
 /**
@@ -123,7 +162,7 @@ export function tokenizeCode(code: string): SyntaxToken[] {
       continue;
     }
 
-    // Preprocessor directive (#include, #define, etc.)
+    // Preprocessor directive (#include, #define, #region, etc.)
     if (ch === "#") {
       const start = i;
       i++;
@@ -132,7 +171,37 @@ export function tokenizeCode(code: string): SyntaxToken[] {
       continue;
     }
 
-    // String or char literal
+    // C# interpolated / verbatim string prefixes: $"...", @"...", $@"...", @$"..."
+    if (
+      (ch === "$" || ch === "@") &&
+      (next === '"' ||
+        ((next === "$" || next === "@") &&
+          next !== ch &&
+          code[i + 2] === '"'))
+    ) {
+      const start = i;
+      const isVerbatim = ch === "@" || next === "@";
+      i += next === '"' ? 2 : 3;
+      while (i < len) {
+        if (isVerbatim && code[i] === '"' && code[i + 1] === '"') {
+          i += 2;
+          continue;
+        }
+        if (!isVerbatim && code[i] === "\\" && i + 1 < len) {
+          i += 2;
+          continue;
+        }
+        if (code[i] === '"' || (!isVerbatim && code[i] === "\n")) {
+          break;
+        }
+        i++;
+      }
+      if (i < len && code[i] === '"') i++;
+      push("string", code.slice(start, i));
+      continue;
+    }
+
+    // Standard string or char literal
     if (ch === '"' || ch === "'") {
       const quote = ch;
       const start = i;
@@ -168,16 +237,19 @@ export function tokenizeCode(code: string): SyntaxToken[] {
       }
     }
 
-    // Numeric literal (int, float, hex)
+    // Numeric literal (int, float, decimal, hex, binary)
     if (/[0-9]/.test(ch)) {
       const start = i;
       if (ch === "0" && (next === "x" || next === "X")) {
         i += 2;
-        while (i < len && /[0-9a-fA-F]/.test(code[i])) i++;
+        while (i < len && /[0-9a-fA-F_]/.test(code[i])) i++;
+      } else if (ch === "0" && (next === "b" || next === "B")) {
+        i += 2;
+        while (i < len && /[01_]/.test(code[i])) i++;
       } else {
         i++;
         while (i < len && /[0-9._]/.test(code[i])) i++;
-        if (i < len && (code[i] === "f" || code[i] === "u" || code[i] === "l" || code[i] === "L")) {
+        while (i < len && /[fFuUlLmMdD]/.test(code[i])) {
           i++;
         }
       }
