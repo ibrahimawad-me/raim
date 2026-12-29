@@ -12,6 +12,7 @@ import React, {
 import { resolveSubjectId } from "@/content/aliases";
 import {
   DEFAULT_STATE,
+  SENTINEL_DEFAULT_UPDATED_AT,
   STORAGE_KEY,
   getMasteryPercent,
   readStoredState,
@@ -48,8 +49,18 @@ import {
 } from "@/lib/sound";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
+export type QuickPracticeMode = "warmup" | "smart" | "mistakes";
+
+export interface QuickPracticeModalState {
+  open: boolean;
+  initialSubjectId?: string;
+  initialMode?: QuickPracticeMode;
+}
+
 interface RaimContextValue {
   hydrated: boolean;
+  hasGenuineHistory: boolean;
+  totalAnsweredQuestions: number;
   theme: ThemeMode;
   uiLang: UiLanguage;
   soundEnabled: boolean;
@@ -62,6 +73,8 @@ interface RaimContextValue {
   backupModalOpen: boolean;
   aboutModalOpen: boolean;
   shortcutsModalOpen: boolean;
+  howRaimWorksModalOpen: boolean;
+  quickPracticeModalState: QuickPracticeModalState;
   commandPaletteOpen: boolean;
   focusMode: boolean;
   reportContext: string | null;
@@ -124,6 +137,13 @@ interface RaimContextValue {
   closeAboutModal: () => void;
   openShortcutsModal: () => void;
   closeShortcutsModal: () => void;
+  openHowRaimWorksModal: () => void;
+  closeHowRaimWorksModal: () => void;
+  openQuickPracticeModal: (opts?: {
+    subjectId?: string;
+    mode?: QuickPracticeMode;
+  }) => void;
+  closeQuickPracticeModal: () => void;
   openReportModal: (context: string) => void;
   closeReportModal: () => void;
   submitReport: (context: string, message: string) => void;
@@ -152,6 +172,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   const [backupModalOpen, setBackupModalOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
+  const [howRaimWorksModalOpen, setHowRaimWorksModalOpen] = useState(false);
+  const [quickPracticeModalState, setQuickPracticeModalState] =
+    useState<QuickPracticeModalState>({ open: false });
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [focusMode, setFocusModeState] = useState(false);
   const [reportContext, setReportContext] = useState<string | null>(null);
@@ -226,6 +249,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
           backupModalOpen ||
           aboutModalOpen ||
           shortcutsModalOpen ||
+          howRaimWorksModalOpen ||
+          quickPracticeModalState.open ||
           Boolean(reportContext) ||
           commandPaletteOpen
         ) {
@@ -243,6 +268,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     backupModalOpen,
     aboutModalOpen,
     shortcutsModalOpen,
+    howRaimWorksModalOpen,
+    quickPracticeModalState.open,
     reportContext,
     commandPaletteOpen,
   ]);
@@ -746,6 +773,29 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     sound.bloom(false);
     setShortcutsModalOpen(false);
   }, []);
+  const openHowRaimWorksModal = useCallback(() => {
+    sound.bloom(true);
+    setHowRaimWorksModalOpen(true);
+  }, []);
+  const closeHowRaimWorksModal = useCallback(() => {
+    sound.bloom(false);
+    setHowRaimWorksModalOpen(false);
+  }, []);
+  const openQuickPracticeModal = useCallback(
+    (opts?: { subjectId?: string; mode?: QuickPracticeMode }) => {
+      sound.bloom(true);
+      setQuickPracticeModalState({
+        open: true,
+        initialSubjectId: opts?.subjectId,
+        initialMode: opts?.mode,
+      });
+    },
+    []
+  );
+  const closeQuickPracticeModal = useCallback(() => {
+    sound.bloom(false);
+    setQuickPracticeModalState((prev) => ({ ...prev, open: false }));
+  }, []);
   const openReportModal = useCallback((context: string) => {
     sound.bloom(true);
     setReportContext(context);
@@ -780,9 +830,55 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     setIntroReplayNonce((n) => n + 1);
   }, []);
 
+  const hasGenuineHistory = useMemo(() => {
+    if (!hydrated) return false;
+    if (
+      state.lastVisited.updatedAt &&
+      state.lastVisited.updatedAt !== SENTINEL_DEFAULT_UPDATED_AT
+    ) {
+      return true;
+    }
+    for (const p of Object.values(state.progress)) {
+      if (
+        p.completedLessonIds.length > 0 ||
+        p.completedLectureIds.length > 0 ||
+        p.answeredQuestionIds.length > 0 ||
+        p.masteredQuestionIds.length > 0
+      ) {
+        return true;
+      }
+    }
+    for (const s of Object.values(masteryStore.subjects)) {
+      if (
+        Object.keys(s.questions).length > 0 ||
+        s.history.length > 0 ||
+        Object.keys(s.quizProgress).length > 0 ||
+        s.bookmarks.length > 0
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }, [hydrated, state.lastVisited.updatedAt, state.progress, masteryStore.subjects]);
+
+  const totalAnsweredQuestions = useMemo(() => {
+    if (!hydrated) return 0;
+    const pulseSum = Object.values(masteryStore.dailyActivity ?? {}).reduce(
+      (sum, count) => sum + count,
+      0
+    );
+    const trackedQuestions = Object.values(masteryStore.subjects).reduce(
+      (sum, s) => sum + Object.keys(s.questions).length,
+      0
+    );
+    return Math.max(pulseSum, trackedQuestions);
+  }, [hydrated, masteryStore.dailyActivity, masteryStore.subjects]);
+
   const value = useMemo<RaimContextValue>(
     () => ({
       hydrated,
+      hasGenuineHistory,
+      totalAnsweredQuestions,
       theme: state.theme,
       uiLang: state.uiLang,
       soundEnabled: state.soundEnabled,
@@ -795,6 +891,8 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       backupModalOpen,
       aboutModalOpen,
       shortcutsModalOpen,
+      howRaimWorksModalOpen,
+      quickPracticeModalState,
       commandPaletteOpen,
       focusMode,
       reportContext,
@@ -834,6 +932,10 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       closeAboutModal,
       openShortcutsModal,
       closeShortcutsModal,
+      openHowRaimWorksModal,
+      closeHowRaimWorksModal,
+      openQuickPracticeModal,
+      closeQuickPracticeModal,
       openReportModal,
       closeReportModal,
       submitReport,
@@ -842,11 +944,15 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       hydrated,
+      hasGenuineHistory,
+      totalAnsweredQuestions,
       state,
       masteryStore,
       backupModalOpen,
       aboutModalOpen,
       shortcutsModalOpen,
+      howRaimWorksModalOpen,
+      quickPracticeModalState,
       commandPaletteOpen,
       focusMode,
       reportContext,
@@ -886,6 +992,10 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       closeAboutModal,
       openShortcutsModal,
       closeShortcutsModal,
+      openHowRaimWorksModal,
+      closeHowRaimWorksModal,
+      openQuickPracticeModal,
+      closeQuickPracticeModal,
       openReportModal,
       closeReportModal,
       submitReport,

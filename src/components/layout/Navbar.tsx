@@ -6,11 +6,14 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
   ChevronDown,
+  Compass,
   HardDrive,
   Home,
+  Keyboard,
   Moon,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sun,
   Terminal,
   Trophy,
@@ -52,11 +55,15 @@ export function Navbar() {
     openCommandPalette,
     recordVisit,
     openBackupModal,
+    openShortcutsModal,
+    openHowRaimWorksModal,
     replayIntro,
   } = useRaim();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prefsOpen, setPrefsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const prefsRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   // 1.5px Reading-Depth Hairline via rAF (zero React re-renders)
@@ -95,20 +102,33 @@ export function Navbar() {
         ? "leaderboard"
         : "home";
 
+  // Dismiss Subjects dropdown or Preferences menu on outside click or Escape
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !prefsOpen) return;
 
     function handleClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
       if (
+        menuOpen &&
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        !dropdownRef.current.contains(target)
       ) {
         setMenuOpen(false);
+      }
+      if (
+        prefsOpen &&
+        prefsRef.current &&
+        !prefsRef.current.contains(target)
+      ) {
+        setPrefsOpen(false);
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setPrefsOpen(false);
+      }
     }
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -117,7 +137,7 @@ export function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, prefsOpen]);
 
   const handleSelectSubject = (subjectId: string) => {
     sound.thock();
@@ -133,32 +153,32 @@ export function Navbar() {
         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
     }`;
 
-  const defaultSubjectHref = `/subjects/${
-    resolveSubjectId(lastVisited.subjectId || DEFAULT_SUBJECT_ID)
-  }`;
+  const defaultSubjectHref = `/subjects/${resolveSubjectId(
+    lastVisited.subjectId || DEFAULT_SUBJECT_ID
+  )}`;
 
   if (focusMode) return null;
 
   return (
     <>
       <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print relative">
-        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
-          {/* Start: Official Folded-Ribbon Mark + Wordmark + v1.0 pill */}
+        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
+          {/* Left/Start: Official Folded-Ribbon Mark + Wordmark + v1.1 pill */}
           <Link
             href="/"
             onClick={() => sound.detent()}
             dir="ltr"
             lang="en"
-            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md shrink-0"
+            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-[-0.03em] text-[var(--text-primary)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] rounded-md shrink-0"
           >
             <RaimLogo size={22} />
             <span>Raim</span>
-            <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] text-[var(--text-secondary)] tracking-normal tabular-nums">
-              v1.0
+            <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/60 text-[var(--text-secondary)] tracking-normal tabular-nums">
+              v1.1
             </span>
           </Link>
 
-          {/* Center: 4-Tab Apple-Keynote Navigation (Desktop) */}
+          {/* Center: 4-Tab Primary Navigation (Desktop) */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-0.5 rounded-[12px] recessed-well p-[3px]"
@@ -176,6 +196,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => {
                   sound.bloom(!menuOpen);
+                  setPrefsOpen(false);
                   setMenuOpen((prev) => !prev);
                 }}
                 aria-expanded={menuOpen}
@@ -195,7 +216,7 @@ export function Navbar() {
                 <div
                   role="menu"
                   aria-label={copy.nav.selectSubject}
-                  className="absolute start-0 mt-2.5 w-76 rounded-[20px] surface-card shadow-xl shadow-black/15 dark:shadow-black/60 p-1.5 z-50"
+                  className="absolute start-0 mt-2.5 w-76 rounded-[20px] surface-card anodized-grain shadow-xl shadow-black/15 dark:shadow-black/65 p-1.5 z-50"
                 >
                   <div className="px-3 py-2 text-[11px] font-medium text-[var(--text-tertiary)] flex items-center justify-between">
                     <span>{copy.nav.allSubjects}</span>
@@ -220,10 +241,6 @@ export function Navbar() {
                           : subject.status === "completed"
                             ? copy.nav.archived
                             : copy.nav.soon;
-                      const badgeClass =
-                        subject.status === "active"
-                          ? "bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
-                          : "bg-[var(--surface-subtle)] text-[var(--text-tertiary)]";
                       return (
                         <button
                           key={subject.id}
@@ -242,9 +259,15 @@ export function Navbar() {
                           <div className="min-w-0 flex-1">
                             <span
                               dir="ltr"
-                              className="inline-block font-mono text-[11px] font-medium text-[var(--text-tertiary)] tabular-nums"
+                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-tertiary)] tabular-nums"
                             >
-                              {subject.code}
+                              {subject.status === "active" && (
+                                <span
+                                  aria-hidden="true"
+                                  className="telemetry-dot"
+                                />
+                              )}
+                              <span>{subject.code}</span>
                             </span>
                             <p
                               className={`text-[13px] font-medium truncate mt-0.5 text-start ${
@@ -262,7 +285,11 @@ export function Navbar() {
                             </p>
                           </div>
                           <span
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${badgeClass}`}
+                            className={`shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
+                              subject.status === "active"
+                                ? "border-[var(--status-correct-border)] bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
+                                : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+                            }`}
                           >
                             {badgeText}
                           </span>
@@ -291,25 +318,27 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* End: Spotlight Search + EN/AR Toggle + Hardware Utility Controls */}
+          {/* Right/End: ONLY 3 Calm Controls (Search · EN|AR · Preferences) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* 1. Quiet Monochrome Search Trigger */}
             <button
               type="button"
               onClick={openCommandPalette}
               aria-label={copy.nav.search}
               title={`${copy.nav.search} (⌘K)`}
-              className="inline-flex h-8 items-center gap-2 rounded-[10px] recessed-well px-2.5 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+              className="inline-flex h-8 items-center gap-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/75 hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer"
             >
               <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span className="hidden lg:inline">{copy.nav.search}</span>
               <kbd
                 dir="ltr"
-                className="hidden sm:inline-flex items-center rounded bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-1 py-0.2 font-mono text-[10px] text-[var(--text-tertiary)]"
+                className="hidden sm:inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/80 px-1 py-0.2 font-mono text-[10px] text-[var(--text-tertiary)]"
               >
                 ⌘K
               </kbd>
             </button>
 
+            {/* 2. Crisp EN | AR Segmented Toggle */}
             <div dir="ltr">
               <SegmentedControl<UiLanguage>
                 options={LANG_OPTIONS}
@@ -321,67 +350,208 @@ export function Navbar() {
               />
             </div>
 
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-pressed={soundEnabled}
-              aria-label={copy.nav.tactileSound}
-              title={copy.nav.tactileSound}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer ${
-                soundEnabled
-                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-              }`}
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-4 w-4" strokeWidth={1.6} />
-              ) : (
-                <VolumeX className="h-4 w-4" strokeWidth={1.6} />
+            {/* 3. Single Monochrome Preferences / Studio Menu */}
+            <div ref={prefsRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.bloom(!prefsOpen);
+                  setMenuOpen(false);
+                  setPrefsOpen((prev) => !prev);
+                }}
+                aria-label={copy.nav.preferences}
+                aria-expanded={prefsOpen}
+                aria-haspopup="menu"
+                title={copy.nav.preferences}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-[10px] border transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer ${
+                  prefsOpen
+                    ? "border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]"
+                    : "border-[var(--border-hairline)] bg-[var(--surface-elevated)]/75 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </button>
+
+              {prefsOpen && (
+                <div
+                  role="menu"
+                  aria-label={copy.nav.preferences}
+                  className="absolute end-0 mt-2.5 w-64 max-w-[calc(100vw-1.5rem)] rounded-[18px] surface-card anodized-grain shadow-2xl shadow-black/20 dark:shadow-black/75 p-1.5 z-50"
+                >
+                  <div className="px-3 py-1.5 text-[10.5px] font-medium text-[var(--text-tertiary)]">
+                    <span
+                      className={
+                        uiLang === "ar"
+                          ? "tracking-normal"
+                          : "font-mono uppercase tracking-[0.14em]"
+                      }
+                    >
+                      {copy.nav.preferences}
+                    </span>
+                  </div>
+
+                  {/* Appearance Toggle */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={toggleTheme}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      {theme === "dark" ? (
+                        <Moon
+                          className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                          strokeWidth={1.6}
+                        />
+                      ) : (
+                        <Sun
+                          className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                          strokeWidth={1.6}
+                        />
+                      )}
+                      <span>{copy.nav.appearanceLabel}</span>
+                    </span>
+                    <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                      {theme === "dark"
+                        ? copy.nav.themeDarkShort
+                        : copy.nav.themeLightShort}
+                    </span>
+                  </button>
+
+                  {/* Tactile Sound Toggle (Pure Monochrome Active State) */}
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={soundEnabled}
+                    onClick={toggleSound}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      {soundEnabled ? (
+                        <Volume2
+                          className="h-3.5 w-3.5 text-[var(--text-primary)]"
+                          strokeWidth={1.6}
+                        />
+                      ) : (
+                        <VolumeX
+                          className="h-3.5 w-3.5 text-[var(--text-tertiary)]"
+                          strokeWidth={1.6}
+                        />
+                      )}
+                      <span>{copy.nav.tactileSound}</span>
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                        soundEnabled
+                          ? "border-[var(--border-strong)] bg-[var(--surface-segment-active)] text-[var(--text-primary)]"
+                          : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-tertiary)]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          soundEnabled
+                            ? "bg-[var(--text-primary)]"
+                            : "bg-[var(--text-tertiary)]/50"
+                        }`}
+                      />
+                      <span>
+                        {soundEnabled
+                          ? copy.nav.soundOnShort
+                          : copy.nav.soundOffShort}
+                      </span>
+                    </span>
+                  </button>
+
+                  <div
+                    role="separator"
+                    className="my-1 border-t border-[var(--border-hairline)]"
+                  />
+
+                  {/* How Raim Works */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPrefsOpen(false);
+                      openHowRaimWorksModal();
+                    }}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Compass
+                        className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                        strokeWidth={1.6}
+                      />
+                      <span>{copy.nav.howRaimWorks}</span>
+                    </span>
+                  </button>
+
+                  {/* Keyboard Shortcuts */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPrefsOpen(false);
+                      openShortcutsModal();
+                    }}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Keyboard
+                        className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                        strokeWidth={1.6}
+                      />
+                      <span>{copy.nav.keyboardShortcuts}</span>
+                    </span>
+                    <kbd
+                      dir="ltr"
+                      className="rounded border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--text-tertiary)]"
+                    >
+                      ?
+                    </kbd>
+                  </button>
+
+                  {/* Data & Backup */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPrefsOpen(false);
+                      openBackupModal();
+                    }}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <HardDrive
+                        className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                        strokeWidth={1.6}
+                      />
+                      <span>{copy.nav.dataAndBackup}</span>
+                    </span>
+                  </button>
+
+                  {/* Replay Intro */}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setPrefsOpen(false);
+                      replayIntro();
+                    }}
+                    className="w-full rounded-[11px] px-3 py-2 text-start flex items-center justify-between gap-3 text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors active:scale-[0.99] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <RotateCcw
+                        className="h-3.5 w-3.5 text-[var(--text-tertiary)]"
+                        strokeWidth={1.6}
+                      />
+                      <span>{copy.nav.replayIntro}</span>
+                    </span>
+                  </button>
+                </div>
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "dark"
-                  ? copy.nav.switchThemeToLight
-                  : copy.nav.switchThemeToDark
-              }
-              title={
-                theme === "dark"
-                  ? copy.nav.switchThemeToLight
-                  : copy.nav.switchThemeToDark
-              }
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.6} />
-              ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.6} />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={openBackupModal}
-              aria-label={copy.nav.dataAndBackup}
-              title={copy.nav.dataAndBackup}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
-            >
-              <HardDrive className="h-4 w-4" strokeWidth={1.6} />
-            </button>
-
-            <button
-              type="button"
-              onClick={replayIntro}
-              aria-label={copy.nav.replayIntro}
-              title={copy.nav.replayIntro}
-              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
-              <span>{copy.nav.intro}</span>
-            </button>
+            </div>
           </div>
         </div>
 
@@ -392,7 +562,7 @@ export function Navbar() {
         >
           <div
             ref={progressBarRef}
-            className="h-full w-full bg-[var(--accent)]/85 origin-left rtl:origin-right"
+            className="h-full w-full bg-[var(--text-primary)]/45 origin-left rtl:origin-right"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
@@ -405,7 +575,6 @@ export function Navbar() {
       >
         <div className="ios-dock-glass rounded-[22px] p-1.5 flex items-center gap-1">
           <div className="relative grid flex-1 grid-cols-4 gap-0.5 text-center">
-            {/* Gliding active indicator pill */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 start-0 w-1/4 rounded-[15px] bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]"

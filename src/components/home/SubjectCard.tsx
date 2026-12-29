@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Archive, Calendar, Clock } from "lucide-react";
+import { Archive, ArrowRight, Calendar, Clock } from "lucide-react";
 import { getExamScheduleState, isSubjectOpen } from "@/content/registry";
 import type { Subject } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
@@ -15,23 +15,51 @@ interface SubjectCardProps {
 }
 
 export function SubjectCard({ subject }: SubjectCardProps) {
-  const { uiLang, copy, getSubjectMastery, recordVisit } = useRaim();
+  const {
+    uiLang,
+    copy,
+    getSubjectMastery,
+    getSubjectMasteryState,
+    getReadLessonCount,
+    getMasteredLectureCount,
+    recordVisit,
+  } = useRaim();
 
   const isOpen = isSubjectOpen(subject.status);
   const isArUi = uiLang === "ar";
   const displayTitle = isArUi ? subject.titleAr : subject.title;
-  const displayDescription = isArUi
-    ? subject.descriptionAr
-    : subject.description;
   const textDir = isArUi ? "rtl" : "ltr";
   const textLang = isArUi ? "ar" : "en";
 
   const schedule = getExamScheduleState(subject.examDate, subject.status);
 
+  const masteryState = getSubjectMasteryState(subject.id);
+  const answeredCount = isOpen ? Object.keys(masteryState.questions).length : 0;
+  const readLessonsCount = isOpen ? getReadLessonCount(subject.id) : 0;
+  const masteredLecturesCount = isOpen
+    ? getMasteredLectureCount(subject.id)
+    : 0;
+
+  const hasStarted =
+    isOpen &&
+    (answeredCount > 0 ||
+      readLessonsCount > 0 ||
+      masteredLecturesCount > 0 ||
+      masteryState.history.length > 0);
+
   const masteryPercent =
     isOpen && subject.questionCount > 0
       ? getSubjectMastery(subject.id, subject.questionCount)
       : 0;
+
+  const solvedPercent =
+    isOpen && subject.questionCount > 0
+      ? Math.min(100, Math.round((answeredCount / subject.questionCount) * 100))
+      : 0;
+
+  const barPercent = hasStarted
+    ? Math.max(masteryPercent, solvedPercent, 4)
+    : 0;
 
   const renderTopStatusPill = () => {
     if (subject.status === "coming_soon") {
@@ -74,34 +102,29 @@ export function SubjectCard({ subject }: SubjectCardProps) {
 
     if (schedule.kind === "upcoming") {
       return (
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] tabular-nums">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] tabular-nums">
           <Calendar className="h-3 w-3 shrink-0" strokeWidth={1.6} />
           <span>{copy.curriculum.examDaysRemaining(schedule.days)}</span>
         </span>
       );
     }
 
-    const verification = isArUi
-      ? subject.verificationBadgeAr
-      : subject.verificationBadge;
-    return (
-      <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-primary)]">
-        {verification}
-      </span>
-    );
+    return null;
   };
 
-  const renderBottomMetaLeft = () => {
+  const renderQuietMetadata = () => {
     if (!isOpen) {
+      const badge = isArUi
+        ? subject.verificationBadgeAr
+        : subject.verificationBadge;
       if (schedule.kind === "upcoming") {
         return (
           <span className="tabular-nums">
-            {copy.curriculum.comingSoon} ·{" "}
-            {copy.curriculum.examDaysRemaining(schedule.days)}
+            {badge} · {copy.curriculum.examDaysRemaining(schedule.days)}
           </span>
         );
       }
-      return copy.curriculum.comingSoon;
+      return <span>{badge}</span>;
     }
 
     if (subject.questionCount === 0 && subject.lectureCount === 0) {
@@ -109,37 +132,28 @@ export function SubjectCard({ subject }: SubjectCardProps) {
     }
 
     return (
-      <>
-        <span
-          dir="ltr"
-          className="font-mono text-[var(--text-primary)] font-medium"
-        >
-          {subject.questionCount}
-        </span>{" "}
-        {copy.curriculum.questionsUnit}
-        {" · "}
-        <span
-          dir="ltr"
-          className="font-mono text-[var(--text-primary)] font-medium"
-        >
-          {subject.lectureCount}
-        </span>{" "}
-        {copy.curriculum.lecturesUnit}
-      </>
+      <span className="inline-flex flex-wrap items-center gap-1.5 tabular-nums">
+        <span>{copy.curriculum.questionsShort(subject.questionCount)}</span>
+        <span aria-hidden="true" className="text-[var(--text-tertiary)]">
+          ·
+        </span>
+        <span>{copy.curriculum.notesMeta(subject.lectureCount)}</span>
+      </span>
     );
   };
 
-  const cardBody = (
+  return (
     <SpecularCard
       as="article"
-      className={`group relative overflow-hidden anodized-grain flex h-full flex-col justify-between gap-5 rounded-[20px] p-6 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`group relative overflow-hidden anodized-grain flex h-full flex-col justify-between gap-4 rounded-[20px] p-5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isOpen
-          ? "hover:border-[var(--border-strong)] active:scale-[0.992] cursor-pointer"
+          ? "hover:border-[var(--border-strong)]"
           : "opacity-60"
       }`}
     >
-      <div className="relative z-10 flex-1">
-        <div className="flex items-center justify-between gap-2 mb-3.5">
+      {/* Top & Title Section */}
+      <div className="relative z-10 flex-1 flex flex-col">
+        <div className="flex items-center justify-between gap-2 mb-3">
           <span
             dir="ltr"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] tabular-nums"
@@ -153,74 +167,139 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           {renderTopStatusPill()}
         </div>
 
-        <div className="relative text-start min-h-[72px]">
-          <h3
-            className={`relative z-10 pe-24 text-[18px] font-semibold text-[var(--text-primary)] mb-1 leading-[1.25] ${
-              isArUi
-                ? "tracking-normal"
-                : "ltr:tracking-[-0.02em] rtl:tracking-normal"
-            }`}
-          >
-            <bdi dir={textDir} lang={textLang}>
-              {displayTitle}
-            </bdi>
-          </h3>
-          <p className="relative z-10 pe-28 text-[13px] leading-[1.6] text-[var(--text-secondary)] max-w-[68ch]">
-            <bdi dir={textDir} lang={textLang}>
-              {displayDescription}
-            </bdi>
-          </p>
+        <div className="relative flex-1 text-start min-h-[60px]">
+          {isOpen ? (
+            <Link
+              href={`/subjects/${subject.id}`}
+              onClick={() => {
+                sound.thock();
+                recordVisit(subject.id, "overview");
+              }}
+              className="block relative z-10 pe-20 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+            >
+              <h3
+                className={`text-[17px] font-semibold text-[var(--text-primary)] group-hover:opacity-90 leading-[1.28] ${
+                  isArUi
+                    ? "tracking-normal"
+                    : "ltr:tracking-[-0.02em] rtl:tracking-normal"
+                }`}
+              >
+                <bdi dir={textDir} lang={textLang}>
+                  {displayTitle}
+                </bdi>
+              </h3>
+              <p className="mt-1.5 text-[12.5px] text-[var(--text-secondary)]">
+                {renderQuietMetadata()}
+              </p>
+            </Link>
+          ) : (
+            <div className="relative z-10 pe-20">
+              <h3
+                className={`text-[17px] font-semibold text-[var(--text-primary)] leading-[1.28] ${
+                  isArUi
+                    ? "tracking-normal"
+                    : "ltr:tracking-[-0.02em] rtl:tracking-normal"
+                }`}
+              >
+                <bdi dir={textDir} lang={textLang}>
+                  {displayTitle}
+                </bdi>
+              </h3>
+              <p className="mt-1.5 text-[12.5px] text-[var(--text-secondary)]">
+                {renderQuietMetadata()}
+              </p>
+            </div>
+          )}
 
           <CourseMotif
             subjectId={subject.id}
-            className="absolute bottom-0 end-0 z-0"
+            className="absolute bottom-0 end-0 z-0 opacity-75"
           />
         </div>
+
+        {/* Conditional Razor-Thin Monochrome Progress Bar (ONLY when started) */}
+        {hasStarted && subject.questionCount > 0 && (
+          <div className="relative z-10 mt-3.5 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] text-[var(--text-tertiary)] tabular-nums">
+              <span>
+                {copy.curriculum.progressAnswered(
+                  answeredCount,
+                  subject.questionCount
+                )}
+              </span>
+              <span
+                dir="ltr"
+                className="font-mono font-medium text-[var(--text-secondary)]"
+              >
+                {masteryPercent > 0 ? `${masteryPercent}%` : `${solvedPercent}%`}
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuenow={barPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${displayTitle} ${copy.curriculum.masteryLabel}`}
+              className="w-full h-1 rounded-full recessed-well border-0 overflow-hidden"
+            >
+              <div
+                className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ width: `${barPercent}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
-      <div className="relative z-10 pt-4 border-t border-[var(--border-hairline)]">
-        <div className="flex items-center justify-between text-[12px] tabular-nums mb-2">
-          <span className="text-[var(--text-secondary)]">
-            {renderBottomMetaLeft()}
-          </span>
-          <span
-            dir="ltr"
-            className="font-mono font-medium text-[var(--text-primary)]"
-          >
-            {isOpen && subject.questionCount > 0 ? `${masteryPercent}%` : "—"}
-          </span>
+      {/* Direct Action Row (Unmistakable Zero-Guesswork Entry Points) */}
+      {isOpen && (subject.questionCount > 0 || subject.lectureCount > 0) ? (
+        <div className="relative z-10 pt-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <Link
+              href={`/subjects/${subject.id}?tab=learn`}
+              onClick={() => {
+                sound.thock();
+                recordVisit(subject.id, "learn");
+              }}
+              className="inline-flex h-8 items-center rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/75 hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985]"
+            >
+              {copy.curriculum.actionNotes}
+            </Link>
+
+            <Link
+              href={`/subjects/${subject.id}?tab=banks`}
+              onClick={() => {
+                sound.thock();
+                recordVisit(subject.id, "banks");
+              }}
+              className="inline-flex h-8 items-center rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/75 hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985]"
+            >
+              {copy.curriculum.actionExamBank}
+            </Link>
+          </div>
+
+          {subject.questionCount > 0 && (
+            <Link
+              href={`/subjects/${subject.id}?tab=banks&quick=warmup`}
+              onClick={() => {
+                sound.thock();
+                recordVisit(subject.id, "banks");
+              }}
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-3 text-[12px] font-medium transition-colors active:scale-[0.985]"
+            >
+              <span>{copy.curriculum.actionWarmup}</span>
+              <ArrowRight
+                className="h-3 w-3 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+            </Link>
+          )}
         </div>
-        <div
-          role="progressbar"
-          aria-valuenow={isOpen ? masteryPercent : 0}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`${displayTitle} ${copy.curriculum.masteryLabel}`}
-          className="w-full h-1.5 rounded-full recessed-well border-0 overflow-hidden"
-        >
-          <div
-            className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ width: `${isOpen ? masteryPercent : 0}%` }}
-          />
+      ) : (
+        <div className="relative z-10 pt-3 border-t border-[var(--border-hairline)] text-[11.5px] text-[var(--text-tertiary)]">
+          {copy.curriculum.comingSoon}
         </div>
-      </div>
+      )}
     </SpecularCard>
-  );
-
-  if (!isOpen) {
-    return cardBody;
-  }
-
-  return (
-    <Link
-      href={`/subjects/${subject.id}`}
-      onClick={() => {
-        sound.thock();
-        recordVisit(subject.id, "overview");
-      }}
-      className="block h-full rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
-    >
-      {cardBody}
-    </Link>
   );
 }

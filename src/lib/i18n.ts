@@ -23,6 +23,14 @@ export interface UiCopy {
     tactileSound: string;
     soundOnToast: string;
     soundOffToast: string;
+    preferences: string;
+    appearanceLabel: string;
+    themeDarkShort: string;
+    themeLightShort: string;
+    soundOnShort: string;
+    soundOffShort: string;
+    howRaimWorks: string;
+    keyboardShortcuts: string;
   };
   intro: {
     caption: string;
@@ -42,6 +50,50 @@ export interface UiCopy {
     statAccessLabel: string;
     statStorageValue: string;
     statStorageLabel: string;
+    quickPracticeCta: string;
+    resumePrefix: string;
+    openCompilerCta: string;
+    trustQuestions: string;
+    trustNoLogin: string;
+    trustOffline: string;
+    trustLab: string;
+  };
+  howItWorks: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    step1Title: string;
+    step1Body: string;
+    step2Title: string;
+    step2Body: string;
+    step3Title: string;
+    step3Body: string;
+    warmupCta: string;
+    close: string;
+  };
+  quickPractice: {
+    eyebrow: string;
+    title: string;
+    chooseSubject: string;
+    chooseMode: string;
+    unseenCount: (n: number) => string;
+    allSeenCount: (total: number) => string;
+    lastOpenedTag: string;
+    nextExamTag: string;
+    modeWarmupTitle: string;
+    modeWarmupMeta: string;
+    modeWarmupDesc: string;
+    modeSmartTitle: string;
+    modeSmartMeta: string;
+    modeSmartDesc: string;
+    modeMistakesTitle: string;
+    modeMistakesActiveMeta: (n: number) => string;
+    modeMistakesEmptyMeta: string;
+    modeMistakesDesc: string;
+    startCta: string;
+    warmupSessionTitle: (code: string) => string;
+    mistakesSessionTitle: (code: string) => string;
+    close: string;
   };
   updates: {
     latestDrops: string;
@@ -72,6 +124,13 @@ export interface UiCopy {
     updatedLabel: string;
     nativeAr: string;
     nativeEn: string;
+    activeCoursesHeading: string;
+    questionsShort: (n: number) => string;
+    notesMeta: (n: number) => string;
+    actionNotes: string;
+    actionExamBank: string;
+    actionWarmup: string;
+    progressAnswered: (answered: number, total: number) => string;
   };
   colophon: {
     eyebrow: string;
@@ -664,6 +723,14 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       tactileSound: "Tactile Sound",
       soundOnToast: "Tactile sound enabled",
       soundOffToast: "Tactile sound muted",
+      preferences: "Preferences",
+      appearanceLabel: "Appearance",
+      themeDarkShort: "Dark",
+      themeLightShort: "Light",
+      soundOnShort: "On",
+      soundOffShort: "Off",
+      howRaimWorks: "How Raim Works",
+      keyboardShortcuts: "Keyboard Shortcuts",
     },
     intro: {
       caption: "4-Year Computer Science Curriculum",
@@ -674,7 +741,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "Computer Science · Level 1 – 4",
       title: "Every lecture, bank, and lab. One quiet home.",
       subtitle:
-        "Structured notes, verified exam banks, mistake mastery, and a live C# & C++ sandbox — built for four years of Computer Science.",
+        "Pick a course below for structured notes, verified exam banks, or a quick warmup.",
       continueLearning: "Continue Learning",
       exploreCourses: "Explore Courses",
       statQuestionsLabel: "Verified Questions",
@@ -684,6 +751,56 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       statAccessLabel: "Login Wall",
       statStorageValue: "Local",
       statStorageLabel: "Offline-First Sync",
+      quickPracticeCta: "Quick Practice",
+      resumePrefix: "Resume",
+      openCompilerCta: "Open Compiler",
+      trustQuestions: "Verified Questions",
+      trustNoLogin: "No Login Required",
+      trustOffline: "Offline Ready",
+      trustLab: "Live C# & C++ Lab",
+    },
+    howItWorks: {
+      eyebrow: "Platform Overview",
+      title: "Three quiet tools. Zero clutter.",
+      subtitle:
+        "Everything for the semester lives in one place — no login, no scattered files.",
+      step1Title: "Structured Notes",
+      step1Body:
+        "Textbook-clear modules, boxed formulas, and step-by-step worked examples.",
+      step2Title: "Verified Exam Banks",
+      step2Body:
+        "Official course banks and past sheets with instant grading and clear explanations.",
+      step3Title: "Automatic Mistake Mastery",
+      step3Body:
+        "Every missed question is saved automatically until you answer it right twice in a row.",
+      warmupCta: "Start 5-Q Warmup",
+      close: "Close",
+    },
+    quickPractice: {
+      eyebrow: "Session Launcher",
+      title: "Quick Practice",
+      chooseSubject: "Choose Subject",
+      chooseMode: "Choose Mode",
+      unseenCount: (n) => `${n} unseen`,
+      allSeenCount: (total) => `${total} Qs · All seen`,
+      lastOpenedTag: "Recent",
+      nextExamTag: "Next exam",
+      modeWarmupTitle: "5-Question Warmup",
+      modeWarmupMeta: "~2 min",
+      modeWarmupDesc: "Fastest zero-friction start with 5 targeted questions.",
+      modeSmartTitle: "10-Min Smart Session",
+      modeSmartMeta: "12 Qs · 10m",
+      modeSmartDesc:
+        "Prioritizes weak spots and unseen doctor-bank questions.",
+      modeMistakesTitle: "Mistake Review",
+      modeMistakesActiveMeta: (n) => (n === 1 ? "1 mistake" : `${n} mistakes`),
+      modeMistakesEmptyMeta: "No mistakes yet",
+      modeMistakesDesc:
+        "Clear active mistakes with the 2-streak mastery rule.",
+      startCta: "Start Practice",
+      warmupSessionTitle: (code) => `${code} · 5-Question Warmup`,
+      mistakesSessionTitle: (code) => `${code} · Mistake Review`,
+      close: "Close",
     },
     updates: {
       latestDrops: "Latest drops",
@@ -717,6 +834,13 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       updatedLabel: "Updated",
       nativeAr: "AR",
       nativeEn: "EN",
+      activeCoursesHeading: "Courses",
+      questionsShort: (n) => `${n} Qs`,
+      notesMeta: (n) => (n === 1 ? "1 Lecture" : `${n} Lectures`),
+      actionNotes: "Notes",
+      actionExamBank: "Exam Bank",
+      actionWarmup: "5-Q Warmup",
+      progressAnswered: (answered, total) => `${answered}/${total} solved`,
     },
     colophon: {
       eyebrow: "Designed & Built by Ibrahim Awad",
@@ -1352,6 +1476,14 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       tactileSound: "الأصوات اللمسية",
       soundOnToast: "تم تفعيل الأصوات اللمسية",
       soundOffToast: "تم كتم الأصوات اللمسية",
+      preferences: "التفضيلات",
+      appearanceLabel: "المظهر",
+      themeDarkShort: "داكن",
+      themeLightShort: "فاتح",
+      soundOnShort: "مفعّل",
+      soundOffShort: "صامت",
+      howRaimWorks: "كيف تعمل Raim",
+      keyboardShortcuts: "اختصارات لوحة المفاتيح",
     },
     intro: {
       caption: "منهج علوم الحاسب لأربع سنوات",
@@ -1362,7 +1494,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       eyebrow: "علوم الحاسب · الفرق 1 – 4",
       title: "كل محاضرة وبنك ومعمل. في مكان واحد هادئ.",
       subtitle:
-        "شرح منظّم، بنوك أسئلة موثّقة، خزنة أخطاء ذكية، ومعمل C# و C++ مباشر — لأربع سنوات من علوم الحاسب.",
+        "اختر مقررًا بالأسفل للشرح المنظّم أو بنوك الأسئلة الموثّقة أو جلسة إحماء سريعة.",
       continueLearning: "متابعة المذاكرة",
       exploreCourses: "استكشف المواد",
       statQuestionsLabel: "سؤال موثّق",
@@ -1372,6 +1504,61 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       statAccessLabel: "تسجيل دخول",
       statStorageValue: "محلي",
       statStorageLabel: "حفظ دون اتصال",
+      quickPracticeCta: "تدريب سريع",
+      resumePrefix: "متابعة",
+      openCompilerCta: "افتح المترجم",
+      trustQuestions: "سؤال موثّق",
+      trustNoLogin: "دون تسجيل دخول",
+      trustOffline: "يعمل دون اتصال",
+      trustLab: "مترجم C# و C++ مباشر",
+    },
+    howItWorks: {
+      eyebrow: "نظرة سريعة",
+      title: "ثلاث أدوات متكاملة بهدوء تام.",
+      subtitle:
+        "كل ما تحتاجه للفصل الدراسي في مكان واحد — دون تسجيل حساب أو ملفات مبعثرة.",
+      step1Title: "ملخصات وشرح منظّم",
+      step1Body:
+        "وحدات دراسية واضحة، قوانين مؤطّرة، وأمثلة محلولة خطوة بخطوة.",
+      step2Title: "بنوك أسئلة موثّقة",
+      step2Body:
+        "بنوك المادة الرسمية والشيتات السابقة مع تصحيح فوري وشرح دقيق.",
+      step3Title: "إتقان تلقائي للأخطاء",
+      step3Body:
+        "يُحفظ كل سؤال تخطئ فيه تلقائيًا حتى تجيب عنه إجابة صحيحة مرتين متتاليتين.",
+      warmupCta: "ابدأ إحماء 5 أسئلة",
+      close: "إغلاق",
+    },
+    quickPractice: {
+      eyebrow: "بدء جلسة سريعة",
+      title: "تدريب سريع",
+      chooseSubject: "اختر المقرر",
+      chooseMode: "اختر نمط الجلسة",
+      unseenCount: (n) => `${n} غير محلول`,
+      allSeenCount: (total) => `${total} سؤال · مكتمل`,
+      lastOpenedTag: "الأخير",
+      nextExamTag: "الامتحان الأقرب",
+      modeWarmupTitle: "إحماء 5 أسئلة",
+      modeWarmupMeta: "~دقيقتان",
+      modeWarmupDesc: "بداية سريعة وخفيفة من 5 أسئلة منتقاة.",
+      modeSmartTitle: "جلسة ذكية (10 دقائق)",
+      modeSmartMeta: "12 سؤال · 10 د",
+      modeSmartDesc: "تركّز على نقاط الضعف وأسئلة البنك غير المحلولة.",
+      modeMistakesTitle: "مراجعة الأخطاء",
+      modeMistakesActiveMeta: (n) =>
+        n === 1
+          ? "خطأ واحد"
+          : n === 2
+            ? "خطآن"
+            : n >= 3 && n <= 10
+              ? `${n} أخطاء`
+              : `${n} خطأ`,
+      modeMistakesEmptyMeta: "لا توجد أخطاء بعد",
+      modeMistakesDesc: "صفِّ أخطاءك المسجّلة بقاعدة الإجابتين المتتاليتين.",
+      startCta: "ابدأ التدريب",
+      warmupSessionTitle: (code) => `${code} · إحماء 5 أسئلة`,
+      mistakesSessionTitle: (code) => `${code} · مراجعة الأخطاء`,
+      close: "إغلاق",
     },
     updates: {
       latestDrops: "أحدث الإضافات",
@@ -1412,6 +1599,20 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       updatedLabel: "آخر تحديث",
       nativeAr: "عربي",
       nativeEn: "إنجليزي",
+      activeCoursesHeading: "المقررات الدراسية",
+      questionsShort: (n) => `${n} سؤال`,
+      notesMeta: (n) =>
+        n === 1
+          ? "محاضرة واحدة"
+          : n === 2
+            ? "محاضرتان"
+            : n >= 3 && n <= 10
+              ? `${n} محاضرات`
+              : `${n} محاضرة`,
+      actionNotes: "الشرح",
+      actionExamBank: "بنك الأسئلة",
+      actionWarmup: "إحماء 5 أسئلة",
+      progressAnswered: (answered, total) => `${answered}/${total} محلول`,
     },
     colophon: {
       eyebrow: "تصميم وبناء إبراهيم عوض",

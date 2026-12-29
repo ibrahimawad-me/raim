@@ -39,16 +39,17 @@ export interface RaimStoredState {
 export const STORAGE_KEY = "raim:state:v1";
 export const INTRO_SESSION_KEY = "raim:intro:seen:v1";
 export const FALLBACK_DEFAULT_SUBJECT_ID = "phy211";
+export const SENTINEL_DEFAULT_UPDATED_AT = "2026-12-27T00:00:00.000Z";
 
 export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
-  theme: "light",
+  theme: "dark",
   uiLang: "en",
   soundEnabled: true,
   lastVisited: {
     subjectId: FALLBACK_DEFAULT_SUBJECT_ID,
     tab: "overview",
-    updatedAt: "2026-12-27T00:00:00.000Z",
+    updatedAt: SENTINEL_DEFAULT_UPDATED_AT,
   },
   progress: {},
   reports: [],
@@ -206,13 +207,7 @@ export function readStoredState(): RaimStoredState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const prefersDark =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      return {
-        ...DEFAULT_STATE,
-        theme: prefersDark ? "dark" : "light",
-      };
+      return DEFAULT_STATE;
     }
 
     const parsed = JSON.parse(raw) as unknown;

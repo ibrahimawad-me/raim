@@ -94,9 +94,11 @@ export function BanksTab({
   const paramSub = searchParams.get("sub");
   const paramQuery = searchParams.get("q");
   const paramSmart = searchParams.get("smart");
+  const paramQuick = searchParams.get("quick");
   const lastHandledSmartNonceRef = useRef(0);
   const lastHandledLectureNonceRef = useRef(0);
   const handledSmartParamRef = useRef(false);
+  const handledQuickParamRef = useRef<string | null>(null);
 
   const [subView, setSubView] = useState<StudioSubView>(
     paramSub === "browser" ? "browser" : "models"
@@ -299,8 +301,96 @@ export function BanksTab({
     launchNewSession,
   ]);
 
-  // Launch Smart Session when navigated via ?tab=banks&smart=1 (e.g. from Home)
+  const handleLaunchWarmupSession = useCallback(() => {
+    if (!questions.length) return;
+    // Prefer unseen questions interleaved across lectures; seamlessly fill with smart/mixed bank when <= 5 unseen remain
+    const unseen = questions.filter((q) => !masteryState.questions[q.id]);
+    const basePool =
+      unseen.length >= 5
+        ? shuffleArray(unseen).slice(0, 5)
+        : buildSmartSession(subject.id, questions, masteryState, 5).questions;
+    if (!basePool.length) return;
+
+    launchNewSession({
+      title: copy.quickPractice.warmupSessionTitle(subject.code),
+      mode: "practice",
+      qs: basePool,
+      timerMinutes: 0,
+      shuffleQuestions: false,
+      shuffleOptions: true,
+    });
+  }, [
+    questions,
+    masteryState,
+    subject.id,
+    subject.code,
+    launchNewSession,
+    copy.quickPractice,
+  ]);
+
+  const handleLaunchMistakesSession = useCallback(() => {
+    if (!questions.length) return;
+    const unmasteredMistakes = questions
+      .filter((q) => {
+        const rec = masteryState.questions[q.id];
+        return Boolean(rec && rec.inMistakeLog && rec.mastery !== "mastered");
+      })
+      .sort((a, b) => {
+        const ra = masteryState.questions[a.id]!;
+        const rb = masteryState.questions[b.id]!;
+        if (ra.mastery !== rb.mastery) {
+          return ra.mastery === "needs_practice" ? -1 : 1;
+        }
+        return rb.wrongCount - ra.wrongCount;
+      });
+
+    const historicalMistakes = questions.filter(
+      (q) => masteryState.questions[q.id]?.inMistakeLog
+    );
+
+    const pool =
+      unmasteredMistakes.length > 0
+        ? unmasteredMistakes
+        : historicalMistakes.length > 0
+          ? historicalMistakes
+          : buildSmartSession(subject.id, questions, masteryState, 10).questions;
+
+    if (!pool.length) return;
+    launchNewSession({
+      title: copy.quickPractice.mistakesSessionTitle(subject.code),
+      mode: "practice",
+      qs: pool,
+      timerMinutes: 0,
+      shuffleQuestions: false,
+      shuffleOptions: true,
+    });
+  }, [
+    questions,
+    masteryState,
+    subject.id,
+    subject.code,
+    launchNewSession,
+    copy.quickPractice,
+  ]);
+
+  // Launch Smart Session when navigated via ?tab=banks&smart=1 or ?tab=banks&quick=warmup|smart|mistakes
   useEffect(() => {
+    if (paramQuick && handledQuickParamRef.current !== paramQuick) {
+      handledQuickParamRef.current = paramQuick;
+      if (paramQuick === "warmup") {
+        handleLaunchWarmupSession();
+      } else if (paramQuick === "mistakes") {
+        handleLaunchMistakesSession();
+      } else {
+        handleLaunchSmartSession();
+      }
+      router.replace(`/subjects/${subject.id}?tab=banks`, { scroll: false });
+      return;
+    }
+    if (!paramQuick) {
+      handledQuickParamRef.current = null;
+    }
+
     if (paramSmart === "1" && !handledSmartParamRef.current) {
       handledSmartParamRef.current = true;
       handleLaunchSmartSession();
@@ -308,7 +398,15 @@ export function BanksTab({
     } else if (paramSmart !== "1") {
       handledSmartParamRef.current = false;
     }
-  }, [paramSmart, handleLaunchSmartSession, router, subject.id]);
+  }, [
+    paramQuick,
+    paramSmart,
+    handleLaunchWarmupSession,
+    handleLaunchMistakesSession,
+    handleLaunchSmartSession,
+    router,
+    subject.id,
+  ]);
 
   const handleStartModel = (model: BalancedExamModel, forceFresh = false) => {
     sound.thock();

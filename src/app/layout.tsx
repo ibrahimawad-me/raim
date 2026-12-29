@@ -8,6 +8,8 @@ import { BackupModal } from "@/components/modals/BackupModal";
 import { AboutModal } from "@/components/modals/AboutModal";
 import { ReportModal } from "@/components/modals/ReportModal";
 import { ShortcutsModal } from "@/components/modals/ShortcutsModal";
+import { HowRaimWorksModal } from "@/components/modals/HowRaimWorksModal";
+import { QuickPracticeModal } from "@/components/modals/QuickPracticeModal";
 import { CommandPalette } from "@/components/modals/CommandPalette";
 import { IntroOverlay } from "@/components/ui/IntroOverlay";
 import { FocusModePill } from "@/components/ui/FocusModePill";
@@ -76,14 +78,12 @@ const PRE_HYDRATION_SCRIPT = `
 (function() {
   try {
     var raw = localStorage.getItem('raim:state:v1');
-    var theme = 'light';
+    var theme = 'dark';
     var lang = 'en';
     if (raw) {
       var parsed = JSON.parse(raw);
       if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) theme = parsed.theme;
       if (parsed && (parsed.uiLang === 'ar' || parsed.uiLang === 'en')) lang = parsed.uiLang;
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      theme = 'dark';
     }
     var root = document.documentElement;
     if (theme === 'dark') root.classList.add('dark');
@@ -104,7 +104,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${inter.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${inter.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRE_HYDRATION_SCRIPT }} />
@@ -122,6 +122,8 @@ export default function RootLayout({
           <AboutModal />
           <ReportModal />
           <ShortcutsModal />
+          <HowRaimWorksModal />
+          <QuickPracticeModal />
           <ToastBar />
         </RaimProvider>
         <Analytics />

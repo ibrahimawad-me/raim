@@ -10,7 +10,6 @@ export function IntroOverlay() {
   const [exiting, setExiting] = useState(false);
   const [cycleId, setCycleId] = useState(0);
   const timersRef = useRef<number[]>([]);
-  const mountedRef = useRef(false);
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -47,36 +46,11 @@ export function IntroOverlay() {
     timersRef.current.push(fadeId);
   }, [clearTimers, dismiss]);
 
-  // Auto-play once per browser tab
   useEffect(() => {
-    if (mountedRef.current) return;
-    mountedRef.current = true;
-
-    const prefersReduced =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-
-    if (!seen) {
-      try {
-        window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-      } catch {
-        // Ignore
-      }
-      startSequence();
-    }
-
     return clearTimers;
-  }, [startSequence, clearTimers]);
+  }, [clearTimers]);
 
-  // Replay on explicit navbar trigger
+  // Play ONLY on explicit Preferences -> Replay Intro trigger (zero first-load auto-blocking)
   useEffect(() => {
     if (introReplayNonce === 0) return;
     startSequence();
