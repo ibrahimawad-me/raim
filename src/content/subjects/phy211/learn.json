@@ -9,33 +9,33 @@
     "estimatedMinutes": 14,
     "relatedDeck": "Deck 1 · Assignment 1",
     "masriTitle": "المحاضرة ١ · الشحنة الكهربائية وقانون كولوم",
-    "masriSummary": "فهم سريع وعملي للشحنة الكهربائية، مبدأ حفظ وتكمية الشحنة، تلامس الكرات الموصّلة، وقانون كولوم ومسائل الاتزان — بنفس المصطلحات الإنجليزية اللي بتيجي في الامتحان.",
+    "masriSummary": "فهم عملي لمبدأ حفظ وتكمية الشحنة، وتلامس الكرات الموصّلة، وقانون كولوم ومسائل الاتزان في بُعد واحد — بنفس المصطلحات الإنجليزية اللي بتيجي في الامتحان.",
     "examTraps": [
-      "شحنتين مختلفتين في المقدار زي **+4Q** و **+Q** القوة بينهم دايمًا **متساوية في المقدار ومتضادة في الاتجاه** (**Newton's Third Law**) — أوعى تختار إن الشحنة الأكبر بتزق بقوة أكبر!",
-      "فخ التربيع العكسي (**Inverse-Square Law**): لو المسافة قلت للربع (`r/4`) القوة بتزيد **16 مرة** مش 4. ولو ضاعفت الشحنتين وقلّلت المسافة للربع، القوة بتتضرب في `2 × 2 × 16 = 64`.",
-      "وحدة **Permittivity of Free Space** (`ε₀`) هي `C² N⁻¹ m⁻²` (عكس وحدة ثابت كولوم `k`)، وأوعى تحط إشارة السالب جوا قانون مقدار القوة `F = k|q₁q₂|/r²`."
-    ],
-    "masriBody": [
-      "أي جسم في الدنيا بيبقى متعادل كهربائيًا (**Electrically Neutral**) في الأصل لأن عدد البروتونات الموجبة فيه قد عدد الإلكترونات السالبة بالظبط. لما تدلك مسطرة بلاستيك بفرو أو صوف، أنت ما بتخلقش شحنة من العدم — كل اللي بيحصل إن شوية إلكترونات بتسيب الفرو وتروح للمسطرة. فلو المسطرة أخدت `-Q`، الفرو بيفضل عليه `+Q` بنفس الرقم بالظبط، والمجموع الكلي للشحنة يفضل صفر. ده اسمه مبدأ **Conservation of Charge**.",
-      "تاني قاعدة مهمة هي **Quantization of Charge**: الشحنة مش بتيجي بأي كسر عشوائي، لأ — لازم تكون مضاعف صحيح لشحنة الإلكترون الواحد (**Elementary Charge** `e = 1.60 × 10⁻¹⁹ C`)، يعني `q = ±Ne` حيث `N` رقم صحيح دايمًا.",
-      "في مسائل **Identical Conducting Spheres** (كرتين موصّلتين متطابقتين لمسوا بعض وبعدين فصلناهم): الشحنة الكلية بتتوزع عليهم بالتساوي بالظبط حسب قانون `q_new = (q₁ + q₂) / 2`. المهم هنا تحافظ على الإشارات وأنت بتجمع! مثلًا لو كورة `+8 μC` والتانية `-2 μC` ولمسوا بعض، المجموع `+6 μC` يتقسم على اتنين فيبقى كل كورة عليها `+3 μC` وبعدها القوة بينهم تتحول لتنافر (**Repulsive Force**).",
-      "نيجي لقلب المحاضرة وهو **Coulomb's Law**: مقدار القوة الكهربائية بين شحنتين نقطيتين بيساوي `F_e = k|q₁q₂| / r²` حيث ثابت كولوم **Coulomb Constant** `k = 8.99 × 10⁹ N·m²/C²` (أو `1 / (4πε₀)`). استخدم القيم المطلقة بس عشان تجيب مقدار القوة، واستخدم الإشارات بس عشان تحدد هل هي تجاذب (**Attraction**) لو مختلفين ولا تنافر (**Repulsion**) لو متشابهين. ومتنساش تحوّل الوحدات للـ **SI Units** قبل ما تعوّض: `cm → 10⁻² m` و `μC → 10⁻⁶ C` و `nC → 10⁻⁹ C`.",
-      "أشهر مسألة خطوات في المحاضرة هي **1D Electrostatic Equilibrium** (تلاقي مكان `x` على محور السينات تخلي **Net Force = 0** على شحنة تالتة `q₃`). أوعى تحل معادلات قبل ما ترسم الاتجاهات! الأول حدّد المنطقة اللي القوتين فيها بيزقّوا أو بيشدّوا في اتجاهين متضادين، وبعدها ساوي المقدارين `F₁₃ = F₂₃` واختصر `k` و `|q₃|`، ولما تطلعلك قيمتين لـ `x` من المعادلة التربيعية اقبل الجذر اللي جوا المنطقة الصح وارفض التاني."
+      "شحنتين مختلفتين في المقدار زي `+4Q` و `+Q` القوة بينهم دايمًا متساوية في المقدار ومتضادة في الاتجاه (**Newton's Third Law**) — أوعى تختار إن الشحنة الأكبر بتزق بقوة أكبر!",
+      "فخ التربيع العكسي (**Inverse-Square Law**): لو المسافة قلت للربع (`r/4`) القوة بتزيد `16` مرة مش `4`. ولو ضاعفت الشحنتين وقلّلت المسافة للربع، القوة بتتضرب في `2 × 2 × 16 = 64`.",
+      "وحدة **Permittivity of Free Space** (`ε₀`) هي `C² N⁻¹ m⁻²` (عكس وحدة ثابت كولوم `k` بالظبط `N m² C⁻²`) — أوعى تلخبط إشارات الأسس.",
+      "أوعى تحط إشارة السالب جوا قانون مقدار القوة `F = k|q₁q₂|/r²` — الإشارات بنستخدمها بس عشان نعرف تجاذب (**Attraction**) ولا تنافر (**Repulsion**)."
     ],
     "sections": [
       {
         "id": "phy211-1-1",
         "number": "1.1",
         "title": "Physical Intuition: What Electric Charge Actually Does",
+        "masriTitle": "الحدس الفيزيائي: الشحنة الكهربائية بتعمل إيه بالظبط؟",
         "guidingQuestion": "Why does rubbing a plastic rod with fur never create new charge, and why do unequal charges push each other equally hard?",
+        "masriGuidingQuestion": "ليه دلك مسطرة بلاستيك بفرو عمره ما بيخلق شحنة جديدة من العدم، وليه شحنتين مختلفتين في المقدار بيزقّوا بعض بنفس القوة بالظبط؟",
         "content": "Every macroscopic object starts electrically neutral because it holds equal numbers of protons (+e) and electrons (−e). Charging an object by rubbing or contact simply moves mobile electrons from one body to another without creating or destroying charge.",
+        "masriContent": "أي جسم كبير حوالينا بيبدأ متعادل كهربائيًا (**Electrically Neutral**) لأنه شايل عدد متساوي من البروتونات (`+e`) والإلكترونات (`−e`). لما تشحن جسم بالدلك (**Rubbing**) أو بالتلامس (**Contact**)، أنت بس بتنقل إلكترونات حرّة من جسم للتاني من غير ما تخلق شحنة جديدة أو تفنيها.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Charge as an Accounting Ledger",
+            "masriTitle": "النموذج الذهني: تخيّل الشحنة كأنها حساب بنكي",
             "body": "Picture electric charge like money moving between two bank accounts. When you rub a plastic rod with animal fur, electrons transfer from the fur onto the rod. The rod's balance drops by −Q while the fur's balance rises by the exact same magnitude +Q—total charge in the isolated system stays zero.\n\nWhen two charged objects push or pull on each other, the interaction is mutual. Just as Earth pulls you down with the exact same force you pull Earth up, a massive +4Q charge and a tiny +Q charge ALWAYS exert equal-magnitude, opposite-direction forces on one another. Size changes the shared product |q₁q₂|, never which charge pushes harder.",
-            "keyTakeaway": "Charge is strictly conserved in discrete packets of e, and electrostatic forces between any pair of charges are always equal in magnitude and opposite in direction."
+            "masriBody": "تخيّل **Electric Charge** زي فلوس بتتحوّل بين حسابين بنكيين. لما تدلك مسطرة بلاستيك بفرو، شوية إلكترونات بتسيب الفرو وتتنقل على المسطرة. رصيد المسطرة بينزل بمقدار `−Q` ورصيد الفرو بيعلى بنفس المقدار بالظبط `+Q` — يعني المجموع الكلي للشحنة في **Isolated System** بيفضل صفر.\n\nولما جسمين مشحونين يزقّوا أو يشدّوا بعض، التفاعل بينهم متبادل (**Mutual**). زي ما الأرض بتشدك لتحت بنفس القوة اللي أنت بتشد بيها الأرض لفوق، شحنة ضخمة `+4Q` وشحنة صغيرة `+Q` دايمًا بيأثروا على بعض بقوتين متساويتين في المقدار ومتضادتين في الاتجاه (**Newton's Third Law**). مقدار الشحنة بيغيّر حاصل الضرب المشترك `|q₁q₂|`، لكن عمره ما بيخلّي واحدة تزق أقوى من التانية.",
+            "keyTakeaway": "Charge is strictly conserved in discrete packets of e, and electrostatic forces between any pair of charges are always equal in magnitude and opposite in direction.",
+            "masriKeyTakeaway": "الشحنة محفوظة تمامًا (**Conserved**) وبتيجي في رُزم منفصلة مضاعفة لـ `e` (**Quantized**)، والقوة الكهربائية بين أي شحنتين دايمًا متساوية في المقدار ومتضادة في الاتجاه."
           }
         ]
       },
@@ -43,42 +43,57 @@
         "id": "phy211-1-2",
         "number": "1.2",
         "title": "Core Laws, Constants & Formula Picker",
+        "masriTitle": "القوانين الأساسية، الثوابت، ودليل اختيار القانون",
         "guidingQuestion": "Which equation governs discrete charge, conductor contact, and force scaling?",
+        "masriGuidingQuestion": "إيه القوانين اللي بتحكم تكمية الشحنة، وتلامس الموصلات، وتغيّر القوة مع المسافة والشحنات؟",
         "content": "Lecture 1 rests on three pillars: charge quantization, conservation during conductor contact, and Coulomb's inverse-square law.",
+        "masriContent": "المحاضرة الأولى كلها قايمة على ٣ ركائز أساسية: **Charge Quantization**، و **Conservation of Charge** وقت تلامس الموصلات، و **Coulomb's Inverse-Square Law**.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Charge Quantization & Equal Sharing",
+            "masriTitle": "تكمية الشحنة وتوزيعها بالتساوي عند التلامس",
+            "masriNote": "استخدم `q = ±Ne` لما يسألك عن عدد الإلكترونات الزيادة أو الناقصة (لازم `N` يطلع عدد صحيح). واستخدم `q_new = (q₁ + q₂) / 2` لما كرتين موصّلتين متطابقتين (**Identical Conducting Spheres**) يلمسوا بعض ويتفصلوا — ومتنساش تحط كل شحنة بإشارتها!",
             "latex": "q = \\pm N e, \\qquad q_{\\text{new}} = \\frac{q_1 + q_2}{2}",
             "symbols": [
-              { "symbol": "q", "meaning": "Net charge on an object", "unit": "C" },
-              { "symbol": "N", "meaning": "Integer count of excess/missing electrons", "unit": "dimensionless" },
-              { "symbol": "e", "meaning": "Elementary charge (1.60 × 10⁻¹⁹)", "unit": "C" },
-              { "symbol": "q_{\\text{new}}", "meaning": "Final charge on each of two identical spheres after touching", "unit": "C" }
+              { "symbol": "q", "meaning": "Net charge on an object", "masriMeaning": "صافي الشحنة على الجسم (**Net Charge**)", "unit": "C" },
+              { "symbol": "N", "meaning": "Integer count of excess/missing electrons", "masriMeaning": "عدد صحيح بيمثل الإلكترونات الزيادة أو المفقودة", "unit": "dimensionless" },
+              { "symbol": "e", "meaning": "Elementary charge (1.60 × 10⁻¹⁹)", "masriMeaning": "الشحنة الأساسية (**Elementary Charge** `1.60 × 10⁻¹⁹`)", "unit": "C" },
+              { "symbol": "q_{\\text{new}}", "meaning": "Final charge on each of two identical spheres after touching", "masriMeaning": "الشحنة النهائية على كل كورة من كرتين متطابقتين بعد التلامس", "unit": "C" }
             ]
           },
           {
             "type": "formula",
             "title": "Coulomb's Law (Electrostatic Force)",
+            "masriTitle": "قانون كولوم (القوة الكهروستاتيكية)",
+            "masriNote": "بيحسب مقدار القوة بين شحنتين نقطيتين (**Point Charges**). عوض بالقيمة المطلقة `|q₁q₂|` عشان تجيب المقدار بس، وحدّد الاتجاه (**Attraction** أو **Repulsion**) من إشارات الشحنات. وبموجب **Newton's Third Law** دايمًا `F₂₁ = −F₁₂`.",
             "latex": "F_e = k\\frac{|q_1 q_2|}{r^2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}, \\qquad \\vec{F}_{21} = -\\vec{F}_{12}",
             "symbols": [
-              { "symbol": "F_e", "meaning": "Magnitude of electrostatic force", "unit": "N" },
-              { "symbol": "k", "meaning": "Coulomb constant (8.99 × 10⁹ ≈ 9 × 10⁹)", "unit": "N·m²/C²" },
-              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" },
-              { "symbol": "q_1, q_2", "meaning": "Magnitudes of the two point charges", "unit": "C" },
-              { "symbol": "r", "meaning": "Center-to-center distance between charges", "unit": "m" }
+              { "symbol": "F_e", "meaning": "Magnitude of electrostatic force", "masriMeaning": "مقدار القوة الكهربائية (**Electrostatic Force**)", "unit": "N" },
+              { "symbol": "k", "meaning": "Coulomb constant (8.99 × 10⁹ ≈ 9 × 10⁹)", "masriMeaning": "ثابت كولوم (**Coulomb Constant** `8.99 × 10⁹ ≈ 9 × 10⁹`)", "unit": "N·m²/C²" },
+              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "masriMeaning": "سماحية الفراغ (**Permittivity of Free Space** `8.854 × 10⁻¹²`)", "unit": "C² N⁻¹ m⁻²" },
+              { "symbol": "q_1, q_2", "meaning": "Magnitudes of the two point charges", "masriMeaning": "مقدار كل شحنة من الشحنتين النقطيتين", "unit": "C" },
+              { "symbol": "r", "meaning": "Center-to-center distance between charges", "masriMeaning": "المسافة بين مركزَي الشحنتين", "unit": "m" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 1 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ١",
             "headers": ["If the exam gives you...", "Use this formula / rule", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون / القاعدة دي", "خلي بالك من الفخ ده"],
             "rows": [
               ["Rod rubbed with fur or silk", "q_fur = −q_rod (conservation)", "Magnitudes are ALWAYS equal, signs opposite"],
               ["Two identical spheres touch then separate", "q_new = (q₁ + q₂) / 2 (keep signs!)", "Include negative signs before dividing by 2"],
               ["New force after scaling q₁, q₂, or r", "F' / F = (q₁'/q₁)(q₂'/q₂) / (r'/r)²", "Square the distance ratio in the denominator"],
               ["Find x where net force on q₃ is zero", "Set F₁₃ = F₂₃ and solve for x", "Verify forces point in OPPOSITE directions at your root"]
+            ],
+            "masriRows": [
+              ["مسطرة اتدلكت بفرو أو حرير", "`q_fur = −q_rod` (**Conservation of Charge**)", "المقدارين دايمًا متساويين والإشارتين عكس بعض"],
+              ["كرتين متطابقتين لمسوا بعض وبعدها اتفصلوا", "`q_new = (q₁ + q₂) / 2` (حافظ على الإشارات!)", "حط الإشارة السالبة في الجمع قبل ما تقسم على `2`"],
+              ["القوة الجديدة بعد تغيير `q₁` أو `q₂` أو `r`", "`F' / F = (q₁'/q₁)(q₂'/q₂) / (r'/r)²`", "ربّع نسبة المسافة في المقام (**Inverse-Square**)"],
+              ["هات موضع `x` اللي عنده **Net Force** على `q₃` بصفر", "ساوي المقدارين `F₁₃ = F₂₃` وحل عشان تجيب `x`", "اتأكد إن القوتين عكس بعض في الاتجاه عند الجذر اللي اخترته"]
             ]
           }
         ]
@@ -87,14 +102,19 @@
         "id": "phy211-1-3",
         "number": "1.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you solve 1D equilibrium and touching-sphere Coulomb problems step by step?",
+        "masriGuidingQuestion": "إزاي تحل مسائل الاتزان في بُعد واحد ومسائل تلامس الكرات الموصّلة خطوة بخطوة من غير غلطة؟",
         "content": "Try each problem cold before opening the full step-by-step solution.",
+        "masriContent": "جرّب تحل كل مسألة بإيدك الأول قبل ما تفتح خطوات الحل الكاملة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "1D Electrostatic Equilibrium (Lecture 1, Ex. 1)",
+            "masriTitle": "الاتزان الكهروستاتيكي في بُعد واحد (مثال ١ في المحاضرة ١)",
             "problem": "A positive charge q₁ = +15 μC sits at x = 2.0 m and a positive charge q₂ = +6.0 μC sits at the origin (x = 0). Where along the x-axis must a negative charge q₃ be placed so that the net electrostatic force on q₃ is zero?",
+            "masriProblem": "شحنة موجبة `q₁ = +15 μC` موجودة عند `x = 2.0 m`، وشحنة موجبة تانية `q₂ = +6.0 μC` موجودة عند نقطة الأصل (`x = 0`). فين بالظبط على محور `x` نحط شحنة سالبة `q₃` عشان تبقى **Net Electrostatic Force** عليها بتساوي صفر؟",
             "steps": [
               "Check force directions first: both q₁ and q₂ attract the negative charge q₃. For the two attractive forces to pull in opposite directions, q₃ must lie BETWEEN them (0 < x < 2.0 m).",
               "Write distances in meters: distance from q₂ (at 0) is r₂₃ = x; distance from q₁ (at 2.0 m) is r₁₃ = 2.0 − x.",
@@ -104,12 +124,24 @@
               "Apply quadratic formula with a = 3, b = 8, c = −8: x = [−8 ± √(64 − 4(3)(−8))] / 6 = (−8 ± √160) / 6 = (−8 ± 12.65) / 6.",
               "Evaluate both roots: x = +0.775 m (between 0 and 2.0 m — valid!) and x = −3.44 m (outside the charges, where both forces pull right — reject!)."
             ],
-            "finalAnswer": "x = 0.775 m from the origin (between q₁ and q₂)"
+            "masriSteps": [
+              "الأول حدّد اتجاهات القوى: الشحنتين `q₁` و `q₂` موجبتين فالاتنين بيشدّوا الشحنة السالبة `q₃` (**Attraction**). عشان قوتي الشد يكونوا في اتجاهين متضادين، لازم `q₃` تتحط بينهم يعني `0 < x < 2.0 m`.",
+              "اكتب المسافات بالمتر: المسافة من `q₂` (عند `0`) هي `r₂₃ = x`، والمسافة من `q₁` (عند `2.0 m`) هي `r₁₃ = 2.0 − x`.",
+              "ساوي مقدار القوتين: `k|q₃|q₁ / (2.0 − x)² = k|q₃|q₂ / x²`.",
+              "اختصر العوامل المشتركة `k` و `|q₃|` و `10⁻⁶ C`: يتفضل `15 / (2.0 − x)² = 6 / x²` ← اقسم الطرفين على `3` تبقى `5 / (2.0 − x)² = 2 / x²`.",
+              "اعمل مقص وفك القوس: `5x² = 2(4 − 4x + x²) = 8 − 8x + 2x²` ← لمّها في طرف واحد تبقى `3x² + 8x − 8 = 0`.",
+              "طبّق القانون العام (**Quadratic Formula**) بـ `a = 3` و `b = 8` و `c = −8`: تطلع `x = [−8 ± √(64 − 4(3)(−8))] / 6 = (−8 ± √160) / 6 = (−8 ± 12.65) / 6`.",
+              "احسب الجذرين: `x = +0.775 m` (بين `0` و `2.0 m` — ده مقبول!) و `x = −3.44 m` (برا الشحنتين وهناك القوتين بيشدّوا يمين مع بعض — ده مرفوض!)."
+            ],
+            "finalAnswer": "x = 0.775 m from the origin (between q₁ and q₂)",
+            "masriFinalAnswer": "`x = 0.775 m` من نقطة الأصل (بين `q₁` و `q₂`)"
           },
           {
             "type": "workedExample",
             "title": "Contact Charge Sharing & Coulomb Force (Assignment 1 Pattern)",
+            "masriTitle": "توزيع الشحنة بالتلامس وقوة كولوم (نمط شيت ١)",
             "problem": "Two identical conducting spheres carry charges q₁ = +8.0 μC and q₂ = −2.0 μC and are separated by 30.0 cm. They briefly touch and return to the same 30.0 cm separation. Find (a) the new charge on each sphere and (b) the new electrostatic force between them.",
+            "masriProblem": "كرتين موصّلتين متطابقتين (**Identical Conducting Spheres**) عليهم شحنتين `q₁ = +8.0 μC` و `q₂ = −2.0 μC` وبينهم مسافة `30.0 cm`. لمسوا بعض لحظيًا ورجعوا لنفس المسافة `30.0 cm`. احسب (a) الشحنة الجديدة على كل كورة، و (b) القوة الكهربائية الجديدة بينهم.",
             "steps": [
               "Convert given values to SI units: q₁ = +8.0 × 10⁻⁶ C, q₂ = −2.0 × 10⁻⁶ C, r = 30.0 cm = 30.0 × 10⁻² m = 0.300 m.",
               "Apply charge conservation for identical spheres touching: q_new = (q₁ + q₂) / 2 = (+8.0 μC − 2.0 μC) / 2 = +6.0 μC / 2 = +3.0 μC = +3.0 × 10⁻⁶ C on each sphere.",
@@ -117,7 +149,15 @@
               "Compute numerator and denominator: numerator = (8.99 × 10⁹)(9.0 × 10⁻¹²) = 8.091 × 10⁻²; denominator = 0.090 m².",
               "Divide: F = 0.08091 / 0.090 = 0.899 N ≈ 0.90 N. Since both spheres are now positive (+3.0 μC), the force is repulsive."
             ],
-            "finalAnswer": "(a) +3.0 μC on each sphere · (b) F = 0.90 N (repulsive)"
+            "masriSteps": [
+              "حوّل كل المعطيات لـ **SI Units**: `q₁ = +8.0 × 10⁻⁶ C` و `q₂ = −2.0 × 10⁻⁶ C` و `r = 30.0 cm = 30.0 × 10⁻² m = 0.300 m`.",
+              "طبّق **Conservation of Charge** على الكرتين المتطابقتين بعد التلامس: `q_new = (q₁ + q₂) / 2 = (+8.0 μC − 2.0 μC) / 2 = +6.0 μC / 2 = +3.0 μC = +3.0 × 10⁻⁶ C` على كل كورة.",
+              "طبّق **Coulomb's Law**: `F = k|q_new|² / r² = (8.99 × 10⁹ N·m²/C²)(3.0 × 10⁻⁶ C)² / (0.300 m)²`.",
+              "احسب البسط والمقام: البسط `= (8.99 × 10⁹)(9.0 × 10⁻¹²) = 8.091 × 10⁻²`، والمقام `= 0.090 m²`.",
+              "اقسمهم: `F = 0.08091 / 0.090 = 0.899 N ≈ 0.90 N`. وبما إن الكرتين بقوا موجبتين (`+3.0 μC`)، القوة بينهم تنافر (**Repulsive**)."
+            ],
+            "finalAnswer": "(a) +3.0 μC on each sphere · (b) F = 0.90 N (repulsive)",
+            "masriFinalAnswer": "(a) `+3.0 μC` على كل كورة · (b) `F = 0.90 N` (تنافر — **Repulsive**)"
           }
         ]
       },
@@ -125,38 +165,58 @@
         "id": "phy211-1-4",
         "number": "1.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which subtle Lecture 1 traps appear repeatedly on Assignment 1?",
+        "masriGuidingQuestion": "إيه الفخاخ المستخبية في المحاضرة الأولى اللي بتتكرر كتير في شيت ١ والامتحان؟",
         "content": "Review these traps and test yourself cold before moving to Lecture 2.",
+        "masriContent": "راجع الفخاخ دي واختبر نفسك من غير ما تبص على الإجابة قبل ما تنقل للمحاضرة التانية.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 1 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ١",
             "items": [
               "Unequal charges (+4Q and +Q) feel EQUAL force magnitudes in OPPOSITE directions—never pick 'larger charge exerts larger force'.",
               "Inverse-square trap: cutting r to r/4 multiplies force by 4² = 16 (not 4); doubling both charges AND cutting r to r/4 multiplies force by 2 × 2 × 16 = 64.",
               "Units of ε₀ are C² N⁻¹ m⁻² (exact reciprocal of k's unit N m² C⁻²). Do not mix up signs on exponents.",
               "Never put charge signs into Coulomb's magnitude formula F = k|q₁q₂|/r²; use signs only to decide attraction vs. repulsion."
+            ],
+            "masriItems": [
+              "الشحنتين المختلفتين في المقدار (`+4Q` و `+Q`) بيحسّوا بقوة متساوية في المقدار ومتضادة في الاتجاه (**Newton's Third Law**) — أوعى تختار إن الشحنة الأكبر بتزق أقوى.",
+              "فخ التربيع العكسي (**Inverse-Square Trap**): تقليل `r` إلى `r/4` بيضرب القوة في `4² = 16` (مش `4`)؛ ولو ضاعفت الشحنتين مع تقليل `r` إلى `r/4` فالقوة بتتضرب في `2 × 2 × 16 = 64`.",
+              "وحدة `ε₀` هي `C² N⁻¹ m⁻²` (المقلوب الكامل لوحدة `k` اللي هي `N m² C⁻²`) — أوعى تلخبط إشارات الأسس.",
+              "أوعى تحط إشارات الشحنات جوا قانون مقدار كولوم `F = k|q₁q₂|/r²`؛ الإشارات بنستخدمها بس عشان نعرف تجاذب (**Attraction**) ولا تنافر (**Repulsion**)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 1 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ١",
             "items": [
               {
                 "question": "Two charges exert a 120 N force at distance r. What is the force if the distance is doubled to 2r?",
+                "masriQuestion": "شحنتين بينهم قوة `120 N` عند مسافة `r`. القوة هتبقى كام لو المسافة اتضاعفت وبقت `2r`؟",
                 "answer": "30 N",
-                "explanation": "Since F ∝ 1/r², doubling r divides F by 2² = 4: 120 N / 4 = 30 N."
+                "masriAnswer": "`30 N`",
+                "explanation": "Since F ∝ 1/r², doubling r divides F by 2² = 4: 120 N / 4 = 30 N.",
+                "masriExplanation": "بما إن `F ∝ 1/r²` (**Inverse-Square Law**)، مضاعفة `r` بتقسم القوة على `2² = 4`، يعني `120 N / 4 = 30 N`."
               },
               {
                 "question": "Two identical spheres carrying +8Q and −2Q touch briefly and separate. What is the final charge on each sphere?",
+                "masriQuestion": "كرتين متطابقتين شايلين `+8Q` و `−2Q` لمسوا بعض لحظيًا وبعدها اتفصلوا. الشحنة النهائية على كل كورة كام؟",
                 "answer": "+3Q",
-                "explanation": "Total charge (+8Q − 2Q = +6Q) splits equally between identical conductors: +6Q / 2 = +3Q."
+                "masriAnswer": "`+3Q`",
+                "explanation": "Total charge (+8Q − 2Q = +6Q) splits equally between identical conductors: +6Q / 2 = +3Q.",
+                "masriExplanation": "مجموع الشحنة (`+8Q − 2Q = +6Q`) بيتقسم بالتساوي بين الموصلين المتطابقين: `+6Q / 2 = +3Q`."
               },
               {
                 "question": "What are the SI units of ε₀ (permittivity of free space)?",
+                "masriQuestion": "إيه هي **SI Units** لثابت سماحية الفراغ `ε₀` (**Permittivity of Free Space**)؟",
                 "answer": "C² N⁻¹ m⁻² (or C² / (N·m²))",
-                "explanation": "From F = q₁q₂ / (4πε₀r²), solving for ε₀ gives C² / (N·m²)."
+                "masriAnswer": "`C² N⁻¹ m⁻²` (أو `C² / (N·m²)`)",
+                "explanation": "From F = q₁q₂ / (4πε₀r²), solving for ε₀ gives C² / (N·m²).",
+                "masriExplanation": "من قانون كولوم `F = q₁q₂ / (4πε₀r²)` لما نجيب `ε₀` لوحدها في طرف بتطلع وحدتها `C² / (N·m²)`."
               }
             ]
           }
@@ -173,20 +233,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 16,
     "relatedDeck": "Deck 2 · Assignment 2 & Test Bank",
+    "masriTitle": "المحاضرة ٢ · المجال الكهربائي وتوزيعات الشحنات",
+    "masriSummary": "فهم متجه المجال الكهربائي `E`، مبدأ التراكب في بُعدين، كثافات الشحنة المتصلة (`ρ`, `σ`, `λ`)، قواعد خطوط المجال، وحركة الجسيمات المشحونة جوا المجال.",
+    "examTraps": [
+      "فخ المعطى الزيادة (**Extra-Data Trap**): لو ادّاك المجال جاهز (`E = 20 N/C`) عند مسافة `r = 2 m` وطلب القوة على `5 C`، احسب `F = qE = 100 N` على طول — طنّش الـ `2 m` تمامًا!",
+      "فخ **Electric Dipole**: منطقة مجموع شحناتها صفر مش معناها إن المجال براها صفر — المجال موجود وبيقل أسرع بمعدل `1/r³`.",
+      "اتجاه عجلة البروتون (`+e`) دايمًا مع اتجاه `E` (بغض النظر عن اتجاه سرعته!)، أما الإلكترون (`−e`) عجلته دايمًا عكس `E`.",
+      "لو ادّاك قطر الكورة (**Diameter** `d`)، اقسمه على `2` الأول عشان تجيب نصف القطر `r = d/2` قبل ما تعوض في مساحة السطح `A = 4πr²`."
+    ],
     "sections": [
       {
         "id": "phy211-2-1",
         "number": "2.1",
         "title": "Physical Intuition: The Electric Field as a Space Map",
+        "masriTitle": "الحدس الفيزيائي: المجال الكهربائي كخريطة في الفراغ",
         "guidingQuestion": "How does a charge push another charge across empty space without touching it?",
+        "masriGuidingQuestion": "إزاي شحنة بتزق شحنة تانية عبر الفراغ من غير ما يلمسوا بعض؟",
         "content": "Instead of imagining magical action-at-a-distance, physics splits the interaction into two clean steps: a source charge Q modifies the space around it by creating an electric field E, and any test charge q₀ placed at that spot feels a local push F = q₀E.",
+        "masriContent": "بدل ما نتخيل تأثير سحري عن بُعد، الفيزياء بتقسم القصة لخطوتين واضحين: الشحنة المصدر (**Source Charge** `Q`) بتغيّر الفراغ حواليها وبتعمل فيه **Electric Field** (`E`)، وأي شحنة اختبار (**Test Charge** `q₀`) تتحط في النقطة دي بتحس بزقة محلية `F = q₀E`.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Wind Arrows Drawn in Space",
+            "masriTitle": "النموذج الذهني: أسهم رياح مرسومة في الفراغ",
             "body": "Imagine placing an invisible wind-map around a source charge. At every point in space, the electric field vector E tells you the force that a +1 C test charge would feel right there. Positive source charges act like 'sprinklers' pushing field arrows radially OUTWARD; negative source charges act like 'drains' pulling field arrows radially INWARD.\n\nBecause the map is defined for a POSITIVE test charge, a proton (+e) always accelerates IN the direction of E, while an electron (−e) feels a force and accelerates OPPOSITE to E. Where field lines crowd close together, the 'wind' is stronger; two lines can never cross because the wind at a single point cannot blow in two directions at once.",
-            "keyTakeaway": "E depends ONLY on the source charges and position—its lines start on (+), end on (−), never intersect, and crowd closer where E is stronger."
+            "masriBody": "تخيّل إن فيه خريطة رياح مخفية حوالين كل **Source Charge**. عند كل نقطة في الفراغ، متجه **Electric Field** (`E`) بيقولك القوة اللي شحنة اختبار `+1 C` هتحس بيها لو اتحطت هنا بالظبط. الشحنة الموجبة عاملة زي «رشّاش مية» بيزق أسهم المجال لبرّه (**Radially Outward**)؛ والشحنة السالبة عاملة زي «بلاعة» بتسحب أسهم المجال لجوا (**Radially Inward**).\n\nوعشان الخريطة دي متعرّفة أصلاً على شحنة موجبة، فالبروتون (`+e`) دايمًا بيتسارع في نفس اتجاه `E`، أما الإلكترون (`−e`) بيحس بقوة وبيتعجّل عكس اتجاه `E`. وكل ما **Electric Field Lines** تقرّب وتتزاحم، ده معناه إن «الرياح» أقوى؛ وعمر ما خطين يتقاطعوا أبدًا لأن الرياح في نقطة واحدة مستحيل تهب في اتجاهين في نفس اللحظة.",
+            "keyTakeaway": "E depends ONLY on the source charges and position—its lines start on (+), end on (−), never intersect, and crowd closer where E is stronger.",
+            "masriKeyTakeaway": "المجال `E` بيعتمد بس على الشحنات المصدر والمكان — خطوطه بتطلع من (`+`) وتدخل على (`−`)، وعمرها ما تتقاطع، وتزاحمها معناه مجال أقوى."
           }
         ]
       },
@@ -194,42 +268,58 @@
         "id": "phy211-2-2",
         "number": "2.2",
         "title": "Core Equations, Charge Densities & Formula Picker",
+        "masriTitle": "القوانين الأساسية، كثافات الشحنة، ودليل اختيار القانون",
         "guidingQuestion": "How do you compute E from force, from point charges, and from continuous charge densities?",
+        "masriGuidingQuestion": "إزاي تحسب `E` من القوة، ومن الشحنات النقطية، ومن كثافات الشحنة المتصلة؟",
         "content": "Master both discrete point-charge fields and the three continuous density definitions (volume ρ, surface σ, linear λ).",
+        "masriContent": "لازم تبقى متمكّن من حساب مجال **Point Charges** ومن التلات تعريفات بتوع **Continuous Charge Densities**: الحجمية (`ρ`) والسطحية (`σ`) والطولية (`λ`).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Electric Field & Point Charge Field",
+            "masriTitle": "المجال الكهربائي ومجال الشحنة النقطية",
+            "masriNote": "استخدم `E = F_e / q₀` لما يكون معاك القوة والشحنة المتأثرة، واستخدم `E = k|q| / r²` لما يكون معاك شحنة نقطية مصدر ومسافة، ومن قانون نيوتن التاني عجلة أي جسيم مشحون جوا المجال هي `a = qE / m`.",
             "latex": "\\vec{E} = \\frac{\\vec{F}_e}{q_0}, \\qquad E = k\\frac{|q|}{r^2}, \\qquad \\vec{a} = \\frac{q\\vec{E}}{m}",
             "symbols": [
-              { "symbol": "E", "meaning": "Electric field magnitude", "unit": "N/C (or V/m)" },
-              { "symbol": "F_e", "meaning": "Electric force on test charge q₀", "unit": "N" },
-              { "symbol": "q", "meaning": "Source point charge creating the field", "unit": "C" },
-              { "symbol": "r", "meaning": "Distance from source charge to field point", "unit": "m" },
-              { "symbol": "a", "meaning": "Acceleration of particle of mass m and charge q", "unit": "m/s²" }
+              { "symbol": "E", "meaning": "Electric field magnitude", "masriMeaning": "مقدار المجال الكهربائي (**Electric Field**)", "unit": "N/C (or V/m)" },
+              { "symbol": "F_e", "meaning": "Electric force on test charge q₀", "masriMeaning": "القوة الكهربائية المؤثرة على شحنة الاختبار `q₀`", "unit": "N" },
+              { "symbol": "q", "meaning": "Source point charge creating the field", "masriMeaning": "الشحنة النقطية المصدر اللي بتعمل المجال", "unit": "C" },
+              { "symbol": "r", "meaning": "Distance from source charge to field point", "masriMeaning": "المسافة من الشحنة المصدر لحد النقطة اللي بنحسب عندها المجال", "unit": "m" },
+              { "symbol": "a", "meaning": "Acceleration of particle of mass m and charge q", "masriMeaning": "عجلة جسيم كتلته `m` وشحنته `q` جوا المجال", "unit": "m/s²" }
             ]
           },
           {
             "type": "formula",
             "title": "Continuous Charge Densities (3D, 2D, 1D)",
+            "masriTitle": "كثافات الشحنة المتصلة (حجمية، سطحية، طولية)",
+            "masriNote": "احفظ التلاتة بالرموز اليونانية بتاعتهم كويس عشان بييجوا في الـ MCQ: الحجم (`3D`) ياخد `ρ`، السطح (`2D`) ياخد `σ` (وفي الكورة `A = 4πr²`)، والسلك أو القضيب (`1D`) ياخد `λ`.",
             "latex": "\\rho = \\frac{Q}{V}, \\qquad \\sigma = \\frac{Q}{A}, \\qquad \\lambda = \\frac{Q}{L}",
             "symbols": [
-              { "symbol": "\\rho", "meaning": "Volume charge density", "unit": "C/m³" },
-              { "symbol": "\\sigma", "meaning": "Surface charge density (sphere: A = 4πr²)", "unit": "C/m²" },
-              { "symbol": "\\lambda", "meaning": "Linear charge density along a wire/rod", "unit": "C/m" }
+              { "symbol": "\\rho", "meaning": "Volume charge density", "masriMeaning": "كثافة الشحنة الحجمية (**Volume Charge Density**)", "unit": "C/m³" },
+              { "symbol": "\\sigma", "meaning": "Surface charge density (sphere: A = 4πr²)", "masriMeaning": "كثافة الشحنة السطحية (**Surface Charge Density** — وللكورة `A = 4πr²`)", "unit": "C/m²" },
+              { "symbol": "\\lambda", "meaning": "Linear charge density along a wire/rod", "masriMeaning": "كثافة الشحنة الطولية على سلك أو قضيب (**Linear Charge Density**)", "unit": "C/m" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 2 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٢",
             "headers": ["If the exam gives you...", "Use this formula / rule", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون / القاعدة دي", "خلي بالك من الفخ ده"],
             "rows": [
               ["Force F on a known charge q", "E = F / q (or F = qE)", "Do NOT square r or use k when E is already given"],
               ["Point charge q and distance r", "E = k|q| / r²", "Convert cm → m and μC/nC/pC → C before squaring r"],
               ["Field lines entering/leaving q₁ and q₂", "|q₂| / |q₁| = N₂ / N₁", "Lines OUT = (+), lines IN = (−)"],
               ["Charged conducting sphere of radius r (or diameter d)", "σ = Q / (4πr²) or Q = σ(4πr²)", "Halve diameter d first! r = d / 2"],
               ["Multiple point charges in 2D", "Resolve E_x, E_y then E = √(E_x² + E_y²)", "Draw direction arrow of each E at P using (+ away, − toward)"]
+            ],
+            "masriRows": [
+              ["قوة `F` على شحنة معلومة `q`", "`E = F / q` (أو `F = qE`)", "أوعى تربّع `r` أو تستخدم `k` لو `E` مديهولك جاهز"],
+              ["شحنة نقطية `q` ومسافة `r`", "`E = k|q| / r²`", "حوّل `cm → m` و `μC/nC/pC → C` قبل ما تربّع `r`"],
+              ["عدد **Field Lines** اللي داخلة أو خارجة من `q₁` و `q₂`", "`|q₂| / |q₁| = N₂ / N₁`", "خطوط خارجة = (`+`)، خطوط داخلة = (`−`)"],
+              ["كورة موصّلة مشحونة نصف قطرها `r` (أو قطرها `d`)", "`σ = Q / (4πr²)` أو `Q = σ(4πr²)`", "اقسم القطر `d` على `2` الأول! `r = d / 2`"],
+              ["عدة شحنات نقطية في بُعدين (`2D`)", "حلّل `E_x` و `E_y` وبعدها `E = √(E_x² + E_y²)`", "ارسم سهم كل مجال عند `P` (`+` خارج منها، `−` داخل ليها)"]
             ]
           }
         ]
@@ -238,14 +328,19 @@
         "id": "phy211-2-3",
         "number": "2.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you execute 2D vector field superposition and spherical surface-density problems cleanly?",
+        "masriGuidingQuestion": "إزاي تحل مسائل التراكب الاتجاهي للمجال في بُعدين ومسائل الكثافة السطحية للكورة من غير ما تتلخبط؟",
         "content": "Work each problem on paper first, then verify every conversion and component.",
+        "masriContent": "حل كل مسألة على ورقة بإيدك الأول، وبعدها راجع كل تحويلة وكل مركّبة في الحل.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "2D Vector Superposition of Electric Fields (Lecture 2, Ex. 2)",
+            "masriTitle": "تراكب متجهات المجال الكهربائي في بُعدين (مثال ٢ في المحاضرة ٢)",
             "problem": "A charge q₁ = +7.0 μC sits at the origin (0, 0), and q₂ = −5.0 μC sits on the x-axis at (0.30, 0) m. Find the magnitude and direction of the total electric field at point P(0, 0.40) m.",
+            "masriProblem": "شحنة `q₁ = +7.0 μC` موجودة عند نقطة الأصل `(0, 0)`، وشحنة `q₂ = −5.0 μC` موجودة على محور `x` عند `(0.30, 0) m`. احسب مقدار واتجاه **Total Electric Field** عند النقطة `P(0, 0.40) m`.",
             "steps": [
               "Convert charges to SI: q₁ = 7.0 × 10⁻⁶ C, |q₂| = 5.0 × 10⁻⁶ C. Distances: r₁ = 0.40 m (along +y); r₂ = √(0.30² + 0.40²) = 0.50 m.",
               "Compute E₁ magnitude: E₁ = k|q₁| / r₁² = (8.99 × 10⁹)(7.0 × 10⁻⁶) / (0.40)² = 6.293 × 10⁴ / 0.16 = 3.93 × 10⁵ N/C. Since q₁ > 0, E₁ points straight UP (+y): E₁x = 0, E₁y = +3.93 × 10⁵ N/C.",
@@ -254,19 +349,37 @@
               "Sum components: E_x = 0 + 1.08 × 10⁵ = +1.08 × 10⁵ N/C; E_y = 3.93 × 10⁵ − 1.44 × 10⁵ = +2.49 × 10⁵ N/C.",
               "Combine magnitude and angle: E = √[(1.08)² + (2.49)²] × 10⁵ = 2.71 × 10⁵ N/C ≈ 2.7 × 10⁵ N/C; φ = tan⁻¹(2.49 / 1.08) = 66.5° ≈ 66° above the +x axis."
             ],
-            "finalAnswer": "E = 2.7 × 10⁵ N/C at φ = 66° above the +x axis"
+            "masriSteps": [
+              "حوّل الشحنات لـ **SI Units**: `q₁ = 7.0 × 10⁻⁶ C` و `|q₂| = 5.0 × 10⁻⁶ C`. واحسب المسافات: `r₁ = 0.40 m` (على محور `+y`)، و `r₂ = √(0.30² + 0.40²) = 0.50 m`.",
+              "احسب مقدار `E₁`: يطلع `E₁ = k|q₁| / r₁² = (8.99 × 10⁹)(7.0 × 10⁻⁶) / (0.40)² = 6.293 × 10⁴ / 0.16 = 3.93 × 10⁵ N/C`. ولأن `q₁ > 0` فـ `E₁` خارج منها لفوق مباشرة (`+y`): يعني `E₁x = 0` و `E₁y = +3.93 × 10⁵ N/C`.",
+              "احسب مقدار `E₂`: يطلع `E₂ = k|q₂| / r₂² = (8.99 × 10⁹)(5.0 × 10⁻⁶) / (0.50)² = 4.495 × 10⁴ / 0.25 = 1.80 × 10⁵ N/C`. ولأن `q₂ < 0` فـ `E₂` متجه من `P(0, 0.40)` ناحية `q₂(0.30, 0)` (يعني لتحت ويمين).",
+              "حلّل `E₂` على محوري `x` و `y` باستخدام مثلث `3-4-5`: عندك `cos θ = 0.30 / 0.50 = 0.60` و `sin θ = 0.40 / 0.50 = 0.80`. يبقى `E₂x = +(1.80 × 10⁵)(0.60) = +1.08 × 10⁵ N/C` و `E₂y = −(1.80 × 10⁵)(0.80) = −1.44 × 10⁵ N/C`.",
+              "اجمع المركّبات (**Superposition**): `E_x = 0 + 1.08 × 10⁵ = +1.08 × 10⁵ N/C`، و `E_y = 3.93 × 10⁵ − 1.44 × 10⁵ = +2.49 × 10⁵ N/C`.",
+              "هات المقدار والزاوية: `E = √[(1.08)² + (2.49)²] × 10⁵ = 2.71 × 10⁵ N/C ≈ 2.7 × 10⁵ N/C`، والزاوية `φ = tan⁻¹(2.49 / 1.08) = 66.5° ≈ 66°` فوق محور `+x`."
+            ],
+            "finalAnswer": "E = 2.7 × 10⁵ N/C at φ = 66° above the +x axis",
+            "masriFinalAnswer": "`E = 2.7 × 10⁵ N/C` بزاوية `φ = 66°` فوق محور `+x`"
           },
           {
             "type": "workedExample",
             "title": "Total Charge from Spherical Surface Density (Assignment 2, Q22)",
+            "masriTitle": "حساب الشحنة الكلية من الكثافة السطحية لكورة (شيت ٢، سؤال ٢٢)",
             "problem": "A uniformly charged conducting sphere of diameter 4.4 m has a surface charge density σ = 60 μC/m². Calculate the total electric charge Q on the sphere.",
+            "masriProblem": "كورة موصّلة مشحونة بانتظام قطرها (**Diameter**) `4.4 m` وكثافة الشحنة السطحية عليها (**Surface Charge Density**) `σ = 60 μC/m²`. احسب إجمالي الشحنة الكهربائية `Q` على الكورة.",
             "steps": [
               "Convert diameter to radius (never plug diameter directly into 4πr²!): r = d / 2 = 4.4 m / 2 = 2.2 m.",
               "Convert surface charge density to SI: σ = 60 μC/m² = 60 × 10⁻⁶ C/m².",
               "Compute the sphere's surface area: A = 4πr² = 4π(2.2 m)² = 4π(4.84) = 60.82 m².",
               "Multiply Q = σA = (60 × 10⁻⁶ C/m²)(60.82 m²) = 3.649 × 10⁻³ C ≈ 3.7 × 10⁻³ C."
             ],
-            "finalAnswer": "Q = 3.7 × 10⁻³ C"
+            "masriSteps": [
+              "حوّل القطر لنصف قطر الأول (أوعى تعوّض بالقطر مباشرة جوا `4πr²`!): `r = d / 2 = 4.4 m / 2 = 2.2 m`.",
+              "حوّل **Surface Charge Density** لـ **SI Units**: `σ = 60 μC/m² = 60 × 10⁻⁶ C/m²`.",
+              "احسب مساحة سطح الكورة: `A = 4πr² = 4π(2.2 m)² = 4π(4.84) = 60.82 m²`.",
+              "اضرب عشان تجيب الشحنة الكلية: `Q = σA = (60 × 10⁻⁶ C/m²)(60.82 m²) = 3.649 × 10⁻³ C ≈ 3.7 × 10⁻³ C`."
+            ],
+            "finalAnswer": "Q = 3.7 × 10⁻³ C",
+            "masriFinalAnswer": "`Q = 3.7 × 10⁻³ C`"
           }
         ]
       },
@@ -274,38 +387,58 @@
         "id": "phy211-2-4",
         "number": "2.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What subtle traps catch students on electric field MCQs?",
+        "masriGuidingQuestion": "إيه الفخاخ اللي بتوقّع الطلبة في أسئلة الـ MCQ بتاعة المجال الكهربائي؟",
         "content": "Lock in these high-frequency rules before moving to Gauss's Law.",
+        "masriContent": "ثبّت القواعد المتكررة دي كويس في دماغك قبل ما تدخل على **Gauss's Law**.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 2 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٢",
             "items": [
               "Extra-data trap (Assignment 2 Q14): If E = 20 N/C is ALREADY given at r = 2 m, force on 5 C is simply F = qE = 100 N—ignore the 2 m!",
               "Zero-net-charge region (dipole): outside a region whose total charge is zero, E is NOT necessarily zero—its dominant field decays as 1/r³.",
               "Proton acceleration direction is ALWAYS along E (independent of the proton's velocity vector!), while an electron accelerates opposite to E.",
               "Greek density trio: ρ = volume (C/m³), λ = length (C/m), σ = area (C/m²)."
+            ],
+            "masriItems": [
+              "فخ المعطى الزيادة (شيت ٢، سؤال ١٤): لو `E = 20 N/C` مديهولك جاهز عند `r = 2 m`، القوة على `5 C` هي ببساطة `F = qE = 100 N` — طنّش الـ `2 m`!",
+              "منطقة مجموع شحناتها صفر (**Electric Dipole**): برا المنطقة دي المجال `E` مش بالضرورة صفر — مجاله السائد بيقل بمعدل `1/r³`.",
+              "اتجاه عجلة البروتون (**Proton Acceleration**) دايمًا في نفس اتجاه `E` (ملوش علاقة باتجاه سرعته!)، بينما الإلكترون بيتعجّل عكس اتجاه `E`.",
+              "ثلاثي الرموز اليونانية للكثافة: `ρ` للحجم (`C/m³`)، و `λ` للطول (`C/m`)، و `σ` للمساحة (`C/m²`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 2 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٢",
             "items": [
               {
                 "question": "In a field-line diagram, q₁ has 9 lines entering it and q₂ has 27 lines leaving it. If one charge is −40 mC, what is the other charge?",
+                "masriQuestion": "في رسمة **Field Lines**، الشحنة `q₁` داخلها `9` خطوط، والشحنة `q₂` خارج منها `27` خط. لو واحدة فيهم `−40 mC`، التانية تبقى كام؟",
                 "answer": "+120 mC",
-                "explanation": "Lines enter negative charges (so q₁ = −40 mC) and leave positive charges (q₂ > 0). Since N ∝ |q|, |q₂| = (27 / 9) × 40 mC = +120 mC."
+                "masriAnswer": "`+120 mC`",
+                "explanation": "Lines enter negative charges (so q₁ = −40 mC) and leave positive charges (q₂ > 0). Since N ∝ |q|, |q₂| = (27 / 9) × 40 mC = +120 mC.",
+                "masriExplanation": "الخطوط بتدخل على الشحنة السالبة (إذن `q₁ = −40 mC`) وبتخرج من الموجبة (`q₂ > 0`). وبما إن عدد الخطوط يتناسب طرديًا مع مقدار الشحنة (`N ∝ |q|`)، إذن `|q₂| = (27 / 9) × 40 mC = +120 mC`."
               },
               {
                 "question": "A 3.7 pC charge feels a force of 8.1 × 10⁻⁷ N. What is E?",
+                "masriQuestion": "شحنة مقدارها `3.7 pC` بتحس بقوة `8.1 × 10⁻⁷ N`. قيمة المجال الكهربائي `E` كام؟",
                 "answer": "2.2 × 10⁵ N/C",
-                "explanation": "E = F / q = (8.1 × 10⁻⁷) / (3.7 × 10⁻¹²) = 2.19 × 10⁵ N/C ≈ 2.2 × 10⁵ N/C."
+                "masriAnswer": "`2.2 × 10⁵ N/C`",
+                "explanation": "E = F / q = (8.1 × 10⁻⁷) / (3.7 × 10⁻¹²) = 2.19 × 10⁵ N/C ≈ 2.2 × 10⁵ N/C.",
+                "masriExplanation": "نحوّل البيكو كولوم (`pC → 10⁻¹² C`) ونقسّم: `E = F / q = (8.1 × 10⁻⁷) / (3.7 × 10⁻¹²) = 2.19 × 10⁵ N/C ≈ 2.2 × 10⁵ N/C`."
               },
               {
                 "question": "Why can two electric field lines never intersect?",
+                "masriQuestion": "ليه عمر ما خطّين من **Electric Field Lines** يقدروا يتقاطعوا أبدًا؟",
                 "answer": "Because the electric field has only one unique direction at any given point in space.",
-                "explanation": "An intersection would imply two different force directions simultaneously on a test charge at that point."
+                "masriAnswer": "لأن المجال الكهربائي ليه اتجاه واحد وحيد (**Unique Direction**) عند أي نقطة في الفراغ.",
+                "explanation": "An intersection would imply two different force directions simultaneously on a test charge at that point.",
+                "masriExplanation": "لو اتقاطعوا ده معناه إن شحنة اختبار عند نقطة التقاطع هتتزق في اتجاهين مختلفين في نفس اللحظة، وده مستحيل فيزيائيًا."
               }
             ]
           }
@@ -322,20 +455,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 15,
     "relatedDeck": "Deck 2 · Assignment 2 & Test Bank",
+    "masriTitle": "المحاضرة ٣ · الفيض الكهربائي وقانون جاوس",
+    "masriSummary": "فهم الفيض الكهربائي عبر الأسطح المفتوحة والمغلقة، قانون جاوس، اختيار سطح جاوس المتماثل، والنتائج الجاهزة للمجال الكهربائي للكرات والأسلاك اللانهائية والمستويات اللانهائية.",
+    "examTraps": [
+      "فخ الزاوية في `Φ = EA cos θ`: الزاوية `θ` دايمًا بين `E` والعمودي على السطح (**Surface Normal**)، مش بين `E` والسطح نفسه! السطح عمودي على المجال `⇒ θ = 0°` (أقصى فيض)، موازي للمجال `⇒ θ = 90°` (فيض صفر).",
+      "وحدة **Electric Flux** هي `N·m²/C = N C⁻¹ m²` — خلي بالك إن الأس بتاع `m²` موجب `+2` والأس بتاع `C` سالب `−1`.",
+      "لو كبّرت كورة مغلقة حوالين نفس الشحنة للضعف، الفيض الكلي **Electric Flux** مبيتغيّرش أبدًا وبيفضل `q_in / ε₀` — الشكل والحجم ومكان الشحنة جوا السطح مش بيفرقوا!",
+      "في أسئلة «أي جملة غير صحيحة»: افتكر إن **Gauss's Law** بيبقى أسهل وأقوى حاجة لما النظام يكون فيه تماثل عالي (**High Symmetry**)."
+    ],
     "sections": [
       {
         "id": "phy211-3-1",
         "number": "3.1",
         "title": "Physical Intuition: Counting Field Lines Through a Bag",
+        "masriTitle": "الحدس الفيزيائي: عدّ خطوط المجال اللي خارجة من شنطة مقفولة",
         "guidingQuestion": "Why does the shape or size of a closed Gaussian surface have ZERO effect on the total electric flux?",
+        "masriGuidingQuestion": "ليه شكل أو حجم **Closed Gaussian Surface** مالوش أي تأثير على إجمالي الفيض الكهربائي؟",
         "content": "Electric flux counts how many field lines poke through a surface. Gauss's law turns that visual count into one of the cleanest shortcuts in physics.",
+        "masriContent": "الفيض الكهربائي (**Electric Flux**) ببساطة بيعد كام خط مجال بيخترق سطح معيّن. وقانون جاوس (**Gauss's Law**) بيحوّل العدّ البصري ده لواحد من أسرع وأنظف الاختصارات في الفيزياء كلها.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: A Sprinkler Inside an Inflatable Balloon",
+            "masriTitle": "النموذج الذهني: رشّاش مية جوا بالونة شبك",
             "body": "Put a water sprinkler (+q) inside a sealed mesh bag. Every stream of water leaving the sprinkler MUST poke out through the mesh—whether the bag is a tiny sphere, a giant cube, or a lumpy potato. The total water leaving depends ONLY on the sprinkler inside (q_in), never on the bag's size or shape.\n\nIf you place a sprinkler OUTSIDE the bag (q_in = 0), every stream that enters one side must exit the far side, so net outward flux is zero (entering lines equal leaving lines). And if you put an equal sprinkler and drain (+q and −q, an electric dipole) inside the bag, net enclosed charge is zero, so net flux is again zero!",
-            "keyTakeaway": "Net outward flux through ANY closed surface depends solely on the net enclosed charge q_in / ε₀—never on the surface's shape, size, or external charges."
+            "masriBody": "حط رشّاش مية (`+q`) جوا شنطة شبك مقفولة. كل خيط مية بيطلع من الرشّاش غصب عنه هيخرج من الشبك — سواء الشنطة كانت كورة صغيرة، مكعب عملاق، أو حتى شكل عشوائي زي البطاطساية. كمية المية الكلية اللي خارجة بتعتمد بس على الرشّاش اللي جوا (`q_in`)، وعمرها ما تعتمد على حجم الشنطة ولا شكلها.\n\nأما لو حطيت الرشّاش برّا الشنطة (`q_in = 0`)، كل خيط مية بيدخل من ناحية بيطلع من الناحية التانية، فصافي الفيض الخارج (**Net Outward Flux**) يساوي صفر (اللي داخل قد اللي خارج). ولو حطيت رشّاش وبلاعة قد بعض (`+q` و `−q` يعني **Electric Dipole**) جوا الشنطة، مجموع الشحنة المحصورة `q_in = 0`، فصافي الفيض برضه يساوي صفر!",
+            "keyTakeaway": "Net outward flux through ANY closed surface depends solely on the net enclosed charge q_in / ε₀—never on the surface's shape, size, or external charges.",
+            "masriKeyTakeaway": "صافي الفيض الخارج من أي سطح مغلق بيعتمد بس على صافي الشحنة المحصورة جواه `q_in / ε₀` — عمره ما يعتمد على شكل السطح ولا حجمه ولا أي شحنة برّاه."
           }
         ]
       },
@@ -343,25 +490,32 @@
         "id": "phy211-3-2",
         "number": "3.2",
         "title": "Gauss's Law, Symmetric Results & Formula Picker",
+        "masriTitle": "قانون جاوس، نتائج التماثل، ودليل اختيار القانون",
         "guidingQuestion": "Which Gaussian surface and E-field formula correspond to spherical, cylindrical, and planar symmetry?",
+        "masriGuidingQuestion": "إيه **Gaussian Surface** وقانون المجال `E` المناسبين لكل حالة: الكروي، والأسطواني، والمستوي؟",
         "content": "Gauss's law is mathematically rooted in Coulomb's 1/r² law and shines specifically when symmetry lets us pull constant E outside the surface integral.",
+        "masriContent": "قانون جاوس (**Gauss's Law**) مبني رياضيًا على اعتماد قانون كولوم على `1/r²`، وقوته الحقيقية بتبان لما **Symmetry** يسمحلنا نطلّع `E` الثابتة برّا تكامل السطح بسهولة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Electric Flux & Gauss's Law",
+            "masriTitle": "الفيض الكهربائي وقانون جاوس",
+            "masriNote": "استخدم `Φ_E = EA cos θ` للسطح المستوي في مجال منتظم (تذكّر إن `θ` مع **Surface Normal**). واستخدم `Φ_c = q_in / ε₀` لأي سطح مغلق (**Closed Surface**) عشان تجيب الفيض الكلي فورًا أو تستنتج `E` في حالات التماثل.",
             "latex": "\\Phi_E = EA\\cos\\theta, \\qquad \\Phi_c = \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}",
             "symbols": [
-              { "symbol": "\\Phi_E", "meaning": "Electric flux through a surface", "unit": "N·m²/C (N C⁻¹ m²)" },
-              { "symbol": "\\theta", "meaning": "Angle between E and surface NORMAL (θ = 0° max, 90° zero)", "unit": "deg" },
-              { "symbol": "q_{\\text{in}}", "meaning": "Net algebraic sum of charges enclosed inside the closed surface", "unit": "C" },
-              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "unit": "C² N⁻¹ m⁻²" }
+              { "symbol": "\\Phi_E", "meaning": "Electric flux through a surface", "masriMeaning": "الفيض الكهربائي (**Electric Flux**) عبر السطح", "unit": "N·m²/C (N C⁻¹ m²)" },
+              { "symbol": "\\theta", "meaning": "Angle between E and surface NORMAL (θ = 0° max, 90° zero)", "masriMeaning": "الزاوية بين `E` والعمودي على السطح (**Surface Normal** — عند `0°` أقصى فيض وعند `90°` صفر)", "unit": "deg" },
+              { "symbol": "q_{\\text{in}}", "meaning": "Net algebraic sum of charges enclosed inside the closed surface", "masriMeaning": "المجموع الجبري للشحنات المحصورة جوا السطح المغلق (بإشاراتها)", "unit": "C" },
+              { "symbol": "\\varepsilon_0", "meaning": "Permittivity of free space (8.854 × 10⁻¹²)", "masriMeaning": "سماحية الفراغ (**Permittivity of Free Space** `8.854 × 10⁻¹²`)", "unit": "C² N⁻¹ m⁻²" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Gauss's Law Symmetry & Formula Picker (Lecture 3, Ex. 2–4)",
+            "masriTitle": "دليل اختيار سطح جاوس والقانون (أمثلة ٢–٤ في المحاضرة ٣)",
             "headers": ["If the exam gives you...", "Gaussian surface & formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "سطح جاوس والقانون المناسب", "خلي بالك من الفخ ده"],
             "rows": [
               ["Total flux through ANY closed surface", "Φ = q_in / ε₀", "Shape, radius, and position of q inside do NOT matter"],
               ["Dipole (+q, −q) or no charge inside closed surface", "Φ = 0 (since q_in = 0)", "Even if dipole sits closer to one wall, Φ is still 0"],
@@ -369,6 +523,14 @@
               ["Solid insulating sphere INSIDE (r < a)", "Sphere → E = ρr / (3ε₀)", "Linear! E ∝ r (zero at center r = 0)"],
               ["Long/infinite line charge (λ)", "Coaxial cylinder → E = λ/(2πε₀r) = 2kλ/r", "Cylinder length L cancels out! E ∝ 1/r"],
               ["Infinite flat plane of charge (σ)", "Pillbox cylinder (2 faces) → E = σ / (2ε₀)", "Independent of distance from the plane"]
+            ],
+            "masriRows": [
+              ["الفيض الكلي خلال أي **Closed Surface**", "`Φ = q_in / ε₀`", "الشكل ونصف القطر ومكان `q` جوا السطح مش بيفرقوا"],
+              ["**Electric Dipole** (`+q`, `−q`) أو مفيش شحنة جوا السطح المغلق", "`Φ = 0` (لأن `q_in = 0`)", "حتى لو الـ **Dipole** قريب من جدار واحد، `Φ` لسه بصفر"],
+              ["كورة عازلة مصمتة (**Solid Insulating Sphere**) من برّا (`r > a`)", "كورة `→ E = kQ / r²`", "بتتصرف بالظبط كأنها **Point Charge** في المركز"],
+              ["كورة عازلة مصمتة من جوا (`r < a`)", "كورة `→ E = ρr / (3ε₀)`", "علاقة خطية! `E ∝ r` (والمجال صفر عند المركز `r = 0`)"],
+              ["سلك طويل/لانهائي مشحون (`λ`)", "**Coaxial Cylinder** `→ E = λ/(2πε₀r) = 2kλ/r`", "طول الأسطوانة `L` بيختصر! والمجال بيتناسب مع `1/r`"],
+              ["مستوى مسطح لانهائي مشحون (`σ`)", "**Pillbox Cylinder** (وجهين) `→ E = σ / (2ε₀)`", "ثابت ومبيعتمدش على المسافة من المستوى خالص"]
             ]
           }
         ]
@@ -377,14 +539,19 @@
         "id": "phy211-3-3",
         "number": "3.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you apply Gauss's law to an infinite line charge and a multi-charge closed surface?",
+        "masriGuidingQuestion": "إزاي تطبّق **Gauss's Law** على سلك طويل مشحون وعلى سطح مغلق جواه وبرّاه كذا شحنة؟",
         "content": "Attempt each calculation cold before revealing the steps.",
+        "masriContent": "جرّب تحسب كل مسألة لوحدك الأول قبل ما تكشف الخطوات.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Electric Field of a Long Charged Wire (Assignment 2 Test Bank, Q7)",
+            "masriTitle": "المجال الكهربائي لسلك طويل مشحون (بنك أسئلة شيت ٢، سؤال ٧)",
             "problem": "A long wire with uniform linear charge density λ = 1.35 nC/m is surrounded by a concentric cylindrical Gaussian surface of length L = 1.60 m and radius r = 23.6 cm. Find the electric field magnitude E at the curved surface of the cylinder.",
+            "masriProblem": "سلك طويل كثافة الشحنة الطولية المنتظمة عليه (**Linear Charge Density**) `λ = 1.35 nC/m` محاط بسطح جاوس أسطواني متحد المحور طوله `L = 1.60 m` ونصف قطره `r = 23.6 cm`. احسب مقدار المجال الكهربائي `E` عند السطح الجانبي المنحني للأسطوانة.",
             "steps": [
               "Convert all quantities to SI units: λ = 1.35 nC/m = 1.35 × 10⁻⁹ C/m; r = 23.6 cm = 0.236 m.",
               "Apply Gauss's law to a coaxial cylinder: flux passes only through the curved wall (area 2πrL), while the two flat end caps have E ⊥ dA (zero flux). Thus E(2πrL) = (λL) / ε₀.",
@@ -392,19 +559,36 @@
               "Substitute k = 8.99 × 10⁹ N·m²/C²: E = 2(8.99 × 10⁹)(1.35 × 10⁻⁹) / 0.236.",
               "Evaluate: numerator = 24.273 N·m/C; E = 24.273 / 0.236 = 102.85 N/C ≈ 103 N/C."
             ],
-            "finalAnswer": "E = 103 N/C"
+            "masriSteps": [
+              "حوّل كل القيم لـ **SI Units**: `λ = 1.35 nC/m = 1.35 × 10⁻⁹ C/m`، و `r = 23.6 cm = 0.236 m`.",
+              "طبّق **Gauss's Law** على **Coaxial Cylinder**: الفيض بيعدّي من الجدار المنحني بس (مساحته `2πrL`)، بينما القاعدتين المسطحتين فيهم `E ⊥ dA` يعني فيضهم صفر. إذن `E(2πrL) = (λL) / ε₀`.",
+              "لاحظ إن طول الأسطوانة `L = 1.60 m` بيختصر تمامًا من الطرفين (يعني كان معطى زيادة!)، ويتبقى `E = λ / (2πε₀r) = 2kλ / r`.",
+              "عوّض بـ `k = 8.99 × 10⁹ N·m²/C²`: تبقى `E = 2(8.99 × 10⁹)(1.35 × 10⁻⁹) / 0.236`.",
+              "احسب الناتج: البسط `= 24.273 N·m/C`، إذن `E = 24.273 / 0.236 = 102.85 N/C ≈ 103 N/C`."
+            ],
+            "finalAnswer": "E = 103 N/C",
+            "masriFinalAnswer": "`E = 103 N/C`"
           },
           {
             "type": "workedExample",
             "title": "Net Electric Flux Through a Closed Surface (Assignment 2 Test Bank, Q9)",
+            "masriTitle": "صافي الفيض الكهربائي خلال سطح مغلق (بنك أسئلة شيت ٢، سؤال ٩)",
             "problem": "A closed irregular surface encloses two charges: q₁ = +5.0 μC and q₂ = −3.0 μC, while a third charge q₃ = +10.0 μC sits outside the surface. Find the total net electric flux through the closed surface.",
+            "masriProblem": "سطح مغلق غير منتظم بيحصر جواه شحنتين: `q₁ = +5.0 μC` و `q₂ = −3.0 μC`، بينما فيه شحنة تالتة `q₃ = +10.0 μC` موجودة برّا السطح. احسب **Total Net Electric Flux** خلال السطح المغلق.",
             "steps": [
               "Identify enclosed charges only: q₃ = +10.0 μC is OUTSIDE the surface, so its net flux contribution is 0 (every line entering also leaves).",
               "Sum the enclosed charges algebraically: q_in = q₁ + q₂ = +5.0 μC + (−3.0 μC) = +2.0 μC = +2.0 × 10⁻⁶ C.",
               "Apply Gauss's law: Φ_E = q_in / ε₀ = (2.0 × 10⁻⁶ C) / (8.854 × 10⁻¹² C²/(N·m²)).",
               "Divide: Φ_E = 2.259 × 10⁵ N·m²/C ≈ 2.3 × 10⁵ N·m²/C."
             ],
-            "finalAnswer": "Φ_E = 2.3 × 10⁵ N·m²/C"
+            "masriSteps": [
+              "حدّد الشحنات المحصورة جوا السطح بس: الشحنة `q₃ = +10.0 μC` موجودة برّا السطح، فمساهمتها في صافي الفيض `0` (كل خط بيدخل منها بيخرج تاني).",
+              "اجمع الشحنات المحصورة جمع جبري بالإشارات: `q_in = q₁ + q₂ = +5.0 μC + (−3.0 μC) = +2.0 μC = +2.0 × 10⁻⁶ C`.",
+              "طبّق **Gauss's Law**: `Φ_E = q_in / ε₀ = (2.0 × 10⁻⁶ C) / (8.854 × 10⁻¹² C²/(N·m²))`.",
+              "اقسم: `Φ_E = 2.259 × 10⁵ N·m²/C ≈ 2.3 × 10⁵ N·m²/C`."
+            ],
+            "finalAnswer": "Φ_E = 2.3 × 10⁵ N·m²/C",
+            "masriFinalAnswer": "`Φ_E = 2.3 × 10⁵ N·m²/C`"
           }
         ]
       },
@@ -412,38 +596,58 @@
         "id": "phy211-3-4",
         "number": "3.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which Gauss's law traps show up most often in MCQs?",
+        "masriGuidingQuestion": "إيه أكتر فخاخ **Gauss's Law** اللي بتتكرر في أسئلة الـ MCQ؟",
         "content": "Watch for these four recurring traps.",
+        "masriContent": "خلي عينك مفتّحة كويس على الفخاخ الأربعة دول.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 3 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٣",
             "items": [
               "Angle trap in Φ = EA cos θ: θ is measured from the surface NORMAL (perpendicular), NOT from the surface plane. Surface perpendicular to E ⇒ θ = 0° (max flux); parallel to E ⇒ θ = 90° (zero flux).",
               "Unit of electric flux is N·m²/C = N C⁻¹ m² (note the positive +2 exponent on m² and −1 on C).",
               "Gauss's law IS most useful when a system has high symmetry—watch 'which statement is NOT true' questions that invert this!",
               "Expanding a closed sphere to twice its radius around the same point charge leaves total flux UNCHANGED (still q_in / ε₀)."
+            ],
+            "masriItems": [
+              "فخ الزاوية في `Φ = EA cos θ`: الزاوية `θ` بتتقاس من العمودي على السطح (**Surface Normal**) مش من مستوى السطح نفسه. سطح عمودي على `E` `⇒ θ = 0°` (أقصى فيض)؛ وموازي لـ `E` `⇒ θ = 90°` (فيض صفر).",
+              "وحدة **Electric Flux** هي `N·m²/C = N C⁻¹ m²` (ركّز إن أس `m²` هو `+2` وأس `C` هو `−1`).",
+              "قانون جاوس (**Gauss's Law**) بيبقى أفيد حاجة لما يكون فيه **High Symmetry** — خلي بالك من أسئلة «أي جملة غير صحيحة» اللي بتعكس الجملة دي!",
+              "توسيع كورة مغلقة لضعف نصف قطرها حوالين نفس الشحنة النقطية بيسيب إجمالي الفيض ثابت تمامًا من غير أي تغيير (بيفضل `q_in / ε₀`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 3 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٣",
             "items": [
               {
                 "question": "An electric dipole (+q and −q) is enclosed inside a sphere closer to the left wall than the right wall. What is the net flux?",
+                "masriQuestion": "لو فيه **Electric Dipole** (`+q` و `−q`) محصور جوا كورة وأقرب للجدار الشمال عن الجدار اليمين، صافي الفيض الكلي كام؟",
                 "answer": "Zero (0)",
-                "explanation": "Net enclosed charge q_in = +q + (−q) = 0, so Φ = 0 / ε₀ = 0 regardless of position."
+                "masriAnswer": "صفر (`0`)",
+                "explanation": "Net enclosed charge q_in = +q + (−q) = 0, so Φ = 0 / ε₀ = 0 regardless of position.",
+                "masriExplanation": "صافي الشحنة المحصورة `q_in = +q + (−q) = 0`، يبقى `Φ = 0 / ε₀ = 0` مهما كان مكان الـ **Dipole** جوا الكورة."
               },
               {
                 "question": "What Gaussian surface should you choose for an infinite line charge?",
+                "masriQuestion": "إيه أنسب **Gaussian Surface** تختاره لسلك طويل لانهائي مشحون (**Infinite Line Charge**)؟",
                 "answer": "A coaxial cylinder",
-                "explanation": "E is radial and constant over the curved cylindrical wall (A = 2πrL) and parallel to the end caps."
+                "masriAnswer": "أسطوانة متحدة المحور (**Coaxial Cylinder**)",
+                "explanation": "E is radial and constant over the curved cylindrical wall (A = 2πrL) and parallel to the end caps.",
+                "masriExplanation": "لأن `E` بيكون عمودي وثابت المقدار على الجدار المنحني للأسطوانة (`A = 2πrL`) وموازي للقاعدتين فيطلع فيضهم صفر."
               },
               {
                 "question": "How does E depend on distance r inside a uniformly charged insulating solid sphere (r < a)?",
+                "masriQuestion": "إزاي المجال `E` بيعتمد على المسافة `r` جوا كورة عازلة مصمتة مشحونة بانتظام (`r < a`)؟",
                 "answer": "E = ρr / (3ε₀), directly proportional to r (E ∝ r)",
-                "explanation": "Enclosed charge grows as r³ while surface area grows as r², so r³/r² = r."
+                "masriAnswer": "`E = ρr / (3ε₀)`، يعني بيتناسب طرديًا مع `r` (`E ∝ r`)",
+                "explanation": "Enclosed charge grows as r³ while surface area grows as r², so r³/r² = r.",
+                "masriExplanation": "الشحنة المحصورة بتزيد مع الحجم (`r³`) بينما مساحة سطح جاوس بتزيد مع (`r²`)، فالنسبة `r³ / r² = r`."
               }
             ]
           }
