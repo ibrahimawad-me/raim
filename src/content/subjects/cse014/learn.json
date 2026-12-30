@@ -644,25 +644,41 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 17,
     "relatedDeck": "Deck 1 · Test Bank & Deck 3 · Labs",
+    "masriTitle": "الفصل ٤ · المعاملات، الأولويات، التجميع ودوال Math في C#",
+    "masriSummary": "المعاملات الحسابية وباقي القسمة `%`، الفرق بين `++x` و `x++`، المعاملات المنطقية `&&`/`||`، العامل الثلاثي `?:`، دمج النصوص، أولوية المعاملات (**Operator Precedence**)، ودوال `Math`.",
+    "examTraps": [
+      "القيم المنطقية `bool` في `Console.WriteLine` بتطبع أول حرف كابيتال (`True` / `False`) رغم إن الكلمة جوّا الكود لازم تبقى صغيرة (`true` / `false`)!",
+      "فخ دمج النصوص بـ `+`: الجملة `\"Sum = \" + a + b` بتلزّق الأرقام كنص بدل ما تجمعهم — لازم أقواس `\"Sum = \" + (a + b)` لو عايز جمع حسابي.",
+      "الأولوية المنطقية (**Operator Precedence**): المعامل `&&` أقوى من `||`، يعني `true || false && false` بتتحسب `true || (false && false) = true` مش `(true || false) && false`!",
+      "معامل القسمة المركّب `/=` على أرقام `int` لسه بيعمل **Integer Division**: لو `int x = 15;` فـ `x /= 4;` بتخلي `x = 3`."
+    ],
     "sections": [
       {
         "id": "cse014-4-1",
         "number": "4.1",
         "title": "Intuition: Expression Trees & Left-to-Right Operand Evaluation",
+        "masriTitle": "الحدس البرمجي: شجرة الأولويات وتقييم المعاملات من الشمال لليمين",
         "guidingQuestion": "Why is `true || false && false` equal to `true`, and why does C# guarantee a deterministic result for `++a + a++`?",
+        "masriGuidingQuestion": "ليه التعبير `true || false && false` بيساوي `true`، وليه `C#` بتضمن ناتج ثابت ومحدّد للتعبير `++a + a++`؟",
         "content": "Chapter 4 defines the exact mechanical rules C# uses to evaluate compound expressions—zero guesswork.",
+        "masriContent": "الفصل الرابع بيحط القواعد الميكانيكية الدقيقة اللي `C#` بتمشي عليها عشان تحسب أي تعبير مركّب — من غير أي تخمين.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Two Separate Rules — Grouping vs. Left-to-Right Time Order",
+            "masriTitle": "النموذج الذهني: قاعدتين منفصلتين — التجميع مقابل الترتيب الزمني",
             "body": "Students often confuse PRECEDENCE (which operator grabs its neighbors tighter, like `*` before `+` and `&&` before `||`) with OPERAND EVALUATION ORDER (which side is computed first in time). In C# (Ch. 4.13), operands of every binary operator are ALWAYS evaluated strictly from LEFT to RIGHT!\n\nMeanwhile, prefix `++x` means 'increment FIRST, then hand over the NEW value', whereas postfix `x++` means 'hand over a snapshot of the OLD value first, then increment `x`'. Combine left-to-right timing with snapshot-vs-mutate, and you can trace any expression on paper with 100% accuracy.",
-            "keyTakeaway": "Precedence groups `* / %` before `+ -` and `&&` before `||`; operands evaluate strictly left-to-right; `++x` yields the new value while `x++` yields the old value."
+            "masriBody": "الطلبة كتير بيخلطوا بين **Operator Precedence** (مين المعامل اللي بيلمّ اللي جنبه أقوى، زي `*` قبل `+` و `&&` قبل `||`) وبين **Operand Evaluation Order** (أي طرف بيتحسب الأول زمنيًا). في `C#` (فصل 4.13)، أطراف أي معامل ثنائي دايمًا بتتحسب بصرامة من الشمال لليمين (**Left-to-Right**)!\n\nأما في **Pre-Increment vs. Post-Increment**: البادئ `++x` معناه «زوّد الأول وبعدها سلّم القيمة الجديدة»، بينما اللاحق `x++` معناه «سلّم نسخة من القيمة القديمة الأول وبعدها زوّد `x`». اجمع قاعدة الشمال-لليمين مع الفرق بين `++x` و `x++`، وهتتتبع أي تعبير على الورق بدقة `100%`.",
+            "keyTakeaway": "Precedence groups `* / %` before `+ -` and `&&` before `||`; operands evaluate strictly left-to-right; `++x` yields the new value while `x++` yields the old value.",
+            "masriKeyTakeaway": "الأولوية بتجمّع `* / %` قبل `+ -` و `&&` قبل `||`؛ والأطراف بتتحسب دايمًا من الشمال لليمين؛ و `++x` بترجّع الجديد بينما `x++` بترجّع القديم."
           },
           {
             "type": "decisionMatrix",
             "title": "C# Operator Precedence, Associativity & Math Picker (Ch. 4.11–4.12 & Lab 3)",
+            "masriTitle": "جدول أولويات المعاملات والتجميع ودوال Math (فصل 4.11–4.12 و `Lab 3`)",
             "headers": ["Tier (High → Low)", "Operators & Associativity", "High-Yield Exam Trace"],
+            "masriHeaders": ["المستوى (من الأعلى للأقل)", "المعاملات واتجاه التجميع (**Associativity**)", "تتبّع مهم للامتحان"],
             "rows": [
               ["1 · Primary / Postfix", "`()`, `x++`, `x--` (Left-to-right)", "`int y = x++;` gives `y` old `x`, then `x += 1`"],
               ["2 · Unary Prefix", "`++x`, `--x`, `+x`, `-x`, `!x` (Right-to-left)", "`!true` -> `false`; `++x` increments first"],
@@ -672,6 +688,16 @@
               ["6 · Logical AND then OR", "`&&` BEFORE `||` (Short-circuit L→R)", "`a > 5 && b < 2 || a == 8` -> `(T && F) || T` = `true`"],
               ["7 · Ternary & Assignment", "`c ? t : f` then `=`, `+=`, `-=`, `*=`, `/=`, `%=` (R→L)", "`x = y = 5` assigns `y = 5` first, then `x = 5`"],
               ["Lab 3 `Math` Methods", "`Math.Max`, `Min`, `Sqrt`, `Abs`, `Round`", "`Math.Sqrt(16) + Math.Abs(-3)` = `4 + 3` = `7`"]
+            ],
+            "masriRows": [
+              ["1 · أساسي / لاحق (**Postfix**)", "`()`, `x++`, `x--` (من الشمال لليمين)", "`int y = x++;` بتدّي `y` قيمة `x` القديمة وبعدها تزوّد `x` بـ `1`"],
+              ["2 · أحادي بادئ (**Prefix**)", "`++x`, `--x`, `+x`, `-x`, `!x` (من اليمين للشمال)", "`!true` ← `false`؛ و `++x` بتزوّد الأول"],
+              ["3 · ضرب وقسمة وباقي", "`*`, `/`, `%` (من الشمال لليمين)", "`9 % 4` ← `1`؛ و `2 + 2 * 2` ← `6`"],
+              ["4 · جمع وطرح ودمج نصوص", "`+`, `-` (من الشمال لليمين)", "`\"A\" + 3 + 4` ← `\"A34\"`؛ أما `3 + 4 + \"A\"` ← `\"7A\"`"],
+              ["5 · المقارنة والمساواة", "`<`, `>`, `<=`, `>=` وبعدها `==`, `!=`", "الناتج دايمًا `bool` (`true` أو `false`)"],
+              ["6 · منطقي `&&` ثم `||`", "`&&` قبل `||` (**Short-Circuit Evaluation** من الشمال لليمين)", "`a > 5 && b < 2 || a == 8` ← `(T && F) || T` = `true`"],
+              ["7 · ثلاثي `?:` وإسناد `=`", "`c ? t : f` ثم `=`, `+=`, `-=`, `*=`, `/=`, `%=` (يمين→شمال)", "`x = y = 5` بتنفّذ `y = 5` الأول وبعدها `x = 5`"],
+              ["دوال `Math` في `Lab 3`", "`Math.Max`, `Min`, `Sqrt`, `Abs`, `Round`", "`Math.Sqrt(16) + Math.Abs(-3)` = `4 + 3` = `7`"]
             ]
           }
         ]
@@ -680,8 +706,11 @@
         "id": "cse014-4-2",
         "number": "4.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you build a clean trace table for increment, logical, and string-concatenation questions?",
+        "masriGuidingQuestion": "إزاي تعمل جدول تتبّع نضيف لأسئلة `++x`/`x++` والمنطق ودمج النصوص؟",
         "content": "Trace both problems on paper before revealing the step-by-step tables.",
+        "masriContent": "تتبّع المسألتين على ورقة بإيدك الأول قبل ما تكشف جداول الحل.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -689,12 +718,15 @@
             "language": "csharp",
             "filename": "OperatorsAndMath.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int a = 9, b = 4;\n        Console.WriteLine($\"{a / b} rem {a % b}\"); // 2 rem 1\n        Console.WriteLine(Math.Max(Math.Abs(-12), Math.Sqrt(81))); // 12\n    }\n}",
-            "caption": "Integer quotient vs. modulus remainder and System.Math methods (Ch. 4 & Lab 3)."
+            "caption": "Integer quotient vs. modulus remainder and System.Math methods (Ch. 4 & Lab 3).",
+            "masriCaption": "خارج القسمة الصحيحة (`9 / 4 = 2`) مقابل باقي القسمة (`9 % 4 = 1`) ودوال `System.Math` (`Lab 3`)."
           },
           {
             "type": "workedExample",
             "title": "Prefix + Postfix Left-to-Right Evaluation Trace (Ch. 4.3 & 4.13)",
+            "masriTitle": "تتبّع `++x` و `x++` بقاعدة الشمال لليمين (فصل 4.3 و 4.13)",
             "problem": "Trace the exact values of `x`, `y`, `a`, `b`, and both printed lines.",
+            "masriProblem": "تتبّع القيم الدقيقة لـ `x` و `y` و `a` و `b` والسطرين اللي هيتطبعوا على الشاشة.",
             "code": "int x = 6;\nint y = x++;\nConsole.WriteLine(x - y);\n\nint a = 5;\nint b = ++a + a++;\nConsole.WriteLine(a + \" \" + b);",
             "steps": [
               "Line 1: `x = 6`.",
@@ -703,6 +735,14 @@
               "Line 5: `a = 5`.",
               "Line 6 (left operand `++a` first): `a` increments `5 -> 6` and yields `6`. Next (right operand `a++`): yields current `a` (`6`), then increments `a` `6 -> 7`. Addition: `b = 6 + 6 = 12`.",
               "Line 7: prints `7 12`."
+            ],
+            "masriSteps": [
+              "السطر `1`: تخزين `x = 6`.",
+              "السطر `2`: `x++` (**Post-Increment**) بترجّع القيمة القديمة `6` وتخزّنها في `y = 6`، وبعدها تزوّد `x` لـ `7`.",
+              "السطر `3`: يطبع `x - y = 7 - 6 = 1`.",
+              "السطر `5`: تخزين `a = 5`.",
+              "السطر `6` (الطرف الشمال `++a` الأول): `a` بتزيد من `5` إلى `6` وترجّع `6`. بعدها (الطرف اليمين `a++`): بترجّع قيمة `a` الحالية (`6`) وبعدها تزوّد `a` من `6` إلى `7`. ناتج الجمع: `b = 6 + 6 = 12`.",
+              "السطر `7`: يطبع `7 12`."
             ],
             "traceTable": {
               "headers": ["Step", "x", "y", "a", "b", "Output"],
@@ -715,12 +755,15 @@
                 ["Line 7", "7", "6", "7", "12", "7 12"]
               ]
             },
-            "finalAnswer": "Line 1: 1 | Line 2: 7 12"
+            "finalAnswer": "Line 1: 1 | Line 2: 7 12",
+            "masriFinalAnswer": "السطر `1`: `1` | السطر `2`: `7 12`"
           },
           {
             "type": "workedExample",
             "title": "Logical Precedence, Ternary `?:` & String Concatenation Trace (Test Bank Q1 + Ch. 4.8–4.9)",
+            "masriTitle": "تتبّع أولوية `&&`/`||`، العامل الثلاثي `?:` ودمج النصوص (`Test Bank` س ١ + فصل 4.8–4.9)",
             "problem": "Trace the exact console output of the three `Console.WriteLine` statements below.",
+            "masriProblem": "تتبّع الناتج الدقيق اللي هتطبعه التلات جمل بتوع `Console.WriteLine` تحت.",
             "code": "int a = 8, b = 3;\nbool r = a > 5 && b < 2 || a == 8;\nstring tag = (a % b == 2) ? \"Match\" : \"Miss\";\nConsole.WriteLine(r + \" \" + tag);\nConsole.WriteLine(\"Val: \" + a + b);\nConsole.WriteLine(a + b + \" :Val\");",
             "steps": [
               "Evaluate comparisons: `a > 5` (`8 > 5` = `true`), `b < 2` (`3 < 2` = `false`), `a == 8` (`true`).",
@@ -728,6 +771,13 @@
               "Check modulus in ternary: `8 % 3 == 2` (`2 == 2` is `true`), so `tag = \"Match\"`. Line 4 prints `True Match`.",
               "Line 5 (`+` left-to-right): `\"Val: \" + 8` becomes `\"Val: 8\"`, then `+ 3` concatenates to `\"Val: 83\"`.",
               "Line 6 (`+` left-to-right): `8 + 3` adds two `int`s first (`11`), then `11 + \" :Val\"` becomes `\"11 :Val\"`."
+            ],
+            "masriSteps": [
+              "احسب المقارنات الأول: `a > 5` (`8 > 5` = `true`)، و `b < 2` (`3 < 2` = `false`)، و `a == 8` (`true`).",
+              "المعامل `&&` يتنفّذ قبل `||`: `(true && false) || true` = `false || true` = `true` (إذن `r = true`).",
+              "افحص شرط العامل الثلاثي `?:`: باقي القسمة `8 % 3 == 2` (`2 == 2` = `true`)، فتتخزّن `tag = \"Match\"`. السطر `4` بيطبع `True Match`.",
+              "السطر `5` (`+` من الشمال لليمين): `\"Val: \" + 8` بتتحول لنص `\"Val: 8\"`، وبعدها `+ 3` بتلزّق الرقم كنص فتبقى `\"Val: 83\"`.",
+              "السطر `6` (`+` من الشمال لليمين): `8 + 3` بتجمع رقمين `int` الأول (`11`)، وبعدها `11 + \" :Val\"` بتبقى `\"11 :Val\"`."
             ],
             "traceTable": {
               "headers": ["Line", "Sub-Expressions", "Result"],
@@ -739,7 +789,8 @@
                 ["6", "(8 + 3) + \" :Val\"", "11 :Val"]
               ]
             },
-            "finalAnswer": "True Match | Val: 83 | 11 :Val"
+            "finalAnswer": "True Match | Val: 83 | 11 :Val",
+            "masriFinalAnswer": "`True Match` | `Val: 83` | `11 :Val`"
           }
         ]
       },
@@ -747,39 +798,59 @@
         "id": "cse014-4-3",
         "number": "4.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What operator traps appear most often in CSE014 MCQs?",
+        "masriGuidingQuestion": "إيه أكتر فخاخ المعاملات اللي بتتكرر في أسئلة الـ MCQ في `CSE014`؟",
         "content": "Watch for these four classic operator traps.",
+        "masriContent": "خلي بالك من الأربع فخاخ الكلاسيكية دول في المعاملات.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 4 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٤",
             "items": [
               "C# `bool` prints with a capital first letter (`True` / `False`) in `Console.WriteLine`, even though the code keyword MUST be lowercase (`true` / `false`)!",
               "String `+` trap: `\"Sum = \" + a + b` concatenates digits instead of adding—always parenthesize `\"Sum = \" + (a + b)` when you want arithmetic.",
               "`&&` binds tighter than `||`: never evaluate `true || false && false` left-to-right as `(true || false) && false` (`false`)—it groups as `true || (false && false)` = `true`!",
               "Compound `/=` on integers still truncates: if `int x = 15;`, `x /= 4;` sets `x = 3`."
+            ],
+            "masriItems": [
+              "النوع `bool` في `Console.WriteLine` بيطبع أول حرف كابيتال (`True` / `False`) حتى لو الكلمة في الكود لازم تبقى صغيرة (`true` / `false`)!",
+              "فخ `+` مع النصوص: `\"Sum = \" + a + b` بيلزّق الأرقام كنص بدل الجمع — حط أقواس `\"Sum = \" + (a + b)` دايمًا لما تعوز جمع حسابي.",
+              "`&&` أولويته أعلى من `||`: أوعى تحسب `true || false && false` كـ `(true || false) && false` (`false`) — الصح `true || (false && false)` = `true`!",
+              "المعامل `/=` مع الأعداد الصحيحة لسه بيعمل **Integer Division**: لو `int x = 15;` فـ `x /= 4;` بتخلّي `x = 3`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 4 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٤",
             "items": [
               {
                 "question": "Given `int a = 9, b = 4;`, what are `a / b` and `a % b`?",
+                "masriQuestion": "لو `int a = 9, b = 4;`، قيم `a / b` و `a % b` كام؟",
                 "answer": "`a / b` is `2` and `a % b` is `1`",
-                "explanation": "9 = 4 × 2 + 1, so integer quotient is 2 and remainder is 1."
+                "masriAnswer": "`a / b` بتساوي `2` و `a % b` بتساوي `1`",
+                "explanation": "9 = 4 × 2 + 1, so integer quotient is 2 and remainder is 1.",
+                "masriExplanation": "لأن `9 = 4 × 2 + 1`، فخارج القسمة الصحيحة `2` وباقي القسمة `1`."
               },
               {
                 "question": "What does `Console.WriteLine(true || false && false);` print?",
+                "masriQuestion": "الكود `Console.WriteLine(true || false && false);` هيطبع إيه؟",
                 "code": "Console.WriteLine(true || false && false);",
                 "answer": "True",
-                "explanation": "`&&` has higher precedence than `||`, so `false && false` evaluates first to `false`, then `true || false` yields `True`."
+                "masriAnswer": "`True`",
+                "explanation": "`&&` has higher precedence than `||`, so `false && false` evaluates first to `false`, then `true || false` yields `True`.",
+                "masriExplanation": "لأن `&&` أولويته أعلى من `||`، فـ `false && false` بتتحسب الأول (`false`)، وبعدها `true || false` بتطبع `True`."
               },
               {
                 "question": "What does `Math.Max(Math.Abs(-9), Math.Sqrt(64))` evaluate to?",
+                "masriQuestion": "التعبير `Math.Max(Math.Abs(-9), Math.Sqrt(64))` قيمته كام؟",
                 "answer": "9 (as double 9.0)",
-                "explanation": "`Math.Abs(-9)` = 9 and `Math.Sqrt(64)` = 8.0; `Math.Max(9, 8.0)` returns 9."
+                "masriAnswer": "`9` (من النوع `double` قيمته `9.0`)",
+                "explanation": "`Math.Abs(-9)` = 9 and `Math.Sqrt(64)` = 8.0; `Math.Max(9, 8.0)` returns 9.",
+                "masriExplanation": "لأن `Math.Abs(-9)` = `9` و `Math.Sqrt(64)` = `8.0`؛ فدالة `Math.Max(9, 8.0)` بترجّع `9`."
               }
             ]
           }
@@ -796,31 +867,54 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 15,
     "relatedDeck": "Deck 3 · Labs 4–6",
+    "masriTitle": "الفصل ٥ · الشروط (`if/else`, `switch`) ونطاق المتغيرات",
+    "masriSummary": "التفريع الشرطي باستخدام `if` و `else if` و `Nested if`، قواعد `switch`/`case`/`break`/`default` الصارمة في C#، ونطاق المتغيرات (**Variable Scope**) داخل الأقواس `{ }`.",
+    "examTraps": [
+      "نسيان `break;` جوّا `case` مش فاضية (وحتى جوّا `default:`!) في `switch` بيدّي **Compile Error** في `C#` — أوعى تتوقّع إنه ينزل على الـ `case` اللي بعدها زي C++!",
+      "فخ الفاصلة المنقوطة التايهة بعد `if`: لو كتبت `if (x > 10); Console.WriteLine(\"Big\");` فـ `;` بتنهي الـ `if` فورًا و `\"Big\"` بتتطبع في كل الحالات!",
+      "شرط `if (...)` لازم يرجّع `bool` صرف في `C#` — يعني `if (x = 5)` أو `if (1)` خطأ ترجمة فوري.",
+      "نطاق المتغير (**Variable Scope**): أي متغير يتعرّف جوّا `if { int bonus = 50; }` بيموت بعد `}` ومينفعش تقراه برّا البلوك."
+    ],
     "sections": [
       {
         "id": "cse014-5-1",
         "number": "5.1",
         "title": "Intuition: Exclusive Ladders, Strict `switch` & Scope Walls",
+        "masriTitle": "الحدس البرمجي: سلّم الشروط الحصري، صرامة `switch` وجدران النطاق",
         "guidingQuestion": "How does C#'s `switch` differ from C/C++, and why do variables declared inside `{ }` vanish after `}`?",
+        "masriGuidingQuestion": "إزاي جملة `switch` في `C#` مختلفة عن C/C++، وليه المتغيرات اللي بتتعرّف جوّا `{ }` بتختفي بعد `}`؟",
         "content": "Chapter 5 covers decision control flow and variable visibility rules that prevent accidental fall-through and naming collisions.",
+        "masriContent": "الفصل الخامس بيغطّي التحكّم في القرارات وقواعد رؤية المتغيرات (**Variable Scope**) اللي بتمنع الـ **Fall-Through** الغلط وتضارب الأسماء.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: First-Door Wins & One-Way Curly Braces",
+            "masriTitle": "النموذج الذهني: أول باب يفتح يكسب، والأقواس كأنها مراية باتجاه واحد",
             "body": "In an `if / else if / else` ladder, conditions are tested top-to-bottom and the FIRST `true` branch wins—even if three lower `else if` conditions are also true, they are completely skipped. By contrast, a sequence of separate `if (...)` statements (without `else`) tests EVERY single `if` independently!\n\nC# makes two major safety upgrades over older languages: (1) an `if (...)` condition MUST be a `bool` (`if (x)` on an `int x` is a compile error!), and (2) a non-empty `case` inside `switch` CANNOT fall through into the next `case`—omitting `break;` (or `return;`) is a compile-time error! Finally, `{ }` braces act like one-way mirrors for variable scope: inner blocks can see outer variables, but outer code can NEVER see a variable declared inside an inner `{ }` block.",
-            "keyTakeaway": "In `if/else if`, only the first matching branch runs; C# forbids non-empty `switch` fall-through (mandatory `break;`); variables live strictly inside their declaring `{ }` block."
+            "masriBody": "في سلّم `if / else if / else`، الشروط بتتفحص من فوق لتحت وأول فرع يطلع `true` بيكسب ويتنفّذ — حتى لو فيه تلات شروط تحت برضه `true`، البرنامج بيتخطّاهم تمامًا. على العكس، لو كتبت كذا `if (...)` منفصلين من غير `else`، كل واحدة فيهم بتتفحص لوحدها (وخلي بالك من **Dangling Else** اللي دايمًا بتتربط بأقرب `if` مش مربوطة).\n\nولغة `C#` عملت ترقيتين أمان مهمين: (1) شرط `if (...)` لازم يكون `bool` (`if (x)` على `int` بيدّي **Compile Error**)، و (2) ممنوع الـ **Fall-Through** من `case` فيها كود للـ `case` اللي بعدها في `switch` — لازم `break;` (أو `return;`). وأخيرًا، الأقواس `{ }` عاملة زي إزاز فاميه باتجاه واحد لـ **Variable Scope**: الكود الداخلي يشوف المتغيرات اللي برّا، لكن الكود اللي برّا عمره ما يشوف متغير اتعرّف جوّا `{ }`.",
+            "keyTakeaway": "In `if/else if`, only the first matching branch runs; C# forbids non-empty `switch` fall-through (mandatory `break;`); variables live strictly inside their declaring `{ }` block.",
+            "masriKeyTakeaway": "في `if/else if` أول شرط صح بس اللي بيتنفّذ؛ و `C#` بتمنع النزول التلقائي في `switch` (`break;` إجباري)؛ وكل متغير بيعيش بس جوّا بلوك `{ }` اللي اتعرّف فيه."
           },
           {
             "type": "decisionMatrix",
             "title": "Branching & Scope Decision Matrix (Ch. 5 & Labs 4–5)",
+            "masriTitle": "جدول قرارات التفريع ونطاق المتغيرات (فصل ٥ و `Labs 4–5`)",
             "headers": ["Scenario / Code Pattern", "Behavior in C#", "Watch out for"],
+            "masriHeaders": ["الحالة / نمط الكود", "سلوكه في `C#`", "خلي بالك من الفخ ده"],
             "rows": [
               ["Range tests (`score >= 85`, `age < 12`)", "Use `if / else if / else`", "Order thresholds strictly high→low (or low→high)"],
               ["Discrete exact values (`char op`, `string color`, `int day`)", "Use `switch (expr)` with `case` + `break;` + `default:`", "Even `default:` requires `break;` in C#!"],
               ["Empty stacked cases (`case 'a': case 'e': ... break;`)", "VALID in C#", "Empty labels CAN stack; only non-empty cases forbid fall-through"],
               ["`if (x = 5)` or `if (1)` where `x` is `int`", "Compile Error", "Condition must evaluate to `bool` (`x == 5`)"],
               ["Variable `int y = 10;` declared inside `if { ... }`", "Out of scope after `}`", "Reading `y` after `}` causes CS0103 compile error"]
+            ],
+            "masriRows": [
+              ["فحص نطاقات (`score >= 85`, `age < 12`)", "استخدم `if / else if / else`", "رتّب الحدود صح من الكبير للصغير (أو العكس)"],
+              ["قيم محددة ثابتة (`char op`, `string color`, `int day`)", "استخدم `switch (expr)` مع `case` و `break;` و `default:`", "حتى `default:` لازم آخرها `break;` في `C#`!"],
+              ["حالات فاضية فوق بعض (`case 'a': case 'e': ... break;`)", "صح (**Valid**) في `C#`", "الـ `case` الفاضية مسموح تترص فوق بعض؛ المنع بس للـ `case` اللي فيها كود"],
+              ["`if (x = 5)` أو `if (1)` لما `x` من نوع `int`", "**Compile Error**", "الشرط لازم ناتجه يكون `bool` زي `x == 5`"],
+              ["متغير `int y = 10;` متعرّف جوّا `if { ... }`", "خارج النطاق (**Out of Scope**) بعد `}`", "قراءة `y` بعد `}` بتطلّع خطأ ترجمة `CS0103`"]
             ]
           }
         ]
@@ -829,8 +923,11 @@
         "id": "cse014-5-2",
         "number": "5.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you trace nested conditions (Lab 5/6/9) and `switch` statements accurately?",
+        "masriGuidingQuestion": "إزاي تتتبع الشروط المتداخلة (`Lab 5/6/9`) وجمل `switch` بدقة من غير غلطة؟",
         "content": "Work through both traces before revealing the tables.",
+        "masriContent": "تتبّع المثالين بإيدك الأول قبل ما تفتح جداول التتبّع.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -838,12 +935,15 @@
             "language": "csharp",
             "filename": "Lab5Attendance.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int totalDays = 40, absentDays = 12;\n        double attendedPct = ((totalDays - absentDays) / (double)totalDays) * 100;\n        if (attendedPct < 75)\n            Console.WriteLine($\"{attendedPct}% - Not allowed\");\n        else\n            Console.WriteLine($\"{attendedPct}% - Allowed\");\n    }\n}",
-            "caption": "Lab 5 Ex. 1: Cast totalDays to (double) so (28 / 40.0) * 100 = 70% instead of 0%!"
+            "caption": "Lab 5 Ex. 1: Cast totalDays to (double) so (28 / 40.0) * 100 = 70% instead of 0%!",
+            "masriCaption": "مثال ١ في `Lab 5`: بنحوّل `totalDays` لـ `(double)` عشان `(28 / 40.0) * 100 = 70%` بدل ما تطلع `0%` بسبب القسمة الصحيحة!"
           },
           {
             "type": "workedExample",
             "title": "Nested `if` vs. Separate `if` Trap Trace (Lab 6 Ex. 7 & Lab 9 Ex. 9)",
+            "masriTitle": "تتبّع الـ `Nested if` مقابل الـ `if` المنفصلة (`Lab 6` م ٧ و `Lab 9` م ٩)",
             "problem": "Trace the exact output of this C# snippet for `n = 14` and `age = 70`.",
+            "masriProblem": "تتبّع الناتج الدقيق لكود `C#` ده عند `n = 14` و `age = 70`.",
             "code": "int n = 14;\nif (n > 0)\n{\n    if (n % 2 == 0) Console.Write(\"PosEven \");\n    else Console.Write(\"PosOdd \");\n}\n\nint age = 70;\ndouble price = 20.0;\nif (age < 12) price *= 0.50;\nelse if (age >= 65) price *= 0.70;\nConsole.WriteLine(price);",
             "steps": [
               "Test `n > 0` (`14 > 0` is true): enter outer `if`.",
@@ -851,6 +951,13 @@
               "Initialize `age = 70`, `price = 20.0` (Lab 9 Ex. 9 Movie Ticket rules: < 12 gets 50% off; >= 65 gets 30% off, paying 70%).",
               "Test `age < 12` (`70 < 12` is false). Move to `else if (age >= 65)` (`70 >= 65` is true): compute `price = 20.0 * 0.70 = 14`.",
               "Print `14` after `PosEven `, producing `PosEven 14`."
+            ],
+            "masriSteps": [
+              "افحص الشرط الخارجي `n > 0` (`14 > 0` = `true`): يدخل جوّا الـ `if` الخارجية.",
+              "افحص الشرط الداخلي `n % 2 == 0` (`14 % 2 == 0` = `true`): يطبع `PosEven ` (من غير سطر جديد).",
+              "هيّئ `age = 70` و `price = 20.0` (قواعد تذكرة السينما في `Lab 9` م ٩: أصغر من `12` خصم `50%`؛ `65` فأكبر خصم `30%` يعني يدفع `70%`).",
+              "افحص `age < 12` (`70 < 12` = `false`). انقل على `else if (age >= 65)` (`70 >= 65` = `true`): احسب `price = 20.0 * 0.70 = 14`.",
+              "يطبع `14` جنب `PosEven `، فالناتج النهائي `PosEven 14`."
             ],
             "traceTable": {
               "headers": ["Step", "Condition", "Result", "Variables", "Output Buffer"],
@@ -862,16 +969,23 @@
                 ["5", "WriteLine(price)", "—", "price=14.0", "PosEven 14"]
               ]
             },
-            "finalAnswer": "PosEven 14"
+            "finalAnswer": "PosEven 14",
+            "masriFinalAnswer": "`PosEven 14`"
           },
           {
             "type": "workedExample",
             "title": "Stacked Vowel `switch` & `default` Trace (Ch. 5.4 & Lab 9 Ex. 8)",
+            "masriTitle": "تتبّع `switch` بالحالات الفاضية المتراصة و `default` (فصل 5.4 و `Lab 9` م ٨)",
             "problem": "Trace the output when `CheckChar('e')` and `CheckChar('k')` are executed sequentially.",
+            "masriProblem": "تتبّع الناتج لما نختبر الحرفين `'e'` و `'k'` ورا بعض في الـ `switch` دي.",
             "code": "char[] tests = { 'e', 'k' };\nforeach (char ch in tests)\n{\n    switch (ch)\n    {\n        case 'a':\n        case 'e':\n        case 'i':\n        case 'o':\n        case 'u':\n            Console.Write(\"V \");\n            break;\n        default:\n            Console.Write(\"C \");\n            break;\n    }\n}",
             "steps": [
               "Iteration 1 (`ch = 'e'`): `switch (ch)` matches empty label `case 'e':`, which legally shares the body of `case 'u':`, prints `V `, and hits `break;` to exit the `switch`.",
               "Iteration 2 (`ch = 'k'`): matches none of the five vowel labels, jumps to `default:`, prints `C `, and hits `break;`."
+            ],
+            "masriSteps": [
+              "اللفة `1` (`ch = 'e'`): الـ `switch` بتطابق `case 'e':` الفاضية، واللي مسموح لها في `C#` تشترك في نفس بلوك `case 'u':`، فتطبع `V ` وتوصل لـ `break;` وتخرج من الـ `switch`.",
+              "اللفة `2` (`ch = 'k'`): مش بتطابق أي حرف متحرك من الخمسة، فتنط على `default:` وتطبع `C ` وتخرج بـ `break;`."
             ],
             "traceTable": {
               "headers": ["Iteration", "ch", "Matched Label", "Output Appended"],
@@ -880,7 +994,8 @@
                 ["2", "'k'", "default:", "C "]
               ]
             },
-            "finalAnswer": "V C "
+            "finalAnswer": "V C ",
+            "masriFinalAnswer": "`V C `"
           }
         ]
       },
@@ -888,39 +1003,59 @@
         "id": "cse014-5-3",
         "number": "5.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What three Chapter 5 errors cause immediate C# compilation failure?",
+        "masriGuidingQuestion": "إيه الأخطاء في الفصل الخامس اللي بتسبب **Compilation Error** فوري في `C#`؟",
         "content": "Check each compile-error rule below.",
+        "masriContent": "راجع كل قاعدة من قواعد أخطاء الترجمة تحت.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 5 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٥",
             "items": [
               "Missing `break;` in non-empty `switch` case (even in `default:`!) is a COMPILE ERROR in C#—never predict automatic fall-through!",
               "Dangling semicolon after `if`: writing `if (x > 10); { Console.WriteLine(\"Big\"); }` terminates the `if` with an empty statement `;`, so `\"Big\"` prints unconditionally!",
               "Block scope error: declaring `int bonus = 50;` inside `if (...) { ... }` and printing `bonus` after `}` fails to compile. Declare `int bonus = 0;` BEFORE the `if`.",
               "Redeclaration trap: in C#, an inner `{ }` block CANNOT declare a local variable with the same name as an enclosing method variable."
+            ],
+            "masriItems": [
+              "نسيان `break;` في `case` فيها كود (وحتى في `default:`!) بيدّي **Compile Error** في `C#` — أوعى تتوقع **Fall-Through** تلقائي!",
+              "فخ الفاصلة المنقوطة بعد `if`: كتابة `if (x > 10); { Console.WriteLine(\"Big\"); }` بتقفل الـ `if` بجملة فاضية `;`، فـ `\"Big\"` هتطبع غصب عن الشرط!",
+              "خطأ **Variable Scope**: تعريف `int bonus = 50;` جوّا `if (...) { ... }` وطباعته بعد `}` بيدّي خطأ ترجمة. عرّف `int bonus = 0;` قبل الـ `if`.",
+              "فخ إعادة التعريف: في `C#` ممنوع بلوك `{ }` داخلي يعرّف متغير محلي بنفس اسم متغير متعرّف في الـ `method` اللي فوقه."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 5 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٥",
             "items": [
               {
                 "question": "What is the output of `int x = 3; if (x > 5); Console.WriteLine(\"Hi\");`?",
+                "masriQuestion": "إيه ناتج الكود `int x = 3; if (x > 5); Console.WriteLine(\"Hi\");`؟",
                 "code": "int x = 3;\nif (x > 5);\n    Console.WriteLine(\"Hi\");",
                 "answer": "Hi",
-                "explanation": "The stray semicolon `;` right after `if (x > 5)` ends the `if` statement immediately, so `Console.WriteLine(\"Hi\")` always executes!"
+                "masriAnswer": "`Hi`",
+                "explanation": "The stray semicolon `;` right after `if (x > 5)` ends the `if` statement immediately, so `Console.WriteLine(\"Hi\")` always executes!",
+                "masriExplanation": "الفاصلة المنقوطة `;` التايهة بعد `if (x > 5)` بتنهي جملة `if` فورًا، فـ `Console.WriteLine(\"Hi\")` بتتنفّذ دايمًا بغض النظر عن الشرط!"
               },
               {
                 "question": "Does C# allow `case 1: Console.Write(\"A\"); case 2: Console.Write(\"B\"); break;` to compile?",
+                "masriQuestion": "هل `C#` بتسمح للكود `case 1: Console.Write(\"A\"); case 2: Console.Write(\"B\"); break;` إنه يعمل **Compile**؟",
                 "answer": "No — Compilation Error (CS0163)",
-                "explanation": "C# forbids fall-through from a non-empty `case` block; `case 1:` must end with `break;` (or `return;`)."
+                "masriAnswer": "لأ — خطأ ترجمة (**Compilation Error** `CS0163`)",
+                "explanation": "C# forbids fall-through from a non-empty `case` block; `case 1:` must end with `break;` (or `return;`).",
+                "masriExplanation": "لغة `C#` بتمنع الـ **Fall-Through** من `case` مش فاضية؛ لازم `case 1:` تنتهي بـ `break;` (أو `return;`)."
               },
               {
                 "question": "In Lab 9 Ex. 7 (Triangles), what condition identifies Equilateral vs. Isosceles vs. Scalene for sides `a, b, c`?",
+                "masriQuestion": "في `Lab 9` م ٧ (أنواع المثلثات)، إيه الشروط اللي بتميز متساوي الأضلاع (**Equilateral**) عن متساوي الساقين (**Isosceles**) عن مختلف الأضلاع (**Scalene**) لأضلاع `a, b, c`؟",
                 "answer": "`a == b && b == c` (Equilateral); `else if (a == b || b == c || a == c)` (Isosceles); `else` (Scalene).",
-                "explanation": "Testing Equilateral first ensures 3-equal-side triangles aren't misclassified as Isosceles."
+                "masriAnswer": "`a == b && b == c` (**Equilateral**)؛ `else if (a == b || b == c || a == c)` (**Isosceles**)؛ و `else` (**Scalene**).",
+                "explanation": "Testing Equilateral first ensures 3-equal-side triangles aren't misclassified as Isosceles.",
+                "masriExplanation": "فحص **Equilateral** الأول بيضمن إن المثلث المتساوي الأضلاع ميتصنفش بالغلط على إنه متساوي الساقين."
               }
             ]
           }
@@ -937,25 +1072,41 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 18,
     "relatedDeck": "Deck 3 · Labs 4, 6 & 9",
+    "masriTitle": "الفصل ٦ · الحلقات (`while`, `do-while`, `for`)، `break`/`continue` وأنماط الحلقات المتداخلة",
+    "masriSummary": "الفرق بين `while` و `do-while`، دورة حياة `for`، تأثير `break` و `continue`، حلقات القراءة المستمرة، وطباعة أنماط النجوم والأرقام بالـ **Nested Loops**.",
+    "examTraps": [
+      "فخ **Infinite Loop** مع `continue` في `while`: لو حطّيت `continue;` قبل `i++;` جوّا `while`، العداد عمره ما هيزيد والبرنامج هيعلّق للأبد! (عكس `for` اللي بينط على `i++` تلقائي).",
+      "في الـ **Nested Loops**، جملة `break;` جوّا اللوب الداخلية بتخرج من الداخلية بس — اللوب الخارجية بتكمّل لفتها عادي!",
+      "فخ **Off-by-One Error**: الحلقة `for (int i = 0; i <= 10; i += 2)` بتطبع `6` أرقام (`0, 2, 4, 6, 8, 10`) مش `5`!",
+      "جملة `do-while` لازم آخرها فاصلة منقوطة `;` بعد `while (cond);` وبتتنفّذ مرة واحدة على الأقل حتى لو الشرط `false` من البداية."
+    ],
     "sections": [
       {
         "id": "cse014-6-1",
         "number": "6.1",
         "title": "Intuition: Entry Gates, Exit Gates & Nested Clockwork",
+        "masriTitle": "الحدس البرمجي: بوابة الدخول، بوابة الخروج وعقارب الساعة المتداخلة",
         "guidingQuestion": "How many times does the inner loop run inside a nested loop, and what happens to `i++` when `continue` executes?",
+        "masriGuidingQuestion": "كام مرة اللوب الداخلية بتشتغل جوّا **Nested Loop**، وإيه اللي بيحصل للخطوة `i++` لما `continue` تتنفّذ؟",
         "content": "Loops automate repetition. Getting loop traces right every single time comes down to checking exact boundary operators (`<` vs `<=`) and knowing where `break` and `continue` jump.",
+        "masriContent": "الحلقات (**Loops**) بتكرّر الكود تلقائيًا. عشان تتتبع أي لوب صح `100%` كل مرة، ركّز بس على حدود الشرط (`<` مقابل `<=`) واعرف بالظبط `break` و `continue` بينطّوا لفين.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Turnstiles & Clock Hands",
+            "masriTitle": "النموذج الذهني: بوابة المترو وعقارب الساعة",
             "body": "A `while` or `for` loop puts the security turnstile at the ENTRANCE—if the condition starts `false`, the body runs 0 times. A `do { ... } while (cond);` loop puts the turnstile at the EXIT—you ALWAYS walk through the room at least once before the condition is checked.\n\nInside a loop, `break;` pulls the fire alarm and exits the entire loop immediately. `continue;` skips only the remaining lines of the CURRENT lap: in a `for (init; cond; step)` loop, `continue;` jumps straight to `step` (`i++`) and re-tests `cond`! Finally, nested loops work like clock hands: for EVERY single tick of the outer loop (`row`), the inner loop (`col`) runs its ENTIRE cycle from start to finish.",
-            "keyTakeaway": "`do-while` always executes at least once; `break` exits the loop completely; `continue` skips to the loop's step/next check; nested inner loops complete a full sweep per outer iteration."
+            "masriBody": "حلقات `while` و `for` بتحط بوابة التفتيش على المدخل — لو الشرط `false` من الأول، جسم اللوب بيتنفّذ `0` مرة. أما `do { ... } while (cond);` فبتحط البوابة على المخرج — يعني دايمًا بتدخل وتنفّذ الجسم مرة واحدة على الأقل قبل ما تفحص الشرط.\n\nجوّا اللوب، `break;` بتشد إنذار الحريق وتخرجك برّا اللوب كلها فورًا. أما `continue;` فبتلغي بس باقي سطور اللفة الحالية: في `for (init; cond; step)`، جملة `continue;` بتنط مباشرة على `step` (`i++`) وبعدها تفحص `cond` من جديد! وأخيرًا، الـ **Nested Loops** شغالة زي عقارب الساعة: لكل تكة واحدة في اللوب الخارجية (`row`)، اللوب الداخلية (`col`) بتلف دورتها الكاملة من الأول للآخر.",
+            "keyTakeaway": "`do-while` always executes at least once; `break` exits the loop completely; `continue` skips to the loop's step/next check; nested inner loops complete a full sweep per outer iteration.",
+            "masriKeyTakeaway": "حلقة `do-while` بتتنفّذ مرة على الأقل؛ و `break` بتنهي اللوب كلها؛ و `continue` بتنط للفة الجاية (على `i++` في `for`)؛ وفي الحلقات المتداخلة، الداخلية بتلف دورة كاملة لكل لفة من الخارجية."
           },
           {
             "type": "decisionMatrix",
             "title": "Loop & Pattern Formula Matrix (Ch. 6 & Labs 4, 6, 9)",
+            "masriTitle": "جدول الحلقات وقوالب الأنماط (فصل ٦ و `Labs 4, 6, 9`)",
             "headers": ["Pattern / Problem Type", "Loop Construct / Bounds", "Output / Watch out for"],
+            "masriHeaders": ["نوع المسألة / النمط", "هيكل اللوب والحدود", "الناتج / خلي بالك من الفخ ده"],
             "rows": [
               ["Known iteration count `0` to `n - 1`", "`for (int i = 0; i < n; i++)`", "Runs exactly `n` times (`i <= n` runs `n + 1` times!)"],
               ["Keep reading until user enters `<= 0` (Lab 9 Ex. 2)", "`do { n = int.Parse(...); } while (n > 0);`", "Remember the trailing semicolon `;` after `while (n > 0);`"],
@@ -963,6 +1114,14 @@
               ["Right triangle `1 / 1 2 / 1 2 3` (Lab 9 Ex. 3)", "Outer `r = 1..4`, Inner `c = 1..r` print `c`", "Print `r` instead for `1 / 2 2 / 3 3 3` (Lab 9 Ex. 4)"],
               ["Inverted triangle `4 4 4 4 / 3 3 3 / ...` (Lab 9 Ex. 10)", "Outer `r = 4; r >= 1; r--`, Inner `c = 1..r` print `r`", "Decrement `r--` and use `r >= 1`!"],
               ["Diamond `* / * * * / * * * * *` (Lab 9 Ex. 6)", "Spaces `n - r`, Stars `2 * r - 1` (top `1..5`, bottom `4..1`)", "Odd star counts follow `2 * r - 1` (`1, 3, 5, 7, 9`)"]
+            ],
+            "masriRows": [
+              ["عدد لفات معروف من `0` إلى `n - 1`", "`for (int i = 0; i < n; i++)`", "بتلف بالظبط `n` مرة (`i <= n` بتلف `n + 1` — **Off-by-One Error**!)"],
+              ["اقرا من المستخدم لحد ما يدخّل `<= 0` (`Lab 9` م ٢)", "`do { n = int.Parse(...); } while (n > 0);`", "متنساش الفاصلة المنقوطة `;` بعد `while (n > 0);`"],
+              ["شبكة `4×4` بتطبع `1 2 3 4` في كل صف (`Lab 6` م ٥)", "خارجية `r = 1..4`، داخلية `c = 1..4` اطبع `c`", "إجمالي الطباعات `= 4 × 4 = 16`"],
+              ["مثلث قائم `1 / 1 2 / 1 2 3` (`Lab 9` م ٣)", "خارجية `r = 1..4`، داخلية `c = 1..r` اطبع `c`", "اطبع `r` بدل `c` عشان يدّي `1 / 2 2 / 3 3 3` (`Lab 9` م ٤)"],
+              ["مثلث مقلوب `4 4 4 4 / 3 3 3 / ...` (`Lab 9` م ١٠)", "خارجية `r = 4; r >= 1; r--`، داخلية `c = 1..r` اطبع `r`", "استخدم نقصان `r--` وشرط `r >= 1`!"],
+              ["معيّن نجوم `* / * * * / * * * * *` (`Lab 9` م ٦)", "مسافات `n - r`، نجوم `2 * r - 1` (فوق `1..5`، تحت `4..1`)", "عدد النجوم الفردية ماشي بمعادلة `2 * r - 1` (`1, 3, 5, 7, 9`)"]
             ]
           }
         ]
@@ -971,8 +1130,11 @@
         "id": "cse014-6-2",
         "number": "6.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you trace mixed `continue` + `break` loops and sequential nested triangle patterns?",
+        "masriGuidingQuestion": "إزاي تتتبع لوب فيها `continue` و `break` مع بعض، وأنماط المثلث المتتالي في **Nested Loops**؟",
         "content": "Trace every iteration cold before expanding the solution.",
+        "masriContent": "تتبّع كل لفة بإيدك الأول قبل ما تفتح الحل.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -980,12 +1142,15 @@
             "language": "csharp",
             "filename": "DoWhileAndNestedGrid.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        for (int r = 1; r <= 3; r++)\n        {\n            for (int c = 1; c <= r; c++)\n                Console.Write(c + \" \");\n            Console.WriteLine();\n        }\n    }\n}",
-            "caption": "Lab 9 Ex. 3 right-triangle pattern: inner loop runs c = 1..r on each row."
+            "caption": "Lab 9 Ex. 3 right-triangle pattern: inner loop runs c = 1..r on each row.",
+            "masriCaption": "نمط المثلث القائم في `Lab 9` م ٣: اللوب الداخلية بتلف `c = 1..r` في كل صف وتنزل سطر جديد بعد كل صف."
           },
           {
             "type": "workedExample",
             "title": "Combined `continue` and `break` in a `for` Loop (Ch. 6.4–6.5)",
+            "masriTitle": "تتبّع `continue` و `break` مع بعض جوّا حلقة `for` (فصل 6.4–6.5)",
             "problem": "Trace the exact console output and final value of `sum`.",
+            "masriProblem": "تتبّع الناتج الدقيق اللي هيطبع على الشاشة والقيمة النهائية للمتغير `sum`.",
             "code": "int sum = 0;\nfor (int i = 1; i <= 6; i++)\n{\n    if (i % 2 == 0)\n        continue;\n    if (i == 5)\n        break;\n    sum += i;\n    Console.Write(i + \" \");\n}\nConsole.Write(\"| \" + sum);",
             "steps": [
               "`i = 1`: `1 % 2 == 0` false; `1 == 5` false → `sum = 0 + 1 = 1`, prints `1 `.",
@@ -994,6 +1159,14 @@
               "`i = 4`: `4 % 2 == 0` true → `continue` skips to `i++`.",
               "`i = 5`: `5 % 2 == 0` false; `5 == 5` true → `break` exits the entire `for` loop immediately (`5` is NOT added or printed!).",
               "After loop: prints `| 4`."
+            ],
+            "masriSteps": [
+              "عند `i = 1`: `1 % 2 == 0` (`false`) و `1 == 5` (`false`) ← يجمع `sum = 0 + 1 = 1` ويطبع `1 `.",
+              "عند `i = 2`: `2 % 2 == 0` (`true`) ← جملة `continue` بتتخطّى `sum += i` والطباعة وتنط مباشرة على `i++`.",
+              "عند `i = 3`: الشرطين `false` ← يجمع `sum = 1 + 3 = 4` ويطبع `3 `.",
+              "عند `i = 4`: `4 % 2 == 0` (`true`) ← جملة `continue` بتنط مباشرة على `i++`.",
+              "عند `i = 5`: `5 % 2 == 0` (`false`) لكن `5 == 5` (`true`) ← جملة `break` بتخرج من حلقة `for` كلها فورًا (`5` لا بتتجمع ولا بتتطبع!).",
+              "بعد اللوب: بيطبع `| 4`، فالناتج الكامل `1 3 | 4`."
             ],
             "traceTable": {
               "headers": ["i", "i % 2 == 0", "i == 5", "Action", "sum", "Output Buffer"],
@@ -1006,18 +1179,27 @@
                 ["End", "—", "—", "print | sum", "4", "1 3 | 4"]
               ]
             },
-            "finalAnswer": "1 3 | 4"
+            "finalAnswer": "1 3 | 4",
+            "masriFinalAnswer": "`1 3 | 4`"
           },
           {
             "type": "workedExample",
             "title": "Floyd's Sequential Triangle Nested Loop Trace (Lab 9, Ex. 5)",
+            "masriTitle": "تتبّع مثلث الأرقام المتتالية (**Floyd's Triangle**) في `Lab 9` م ٥",
             "problem": "Trace the exact output printed across 3 rows of Lab 9 Exercise 5's sequential number triangle.",
+            "masriProblem": "تتبّع الناتج الدقيق اللي هيطبع على `3` صفوف في مثلث الأرقام المتتالية بتاع `Lab 9` مثال ٥.",
             "code": "int num = 1;\nfor (int row = 1; row <= 3; row++)\n{\n    for (int col = 1; col <= row; col++)\n    {\n        Console.Write(num + \" \");\n        num++;\n    }\n    Console.WriteLine();\n}",
             "steps": [
               "Start with `num = 1`.",
               "Outer `row = 1`: inner `col` runs `1..1` (1 time) → prints `1 `, `num` becomes `2`, then `WriteLine()` ends row 1.",
               "Outer `row = 2`: inner `col` runs `1..2` (2 times) → `col=1` prints `2 ` (`num=3`); `col=2` prints `3 ` (`num=4`), then `WriteLine()` ends row 2.",
               "Outer `row = 3`: inner `col` runs `1..3` (3 times) → prints `4 `, `5 `, `6 ` (`num` ends at `7`), then `WriteLine()` ends row 3."
+            ],
+            "masriSteps": [
+              "ابدأ بـ `num = 1` قبل اللوب.",
+              "الصف `row = 1`: اللوب الداخلية `col` بتلف `1..1` (مرة واحدة) ← تطبع `1 ` وتخلي `num = 2`، وبعدها `WriteLine()` تنزل سطر.",
+              "الصف `row = 2`: الداخلية `col` بتلف `1..2` (مرتين) ← عند `col = 1` تطبع `2 ` (`num = 3`)؛ وعند `col = 2` تطبع `3 ` (`num = 4`)، وبعدها سطر جديد.",
+              "الصف `row = 3`: الداخلية `col` بتلف `1..3` (`3` مرات) ← تطبع `4 ` و `5 ` و `6 ` (وينتهي `num` عند `7`)، وبعدها سطر جديد."
             ],
             "traceTable": {
               "headers": ["row", "col values", "Numbers Printed on Row", "num after row"],
@@ -1027,7 +1209,8 @@
                 ["3", "1, 2, 3", "4 5 6 ", "7"]
               ]
             },
-            "finalAnswer": "Row 1: 1 | Row 2: 2 3 | Row 3: 4 5 6"
+            "finalAnswer": "Row 1: 1 | Row 2: 2 3 | Row 3: 4 5 6",
+            "masriFinalAnswer": "الصف `1`: `1` | الصف `2`: `2 3` | الصف `3`: `4 5 6`"
           }
         ]
       },
@@ -1035,39 +1218,59 @@
         "id": "cse014-6-3",
         "number": "6.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What subtle loop bugs cause infinite loops or off-by-one answers?",
+        "masriGuidingQuestion": "إيه الأخطاء الخفية في الحلقات اللي بتعمل **Infinite Loop** أو **Off-by-One Error**؟",
         "content": "Check these four high-frequency loop traps.",
+        "masriContent": "راجع فخاخ الحلقات الأربعة المتكررة دي كويس.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 6 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٦",
             "items": [
               "`continue` inside a `while` loop trap: if you place `continue;` BEFORE `i++;` in a `while` loop, `i` never increments and the program freezes in an INFINITE loop!",
               "Nested `break` scope: `break;` inside an INNER loop exits ONLY the inner loop—the outer loop continues to its next iteration!",
               "Off-by-one counting: `for (int i = 0; i <= 10; i += 2)` prints `0, 2, 4, 6, 8, 10` (6 numbers, NOT 5!).",
               "Loop variable scope: `for (int i = 0; i < 5; i++)` scopes `i` strictly to the `for` loop—printing `i` after the loop fails to compile unless `int i;` was declared before `for`."
+            ],
+            "masriItems": [
+              "فخ `continue` جوّا `while`: لو حطّيت `continue;` قبل `i++;` في `while`، المتغير `i` عمره ما هيزيد والبرنامج هيخش في **Infinite Loop**!",
+              "نطاق `break` في الحلقات المتداخلة: جملة `break;` جوّا اللوب الداخلية بتكسر الداخلية بس — الخارجية بتكمّل لفاتها عادي!",
+              "فخ **Off-by-One Error**: الحلقة `for (int i = 0; i <= 10; i += 2)` بتطبع `0, 2, 4, 6, 8, 10` (دول `6` أرقام مش `5`!).",
+              "نطاق عداد اللوب (**Variable Scope**): العداد `i` في `for (int i = 0; i < 5; i++)` بيعيش جوّا الـ `for` بس — طباعة `i` بعد اللوب بتدّي **Compile Error** إلا لو عرّفت `int i;` قبل الـ `for`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 6 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٦",
             "items": [
               {
                 "question": "How many times does `int x = 10; do { Console.Write(x); x++; } while (x < 5);` print?",
+                "masriQuestion": "كام مرة هيطبع الكود `int x = 10; do { Console.Write(x); x++; } while (x < 5);`؟",
                 "code": "int x = 10;\ndo\n{\n    Console.Write(x);\n    x++;\n} while (x < 5);",
                 "answer": "Once (prints `10`)",
-                "explanation": "`do-while` executes the body once before checking `11 < 5` (false)."
+                "masriAnswer": "مرة واحدة (بيطبع `10`)",
+                "explanation": "`do-while` executes the body once before checking `11 < 5` (false).",
+                "masriExplanation": "لأن `do-while` بتنفّذ الجسم مرة الأول قبل ما تفحص `11 < 5` (`false`)."
               },
               {
                 "question": "How many total `*` characters are printed by `for (int r = 1; r <= 5; r++) for (int c = 1; c <= r; c++) Console.Write(\"*\");`?",
+                "masriQuestion": "كام نجمة `*` بالإجمالي هيطبعها `for (int r = 1; r <= 5; r++) for (int c = 1; c <= r; c++) Console.Write(\"*\");`؟",
                 "answer": "15",
-                "explanation": "1 + 2 + 3 + 4 + 5 = 5 × 6 / 2 = 15 stars."
+                "masriAnswer": "`15`",
+                "explanation": "1 + 2 + 3 + 4 + 5 = 5 × 6 / 2 = 15 stars.",
+                "masriExplanation": "مجموع اللفات `1 + 2 + 3 + 4 + 5 = 5 × 6 / 2 = 15` نجمة."
               },
               {
                 "question": "In Lab 6 Ex. 6 (`1 2 3 4 / 5 6 7 8 / 9 10 11 12 / 13 14 15 16`), what are the outer and inner loop bounds?",
+                "masriQuestion": "في `Lab 6` م ٦ (`1 2 3 4 / 5 6 7 8 / 9 10 11 12 / 13 14 15 16`)، إيه حدود اللوب الخارجية والداخلية؟",
                 "answer": "Outer `row = 1..4`, inner `col = 1..4` with an incrementing counter `num++` initialized to `1`.",
-                "explanation": "4 rows × 4 columns = 16 sequential numbers."
+                "masriAnswer": "الخارجية `row = 1..4` والداخلية `col = 1..4` مع عداد متزايد `num++` بيبدأ من `1`.",
+                "explanation": "4 rows × 4 columns = 16 sequential numbers.",
+                "masriExplanation": "لأن الشبكة `4` صفوف × `4` أعمدة = `16` رقم متتالي."
               }
             ]
           }
@@ -1084,38 +1287,62 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 18,
     "relatedDeck": "Deck 1 · Test Bank Q6–10 & Deck 3 · Labs 7–9",
+    "masriTitle": "الفصل ٧ · المصفوفات أحادية وثنائية البُعد، `foreach`، الترتيب والنسخ",
+    "masriSummary": "إنشاء وفهرسة `int[]` و `int[,]`، الفرق بين `Length` و `GetLength`، الحلقات `for` ضد `foreach`، **Reference Semantics** (النسخ بالمرجع مقابل النسخ المستقل)، و `Array.Sort`/`Reverse`.",
+    "examTraps": [
+      "طريقة C في الأقواس (`int array[5];`) ممنوعة في `C#` وبتدّي **Compile Error** — لازم الأقواس بعد النوع: `int[] array = new int[5];`.",
+      "فخ حدود المصفوفة (**Off-by-One Error** في `Test Bank` س ١٠): لو `int[] x = { 1, 2, 3, 4, 5 };` فآخر فهرس هو `4`، والوصول لـ `x[5]` بيضرب `IndexOutOfRangeException` وقت التشغيل!",
+      "في مصفوفة ثنائية `int[,]` حجمها `3 × 4`، خاصية `m.Length` بترجّع إجمالي العناصر (`12`) مش عدد الصفوف! استخدم `m.GetLength(0)` للصفوف و `m.GetLength(1)` للأعمدة.",
+      "فخ **Shallow Copy vs. Deep Copy**: كتابة `int[] b = a;` مبتعملش مصفوفة جديدة — الاتنين بيشاوروا على نفس المكان في الذاكرة؛ للنسخ المستقل استخدم `a.CopyTo(b, 0)` أو `Array.Copy`."
+    ],
     "sections": [
       {
         "id": "cse014-7-1",
         "number": "7.1",
         "title": "Intuition: Contiguous 0-Based Slots & Reference Remote Controls",
+        "masriTitle": "الحدس البرمجي: خانات متجاورة بتبدأ من الصفر وريموت كنترول مشترك",
         "guidingQuestion": "Why does `x[5]` crash a 5-element array, and why does `int[] b = a;` cause changes in `b` to mutate `a`?",
+        "masriGuidingQuestion": "ليه `x[5]` بيوقّع برنامج فيه مصفوفة من `5` عناصر، وليه `int[] b = a;` بيخلّي أي تعديل في `b` يغيّر `a`؟",
         "content": "Arrays are heavily tested in `CSE014 Test Bank.pdf` (5 out of 10 questions!). Master their declaration syntax, 0-based bounds, 2D indexing, and reference-copy behavior.",
+        "masriContent": "المصفوفات (**Arrays**) عليها نص أسئلة `CSE014 Test Bank.pdf` (`5` من `10` أسئلة!). لازم تبقى حافظ طرق تعريفها وحدودها اللي بتبدأ من `0` والفهرسة الثنائية وسلوك النسخ بالمرجع (**Reference Semantics**).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Numbered Lockers Starting at 0 & Shared Remote Controls",
+            "masriTitle": "النموذج الذهني: دواليب مترقّمة من 0 وريموتين لنفس التلفزيون",
             "body": "When you write `int[] x = new int[5];`, C# allocates 5 contiguous integer lockers on the heap numbered `0, 1, 2, 3, 4` (automatically zero-initialized to `0`). There is NO locker `5`—touching `x[5]` immediately throws a runtime `IndexOutOfRangeException`!\n\nBecause an array is a REFERENCE TYPE, variable `x` does not hold the 5 numbers inside itself; it holds the memory address (like a TV remote control pointing to the array on the heap). Writing `int[] y = x;` just duplicates the remote control—both `x` and `y` still control the EXACT SAME array! To create a genuinely separate second array, allocate `int[] y = new int[x.Length];` and call `x.CopyTo(y, 0);`.",
-            "keyTakeaway": "Valid indices run `0` to `Length - 1`; `int[] b = a;` copies only the reference (shared elements); 2D arrays use `int[row, col]` with `GetLength(0)` for rows and `GetLength(1)` for columns."
+            "masriBody": "لما تكتب `int[] x = new int[5];`، لغة `C#` بتحجز `5` خانات متجاورة في الـ **Heap** أرقامهم `0, 1, 2, 3, 4` (ومصفّرين تلقائيًا بـ `0`). مفيش خانة رقم `5` خالص — فلو لمست `x[5]` البرنامج بيضرب فورًا بـ `IndexOutOfRangeException`!\n\nوعشان المصفوفة **Reference Type** (**Reference Semantics**)، المتغير `x` مش شايل الأرقام جواه؛ هو شايل عنوان المصفوفة في الذاكرة (زي ريموت تلفزيون). فكتابة `int[] y = x;` (**Shallow Copy** / مشاركة مرجع) بتعمل ريموت تاني بيتحكم في نفس التلفزيون بالظبط! لو عايز نسخة مستقلة بجد (**Deep Copy** للعناصر)، احجز مصفوفة جديدة `int[] y = new int[x.Length];` وبعدها استدعي `x.CopyTo(y, 0);` (أو `Array.Copy`).",
+            "keyTakeaway": "Valid indices run `0` to `Length - 1`; `int[] b = a;` copies only the reference (shared elements); 2D arrays use `int[row, col]` with `GetLength(0)` for rows and `GetLength(1)` for columns.",
+            "masriKeyTakeaway": "الفهارس الصحيحة من `0` إلى `Length - 1`؛ و `int[] b = a;` بينسخ المرجع بس (عناصر مشتركة)؛ والمصفوفة الثنائية `int[row, col]` بتستخدم `GetLength(0)` للصفوف و `GetLength(1)` للأعمدة."
           },
           {
             "type": "code",
             "language": "csharp",
             "filename": "Arrays1DAnd2D.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        // 4 valid ways to create a 1D array (Ch. 7.1–7.3 & Lab 7):\n        int[] a1 = new int[4];\n        int[] a2 = new int[4] { 3, 1, 8, 6 };\n        int[] a3 = new int[] { 3, 1, 8, 6 };\n        int[] a4 = { 3, 1, 8, 6 };\n\n        Array.Sort(a4);    // Ascending:  { 1, 3, 6, 8 }\n        Array.Reverse(a4); // Descending: { 8, 6, 3, 1 }\n\n        // 2D Array: 3 rows x 4 columns\n        int[,] m = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 }, { 9, 10, 11, 12 } };\n        Console.WriteLine(m[1, 3]); // Row 1, Col 3 -> 8\n    }\n}",
-            "caption": "Sort + Reverse gives descending order; m[1, 3] accesses row index 1, column index 3."
+            "caption": "Sort + Reverse gives descending order; m[1, 3] accesses row index 1, column index 3.",
+            "masriCaption": "`Array.Sort` وبعدها `Array.Reverse` بتدّي ترتيب تنازلي؛ و `m[1, 3]` بتوصل للصف `1` والعمود `3` (قيمته `8`)."
           },
           {
             "type": "decisionMatrix",
             "title": "C# Array Syntax & API Matrix (Ch. 7 & Labs 7–9)",
+            "masriTitle": "جدول صياغة ودوال المصفوفات في C# (فصل ٧ و `Labs 7–9`)",
             "headers": ["Task / Expression", "Exact C# Syntax", "Common Trap to Avoid"],
+            "masriHeaders": ["المهمة / التعبير", "الصيغة الدقيقة في `C#`", "الفخ اللي تتجنّبه"],
             "rows": [
               ["Declare array of 5 ints", "`int[] arr = new int[5];`", "`int arr[5];` and `int[5] arr;` are COMPILE ERRORS!"],
               ["First & last element of `arr`", "`arr[0]` and `arr[arr.Length - 1]`", "`arr[arr.Length]` throws `IndexOutOfRangeException`"],
               ["Read-only traversal of all items", "`foreach (int item in arr)`", "Cannot reassign `item = 0;` or know index directly in `foreach`"],
               ["Independent clone of `a` into `b`", "`int[] b = new int[a.Length]; a.CopyTo(b, 0);`", "`int[] b = a;` aliases the SAME array in memory"],
               ["2D array total items vs rows vs cols", "`m.Length` (total) · `m.GetLength(0)` (rows) · `m.GetLength(1)` (cols)", "Using `m.Length` as outer row bound crashes a 2D loop!"]
+            ],
+            "masriRows": [
+              ["تعريف مصفوفة من `5` أرقام `int`", "`int[] arr = new int[5];`", "`int arr[5];` و `int[5] arr;` الاتنين **Compile Error**!"],
+              ["أول وآخر عنصر في `arr`", "`arr[0]` و `arr[arr.Length - 1]`", "`arr[arr.Length]` بيضرب `IndexOutOfRangeException`"],
+              ["المرور للقراءة فقط على كل العناصر", "`foreach (int item in arr)`", "ممنوع تعدّل `item = 0;` ومبتعرفش الفهرس مباشرة في `foreach`"],
+              ["نسخة مستقلة من `a` جوّا `b`", "`int[] b = new int[a.Length]; a.CopyTo(b, 0);`", "`int[] b = a;` بيشارك نفس المصفوفة في الذاكرة (ملاحظة: **Jagged Array** بتتكتب `int[][]`)"],
+              ["إجمالي عناصر وصفوف وأعمدة مصفوفة `2D`", "`m.Length` (الإجمالي) · `m.GetLength(0)` (الصفوف) · `m.GetLength(1)` (الأعمدة)", "استخدام `m.Length` كحد للصفوف في لوب `2D` بيوقّع البرنامج!"]
             ]
           }
         ]
@@ -1124,14 +1351,19 @@
         "id": "cse014-7-2",
         "number": "7.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you trace reference-copy mutations and 2D matrix even/odd sums?",
+        "masriGuidingQuestion": "إزاي تتتبع تعديل المصفوفة عبر مرجع مشترك ومجموع الزوجي والفردي في مصفوفة `2D`؟",
         "content": "Trace both problems cold before revealing the step-by-step tables.",
+        "masriContent": "تتبّع المسألتين بإيدك الأول قبل ما تكشف الجداول.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "1D Array Stride Loop & Reference Aliasing Trace (Test Bank Q6 & Ch. 7.6)",
+            "masriTitle": "تتبّع قفزات الحلقة والمشاركة بالمرجع في `1D Array` (`Test Bank` س ٦ وفصل 7.6)",
             "problem": "Trace the exact output of the C# code below.",
+            "masriProblem": "تتبّع الناتج الدقيق لكود `C#` اللي تحت.",
             "code": "int[] a = { 2, 4, 6, 8 };\nint[] b = a;\nb[2] = 10;\nint sum = 0;\nfor (int i = 0; i < a.Length; i += 2)\n{\n    sum += a[i];\n}\nConsole.WriteLine(sum);",
             "steps": [
               "Line 1 creates `{ 2, 4, 6, 8 }` on the heap (`a.Length == 4`).",
@@ -1139,6 +1371,13 @@
               "Line 3 (`b[2] = 10;`) mutates index 2 of the shared array from `6` to `10` → array is now `{ 2, 4, 10, 8 }`.",
               "Line 5 (`i = 0`, `0 < 4`): `sum = 0 + a[0] = 2`; `i += 2` sets `i = 2`.",
               "Next (`i = 2`, `2 < 4`): `sum = 2 + a[2] = 2 + 10 = 12`; `i += 2` sets `i = 4` (`4 < 4` false → stop). Prints `12`."
+            ],
+            "masriSteps": [
+              "السطر `1` بينشئ `{ 2, 4, 6, 8 }` في الـ **Heap** (`a.Length == 4`).",
+              "السطر `2` (`int[] b = a;`) بينسخ المرجع بس (**Reference Semantics**)، فـ `b` و `a` بيشاوروا على نفس المصفوفة.",
+              "السطر `3` (`b[2] = 10;`) بيغيّر الفهرس `2` في المصفوفة المشتركة من `6` إلى `10` ← المصفوفة بقت `{ 2, 4, 10, 8 }`.",
+              "اللفة `1` (`i = 0`, `0 < 4`): `sum = 0 + a[0] = 2`؛ وبعدها `i += 2` بتخلي `i = 2`.",
+              "اللفة `2` (`i = 2`, `2 < 4`): `sum = 2 + a[2] = 2 + 10 = 12`؛ وبعدها `i += 2` بتخلي `i = 4` (`4 < 4` = `false` ← خروج). يطبع `12`."
             ],
             "traceTable": {
               "headers": ["Step", "Shared Array {a, b}", "i", "sum", "Output"],
@@ -1150,18 +1389,27 @@
                 ["Print", "{ 2, 4, 10, 8 }", "4 (exit)", "12", "12"]
               ]
             },
-            "finalAnswer": "12"
+            "finalAnswer": "12",
+            "masriFinalAnswer": "`12`"
           },
           {
             "type": "workedExample",
             "title": "2D Matrix Even vs. Odd Element Sum Trace (Lab 9, Ex. 11)",
+            "masriTitle": "تتبّع مجموع العناصر الزوجية والفردية في مصفوفة `2D` (`Lab 9` م ١١)",
             "problem": "Trace `evenSum`, `oddSum`, and the printed output for this 2×3 2D array.",
+            "masriProblem": "تتبّع قيم `evenSum` و `oddSum` والناتج المطبوع للمصفوفة الثنائية `2×3` اللي تحت.",
             "code": "int[,] m = { { 3, 8, 2 }, { 5, 1, 6 } };\nint evenSum = 0, oddSum = 0;\nfor (int r = 0; r < m.GetLength(0); r++)\n{\n    for (int c = 0; c < m.GetLength(1); c++)\n    {\n        if (m[r, c] % 2 == 0) evenSum += m[r, c];\n        else oddSum += m[r, c];\n    }\n}\nConsole.WriteLine(evenSum + \" \" + oddSum);",
             "steps": [
               "`m.GetLength(0)` = 2 rows (`r = 0, 1`); `m.GetLength(1)` = 3 columns (`c = 0, 1, 2`).",
               "Row 0: `m[0,0]=3` (odd → `oddSum=3`); `m[0,1]=8` (even → `evenSum=8`); `m[0,2]=2` (even → `evenSum=10`).",
               "Row 1: `m[1,0]=5` (odd → `oddSum=8`); `m[1,1]=1` (odd → `oddSum=9`); `m[1,2]=6` (even → `evenSum=16`).",
               "Line 11 prints `16 9`."
+            ],
+            "masriSteps": [
+              "عدد الصفوف `m.GetLength(0) = 2` (`r = 0, 1`)؛ وعدد الأعمدة `m.GetLength(1) = 3` (`c = 0, 1, 2`).",
+              "الصف `0`: `m[0,0] = 3` (فردي ← `oddSum = 3`)؛ `m[0,1] = 8` (زوجي ← `evenSum = 8`)؛ `m[0,2] = 2` (زوجي ← `evenSum = 10`).",
+              "الصف `1`: `m[1,0] = 5` (فردي ← `oddSum = 8`)؛ `m[1,1] = 1` (فردي ← `oddSum = 9`)؛ `m[1,2] = 6` (زوجي ← `evenSum = 16`).",
+              "السطر `11` بيطبع `16 9`."
             ],
             "traceTable": {
               "headers": ["(r, c)", "m[r, c]", "Parity", "evenSum", "oddSum"],
@@ -1174,7 +1422,8 @@
                 ["(1, 2)", "6", "even", "16", "9"]
               ]
             },
-            "finalAnswer": "16 9"
+            "finalAnswer": "16 9",
+            "masriFinalAnswer": "`16 9`"
           }
         ]
       },
@@ -1182,38 +1431,58 @@
         "id": "cse014-7-3",
         "number": "7.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which array traps show up directly in the official Test Bank?",
+        "masriGuidingQuestion": "إيه فخاخ المصفوفات اللي بتيجي مباشرةً في `Test Bank` الرسمي؟",
         "content": "Review all four traps below.",
+        "masriContent": "راجع الفخاخ الأربعة دول كويس قبل ما تنقل على الدوال (**Methods**).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 7 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٧",
             "items": [
               "C-style bracket placement (`int array[5];`) is ILLEGAL in C#—brackets MUST follow the type: `int[] array = new int[5];`.",
               "Out-of-bounds off-by-one (Test Bank Q10): for `int[] x = { 1, 2, 3, 4, 5 };`, `x[5]` throws a runtime error (`IndexOutOfRangeException`).",
               "2D syntax uses ONE comma inside single brackets (`int[,] x` and `x[1, 3]`), whereas `Length` on a `3 × 4` `int[,]` returns `12` (not `3`!).",
               "In `a.CopyTo(b, startIndex)` (Ch. 7.6), the second argument is the destination start index in `b` (e.g., `a.CopyTo(b, 1)` leaves `b[0]` untouched and copies into `b[1..]`)."
+            ],
+            "masriItems": [
+              "كتابة الأقواس بأسلوب C (`int array[5];`) ممنوعة في `C#` — لازم الأقواس بعد النوع: `int[] array = new int[5];`.",
+              "فخ الخروج عن الحدود (**Off-by-One Error** في `Test Bank` س ١٠): في `int[] x = { 1, 2, 3, 4, 5 };`، الوصول لـ `x[5]` بيضرب **Runtime Error** (`IndexOutOfRangeException`).",
+              "المصفوفة الثنائية بتاخد فاصلة واحدة جوّا قوس واحد (`int[,] x` و `x[1, 3]`)، وخاصية `Length` لمصفوفة `3 × 4` بترجّع `12` (مش `3`!).",
+              "في `a.CopyTo(b, startIndex)` (فصل 7.6)، تاني معامل هو فهرس البداية في `b` (مثلًا `a.CopyTo(b, 1)` بيسيب `b[0]` زي ما هو وينسخ بدايةً من `b[1]`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 7 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٧",
             "items": [
               {
                 "question": "Given `int[,] x = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 } };`, what are `x.Length`, `x.GetLength(0)`, and `x[1, 2]`?",
+                "masriQuestion": "لو عندك `int[,] x = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 } };`، قيم `x.Length` و `x.GetLength(0)` و `x[1, 2]` كام؟",
                 "answer": "`x.Length` = `8`, `x.GetLength(0)` = `2`, `x[1, 2]` = `7`",
-                "explanation": "2 rows × 4 columns = 8 total elements; row 1 is `{5, 6, 7, 8}` where index 2 is `7`."
+                "masriAnswer": "`x.Length = 8`، و `x.GetLength(0) = 2`، و `x[1, 2] = 7`",
+                "explanation": "2 rows × 4 columns = 8 total elements; row 1 is `{5, 6, 7, 8}` where index 2 is `7`.",
+                "masriExplanation": "صفّين × `4` أعمدة = `8` عناصر بالإجمالي؛ والصف `1` هو `{5, 6, 7, 8}` وعنصره عند فهرس `2` هو `7`."
               },
               {
                 "question": "What happens if you try to modify the iteration variable inside `foreach (int n in arr) { n = n * 2; }`?",
+                "masriQuestion": "إيه اللي يحصل لو حاولت تعدّل متغير التكرار جوّا `foreach (int n in arr) { n = n * 2; }`؟",
                 "answer": "Compilation Error (CS1656)",
-                "explanation": "The `foreach` iteration variable `n` is read-only in C#; use a `for` loop with `arr[i] *= 2;` to mutate array elements."
+                "masriAnswer": "خطأ ترجمة (**Compilation Error** `CS1656`)",
+                "explanation": "The `foreach` iteration variable `n` is read-only in C#; use a `for` loop with `arr[i] *= 2;` to mutate array elements.",
+                "masriExplanation": "متغير التكرار `n` في `foreach` للقراءة فقط (**Read-Only**) في `C#`؛ عشان تعدّل عناصر المصفوفة استخدم `for` مع `arr[i] *= 2;`."
               },
               {
                 "question": "What are the default initial values of `new int[3]`, `new bool[2]`, and `new string[2]` in C#?",
+                "masriQuestion": "إيه القيم الافتراضية لعناصر `new int[3]` و `new bool[2]` و `new string[2]` في `C#`؟",
                 "answer": "`0` for `int`, `false` for `bool`, and `null` for `string`",
-                "explanation": "C# automatically zero-initializes all elements of newly allocated arrays."
+                "masriAnswer": "`0` للـ `int`، و `false` للـ `bool`، و `null` للـ `string`",
+                "explanation": "C# automatically zero-initializes all elements of newly allocated arrays.",
+                "masriExplanation": "لغة `C#` بتصفر تلقائيًا كل عناصر أي مصفوفة جديدة تتعمل بـ `new`."
               }
             ]
           }
