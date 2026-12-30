@@ -33,6 +33,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -44,7 +45,8 @@ import { sound } from "@/lib/sound";
 import { hasArabic } from "@/lib/text";
 import { normalizeSearchText } from "@/lib/search";
 
-type StudioSubView = "models" | "builder" | "browser";
+type PracticeTopView = "bank" | "studio";
+type StudioSubView = "models" | "builder";
 type BuilderScope =
   | "all"
   | "mcq"
@@ -100,8 +102,13 @@ export function BanksTab({
   const handledSmartParamRef = useRef(false);
   const handledQuickParamRef = useRef<string | null>(null);
 
-  const [subView, setSubView] = useState<StudioSubView>(
-    paramSub === "browser" ? "browser" : "models"
+  const [topView, setTopView] = useState<PracticeTopView>(
+    paramSub === "models" || paramSub === "builder" || paramSub === "studio"
+      ? "studio"
+      : "bank"
+  );
+  const [studioView, setStudioView] = useState<StudioSubView>(
+    paramSub === "builder" ? "builder" : "models"
   );
   const [activeSession, setActiveSession] = useState<ActiveQuizSession | null>(
     null
@@ -126,15 +133,21 @@ export function BanksTab({
   // Bank Browser state
   const [searchQuery, setSearchQuery] = useState(paramQuery ?? "");
 
-  // Sync deep-linked Spotlight browser jumps (leave exact ?q= deep links to SharedQuestionModal)
+  // Sync deep-linked sub-view params (leave exact ?q= deep links to SharedQuestionModal)
   useEffect(() => {
-    if (paramSub === "browser") {
-      setSubView("browser");
+    if (paramSub === "browser" || paramSub === "bank") {
+      setTopView("bank");
       setActiveSession(null);
       setCompletedResult(null);
       if (paramQuery !== null) {
         setSearchQuery(paramQuery);
       }
+    } else if (paramSub === "studio" || paramSub === "models") {
+      setTopView("studio");
+      setStudioView("models");
+    } else if (paramSub === "builder") {
+      setTopView("studio");
+      setStudioView("builder");
     }
   }, [paramSub, paramQuery]);
   const [browserLecture, setBrowserLecture] = useState<string>("all");
@@ -162,16 +175,20 @@ export function BanksTab({
     [questions, lectures]
   );
 
-  const subViewOptions = useMemo(
+  const topViewOptions = useMemo(
+    () => [
+      { value: "bank" as const, label: copy.workspace.banks.topViews.bank },
+      { value: "studio" as const, label: copy.workspace.banks.topViews.studio },
+    ],
+    [copy]
+  );
+
+  const studioSubViewOptions = useMemo(
     () => [
       { value: "models" as const, label: copy.workspace.banks.subViews.models },
       {
         value: "builder" as const,
         label: copy.workspace.banks.subViews.builder,
-      },
-      {
-        value: "browser" as const,
-        label: copy.workspace.banks.subViews.browser,
       },
     ],
     [copy]
@@ -269,7 +286,8 @@ export function BanksTab({
     }
   }, [smartLaunchNonce, handleLaunchSmartSession]);
 
-  // Launch targeted Lecture Drill when triggered from LearnTab
+  // Launch targeted Lecture/Unit Drill when triggered from LearnTab
+  // Falls back cleanly to a 5-question practice set when a unit has 0 explicitly mapped questions
   useEffect(() => {
     if (
       lectureDrillRequest &&
@@ -277,17 +295,40 @@ export function BanksTab({
       lectureDrillRequest.nonce !== lastHandledLectureNonceRef.current
     ) {
       lastHandledLectureNonceRef.current = lectureDrillRequest.nonce;
+      if (!questions.length) return;
       const lecQs = questions.filter(
         (q) => q.lectureId === lectureDrillRequest.lectureId
       );
-      if (!lecQs.length) return;
       const lec = lectures.find(
         (l) => l.id === lectureDrillRequest.lectureId
       );
+
+      if (lecQs.length > 0) {
+        launchNewSession({
+          title: lec ? `${subject.code} · ${lec.title}` : subject.code,
+          mode: "practice",
+          qs: lecQs,
+          timerMinutes: 0,
+          shuffleQuestions: false,
+          shuffleOptions: true,
+        });
+        return;
+      }
+
+      // Clean 5-question fallback so a unit without explicitly mapped questions never dead-ends
+      const unseen = questions.filter((q) => !masteryState.questions[q.id]);
+      const fallbackQs =
+        unseen.length >= 5
+          ? shuffleArray(unseen).slice(0, 5)
+          : buildSmartSession(subject.id, questions, masteryState, 5).questions;
+      if (!fallbackQs.length) return;
+
       launchNewSession({
-        title: lec ? `${subject.code} · ${lec.title}` : subject.code,
+        title: lec
+          ? `${subject.code} · ${lec.title}`
+          : copy.quickPractice.warmupSessionTitle(subject.code),
         mode: "practice",
-        qs: lecQs,
+        qs: fallbackQs,
         timerMinutes: 0,
         shuffleQuestions: false,
         shuffleOptions: true,
@@ -297,7 +338,10 @@ export function BanksTab({
     lectureDrillRequest,
     questions,
     lectures,
+    masteryState,
+    subject.id,
     subject.code,
+    copy.quickPractice,
     launchNewSession,
   ]);
 
@@ -384,7 +428,7 @@ export function BanksTab({
       } else {
         handleLaunchSmartSession();
       }
-      router.replace(`/subjects/${subject.id}?tab=banks`, { scroll: false });
+      router.replace(`/subjects/${subject.id}?tab=practice`, { scroll: false });
       return;
     }
     if (!paramQuick) {
@@ -394,7 +438,7 @@ export function BanksTab({
     if (paramSmart === "1" && !handledSmartParamRef.current) {
       handledSmartParamRef.current = true;
       handleLaunchSmartSession();
-      router.replace(`/subjects/${subject.id}?tab=banks`, { scroll: false });
+      router.replace(`/subjects/${subject.id}?tab=practice`, { scroll: false });
     } else if (paramSmart !== "1") {
       handledSmartParamRef.current = false;
     }
@@ -636,50 +680,61 @@ export function BanksTab({
         />
       </div>
 
-      {/* Studio Sub-Navigation */}
+      {/* Practice Top-Level Switcher: Question Bank | Exam Studio */}
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="overflow-x-auto max-w-full">
-          <SegmentedControl<StudioSubView>
-            options={subViewOptions}
-            value={subView}
-            onChange={setSubView}
-            ariaLabel={copy.workspace.tabs.banks}
+          <SegmentedControl<PracticeTopView>
+            options={topViewOptions}
+            value={topView}
+            onChange={setTopView}
+            ariaLabel={copy.workspace.tabs.practice}
             size="sm"
           />
         </div>
 
-        {subView === "models" && (
+        {topView === "studio" && (
           <div className="flex flex-wrap items-center gap-2.5">
-            <SegmentedControl<QuizSessionMode>
-              options={modelModeOptions}
-              value={modelMode}
-              onChange={setModelMode}
-              ariaLabel={copy.workspace.banks.models.modeLabel}
+            <SegmentedControl<StudioSubView>
+              options={studioSubViewOptions}
+              value={studioView}
+              onChange={setStudioView}
+              ariaLabel={copy.workspace.banks.topViews.studio}
               size="sm"
             />
-            <button
-              type="button"
-              onClick={() => {
-                sound.toggle(!showMatrix);
-                setShowMatrix((v) => !v);
-              }}
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              <Table2 className="h-3.5 w-3.5" strokeWidth={1.6} />
-              <span>
-                {showMatrix
-                  ? copy.workspace.banks.models.hideMatrixBtn
-                  : copy.workspace.banks.models.coverageMatrixBtn}
-              </span>
-            </button>
+            {studioView === "models" && (
+              <>
+                <SegmentedControl<QuizSessionMode>
+                  options={modelModeOptions}
+                  value={modelMode}
+                  onChange={setModelMode}
+                  ariaLabel={copy.workspace.banks.models.modeLabel}
+                  size="sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.toggle(!showMatrix);
+                    setShowMatrix((v) => !v);
+                  }}
+                  className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] surface-card hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <Table2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>
+                    {showMatrix
+                      ? copy.workspace.banks.models.hideMatrixBtn
+                      : copy.workspace.banks.models.coverageMatrixBtn}
+                  </span>
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
 
       {/* ===================================================================
-          SUB-VIEW 1: EXAM MODELS + LECTURE COVERAGE MATRIX
+          EXAM STUDIO -> EXAM MODELS + LECTURE COVERAGE MATRIX
          =================================================================== */}
-      {subView === "models" && (
+      {topView === "studio" && studioView === "models" && (
         <div className="space-y-5">
           <p className="text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
             {copy.workspace.banks.models.subtitle}
@@ -894,9 +949,9 @@ export function BanksTab({
       )}
 
       {/* ===================================================================
-          SUB-VIEW 2: CUSTOM SESSION BUILDER
+          EXAM STUDIO -> CUSTOM SESSION BUILDER
          =================================================================== */}
-      {subView === "builder" && (
+      {topView === "studio" && studioView === "builder" && (
         <SpecularCard as="section" className="rounded-2xl p-6 sm:p-8 max-w-3xl space-y-6">
           <div>
             <h2 className="text-[20px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
@@ -1120,9 +1175,9 @@ export function BanksTab({
       )}
 
       {/* ===================================================================
-          SUB-VIEW 3: BANK BROWSER
+          QUESTION BANK (SEARCHABLE BANK BROWSER)
          =================================================================== */}
-      {subView === "browser" && (
+      {topView === "bank" && (
         <div className="space-y-5">
           {/* Search & Filters Panel */}
           <div className="surface-card rounded-2xl p-5 space-y-4 no-print">
@@ -1384,13 +1439,13 @@ export function BanksTab({
                       </p>
 
                       {q.code && (
-                        <pre
-                          dir="ltr"
-                          lang="en"
-                          className="overflow-x-auto rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] text-left"
-                        >
-                          <code>{q.code}</code>
-                        </pre>
+                        <CodeSnippetCard
+                          code={q.code}
+                          subjectId={subject.id}
+                          subjectCode={subject.code}
+                          filename={`${q.id}.cs`}
+                          compact
+                        />
                       )}
 
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">

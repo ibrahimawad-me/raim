@@ -91,6 +91,7 @@ export default function CompilerPage() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedOut, setCopiedOut] = useState(false);
   const [handoffFilename, setHandoffFilename] = useState<string | null>(null);
+  const [handoffSource, setHandoffSource] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<MobilePaneTab>("code");
   const [expandedPane, setExpandedPane] = useState<ExpandedPane>("none");
   const [editorSplitPct, setEditorSplitPct] = useState<number>(DEFAULT_EDITOR_PCT);
@@ -100,6 +101,7 @@ export default function CompilerPage() {
 
   const hydratedRef = useRef(false);
   const handoffCheckedRef = useRef(false);
+  const draftLockedByHandoffRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const activeRunIdRef = useRef(0);
   const cooldownUntilRef = useRef(0);
@@ -129,16 +131,18 @@ export default function CompilerPage() {
     const handoff = consumeCompilerHandoff();
     if (handoff) {
       const nextPresets = COMPILER_PRESETS[handoff.language];
+      draftLockedByHandoffRef.current = true;
       setLanguage(handoff.language);
       setPresetId(nextPresets[0].id);
       setCode(handoff.code);
       setHandoffFilename(handoff.filename ?? null);
+      setHandoffSource(handoff.sourceTitle);
       setStdin("");
       setResult(null);
       setCodeEditedSinceRun(false);
       setMobileTab("code");
       hydratedRef.current = true;
-      showToast(copyRef.current.compilerPage.loadedFromLearn(handoff.sourceTitle));
+      showToast(copyRef.current.compilerPage.loadedFromNotice(handoff.sourceTitle));
       return;
     }
 
@@ -184,8 +188,15 @@ export default function CompilerPage() {
   }, [showToast]);
 
   // Persist current language, code, stdin, and split layout to localStorage
+  // Skips overwriting existing saved drafts during a read-only handoff until the student edits
   useEffect(() => {
-    if (!hydratedRef.current || typeof window === "undefined") return;
+    if (
+      !hydratedRef.current ||
+      draftLockedByHandoffRef.current ||
+      typeof window === "undefined"
+    ) {
+      return;
+    }
     try {
       const payload: StoredCompilerDraft = {
         language,
@@ -325,16 +336,19 @@ export default function CompilerPage() {
   }, [handleRun]);
 
   const handleCodeChange = useCallback((nextCode: string) => {
+    draftLockedByHandoffRef.current = false;
     setCode(nextCode);
     setCodeEditedSinceRun(true);
   }, []);
 
   const handleLanguageChange = (nextLang: CompilerLanguage) => {
+    draftLockedByHandoffRef.current = false;
     activeRunIdRef.current += 1;
     cancelInFlight();
     setRunning(false);
     setLanguage(nextLang);
     setHandoffFilename(null);
+    setHandoffSource(null);
     const nextPresets = COMPILER_PRESETS[nextLang];
     const match =
       nextPresets.find((p) => p.id === presetId) ?? nextPresets[0];
@@ -346,11 +360,13 @@ export default function CompilerPage() {
   };
 
   const handlePresetChange = (nextId: string) => {
+    draftLockedByHandoffRef.current = false;
     sound.tick();
     activeRunIdRef.current += 1;
     cancelInFlight();
     setRunning(false);
     setHandoffFilename(null);
+    setHandoffSource(null);
     setPresetId(nextId);
     const match = presets.find((p) => p.id === nextId) ?? presets[0];
     setCode(match.code);
@@ -360,11 +376,13 @@ export default function CompilerPage() {
   };
 
   const handleReset = () => {
+    draftLockedByHandoffRef.current = false;
     sound.tick();
     activeRunIdRef.current += 1;
     cancelInFlight();
     setRunning(false);
     setHandoffFilename(null);
+    setHandoffSource(null);
     setCode(currentPreset.code);
     setStdin(currentPreset.stdin);
     setResult(null);
@@ -711,6 +729,45 @@ export default function CompilerPage() {
     >
       {/* Unified Monochrome Editorial IDE Studio Frame */}
       <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col lg:h-[calc(100dvh-136px)] min-h-[580px]">
+        {/* Subtle One-Line Handoff Notice (e.g. Loaded from CSE014) */}
+        {handoffSource && (
+          <div
+            dir={uiDir}
+            lang={uiLang}
+            className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 px-3.5 sm:px-4 py-1.5 text-[12px] text-[var(--text-secondary)] shrink-0"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] shrink-0"
+              />
+              <span className="truncate font-medium text-[var(--text-primary)]">
+                {copy.compilerPage.loadedFromNotice(handoffSource)}
+              </span>
+              {handoffFilename && (
+                <span
+                  dir="ltr"
+                  className="hidden sm:inline font-mono text-[11px] text-[var(--text-tertiary)]"
+                >
+                  · {handoffFilename}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                sound.tick();
+                setHandoffSource(null);
+              }}
+              aria-label={copy.compilerPage.dismissNotice}
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" strokeWidth={1.6} />
+            </button>
+          </div>
+        )}
+
         {/* Slim Single-Row IDE Toolbar */}
         <div
           dir={uiDir}

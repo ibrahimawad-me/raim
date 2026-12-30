@@ -18,10 +18,12 @@ import {
   Copy,
   FileDown,
   Flag,
+  FolderOpen,
   FunctionSquare,
   HelpCircle,
   Info,
   Lightbulb,
+  Link2,
   ListChecks,
   Loader2,
   Maximize2,
@@ -38,9 +40,14 @@ import type {
   LessonSection,
   SubjectContentBundle,
 } from "@/types/curriculum";
-import { setCompilerHandoff } from "@/lib/compiler";
+import {
+  prepareCSharpSnippetForLab,
+  setCompilerHandoff,
+} from "@/lib/compiler";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { HighlightedCode } from "@/components/ui/CodeEditor";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { OverviewTab } from "@/components/workspace/OverviewTab";
 import { RichText } from "@/components/workspace/RichText";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
@@ -48,7 +55,10 @@ import { useRaim } from "@/lib/providers";
 interface LearnTabProps {
   bundle: SubjectContentBundle;
   activeLessonId: string | null;
+  showOverview?: boolean;
+  onSelectOverview?: () => void;
   onSelectLesson: (lessonId: string) => void;
+  onStartSmartSession?: () => void;
   onPracticeLecture?: (lectureId: string) => void;
   onOpenBanks?: () => void;
 }
@@ -68,7 +78,10 @@ function renderKatexHtml(latex: string, displayMode: boolean): string {
 export function LearnTab({
   bundle,
   activeLessonId,
+  showOverview = false,
+  onSelectOverview,
   onSelectLesson,
+  onStartSmartSession,
   onPracticeLecture,
   onOpenBanks,
 }: LearnTabProps) {
@@ -94,6 +107,7 @@ export function LearnTab({
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedLessonLink, setCopiedLessonLink] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [expandedSolutions, setExpandedSolutions] = useState<
     Record<string, boolean>
@@ -182,10 +196,14 @@ export function LearnTab({
 
   // Keep active mobile lecture pill scrolled into view gently
   useEffect(() => {
-    if (!activeLecture || !mobileRailRef.current) return;
-    const activeBtn = mobileRailRef.current.querySelector<HTMLElement>(
-      `[data-lecture-pill="${activeLecture.id}"]`
-    );
+    if (!mobileRailRef.current) return;
+    const selector = showOverview
+      ? `[data-lecture-pill="__overview__"]`
+      : activeLecture
+        ? `[data-lecture-pill="${activeLecture.id}"]`
+        : null;
+    if (!selector) return;
+    const activeBtn = mobileRailRef.current.querySelector<HTMLElement>(selector);
     if (activeBtn) {
       activeBtn.scrollIntoView({
         behavior: "smooth",
@@ -193,7 +211,22 @@ export function LearnTab({
         inline: "center",
       });
     }
-  }, [activeLecture]);
+  }, [activeLecture, showOverview]);
+
+  // Smoothly scroll to deep-linked sub-section when opening a specific section link
+  useEffect(() => {
+    if (showOverview || !activeLessonId || !activeLecture) return;
+    const isSubSection =
+      activeLecture.sections.length > 1 &&
+      activeLecture.sections[0]?.id !== activeLessonId &&
+      activeLecture.sections.some((sec) => sec.id === activeLessonId);
+    if (!isSubSection || typeof window === "undefined") return;
+    const id = window.requestAnimationFrame(() => {
+      const el = document.getElementById(`sec-${activeLessonId}`);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [activeLessonId, activeLecture, showOverview]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -312,16 +345,39 @@ export function LearnTab({
     );
   };
 
-  const handlePracticeInBanks = () => {
+  const handlePracticeUnit = () => {
     if (!activeLecture) return;
     sound.thock();
-    if (onPracticeLecture && lectureQuestionCount > 0) {
+    if (onPracticeLecture) {
       onPracticeLecture(activeLecture.id);
     } else if (onOpenBanks) {
       onOpenBanks();
-    } else if (onPracticeLecture) {
-      onPracticeLecture(activeLecture.id);
     }
+  };
+
+  const handleCopyLessonLink = async () => {
+    if (!activeLecture) return;
+    sound.tick();
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+    const url = `${origin}/subjects/${subject.id}?tab=learn&unit=${encodeURIComponent(
+      activeLecture.id
+    )}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopiedLessonLink(true);
+    showToast(copy.workspace.learn.lessonLinkCopiedToast);
+    window.setTimeout(() => setCopiedLessonLink(false), 1800);
   };
 
   const handleSaveLecturePdf = async () => {
@@ -370,13 +426,15 @@ export function LearnTab({
       rawLanguage.toLowerCase() === "cpp" || rawLanguage.toLowerCase() === "c++"
         ? "cpp"
         : "csharp";
+    const preparedCode =
+      langNorm === "csharp" ? prepareCSharpSnippetForLab(code) : code;
     setCompilerHandoff({
       language: langNorm,
-      code,
+      code: preparedCode,
       sourceTitle: subject.code,
       filename,
     });
-    router.push("/compiler?from=learn");
+    router.push("/compiler");
   };
 
   const renderCodeCard = (params: {
@@ -436,12 +494,16 @@ export function LearnTab({
               }
               dir={uiLang === "ar" ? "rtl" : "ltr"}
               lang={uiLang}
-              className={`inline-flex h-7 items-center gap-1.5 rounded-lg bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-2.5 text-[11.5px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
+              className={`inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
                 uiLang === "ar" ? "tracking-normal" : ""
               }`}
             >
-              <Terminal className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-              <span>{copy.workspace.learn.openInCompiler}</span>
+              <Terminal className="h-3 w-3 shrink-0" strokeWidth={1.6} />
+              <span>{copy.workspace.learn.runInLab}</span>
+              <ArrowRight
+                className="h-3 w-3 shrink-0 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
             </button>
           </div>
         </div>
@@ -734,15 +796,17 @@ export function LearnTab({
                         </p>
 
                         {item.code && (
-                          <div
-                            dir="ltr"
-                            lang="en"
-                            className="mt-3 max-w-full overflow-hidden rounded-xl recessed-well text-left"
-                          >
-                            <pre className="max-w-full overflow-x-auto p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)]">
-                              <HighlightedCode code={item.code} />
-                            </pre>
-                          </div>
+                          <CodeSnippetCard
+                            code={item.code}
+                            subjectId={subject.id}
+                            subjectCode={subject.code}
+                            language={
+                              subject.id === "cse014" ? "csharp" : undefined
+                            }
+                            filename="Check.cs"
+                            compact
+                            className="mt-3"
+                          />
                         )}
 
                         <div className="mt-3 no-print">
@@ -1023,7 +1087,7 @@ export function LearnTab({
     }
   };
 
-  if (!activeLecture) {
+  if (!activeLecture && !showOverview) {
     return (
       <div className="surface-card rounded-2xl p-8 sm:p-10 text-center">
         <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
@@ -1039,7 +1103,18 @@ export function LearnTab({
     );
   }
 
-  const activeIsMastered = isLectureMastered(subject.id, activeLecture.id);
+  const activeIsMastered = activeLecture
+    ? isLectureMastered(subject.id, activeLecture.id)
+    : false;
+
+  const handleSelectOverviewItem = () => {
+    sound.tick();
+    onSelectOverview?.();
+    setDrawerOpen(false);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const chapterSidebarContent = (
     <div className="space-y-3">
@@ -1065,9 +1140,44 @@ export function LearnTab({
         </div>
       </div>
 
+      {/* Pinned Overview & All PDFs item above Lesson 01 */}
+      {onSelectOverview && (
+        <div className="pb-2.5 border-b border-[var(--border-hairline)]">
+          <button
+            type="button"
+            onClick={handleSelectOverviewItem}
+            aria-current={showOverview ? "page" : undefined}
+            className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-start text-[12.5px] transition-colors duration-200 cursor-pointer ${
+              showOverview
+                ? "bg-[var(--surface-subtle)] text-[var(--text-primary)] font-semibold"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]/55 font-medium"
+            }`}
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <FolderOpen
+                className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)]"
+                strokeWidth={1.6}
+              />
+              <span className="truncate">
+                {copy.workspace.learn.overviewAndPdfs}
+              </span>
+            </span>
+            {bundle.pdfs.length > 0 && (
+              <span
+                dir="ltr"
+                className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-1.5 py-0.2 font-mono text-[10.5px] tabular-nums text-[var(--text-tertiary)]"
+              >
+                {bundle.pdfs.length}
+              </span>
+            )}
+          </button>
+        </div>
+      )}
+
       <div className="space-y-1.5">
         {lectures.map((lecture) => {
-          const isActiveLecture = lecture.id === activeLecture.id;
+          const isActiveLecture =
+            !showOverview && activeLecture?.id === lecture.id;
           const mastered = isLectureMastered(subject.id, lecture.id);
 
           return (
@@ -1180,8 +1290,24 @@ export function LearnTab({
             ref={mobileRailRef}
             className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
           >
+            {onSelectOverview && (
+              <button
+                type="button"
+                data-lecture-pill="__overview__"
+                onClick={handleSelectOverviewItem}
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] transition-colors cursor-pointer ${
+                  showOverview
+                    ? "bg-[var(--btn-primary-bg)] border-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium"
+                    : "bg-[var(--surface-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <FolderOpen className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+                <span>{copy.workspace.learn.overviewShort}</span>
+              </button>
+            )}
+
             {lectures.map((lecture) => {
-              const selected = lecture.id === activeLecture.id;
+              const selected = !showOverview && activeLecture?.id === lecture.id;
               const mastered = isLectureMastered(subject.id, lecture.id);
               return (
                 <button
@@ -1267,7 +1393,15 @@ export function LearnTab({
           </aside>
         )}
 
-        {/* Editorial Textbook Reading Pane */}
+        {/* Editorial Textbook Reading Pane OR Pinned Overview & All PDFs */}
+        {showOverview || !activeLecture ? (
+          <div className="min-w-0">
+            <OverviewTab
+              bundle={bundle}
+              onStartSmartSession={onStartSmartSession}
+            />
+          </div>
+        ) : (
         <SpecularCard
           as="article"
           className="rounded-[22px] p-5 sm:p-8 lg:p-10 min-w-0 learn-print-article"
@@ -1338,6 +1472,27 @@ export function LearnTab({
                   </span>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={handleCopyLessonLink}
+                className={`inline-flex h-7.5 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer ${
+                  copiedLessonLink
+                    ? "border-[var(--status-correct-border)] bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
+                    : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {copiedLessonLink ? (
+                  <Check className="h-3.5 w-3.5" strokeWidth={1.8} />
+                ) : (
+                  <Link2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+                <span>
+                  {copiedLessonLink
+                    ? copy.workspace.learn.linkCopied
+                    : copy.workspace.learn.copyLink}
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -1570,51 +1725,63 @@ export function LearnTab({
             </div>
           </div>
 
-          {/* Lecture Footer Flow: Mark as Mastered + Practice in Banks + Prev/Next Lecture */}
+          {/* Lecture Footer Flow: Practice This Unit Card + Mark as Mastered + Prev/Next */}
           <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] space-y-4 no-print">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleToggleMastered(activeLecture.id)}
-                  aria-pressed={activeIsMastered}
-                  className={`inline-flex h-10 items-center gap-2 rounded-full border px-4.5 text-[13px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
-                    activeIsMastered
-                      ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
-                      : "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
-                  }`}
-                >
-                  {activeIsMastered ? (
-                    <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} />
-                  ) : (
-                    <Circle className="h-4 w-4" strokeWidth={1.6} />
-                  )}
-                  <span>
-                    {activeIsMastered
-                      ? copy.workspace.learn.masteredLabel
-                      : copy.workspace.learn.markAsMastered}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handlePracticeInBanks}
-                  className={`inline-flex h-10 items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer tabular-nums ${
-                    uiLang === "ar" ? "tracking-normal" : ""
-                  }`}
-                >
-                  <span>
-                    {copy.workspace.learn.practiceInBanks}
-                    {lectureQuestionCount > 0
-                      ? ` (${lectureQuestionCount})`
-                      : ""}
-                  </span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 rtl:rotate-180"
-                    strokeWidth={1.6}
-                  />
-                </button>
+            {/* Closing-Loop Practice Card */}
+            <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div className="min-w-0 text-start">
+                <p className="text-[14px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.015em] rtl:tracking-normal">
+                  {copy.workspace.learn.practiceUnitHeading}
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-[var(--text-secondary)] tabular-nums">
+                  {lectureQuestionCount > 0
+                    ? copy.workspace.learn.practiceUnitMatched(
+                        lectureQuestionCount
+                      )
+                    : copy.workspace.learn.practiceUnitFallback}
+                </p>
               </div>
+
+              <button
+                type="button"
+                onClick={handlePracticeUnit}
+                className={`inline-flex h-10 shrink-0 self-start sm:self-center items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-5 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer tabular-nums ${
+                  uiLang === "ar" ? "tracking-normal" : ""
+                }`}
+              >
+                <span>
+                  {copy.workspace.learn.practiceThisUnit}
+                  {lectureQuestionCount > 0 ? ` (${lectureQuestionCount})` : ""}
+                </span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => handleToggleMastered(activeLecture.id)}
+                aria-pressed={activeIsMastered}
+                className={`inline-flex h-10 items-center gap-2 rounded-full border px-4.5 text-[13px] font-medium transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] cursor-pointer ${
+                  activeIsMastered
+                    ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--status-correct)]"
+                    : "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
+                }`}
+              >
+                {activeIsMastered ? (
+                  <CheckCircle2 className="h-4 w-4" strokeWidth={1.8} />
+                ) : (
+                  <Circle className="h-4 w-4" strokeWidth={1.6} />
+                )}
+                <span>
+                  {activeIsMastered
+                    ? copy.workspace.learn.masteredLabel
+                    : copy.workspace.learn.markAsMastered}
+                </span>
+              </button>
 
               <div className="flex items-center gap-2">
                 <button
@@ -1650,6 +1817,7 @@ export function LearnTab({
             </div>
           </div>
         </SpecularCard>
+        )}
       </div>
     </div>
   );

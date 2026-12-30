@@ -28,6 +28,7 @@ import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -39,11 +40,13 @@ import { hasArabic } from "@/lib/text";
 import { sound } from "@/lib/sound";
 import { useSwipe } from "@/lib/useSwipe";
 
-type MistakesSubView = "analytics" | "flashcards" | "bookmarks" | "history";
+type ReviewTopView = "mistakes" | "flashcards";
+type MistakesSubView = "analytics" | "bookmarks" | "history";
 type FlashcardScope = "all" | "mistakes" | "bookmarked" | `lec:${string}`;
 
 interface MistakesTabProps {
   bundle: SubjectContentBundle;
+  initialTopView?: ReviewTopView;
 }
 
 function formatDuration(totalSec: number): string {
@@ -65,7 +68,10 @@ function formatShortDate(iso: string, uiLang: "en" | "ar"): string {
   }
 }
 
-export function MistakesTab({ bundle }: MistakesTabProps) {
+export function MistakesTab({
+  bundle,
+  initialTopView = "mistakes",
+}: MistakesTabProps) {
   const { subject, lectures, questions } = bundle;
   const {
     uiLang,
@@ -76,10 +82,15 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
     showToast,
   } = useRaim();
 
+  const [topView, setTopView] = useState<ReviewTopView>(initialTopView);
   const [subView, setSubView] = useState<MistakesSubView>("analytics");
   const [activeDrill, setActiveDrill] = useState<ActiveQuizSession | null>(
     null
   );
+
+  useEffect(() => {
+    setTopView(initialTopView);
+  }, [initialTopView]);
   const [reviewRecord, setReviewRecord] = useState<AttemptHistoryRecord | null>(
     null
   );
@@ -257,12 +268,12 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
     onNext: goNextCard,
     onPrev: goPrevCard,
     isRtl: subject.lang === "ar",
-    enabled: subView === "flashcards" && !activeDrill && !reviewRecord && Boolean(activeCard),
+    enabled: topView === "flashcards" && !activeDrill && !reviewRecord && Boolean(activeCard),
   });
 
   // Keyboard shortcuts for 3D Flashcards (Space = flip, Arrows = prev/next)
   useEffect(() => {
-    if (subView !== "flashcards" || activeDrill || reviewRecord || !activeCard) {
+    if (topView !== "flashcards" || activeDrill || reviewRecord || !activeCard) {
       return;
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -291,7 +302,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [subView, activeDrill, reviewRecord, activeCard, uiLang, goNextCard, goPrevCard]);
+  }, [topView, activeDrill, reviewRecord, activeCard, uiLang, goNextCard, goPrevCard]);
 
   const launchDrill = (title: string, qs: Question[]) => {
     if (!qs.length) return;
@@ -319,15 +330,25 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
     [questions, bookmarkSet]
   );
 
+  const topViewOptions = useMemo(
+    () => [
+      {
+        value: "mistakes" as const,
+        label: copy.workspace.mistakes.topViews.mistakes,
+      },
+      {
+        value: "flashcards" as const,
+        label: copy.workspace.mistakes.topViews.flashcards,
+      },
+    ],
+    [copy]
+  );
+
   const subViewOptions = useMemo(
     () => [
       {
         value: "analytics" as const,
         label: copy.workspace.mistakes.subViews.analytics,
-      },
-      {
-        value: "flashcards" as const,
-        label: copy.workspace.mistakes.subViews.flashcards,
       },
       {
         value: "bookmarks" as const,
@@ -398,20 +419,35 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
 
   return (
     <div className="space-y-6">
-      {/* 4-Sub-View Fluid Segmented Control */}
-      <div className="overflow-x-auto pb-1 no-print">
-        <SegmentedControl<MistakesSubView>
-          options={subViewOptions}
-          value={subView}
-          onChange={setSubView}
-          ariaLabel={copy.workspace.tabs.mistakes}
-        />
+      {/* Top-Level Monochrome Switcher: Mistakes | Flashcards */}
+      <div className="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div className="overflow-x-auto max-w-full">
+          <SegmentedControl<ReviewTopView>
+            options={topViewOptions}
+            value={topView}
+            onChange={setTopView}
+            ariaLabel={copy.workspace.tabs.review}
+            size="sm"
+          />
+        </div>
+
+        {topView === "mistakes" && (
+          <div className="overflow-x-auto max-w-full">
+            <SegmentedControl<MistakesSubView>
+              options={subViewOptions}
+              value={subView}
+              onChange={setSubView}
+              ariaLabel={copy.workspace.mistakes.topViews.mistakes}
+              size="sm"
+            />
+          </div>
+        )}
       </div>
 
       {/* ===================================================================
           SUB-VIEW 1: MISTAKES & ANALYTICS
          =================================================================== */}
-      {subView === "analytics" && (
+      {topView === "mistakes" && subView === "analytics" && (
         <div className="space-y-6">
           {/* 4 KPI Cards (Rolling Odometers) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -819,9 +855,16 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           >
                             {pillText}
                           </span>
-                          <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] tabular-nums">
-                            {copy.workspace.mistakes.missedCount(rec.wrongCount)}
-                          </span>
+                          {rec.markedAsGuess && (
+                            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-medium text-[var(--text-primary)]">
+                              {copy.workspace.mistakes.guessedBadge}
+                            </span>
+                          )}
+                          {rec.wrongCount > 0 && (
+                            <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] tabular-nums">
+                              {copy.workspace.mistakes.missedCount(rec.wrongCount)}
+                            </span>
+                          )}
                           <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[var(--text-secondary)] tabular-nums">
                             {copy.workspace.mistakes.streakProgress(
                               rec.correctStreak
@@ -857,27 +900,48 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                           <RichText text={q.question} />
                         </p>
 
+                        {q.code && (
+                          <CodeSnippetCard
+                            code={q.code}
+                            subjectId={subject.id}
+                            subjectCode={subject.code}
+                            filename={`${q.id}.cs`}
+                            compact
+                          />
+                        )}
+
                         <div
                           dir={uiLang === "ar" ? "rtl" : "ltr"}
                           className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]"
                         >
-                          <div className="rounded-xl bg-[var(--status-wrong-bg)] p-3">
-                            <span className="block text-[11.5px] text-[var(--text-secondary)]">
-                              {copy.workspace.mistakes.lastWrongLabel}
-                            </span>
-                            <span
-                              dir={contentDir}
-                              lang={subject.lang}
-                              className="mt-1 block font-medium text-[var(--status-wrong)] text-start"
-                            >
-                              {rec.lastSelectedText &&
-                              rec.lastSelectedText !== "__flashcard_again__" ? (
-                                <RichText text={rec.lastSelectedText} />
-                              ) : (
-                                copy.workspace.banks.results.unanswered
-                              )}
-                            </span>
-                          </div>
+                          {rec.wrongCount === 0 && rec.markedAsGuess ? (
+                            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 p-3">
+                              <span className="block text-[11.5px] text-[var(--text-secondary)]">
+                                {copy.workspace.mistakes.guessedBadge}
+                              </span>
+                              <span className="mt-1 block font-medium text-[var(--text-primary)] text-start">
+                                {copy.workspace.mistakes.guessedReviewNote}
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="rounded-xl bg-[var(--status-wrong-bg)] p-3">
+                              <span className="block text-[11.5px] text-[var(--text-secondary)]">
+                                {copy.workspace.mistakes.lastWrongLabel}
+                              </span>
+                              <span
+                                dir={contentDir}
+                                lang={subject.lang}
+                                className="mt-1 block font-medium text-[var(--status-wrong)] text-start"
+                              >
+                                {rec.lastSelectedText &&
+                                rec.lastSelectedText !== "__flashcard_again__" ? (
+                                  <RichText text={rec.lastSelectedText} />
+                                ) : (
+                                  copy.workspace.banks.results.unanswered
+                                )}
+                              </span>
+                            </div>
+                          )}
 
                           <div className="rounded-xl bg-[var(--status-correct-bg)] p-3">
                             <span className="block text-[11.5px] text-[var(--text-secondary)]">
@@ -934,7 +998,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
       {/* ===================================================================
           SUB-VIEW 2: 3D FLASHCARDS
          =================================================================== */}
-      {subView === "flashcards" && (
+      {topView === "flashcards" && (
         <div className="max-w-2xl mx-auto space-y-5">
           {/* Scope Pills + Show Options Toggle */}
           <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
@@ -1046,13 +1110,13 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
                         <RichText text={activeCard.question} />
                       </p>
                       {activeCard.code && (
-                        <pre
-                          dir="ltr"
-                          lang="en"
-                          className="overflow-x-auto rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3 font-mono text-[12px] leading-[1.55] text-[var(--text-primary)] text-left"
-                        >
-                          <code>{activeCard.code}</code>
-                        </pre>
+                        <CodeSnippetCard
+                          code={activeCard.code}
+                          subjectId={subject.id}
+                          subjectCode={subject.code}
+                          filename={`${activeCard.id}.cs`}
+                          compact
+                        />
                       )}
                       {fcShowOptions && (
                         <ul className="space-y-1.5 pt-1 text-[13px] text-[var(--text-secondary)]">
@@ -1212,7 +1276,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
       {/* ===================================================================
           SUB-VIEW 3: BOOKMARKS
          =================================================================== */}
-      {subView === "bookmarks" && (
+      {topView === "mistakes" && subView === "bookmarks" && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-[17px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
@@ -1331,7 +1395,7 @@ export function MistakesTab({ bundle }: MistakesTabProps) {
       {/* ===================================================================
           SUB-VIEW 4: ATTEMPT HISTORY
          =================================================================== */}
-      {subView === "history" && (
+      {topView === "mistakes" && subView === "history" && (
         <div className="space-y-4">
           <h3 className="text-[17px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
             {copy.workspace.mistakes.history.title}

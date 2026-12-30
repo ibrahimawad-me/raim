@@ -204,6 +204,8 @@ export interface UiCopy {
     offlineFallbackNote: string;
     offlinePreviewBadge: string;
     loadedFromLearn: (source: string) => string;
+    loadedFromNotice: (source: string) => string;
+    dismissNotice: string;
     tabCode: string;
     tabInput: string;
     tabOutput: string;
@@ -368,6 +370,16 @@ export interface UiCopy {
     };
     learn: {
       chaptersHeading: string;
+      overviewAndPdfs: string;
+      overviewShort: string;
+      copyLink: string;
+      linkCopied: string;
+      lessonLinkCopiedToast: string;
+      practiceUnitHeading: string;
+      practiceUnitMatched: (count: number) => string;
+      practiceUnitFallback: string;
+      practiceThisUnit: string;
+      runInLab: string;
       mobileMenuButton: string;
       closeDrawer: string;
       examPill: string;
@@ -439,6 +451,10 @@ export interface UiCopy {
       emptyBody: string;
     };
     banks: {
+      topViews: {
+        bank: string;
+        studio: string;
+      };
       subViews: {
         models: string;
         builder: string;
@@ -548,6 +564,10 @@ export interface UiCopy {
         correctFeedback: string;
         wrongFeedback: string;
         correctAnswerIs: string;
+        markAsGuess: string;
+        markedForReview: string;
+        guessAddedToast: string;
+        guessRemovedToast: string;
         previous: string;
         next: string;
         finishAndSubmit: string;
@@ -587,6 +607,10 @@ export interface UiCopy {
       };
     };
     mistakes: {
+      topViews: {
+        mistakes: string;
+        flashcards: string;
+      };
       subViews: {
         analytics: string;
         flashcards: string;
@@ -617,6 +641,8 @@ export interface UiCopy {
       streakProgress: (cur: number) => string;
       lastWrongLabel: string;
       correctAnswerLabel: string;
+      guessedBadge: string;
+      guessedReviewNote: string;
       emptyMistakesTitle: string;
       emptyMistakesBody: string;
       flashcards: {
@@ -921,6 +947,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         "Live compiler is temporarily unreachable — showing deterministic offline preview.",
       offlinePreviewBadge: "Offline Preview",
       loadedFromLearn: (source) => `Loaded from ${source} Learn`,
+      loadedFromNotice: (source) => `Loaded from ${source}`,
+      dismissNotice: "Dismiss",
       tabCode: "Code",
       tabInput: "Input",
       tabOutput: "Output",
@@ -1073,8 +1101,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       tabs: {
         overview: "Overview & PDFs",
         learn: "Learn",
-        banks: "Banks & Exam Studio",
-        mistakes: "Mistakes & Flashcards",
+        practice: "Practice",
+        review: "Review",
+        banks: "Practice",
+        mistakes: "Review",
         "exam-night": "Exam Night",
         practical: "Practical Lab",
       },
@@ -1111,6 +1141,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       },
       learn: {
         chaptersHeading: "Chapters & Lessons",
+        overviewAndPdfs: "Overview & All PDFs",
+        overviewShort: "Overview & PDFs",
+        copyLink: "Copy Link",
+        linkCopied: "Copied",
+        lessonLinkCopiedToast: "Lesson link copied",
+        practiceUnitHeading: "Ready to test this unit?",
+        practiceUnitMatched: (count) =>
+          `${count} ${count === 1 ? "question" : "questions"} mapped to this unit`,
+        practiceUnitFallback: "Quick 5-question practice set for this course",
+        practiceThisUnit: "Practice this unit",
+        runInLab: "Run in Lab",
         mobileMenuButton: "Chapters",
         closeDrawer: "Close chapters",
         examPill: "Exam",
@@ -1185,6 +1226,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           "High-yield revision tables for this subject will appear here once verified.",
       },
       banks: {
+        topViews: {
+          bank: "Question Bank",
+          studio: "Exam Studio",
+        },
         subViews: {
           models: "Exam Models",
           builder: "Custom Builder",
@@ -1297,6 +1342,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           correctFeedback: "Correct",
           wrongFeedback: "Incorrect · Logged to Mistake Vault",
           correctAnswerIs: "Correct answer",
+          markAsGuess: "Mark as guess",
+          markedForReview: "Marked for review",
+          guessAddedToast: "Added to Review queue",
+          guessRemovedToast: "Removed guess mark",
           previous: "Previous",
           next: "Next",
           finishAndSubmit: "Finish & Submit",
@@ -1334,6 +1383,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         },
       },
       mistakes: {
+        topViews: {
+          mistakes: "Mistakes",
+          flashcards: "Flashcards",
+        },
         subViews: {
           analytics: "Mistakes & Analytics",
           flashcards: "3D Flashcards",
@@ -1365,6 +1418,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         streakProgress: (cur) => `${Math.min(2, cur)} / 2 streak`,
         lastWrongLabel: "Last wrong",
         correctAnswerLabel: "Correct answer",
+        guessedBadge: "Marked as guess",
+        guessedReviewNote: "Answered right — saved for review",
         emptyMistakesTitle: "No mistakes recorded yet",
         emptyMistakesBody:
           "Any missed question from Practice or Timed Exam sessions is logged permanently here for targeted revision.",
@@ -1693,6 +1748,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         "تعذّر الوصول لخادم الترجمة المباشر حاليًا — يتم عرض المعاينة المحلية الاحتياطية.",
       offlinePreviewBadge: "معاينة دون اتصال",
       loadedFromLearn: (source) => `تم التحميل من شرح ${source}`,
+      loadedFromNotice: (source) => `تم التحميل من ${source}`,
+      dismissNotice: "إغلاق",
       tabCode: "الكود",
       tabInput: "المدخلات",
       tabOutput: "المخرجات",
@@ -1838,9 +1895,11 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       comingSoonNotice: "محتوى هذه المادة قيد المراجعة والتجهيز حاليًا.",
       tabs: {
         overview: "نظرة عامة والملفات",
-        learn: "الشرح والتعلّم",
-        banks: "بنوك الأسئلة والامتحانات",
-        mistakes: "الأخطاء والبطاقات",
+        learn: "الشرح",
+        practice: "تدريب",
+        review: "مراجعة",
+        banks: "تدريب",
+        mistakes: "مراجعة",
         "exam-night": "ليلة الامتحان",
         practical: "المعمل العملي",
       },
@@ -1877,6 +1936,23 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       },
       learn: {
         chaptersHeading: "الفصول والدروس",
+        overviewAndPdfs: "نظرة عامة والملفات",
+        overviewShort: "الملفات",
+        copyLink: "نسخ الرابط",
+        linkCopied: "تم النسخ",
+        lessonLinkCopiedToast: "تم نسخ رابط الدرس",
+        practiceUnitHeading: "جاهز لاختبار هذه الوحدة؟",
+        practiceUnitMatched: (count) =>
+          count === 1
+            ? "سؤال واحد مرتبط بهذه الوحدة"
+            : count === 2
+              ? "سؤالان مرتبطان بهذه الوحدة"
+              : count >= 3 && count <= 10
+                ? `${count} أسئلة مرتبطة بهذه الوحدة`
+                : `${count} سؤالًا مرتبطًا بهذه الوحدة`,
+        practiceUnitFallback: "جلسة تدريب سريعة من 5 أسئلة لهذه المادة",
+        practiceThisUnit: "تدرّب على هذه الوحدة",
+        runInLab: "شغّل في المعمل",
         mobileMenuButton: "الفصول",
         closeDrawer: "إغلاق الفصول",
         examPill: "امتحان",
@@ -1950,6 +2026,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         emptyBody: "ستظهر جداول المراجعة السريعة لهذه المادة فور اعتمادها.",
       },
       banks: {
+        topViews: {
+          bank: "بنك الأسئلة",
+          studio: "استوديو الامتحانات",
+        },
         subViews: {
           models: "نماذج الامتحانات",
           builder: "بناء جلسة مخصصة",
@@ -2060,6 +2140,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           correctFeedback: "إجابة صحيحة",
           wrongFeedback: "إجابة خاطئة · سُجّلت في خزنة الأخطاء",
           correctAnswerIs: "الإجابة الصحيحة",
+          markAsGuess: "تحديد كتخمين",
+          markedForReview: "مُضاف للمراجعة",
+          guessAddedToast: "أُضيف لقائمة المراجعة",
+          guessRemovedToast: "تمت إزالة علامة التخمين",
           previous: "السابق",
           next: "التالي",
           finishAndSubmit: "إنهاء وتسليم",
@@ -2097,6 +2181,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         },
       },
       mistakes: {
+        topViews: {
+          mistakes: "الأخطاء",
+          flashcards: "البطاقات",
+        },
         subViews: {
           analytics: "الأخطاء والتحليلات",
           flashcards: "البطاقات التفاعلية",
@@ -2127,6 +2215,8 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         streakProgress: (cur) => `سلسلة ${Math.min(2, cur)} / 2`,
         lastWrongLabel: "آخر إجابة خاطئة",
         correctAnswerLabel: "الإجابة الصحيحة",
+        guessedBadge: "تخمين للمراجعة",
+        guessedReviewNote: "أُجيب صحيحًا وحُفظ للمراجعة",
         emptyMistakesTitle: "لا توجد أخطاء مسجّلة بعد",
         emptyMistakesBody:
           "أي سؤال تخطئ فيه خلال التدريب أو الامتحان يُسجّل هنا تلقائيًا لمراجعته بتركيز.",

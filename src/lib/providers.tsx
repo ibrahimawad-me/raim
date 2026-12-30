@@ -34,6 +34,7 @@ import {
   readMasteryStore,
   sanitizeMasteryStore,
   setPracticalSolvedState,
+  setQuestionGuessState,
   writeMasteryStore,
   type AttemptHistoryRecord,
   type QuizSessionMode,
@@ -106,6 +107,11 @@ interface RaimContextValue {
   getSubjectMastery: (subjectId: string, totalQuestions: number) => number;
   getSubjectMasteryState: (subjectId: string) => SubjectMasteryData;
   toggleBookmark: (subjectId: string, questionId: string) => boolean;
+  setQuestionGuess: (
+    subjectId: string,
+    question: Question,
+    isGuess: boolean
+  ) => void;
   recordFlashcardReview: (
     subjectId: string,
     question: Question,
@@ -126,6 +132,7 @@ interface RaimContextValue {
     mode: QuizSessionMode;
     questions: Question[];
     answers: Record<string, string>;
+    guessedIds?: Record<string, boolean>;
     timeTakenSec: number;
   }) => AttemptHistoryRecord;
   exportBackupJson: () => string;
@@ -585,6 +592,15 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     [updateMastery]
   );
 
+  const setQuestionGuess = useCallback(
+    (subjectId: string, question: Question, isGuess: boolean) => {
+      updateMastery((prev) =>
+        setQuestionGuessState(prev, subjectId, question, isGuess)
+      );
+    },
+    [updateMastery]
+  );
+
   const recordFlashcardReview = useCallback(
     (subjectId: string, question: Question, gotIt: boolean) => {
       updateMastery((prev) =>
@@ -735,6 +751,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       mode: QuizSessionMode;
       questions: Question[];
       answers: Record<string, string>;
+      guessedIds?: Record<string, boolean>;
       timeTakenSec: number;
     }): AttemptHistoryRecord => {
       const { nextStore, record } = commitCompletedSession(
@@ -917,6 +934,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       getSubjectMastery,
       getSubjectMasteryState,
       toggleBookmark,
+      setQuestionGuess,
       recordFlashcardReview,
       recordDailyPulse,
       markPracticalSolved,
@@ -977,6 +995,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       getSubjectMastery,
       getSubjectMasteryState,
       toggleBookmark,
+      setQuestionGuess,
       recordFlashcardReview,
       recordDailyPulse,
       markPracticalSolved,

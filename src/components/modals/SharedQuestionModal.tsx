@@ -12,12 +12,12 @@ import {
 } from "lucide-react";
 import type { Lecture, Question, Subject } from "@/types/curriculum";
 import { gradeAnswer } from "@/lib/mastery";
-import { tokenizeCode, tokenColorVar } from "@/lib/syntax";
 import { hasArabic } from "@/lib/text";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
 import { ModalPortal } from "@/components/ui/ModalPortal";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 
 interface SharedQuestionModalProps {
@@ -89,7 +89,7 @@ export function SharedQuestionModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="shared-question-modal-title"
-        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 dark:bg-black/70 backdrop-blur-md no-print"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/15 dark:bg-black/72 backdrop-blur-md no-print"
         onClick={() => {
           sound.bloom(false);
           onClose();
@@ -211,22 +211,13 @@ export function SharedQuestionModal({
             </h2>
 
             {question.code && (
-              <pre
-                dir="ltr"
-                lang="en"
-                className="overflow-x-auto rounded-[12px] recessed-well p-4 font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] text-left"
-              >
-                <code>
-                  {tokenizeCode(question.code).map((tok, i) => (
-                    <span
-                      key={i}
-                      style={{ color: tokenColorVar(tok.type) }}
-                    >
-                      {tok.value}
-                    </span>
-                  ))}
-                </code>
-              </pre>
+              <CodeSnippetCard
+                code={question.code}
+                subjectId={subject.id}
+                subjectCode={subject.code}
+                filename={`${question.id}.cs`}
+                compact
+              />
             )}
 
             {/* Collapsible Arabic Hint */}

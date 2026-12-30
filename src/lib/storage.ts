@@ -58,6 +58,8 @@ export const DEFAULT_STATE: RaimStoredState = {
 const VALID_TABS: ReadonlySet<string> = new Set([
   "overview",
   "learn",
+  "practice",
+  "review",
   "banks",
   "mistakes",
   "exam-night",

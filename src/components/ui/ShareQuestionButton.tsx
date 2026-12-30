@@ -44,7 +44,7 @@ export function ShareQuestionButton({
 
     const origin =
       typeof window !== "undefined" ? window.location.origin : "";
-    const url = `${origin}/subjects/${subjectId}?tab=banks&q=${encodeURIComponent(
+    const url = `${origin}/subjects/${subjectId}?tab=practice&q=${encodeURIComponent(
       questionId
     )}`;
 

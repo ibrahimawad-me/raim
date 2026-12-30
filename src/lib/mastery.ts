@@ -14,6 +14,7 @@ export interface QuestionMasteryRecord {
   mastery: QuestionMasteryLevel;
   inMistakeLog: boolean;
   isDifficult: boolean;
+  markedAsGuess?: boolean;
   firstWrongDate?: string;
   lastAttemptDate: string;
 }
@@ -220,6 +221,7 @@ function sanitizeSubjectMastery(raw: unknown): SubjectMasteryData {
             ? q.inMistakeLog
             : wrongCount > 0,
         isDifficult: wrongCount >= 2,
+        ...(q.markedAsGuess === true ? { markedAsGuess: true } : {}),
         firstWrongDate:
           typeof q.firstWrongDate === "string" ? q.firstWrongDate : undefined,
         lastAttemptDate:
@@ -525,8 +527,78 @@ export function applyQuestionResult(
     mastery,
     inMistakeLog,
     isDifficult: wrongCount >= 2,
+    ...(prev?.markedAsGuess && mastery !== "mastered"
+      ? { markedAsGuess: true }
+      : {}),
     firstWrongDate: prev?.firstWrongDate,
     lastAttemptDate: nowIso,
+  };
+}
+
+/**
+ * Toggles the "Mark as guess" review flag on a correctly answered question.
+ * Adds the item to the student's existing review/mistakes queue without
+ * altering their streak, score, or historical wrong counts.
+ */
+export function setQuestionGuessState(
+  store: RaimMasteryStore,
+  subjectId: string,
+  question: Question,
+  isGuess: boolean
+): RaimMasteryStore {
+  const canonicalId = resolveSubjectId(subjectId);
+  const nowIso = new Date().toISOString();
+  const prevSubject = getSubjectMasteryData(store, canonicalId);
+  const prev = prevSubject.questions[question.id];
+
+  let nextRecord: QuestionMasteryRecord;
+  if (isGuess) {
+    nextRecord = {
+      questionId: question.id,
+      attempts: Math.max(1, prev?.attempts ?? 1),
+      lastSelectedText: prev?.lastSelectedText || question.correctAnswerText,
+      isCorrect: prev?.isCorrect ?? true,
+      wrongCount: prev?.wrongCount ?? 0,
+      correctStreak: 0,
+      mastery: "needs_practice",
+      inMistakeLog: true,
+      isDifficult: (prev?.wrongCount ?? 0) >= 2,
+      markedAsGuess: true,
+      firstWrongDate: prev?.firstWrongDate ?? nowIso,
+      lastAttemptDate: nowIso,
+    };
+  } else {
+    const wrongCount = prev?.wrongCount ?? 0;
+    const hadRealMistake = wrongCount > 0;
+    nextRecord = {
+      questionId: question.id,
+      attempts: Math.max(1, prev?.attempts ?? 1),
+      lastSelectedText: prev?.lastSelectedText || question.correctAnswerText,
+      isCorrect: prev?.isCorrect ?? true,
+      wrongCount,
+      correctStreak: hadRealMistake
+        ? prev?.correctStreak ?? 0
+        : Math.max(1, prev?.correctStreak ?? 1),
+      mastery: hadRealMistake ? prev?.mastery ?? "needs_practice" : "mastered",
+      inMistakeLog: hadRealMistake,
+      isDifficult: wrongCount >= 2,
+      firstWrongDate: hadRealMistake ? prev?.firstWrongDate : undefined,
+      lastAttemptDate: nowIso,
+    };
+  }
+
+  return {
+    ...store,
+    subjects: {
+      ...store.subjects,
+      [canonicalId]: {
+        ...prevSubject,
+        questions: {
+          ...prevSubject.questions,
+          [question.id]: nextRecord,
+        },
+      },
+    },
   };
 }
 
@@ -543,6 +615,7 @@ export function commitCompletedSession(
     mode: QuizSessionMode;
     questions: Question[];
     answers: Record<string, string>;
+    guessedIds?: Record<string, boolean>;
     timeTakenSec: number;
   }
 ): { nextStore: RaimMasteryStore; record: AttemptHistoryRecord } {
@@ -564,7 +637,19 @@ export function commitCompletedSession(
       chosen,
       nowIso
     );
-    nextQuestions[question.id] = updated;
+    const flaggedAsGuess =
+      updated.isCorrect && Boolean(params.guessedIds?.[question.id]);
+
+    nextQuestions[question.id] = flaggedAsGuess
+      ? {
+          ...updated,
+          correctStreak: 0,
+          mastery: "needs_practice",
+          inMistakeLog: true,
+          markedAsGuess: true,
+          firstWrongDate: updated.firstWrongDate ?? nowIso,
+        }
+      : updated;
 
     if (updated.isCorrect) {
       correct += 1;

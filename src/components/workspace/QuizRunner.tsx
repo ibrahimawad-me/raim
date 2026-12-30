@@ -27,6 +27,7 @@ import {
 } from "@/lib/mastery";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -83,6 +84,7 @@ export function QuizRunner({
     commandPaletteOpen,
     getSubjectMasteryState,
     toggleBookmark,
+    setQuestionGuess,
     recordDailyPulse,
     saveQuizProgress,
     finishQuizSession,
@@ -100,6 +102,7 @@ export function QuizRunner({
   const [flags, setFlags] = useState<Record<string, boolean>>(
     session.initialFlags ?? {}
   );
+  const [guesses, setGuesses] = useState<Record<string, boolean>>({});
   const [showHint, setShowHint] = useState(false);
   const [fontScale, setFontScale] = useState(1);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -117,8 +120,10 @@ export function QuizRunner({
     new Set(Object.keys(session.initialAnswers ?? {}))
   );
   const answersRef = useRef(answers);
+  const guessesRef = useRef(guesses);
   const elapsedRef = useRef(elapsedSec);
   answersRef.current = answers;
+  guessesRef.current = guesses;
   elapsedRef.current = elapsedSec;
 
   const masteryState = getSubjectMasteryState(subject.id);
@@ -163,6 +168,7 @@ export function QuizRunner({
         mode: session.mode,
         questions: session.questions,
         answers: answersRef.current,
+        guessedIds: guessesRef.current,
         timeTakenSec: Math.max(1, elapsedRef.current),
       });
 
@@ -324,6 +330,22 @@ export function QuizRunner({
       };
     });
   }, [currentQuestion]);
+
+  const handleToggleGuess = useCallback(() => {
+    if (!currentQuestion) return;
+    const nextVal = !Boolean(guessesRef.current[currentQuestion.id]);
+    sound.toggle(nextVal);
+    setGuesses((prev) => ({
+      ...prev,
+      [currentQuestion.id]: nextVal,
+    }));
+    setQuestionGuess(subject.id, currentQuestion, nextVal);
+    showToast(
+      nextVal
+        ? copy.workspace.banks.runner.guessAddedToast
+        : copy.workspace.banks.runner.guessRemovedToast
+    );
+  }, [currentQuestion, setQuestionGuess, subject.id, showToast, copy]);
 
   const requestFinish = useCallback(() => {
     const answeredCount = Object.keys(answersRef.current).length;
@@ -487,6 +509,7 @@ export function QuizRunner({
   const isRight = isAnswered && gradeAnswer(chosenText, currentQuestion);
   const isBookmarked = bookmarkSet.has(currentQuestion.id);
   const isFlagged = Boolean(flags[currentQuestion.id]);
+  const isMarkedGuess = Boolean(guesses[currentQuestion.id]);
   const qRecord = masteryState.questions[currentQuestion.id];
   const isDifficult = Boolean(qRecord?.isDifficult);
   const currentLecture = lectureMap.get(currentQuestion.lectureId);
@@ -916,15 +939,14 @@ export function QuizRunner({
               <RichText text={currentQuestion.question} />
             </h3>
 
-            {/* Optional Styled Code Block */}
+            {/* Optional Styled Code Block (with Run in Lab -> on CSE014) */}
             {currentQuestion.code && (
-              <pre
-                dir="ltr"
-                lang="en"
-                className="overflow-x-auto rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)] text-left"
-              >
-                <code>{currentQuestion.code}</code>
-              </pre>
+              <CodeSnippetCard
+                code={currentQuestion.code}
+                subjectId={subject.id}
+                subjectCode={subject.code}
+                filename={`${currentQuestion.id}.cs`}
+              />
             )}
 
             {/* Option Cards */}
@@ -1039,12 +1061,41 @@ export function QuizRunner({
                     </span>
                   </div>
 
-                  {isRight && lockedInIds[currentQuestion.id] && (
-                    <span className="lockin-pill-enter inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--status-correct-border)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--status-correct)]">
-                      <CheckCircle2 className="h-3 w-3" strokeWidth={1.8} />
-                      <span>{copy.lockIn.pillText}</span>
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isRight && lockedInIds[currentQuestion.id] && (
+                      <span className="lockin-pill-enter inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--status-correct-border)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--status-correct)]">
+                        <CheckCircle2 className="h-3 w-3" strokeWidth={1.8} />
+                        <span>{copy.lockIn.pillText}</span>
+                      </span>
+                    )}
+
+                    {isRight && (
+                      <button
+                        type="button"
+                        onClick={handleToggleGuess}
+                        aria-pressed={isMarkedGuess}
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
+                          isMarkedGuess
+                            ? "border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+                            : "border-[var(--border-hairline)] bg-[var(--surface-elevated)]/70 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                        }`}
+                      >
+                        {isMarkedGuess ? (
+                          <Check className="h-3 w-3 shrink-0" strokeWidth={2} />
+                        ) : (
+                          <HelpCircle
+                            className="h-3 w-3 shrink-0"
+                            strokeWidth={1.6}
+                          />
+                        )}
+                        <span>
+                          {isMarkedGuess
+                            ? copy.workspace.banks.runner.markedForReview
+                            : copy.workspace.banks.runner.markAsGuess}
+                        </span>
+                      </button>
+                    )}
+                  </div>
                 </div>
                 {(() => {
                   const explIsAr = hasArabic(currentQuestion.explanation);

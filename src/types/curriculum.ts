@@ -3,12 +3,17 @@ export type AcademicSemester = 1 | 2;
 export type ContentLanguage = "ar" | "en";
 export type SubjectStatus = "active" | "completed" | "coming_soon";
 
-export type WorkspaceTab =
-  | "overview"
+export type PrimaryWorkspaceTab =
   | "learn"
+  | "practice"
+  | "review"
+  | "exam-night";
+
+export type WorkspaceTab =
+  | PrimaryWorkspaceTab
+  | "overview"
   | "banks"
   | "mistakes"
-  | "exam-night"
   | "practical";
 
 export interface Subject {

@@ -21,6 +21,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { WatchBezelTicks } from "@/components/ui/WatchBezelTicks";
 import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
+import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -535,13 +536,13 @@ export function QuizResults({
                     </p>
 
                     {question.code && (
-                      <pre
-                        dir="ltr"
-                        lang="en"
-                        className="overflow-x-auto rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] text-left"
-                      >
-                        <code>{question.code}</code>
-                      </pre>
+                      <CodeSnippetCard
+                        code={question.code}
+                        subjectId={subject.id}
+                        subjectCode={subject.code}
+                        filename={`${question.id}.cs`}
+                        compact
+                      />
                     )}
 
                     <div

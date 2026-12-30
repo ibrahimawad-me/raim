@@ -15,7 +15,6 @@ import { useRaim } from "@/lib/providers";
 import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { OverviewTab } from "@/components/workspace/OverviewTab";
 import { LearnTab } from "@/components/workspace/LearnTab";
 import { BanksTab } from "@/components/workspace/BanksTab";
 import { MistakesTab } from "@/components/workspace/MistakesTab";
@@ -27,14 +26,53 @@ interface SubjectWorkspaceClientProps {
   subjectId: string;
 }
 
-const ALL_TABS: readonly WorkspaceTab[] = [
-  "overview",
+const PRIMARY_TABS: readonly WorkspaceTab[] = [
   "learn",
-  "banks",
-  "mistakes",
+  "practice",
+  "review",
   "exam-night",
   "practical",
 ] as const;
+
+function resolveTabIntent(
+  rawTab: string | null,
+  hasPracticalLab: boolean,
+  hasUnitParam: boolean
+): {
+  tab: WorkspaceTab;
+  showOverview: boolean;
+  reviewInitialView?: "mistakes" | "flashcards";
+} {
+  if (hasUnitParam && (!rawTab || rawTab === "learn" || rawTab === "overview")) {
+    return { tab: "learn", showOverview: false };
+  }
+  switch (rawTab) {
+    case "overview":
+      return { tab: "learn", showOverview: true };
+    case "learn":
+      return { tab: "learn", showOverview: false };
+    case "practice":
+    case "banks":
+      return { tab: "practice", showOverview: false };
+    case "review":
+    case "mistakes":
+      return { tab: "review", showOverview: false, reviewInitialView: "mistakes" };
+    case "flashcards":
+      return {
+        tab: "review",
+        showOverview: false,
+        reviewInitialView: "flashcards",
+      };
+    case "exam-night":
+      return { tab: "exam-night", showOverview: false };
+    case "practical":
+      return hasPracticalLab
+        ? { tab: "practical", showOverview: false }
+        : { tab: "learn", showOverview: false };
+    default:
+      return { tab: "learn", showOverview: false };
+  }
+}
 
 export function SubjectWorkspaceClient({
   subjectId,
@@ -62,7 +100,7 @@ export function SubjectWorkspaceClient({
 
   const availableTabs = useMemo<WorkspaceTab[]>(() => {
     if (!bundle) return [];
-    return ALL_TABS.filter(
+    return PRIMARY_TABS.filter(
       (tab) => tab !== "practical" || Boolean(bundle.subject.hasPracticalLab)
     );
   }, [bundle]);
@@ -75,16 +113,34 @@ export function SubjectWorkspaceClient({
     [bundle]
   );
 
-  const initialTab = useMemo<WorkspaceTab>(() => {
-    const paramTab = searchParams.get("tab") as WorkspaceTab | null;
-    if (paramTab && availableTabs.includes(paramTab)) return paramTab;
-    return "overview";
-  }, [searchParams, availableTabs]);
+  const paramUnit = searchParams.get("unit");
+  const paramLesson = searchParams.get("lesson");
+  const paramTab = searchParams.get("tab");
+
+  const initialIntent = useMemo(() => {
+    return resolveTabIntent(
+      paramTab,
+      Boolean(bundle?.subject.hasPracticalLab),
+      Boolean(paramUnit || paramLesson)
+    );
+  }, [paramTab, bundle?.subject.hasPracticalLab, paramUnit, paramLesson]);
 
   const initialLessonId = useMemo<string | null>(() => {
-    const paramLesson = searchParams.get("lesson");
-    if (paramLesson && allLessons.some((l) => l.id === paramLesson)) {
-      return paramLesson;
+    const rawTarget = paramUnit || paramLesson;
+    if (rawTarget && bundle) {
+      const lowered = rawTarget.trim().toLowerCase();
+      const matchedSection = allLessons.find(
+        (l) => l.id.toLowerCase() === lowered
+      );
+      if (matchedSection) return matchedSection.id;
+
+      const matchedLecture = bundle.lectures.find(
+        (lec) =>
+          lec.id.toLowerCase() === lowered || String(lec.number) === lowered
+      );
+      if (matchedLecture) {
+        return matchedLecture.sections[0]?.id ?? matchedLecture.id;
+      }
     }
     if (
       bundle &&
@@ -95,9 +151,12 @@ export function SubjectWorkspaceClient({
       return lastVisited.lessonId;
     }
     return allLessons[0]?.id ?? null;
-  }, [searchParams, allLessons, lastVisited, bundle]);
+  }, [paramUnit, paramLesson, allLessons, lastVisited, bundle]);
 
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab);
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialIntent.tab);
+  const [showOverview, setShowOverview] = useState<boolean>(
+    initialIntent.showOverview
+  );
   const [activeLessonId, setActiveLessonId] = useState<string | null>(
     initialLessonId
   );
@@ -110,7 +169,8 @@ export function SubjectWorkspaceClient({
     null
   );
 
-  const paramQuestionId = searchParams.get("q");
+  const paramQuestionId =
+    searchParams.get("q") || searchParams.get("question");
 
   useEffect(() => {
     if (!paramQuestionId) {
@@ -140,6 +200,7 @@ export function SubjectWorkspaceClient({
     }
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.delete("q");
+    nextParams.delete("question");
     const qs = nextParams.toString();
     router.replace(
       qs ? `/subjects/${subjectId}?${qs}` : `/subjects/${subjectId}`,
@@ -151,14 +212,15 @@ export function SubjectWorkspaceClient({
     if (paramQuestionId) {
       setDismissedSharedQId(paramQuestionId);
     }
-    setActiveTab("banks");
-    router.replace(`/subjects/${subjectId}?tab=banks`, { scroll: false });
+    setActiveTab("practice");
+    router.replace(`/subjects/${subjectId}?tab=practice`, { scroll: false });
   }, [paramQuestionId, router, subjectId]);
 
-  // Sync tab/lesson when navigating between subjects or query params change
+  // Sync tab/overview/lesson when navigating between subjects or query params change
   useEffect(() => {
-    setActiveTab(initialTab);
-  }, [initialTab, subjectId]);
+    setActiveTab(initialIntent.tab);
+    setShowOverview(initialIntent.showOverview);
+  }, [initialIntent.tab, initialIntent.showOverview, subjectId]);
 
   useEffect(() => {
     setActiveLessonId(initialLessonId);
@@ -167,12 +229,17 @@ export function SubjectWorkspaceClient({
   // Persist lastVisited on entry and whenever tab/lesson changes
   useEffect(() => {
     if (!bundle || !isSubjectOpen(bundle.subject.status)) return;
-    recordVisit(bundle.subject.id, activeTab, activeLessonId ?? undefined);
-  }, [bundle, activeTab, activeLessonId, recordVisit]);
+    const visitTab: WorkspaceTab =
+      activeTab === "learn" && showOverview ? "overview" : activeTab;
+    recordVisit(bundle.subject.id, visitTab, activeLessonId ?? undefined);
+  }, [bundle, activeTab, showOverview, activeLessonId, recordVisit]);
 
   const handleSelectTab = useCallback(
     (tab: WorkspaceTab) => {
       setActiveTab(tab);
+      if (tab === "learn") {
+        setShowOverview(false);
+      }
       if (bundle && isSubjectOpen(bundle.subject.status)) {
         recordVisit(bundle.subject.id, tab, activeLessonId ?? undefined);
       }
@@ -182,6 +249,7 @@ export function SubjectWorkspaceClient({
 
   const handleSelectLesson = useCallback(
     (lessonId: string) => {
+      setShowOverview(false);
       setActiveLessonId(lessonId);
       if (bundle && isSubjectOpen(bundle.subject.status)) {
         recordVisit(bundle.subject.id, "learn", lessonId);
@@ -189,6 +257,14 @@ export function SubjectWorkspaceClient({
     },
     [bundle, recordVisit]
   );
+
+  const handleSelectOverview = useCallback(() => {
+    setShowOverview(true);
+    setActiveTab("learn");
+    if (bundle && isSubjectOpen(bundle.subject.status)) {
+      recordVisit(bundle.subject.id, "overview", activeLessonId ?? undefined);
+    }
+  }, [bundle, activeLessonId, recordVisit]);
 
   const handleContinueLearning = useCallback(() => {
     if (!bundle) return;
@@ -201,27 +277,28 @@ export function SubjectWorkspaceClient({
     if (targetLessonId) {
       setActiveLessonId(targetLessonId);
     }
+    setShowOverview(false);
     setActiveTab("learn");
     recordVisit(bundle.subject.id, "learn", targetLessonId ?? undefined);
   }, [bundle, allLessons, activeLessonId, isLessonRead, recordVisit]);
 
   const handleStartSmartSession = useCallback(() => {
     if (!bundle) return;
-    setActiveTab("banks");
+    setActiveTab("practice");
     setSmartLaunchNonce((n) => n + 1);
-    recordVisit(bundle.subject.id, "banks", activeLessonId ?? undefined);
+    recordVisit(bundle.subject.id, "practice", activeLessonId ?? undefined);
   }, [bundle, activeLessonId, recordVisit]);
 
   const handlePracticeLecture = useCallback(
     (lectureId: string) => {
       if (!bundle) return;
       sound.thock();
-      setActiveTab("banks");
+      setActiveTab("practice");
       setLectureDrillRequest((prev) => ({
         lectureId,
         nonce: (prev?.nonce ?? 0) + 1,
       }));
-      recordVisit(bundle.subject.id, "banks", activeLessonId ?? undefined);
+      recordVisit(bundle.subject.id, "practice", activeLessonId ?? undefined);
     },
     [bundle, activeLessonId, recordVisit]
   );
@@ -337,7 +414,7 @@ export function SubjectWorkspaceClient({
                   options={subjectSwitcherOptions}
                   value={subject.id}
                   onChange={(nextId) => {
-                    recordVisit(nextId, "overview");
+                    recordVisit(nextId, "learn");
                     router.push(`/subjects/${nextId}`);
                   }}
                   ariaLabel={copy.workspace.switchSubject}
@@ -463,7 +540,7 @@ export function SubjectWorkspaceClient({
         </SpecularCard>
       )}
 
-      {/* Workspace Sub-Navigation Bar (6 Tabs / 5 for non-programming) */}
+      {/* Workspace Sub-Navigation Bar (4 Crisp Tabs: Learn · Practice · Review · Exam Night) */}
       {isOpen ? (
         <>
           {!focusMode && (
@@ -479,26 +556,20 @@ export function SubjectWorkspaceClient({
 
           {/* Active Tab Panel (Optical 160ms Settle) */}
           <div key={activeTab} className="route-settle">
-            {activeTab === "overview" && (
-              <OverviewTab
-                bundle={bundle}
-                onStartSmartSession={handleStartSmartSession}
-              />
-            )}
-
             {activeTab === "learn" && (
               <LearnTab
                 bundle={bundle}
                 activeLessonId={activeLessonId}
+                showOverview={showOverview}
+                onSelectOverview={handleSelectOverview}
                 onSelectLesson={handleSelectLesson}
+                onStartSmartSession={handleStartSmartSession}
                 onPracticeLecture={handlePracticeLecture}
-                onOpenBanks={() => handleSelectTab("banks")}
+                onOpenBanks={() => handleSelectTab("practice")}
               />
             )}
 
-            {activeTab === "exam-night" && <ExamNightTab bundle={bundle} />}
-
-            {activeTab === "banks" && (
+            {activeTab === "practice" && (
               <BanksTab
                 bundle={bundle}
                 smartLaunchNonce={smartLaunchNonce}
@@ -506,7 +577,14 @@ export function SubjectWorkspaceClient({
               />
             )}
 
-            {activeTab === "mistakes" && <MistakesTab bundle={bundle} />}
+            {activeTab === "review" && (
+              <MistakesTab
+                bundle={bundle}
+                initialTopView={initialIntent.reviewInitialView}
+              />
+            )}
+
+            {activeTab === "exam-night" && <ExamNightTab bundle={bundle} />}
 
             {activeTab === "practical" && <PracticalTab bundle={bundle} />}
           </div>

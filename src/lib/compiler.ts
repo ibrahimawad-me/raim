@@ -885,6 +885,41 @@ export function setCompilerPrefill(
   });
 }
 
+/**
+ * Ensures any C# snippet (including bare statement fragments from CSE014
+ * trace questions or Ch. 9 pointer examples) is wrapped in a complete,
+ * directly runnable Program.cs file for both .NET 10 and Mono.
+ */
+export function prepareCSharpSnippetForLab(rawCode: string): string {
+  const trimmed = rawCode.replace(/\r\n/g, "\n").trim();
+  if (!trimmed) return COMPILER_PRESETS.cs[0].code;
+
+  const hasMainOrClass = /\bstatic\s+(?:async\s+|unsafe\s+)*(?:void|int|Task)\s+Main\s*\(|\bclass\s+\w+/.test(
+    trimmed
+  );
+  if (hasMainOrClass) {
+    if (!/\busing\s+System\s*;/.test(trimmed)) {
+      return `using System;\n\n${trimmed}`;
+    }
+    return trimmed;
+  }
+
+  const usesUnsafePointers =
+    /\b(?:unsafe|fixed|stackalloc)\b|\b(?:int|double|float|char|byte|short|long|void|bool|decimal)\s*\*\s*\w|->/.test(
+      trimmed
+    );
+  const indentedBody = trimmed
+    .split("\n")
+    .map((line) => (line.trim().length > 0 ? `        ${line}` : ""))
+    .join("\n");
+
+  const mainSignature = usesUnsafePointers
+    ? "    static unsafe void Main()"
+    : "    static void Main()";
+
+  return `using System;\n\nclass Program\n{\n${mainSignature}\n    {\n${indentedBody}\n    }\n}`;
+}
+
 export function setCompilerHandoff(payload: CompilerHandoffPayload): void {
   if (typeof window === "undefined") return;
   try {
