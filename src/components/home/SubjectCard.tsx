@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Archive, ArrowRight, Calendar, Clock } from "lucide-react";
 import { getExamScheduleState, isSubjectOpen } from "@/content/registry";
+import { getBiteSizedMilestone } from "@/lib/mastery";
 import type { Subject } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { CourseMotif } from "@/components/ui/CourseMotif";
@@ -57,8 +58,16 @@ export function SubjectCard({ subject }: SubjectCardProps) {
       ? Math.min(100, Math.round((answeredCount / subject.questionCount) * 100))
       : 0;
 
+  const milestone = getBiteSizedMilestone(
+    answeredCount,
+    subject.questionCount,
+    masteryPercent
+  );
+
   const barPercent = hasStarted
-    ? Math.max(masteryPercent, solvedPercent, 4)
+    ? milestone.isEarly
+      ? milestone.barPercent
+      : Math.max(masteryPercent, solvedPercent, 4)
     : 0;
 
   const renderTopStatusPill = () => {
@@ -217,21 +226,35 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           />
         </div>
 
-        {/* Conditional Razor-Thin Monochrome Progress Bar (ONLY when started) */}
+        {/* Conditional Razor-Thin Monochrome Progress Bar (Kinder bite-sized milestones early on) */}
         {hasStarted && subject.questionCount > 0 && (
           <div className="relative z-10 mt-3.5 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-[var(--text-tertiary)] tabular-nums">
-              <span>
-                {copy.curriculum.progressAnswered(
-                  answeredCount,
-                  subject.questionCount
-                )}
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-tertiary)] tabular-nums">
+              <span className="truncate">
+                {milestone.isEarly
+                  ? milestone.isFirstMilestone
+                    ? copy.curriculum.milestoneFirst(
+                        milestone.current,
+                        milestone.target
+                      )
+                    : copy.curriculum.milestoneNextGoal(
+                        milestone.current,
+                        milestone.target
+                      )
+                  : copy.curriculum.progressAnswered(
+                      answeredCount,
+                      subject.questionCount
+                    )}
               </span>
               <span
                 dir="ltr"
-                className="font-mono font-medium text-[var(--text-secondary)]"
+                className="shrink-0 font-mono font-medium text-[var(--text-secondary)]"
               >
-                {masteryPercent > 0 ? `${masteryPercent}%` : `${solvedPercent}%`}
+                {milestone.isEarly
+                  ? `${answeredCount}/${subject.questionCount}`
+                  : masteryPercent > 0
+                    ? `${masteryPercent}%`
+                    : `${solvedPercent}%`}
               </span>
             </div>
             <div

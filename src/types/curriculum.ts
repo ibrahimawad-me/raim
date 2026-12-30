@@ -157,6 +157,8 @@ export interface LessonSection {
   examNote?: string;
   rememberBox?: string;
   quickSummary?: string[];
+  masriTitle?: string;
+  masriBody?: string[];
 }
 
 export interface Lecture {
@@ -168,6 +170,10 @@ export interface Lecture {
   updatedAt: string;
   estimatedMinutes?: number;
   relatedDeck?: string;
+  masriTitle?: string;
+  masriSummary?: string;
+  masriBody?: string[];
+  examTraps?: string[];
   sections: LessonSection[];
 }
 

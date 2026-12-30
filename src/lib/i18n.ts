@@ -83,6 +83,9 @@ export interface UiCopy {
     modeWarmupTitle: string;
     modeWarmupMeta: string;
     modeWarmupDesc: string;
+    modeRapidTitle: string;
+    modeRapidMeta: string;
+    modeRapidDesc: string;
     modeSmartTitle: string;
     modeSmartMeta: string;
     modeSmartDesc: string;
@@ -92,6 +95,7 @@ export interface UiCopy {
     modeMistakesDesc: string;
     startCta: string;
     warmupSessionTitle: (code: string) => string;
+    rapidSessionTitle: (code: string) => string;
     mistakesSessionTitle: (code: string) => string;
     close: string;
   };
@@ -131,6 +135,9 @@ export interface UiCopy {
     actionExamBank: string;
     actionWarmup: string;
     progressAnswered: (answered: number, total: number) => string;
+    milestoneFirst: (current: number, target: number) => string;
+    milestoneNextGoal: (current: number, target: number) => string;
+    milestoneGoalTag: (target: number) => string;
   };
   colophon: {
     eyebrow: string;
@@ -330,6 +337,15 @@ export interface UiCopy {
   offline: {
     pillText: string;
   };
+  formulaDrawer: {
+    eyebrow: string;
+    searchPlaceholder: string;
+    allGroups: string;
+    constantsTitle: string;
+    trapLabel: string;
+    noResults: string;
+    close: string;
+  };
   workspace: {
     backToCurriculum: string;
     switchSubject: string;
@@ -380,6 +396,12 @@ export interface UiCopy {
       practiceUnitFallback: string;
       practiceThisUnit: string;
       runInLab: string;
+      lessonModeEn: string;
+      lessonModeMasri: string;
+      lessonModeAria: string;
+      examTrapsHeading: string;
+      masriReferenceBlocksHeading: string;
+      formulasBtn: string;
       mobileMenuButton: string;
       closeDrawer: string;
       examPill: string;
@@ -455,6 +477,14 @@ export interface UiCopy {
         bank: string;
         studio: string;
       };
+      rapidFireBtn: string;
+      formulasBtn: string;
+      milestoneStripStart: (target: number) => string;
+      milestoneStripProgress: (
+        current: number,
+        target: number,
+        total: number
+      ) => string;
       subViews: {
         models: string;
         builder: string;
@@ -568,6 +598,12 @@ export interface UiCopy {
         markedForReview: string;
         guessAddedToast: string;
         guessRemovedToast: string;
+        rapidFireLabel: string;
+        rapidFireToggle: string;
+        rapidAutoAdvance: string;
+        rapidShowExplanation: string;
+        rapidHideExplanation: string;
+        formulasShort: string;
         previous: string;
         next: string;
         finishAndSubmit: string;
@@ -814,6 +850,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       modeWarmupTitle: "5-Question Warmup",
       modeWarmupMeta: "~2 min",
       modeWarmupDesc: "Fastest zero-friction start with 5 targeted questions.",
+      modeRapidTitle: "Rapid-Fire",
+      modeRapidMeta: "10 Qs · 1-Thumb",
+      modeRapidDesc: "Thumb-anchored phone cards for fast late-night drills.",
       modeSmartTitle: "10-Min Smart Session",
       modeSmartMeta: "12 Qs · 10m",
       modeSmartDesc:
@@ -825,6 +864,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         "Clear active mistakes with the 2-streak mastery rule.",
       startCta: "Start Practice",
       warmupSessionTitle: (code) => `${code} · 5-Question Warmup`,
+      rapidSessionTitle: (code) => `${code} · Rapid-Fire`,
       mistakesSessionTitle: (code) => `${code} · Mistake Review`,
       close: "Close",
     },
@@ -867,6 +907,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       actionExamBank: "Exam Bank",
       actionWarmup: "5-Q Warmup",
       progressAnswered: (answered, total) => `${answered}/${total} solved`,
+      milestoneFirst: (current, target) => `${current} / ${target} to first milestone`,
+      milestoneNextGoal: (current, target) =>
+        `${current} / ${target} · Next goal: ${target} Qs`,
+      milestoneGoalTag: (target) => `Goal ${target}`,
     },
     colophon: {
       eyebrow: "Designed & Built by Ibrahim Awad",
@@ -1082,6 +1126,15 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     offline: {
       pillText: "Offline Mode · Local Progress Active",
     },
+    formulaDrawer: {
+      eyebrow: "Reference Sheet",
+      searchPlaceholder: "Search formulas, symbols, or SI units...",
+      allGroups: "All",
+      constantsTitle: "Key Physical Constants",
+      trapLabel: "Trap",
+      noResults: "No matching formulas or units.",
+      close: "Close",
+    },
     workspace: {
       backToCurriculum: "All subjects",
       switchSubject: "Switch subject",
@@ -1152,6 +1205,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         practiceUnitFallback: "Quick 5-question practice set for this course",
         practiceThisUnit: "Practice this unit",
         runInLab: "Run in Lab",
+        lessonModeEn: "EN",
+        lessonModeMasri: "مصري",
+        lessonModeAria: "Lesson reading language",
+        examTrapsHeading: "Exam Traps",
+        masriReferenceBlocksHeading: "Equations, Code & Worked Practice",
+        formulasBtn: "Formulas & Units",
         mobileMenuButton: "Chapters",
         closeDrawer: "Close chapters",
         examPill: "Exam",
@@ -1230,6 +1289,11 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           bank: "Question Bank",
           studio: "Exam Studio",
         },
+        rapidFireBtn: "Rapid-Fire",
+        formulasBtn: "Formulas & Units",
+        milestoneStripStart: (target) => `First milestone: solve ${target} Qs`,
+        milestoneStripProgress: (current, target, total) =>
+          `${current} / ${target} to next goal · ${total} total`,
         subViews: {
           models: "Exam Models",
           builder: "Custom Builder",
@@ -1346,6 +1410,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           markedForReview: "Marked for review",
           guessAddedToast: "Added to Review queue",
           guessRemovedToast: "Removed guess mark",
+          rapidFireLabel: "Rapid-Fire",
+          rapidFireToggle: "1-Thumb",
+          rapidAutoAdvance: "Auto-next",
+          rapidShowExplanation: "Why?",
+          rapidHideExplanation: "Hide",
+          formulasShort: "Formulas",
           previous: "Previous",
           next: "Next",
           finishAndSubmit: "Finish & Submit",
@@ -1596,6 +1666,9 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       modeWarmupTitle: "إحماء 5 أسئلة",
       modeWarmupMeta: "~دقيقتان",
       modeWarmupDesc: "بداية سريعة وخفيفة من 5 أسئلة منتقاة.",
+      modeRapidTitle: "سريع بيد واحدة",
+      modeRapidMeta: "10 أسئلة · للموبايل",
+      modeRapidDesc: "بطاقات سريعة ومريحة بيد واحدة للمذاكرة الليلية من الهاتف.",
       modeSmartTitle: "جلسة ذكية (10 دقائق)",
       modeSmartMeta: "12 سؤال · 10 د",
       modeSmartDesc: "تركّز على نقاط الضعف وأسئلة البنك غير المحلولة.",
@@ -1612,6 +1685,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       modeMistakesDesc: "صفِّ أخطاءك المسجّلة بقاعدة الإجابتين المتتاليتين.",
       startCta: "ابدأ التدريب",
       warmupSessionTitle: (code) => `${code} · إحماء 5 أسئلة`,
+      rapidSessionTitle: (code) => `${code} · تدريب سريع`,
       mistakesSessionTitle: (code) => `${code} · مراجعة الأخطاء`,
       close: "إغلاق",
     },
@@ -1668,6 +1742,10 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       actionExamBank: "بنك الأسئلة",
       actionWarmup: "إحماء 5 أسئلة",
       progressAnswered: (answered, total) => `${answered}/${total} محلول`,
+      milestoneFirst: (current, target) => `${current} / ${target} لأول هدف`,
+      milestoneNextGoal: (current, target) =>
+        `${current} / ${target} · الهدف القادم: ${target} أسئلة`,
+      milestoneGoalTag: (target) => `هدف ${target}`,
     },
     colophon: {
       eyebrow: "تصميم وبناء إبراهيم عوض",
@@ -1879,6 +1957,15 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
     offline: {
       pillText: "وضع عدم الاتصال · التقدم محفوظ محلياً",
     },
+    formulaDrawer: {
+      eyebrow: "مرجع سريع",
+      searchPlaceholder: "ابحث في القوانين أو الرموز أو الوحدات...",
+      allGroups: "الكل",
+      constantsTitle: "الثوابت الفيزيائية الأساسية",
+      trapLabel: "فخ",
+      noResults: "لا توجد قوانين مطابقة للبحث.",
+      close: "إغلاق",
+    },
     workspace: {
       backToCurriculum: "جميع المواد",
       switchSubject: "تبديل المادة",
@@ -1953,6 +2040,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
         practiceUnitFallback: "جلسة تدريب سريعة من 5 أسئلة لهذه المادة",
         practiceThisUnit: "تدرّب على هذه الوحدة",
         runInLab: "شغّل في المعمل",
+        lessonModeEn: "EN",
+        lessonModeMasri: "مصري",
+        lessonModeAria: "لغة قراءة الدرس",
+        examTrapsHeading: "أشهر خدع الامتحان",
+        masriReferenceBlocksHeading: "القوانين والأكواد والأمثلة المحلولة",
+        formulasBtn: "القوانين والوحدات",
         mobileMenuButton: "الفصول",
         closeDrawer: "إغلاق الفصول",
         examPill: "امتحان",
@@ -2030,6 +2123,11 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           bank: "بنك الأسئلة",
           studio: "استوديو الامتحانات",
         },
+        rapidFireBtn: "سريع بيد واحدة",
+        formulasBtn: "القوانين والوحدات",
+        milestoneStripStart: (target) => `الهدف الأول: حل ${target} أسئلة`,
+        milestoneStripProgress: (current, target, total) =>
+          `${current} / ${target} للهدف القادم · من أصل ${total}`,
         subViews: {
           models: "نماذج الامتحانات",
           builder: "بناء جلسة مخصصة",
@@ -2144,6 +2242,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           markedForReview: "مُضاف للمراجعة",
           guessAddedToast: "أُضيف لقائمة المراجعة",
           guessRemovedToast: "تمت إزالة علامة التخمين",
+          rapidFireLabel: "سريع بيد واحدة",
+          rapidFireToggle: "بيد واحدة",
+          rapidAutoAdvance: "انتقال تلقائي",
+          rapidShowExplanation: "ليه؟",
+          rapidHideExplanation: "إخفاء",
+          formulasShort: "القوانين",
           previous: "السابق",
           next: "التالي",
           finishAndSubmit: "إنهاء وتسليم",

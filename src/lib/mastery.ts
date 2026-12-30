@@ -719,6 +719,71 @@ export function computeSubjectMasteryPercent(
   return Math.min(100, Math.round((masteredCount / totalQuestions) * 100));
 }
 
+export interface BiteSizedMilestone {
+  isEarly: boolean;
+  isFirstMilestone: boolean;
+  current: number;
+  target: number;
+  total: number;
+  barPercent: number;
+}
+
+const MILESTONE_STEPS = [5, 10, 15, 25, 40, 60, 100] as const;
+
+/**
+ * Softens intimidating early progress (e.g. "5/169 · 1%") into bite-sized
+ * milestones while keeping exact counts accurate and transitioning smoothly
+ * to full-bank percentage once progress reaches >= 25% or >= 25 questions.
+ */
+export function getBiteSizedMilestone(
+  answered: number,
+  total: number,
+  fullPercent: number
+): BiteSizedMilestone {
+  if (total <= 0) {
+    return {
+      isEarly: false,
+      isFirstMilestone: false,
+      current: 0,
+      target: 0,
+      total: 0,
+      barPercent: 0,
+    };
+  }
+
+  const solvedPct = Math.round((answered / total) * 100);
+  const isEarly = total >= 20 && answered < 25 && solvedPct < 25;
+
+  if (!isEarly) {
+    return {
+      isEarly: false,
+      isFirstMilestone: false,
+      current: answered,
+      target: total,
+      total,
+      barPercent: answered > 0 ? Math.max(fullPercent, solvedPct, 4) : 0,
+    };
+  }
+
+  const target =
+    MILESTONE_STEPS.find((step) => step > answered && step <= total) ??
+    Math.min(15, total);
+  const isFirstMilestone = target <= 10;
+  const barPercent =
+    answered > 0
+      ? Math.min(100, Math.max(8, Math.round((answered / target) * 100)))
+      : 0;
+
+  return {
+    isEarly: true,
+    isFirstMilestone,
+    current: answered,
+    target,
+    total,
+    barPercent,
+  };
+}
+
 export interface BalancedExamModel {
   id: string;
   index: number;

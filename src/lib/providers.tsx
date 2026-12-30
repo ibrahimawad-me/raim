@@ -50,7 +50,7 @@ import {
 } from "@/lib/sound";
 import type { Question, WorkspaceTab } from "@/types/curriculum";
 
-export type QuickPracticeMode = "warmup" | "smart" | "mistakes";
+export type QuickPracticeMode = "warmup" | "rapid" | "smart" | "mistakes";
 
 export interface QuickPracticeModalState {
   open: boolean;

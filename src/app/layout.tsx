@@ -85,7 +85,7 @@ const PRE_HYDRATION_SCRIPT = `
   try {
     var raw = localStorage.getItem('raim:state:v1');
     var theme = 'dark';
-    var lang = 'en';
+    var lang = 'ar';
     if (raw) {
       var parsed = JSON.parse(raw);
       if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) theme = parsed.theme;
@@ -107,8 +107,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang="ar"
+      dir="rtl"
       suppressHydrationWarning
       className={`dark ${inter.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
     >

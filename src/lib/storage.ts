@@ -44,7 +44,7 @@ export const SENTINEL_DEFAULT_UPDATED_AT = "2026-12-27T00:00:00.000Z";
 export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
   theme: "dark",
-  uiLang: "en",
+  uiLang: "ar",
   soundEnabled: true,
   lastVisited: {
     subjectId: FALLBACK_DEFAULT_SUBJECT_ID,

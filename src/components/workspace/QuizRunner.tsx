@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
   Flag,
+  FunctionSquare,
   HelpCircle,
   LayoutGrid,
   Lightbulb,
@@ -17,6 +18,7 @@ import {
   Minimize2,
   X,
   XCircle,
+  Zap,
 } from "lucide-react";
 import type { Lecture, Question, Subject } from "@/types/curriculum";
 import {
@@ -25,9 +27,11 @@ import {
   type QuizSessionMode,
   type SavedQuizProgress,
 } from "@/lib/mastery";
+import { hasFormulaSheet } from "@/data/formulas";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { hasArabic } from "@/lib/text";
@@ -48,6 +52,7 @@ export interface ActiveQuizSession {
   timerRemainingSec: number;
   initialElapsedSec?: number;
   startedAt: string;
+  rapidFire?: boolean;
 }
 
 interface QuizRunnerProps {
@@ -107,6 +112,10 @@ export function QuizRunner({
   const [fontScale, setFontScale] = useState(1);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
+  const [isRapidFire, setIsRapidFire] = useState(Boolean(session.rapidFire));
+  const [rapidAutoAdvance, setRapidAutoAdvance] = useState(false);
+  const [rapidShowExpl, setRapidShowExpl] = useState(false);
+  const [formulaDrawerOpen, setFormulaDrawerOpen] = useState(false);
   const [lockedInIds, setLockedInIds] = useState<Record<string, boolean>>({});
   const [sweepKey, setSweepKey] = useState<string | null>(null);
   const [timerRemaining, setTimerRemaining] = useState(
@@ -149,9 +158,10 @@ export function QuizRunner({
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
 
-  // Reset hint visibility when switching questions
+  // Reset hint and rapid-fire explanation visibility when switching questions
   useEffect(() => {
     setShowHint(false);
+    setRapidShowExpl(false);
   }, [currentIndex]);
 
   const executeFinalize = useCallback(
@@ -381,7 +391,8 @@ export function QuizRunner({
         shortcutsModalOpen ||
         reportContext !== null ||
         confirmFinishOpen ||
-        mobileNavOpen
+        mobileNavOpen ||
+        formulaDrawerOpen
       ) {
         if (event.key === "Escape") {
           setConfirmFinishOpen(false);
@@ -484,6 +495,7 @@ export function QuizRunner({
     reportContext,
     confirmFinishOpen,
     mobileNavOpen,
+    formulaDrawerOpen,
     focusMode,
     setFocusMode,
     toggleFocusMode,
@@ -501,15 +513,59 @@ export function QuizRunner({
     uiLang,
   ]);
 
-  if (!currentQuestion) return null;
-
-  const chosenText = answers[currentQuestion.id];
+  const chosenText = currentQuestion ? answers[currentQuestion.id] : undefined;
   const isAnswered = chosenText !== undefined;
   const isPracticeReveal = session.mode === "practice" && isAnswered;
-  const isRight = isAnswered && gradeAnswer(chosenText, currentQuestion);
+  const isRight =
+    Boolean(currentQuestion) &&
+    isAnswered &&
+    gradeAnswer(chosenText, currentQuestion);
+  const isMarkedGuess = currentQuestion
+    ? Boolean(guesses[currentQuestion.id])
+    : false;
+
+  // Optional Rapid-Fire auto-advance after a crisp correct answer (cancelled on explanation/guess interaction)
+  useEffect(() => {
+    if (
+      !currentQuestion ||
+      !isRapidFire ||
+      !rapidAutoAdvance ||
+      !isPracticeReveal ||
+      !isRight ||
+      rapidShowExpl ||
+      isMarkedGuess ||
+      formulaDrawerOpen
+    ) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (currentIndex >= session.questions.length - 1) {
+        requestFinish();
+      } else {
+        goNext();
+      }
+    }, 950);
+    return () => window.clearTimeout(timer);
+  }, [
+    currentQuestion,
+    isRapidFire,
+    rapidAutoAdvance,
+    isPracticeReveal,
+    isRight,
+    rapidShowExpl,
+    isMarkedGuess,
+    formulaDrawerOpen,
+    currentIndex,
+    session.questions.length,
+    requestFinish,
+    goNext,
+  ]);
+
+  if (!currentQuestion) return null;
+
   const isBookmarked = bookmarkSet.has(currentQuestion.id);
   const isFlagged = Boolean(flags[currentQuestion.id]);
-  const isMarkedGuess = Boolean(guesses[currentQuestion.id]);
+  const showFormulaTool = hasFormulaSheet(subject.id);
   const qRecord = masteryState.questions[currentQuestion.id];
   const isDifficult = Boolean(qRecord?.isDifficult);
   const currentLecture = lectureMap.get(currentQuestion.lectureId);
@@ -528,6 +584,322 @@ export function QuizRunner({
 
   const timerUnderTwoMin =
     session.timerInitialSec > 0 && timerRemaining > 0 && timerRemaining <= 120;
+
+  // =========================================================================
+  // ONE-THUMB MOBILE RAPID-FIRE LAYOUT (Distraction-Free Bottom-Reach Stack)
+  // =========================================================================
+  if (isRapidFire && session.mode === "practice") {
+    const progressPct = Math.round(
+      ((currentIndex + (isAnswered ? 1 : 0)) / session.questions.length) * 100
+    );
+    const explIsAr = hasArabic(currentQuestion.explanation);
+
+    return (
+      <div className="mx-auto max-w-[640px] min-h-[calc(100dvh-148px)] flex flex-col justify-between gap-4">
+        {/* Minimal Monochrome Top Strip */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={onExit}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <ArrowLeft
+                className="h-3.5 w-3.5 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+              <span>{copy.workspace.banks.runner.backToStudio}</span>
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {showFormulaTool && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.bloom(true);
+                    setFormulaDrawerOpen(true);
+                  }}
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <FunctionSquare className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{copy.workspace.banks.runner.formulasShort}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                aria-pressed={rapidAutoAdvance}
+                onClick={() => {
+                  sound.toggle(!rapidAutoAdvance);
+                  setRapidAutoAdvance((v) => !v);
+                }}
+                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
+                  rapidAutoAdvance
+                    ? "border-[var(--border-strong)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]"
+                    : "border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Zap className="h-3 w-3" strokeWidth={1.6} />
+                <span>{copy.workspace.banks.runner.rapidAutoAdvance}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.tick();
+                  setIsRapidFire(false);
+                }}
+                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 text-[11.5px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {copy.workspace.banks.runner.rapidFireToggle}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex-1 h-1 rounded-full recessed-well overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ width: `${Math.max(4, progressPct)}%` }}
+              />
+            </div>
+            <span
+              dir="ltr"
+              className="shrink-0 font-mono text-[11.5px] font-medium tabular-nums text-[var(--text-secondary)]"
+            >
+              {currentIndex + 1} / {session.questions.length}
+            </span>
+          </div>
+        </div>
+
+        {/* Upper Reading Zone: High-Contrast Oversized Question */}
+        <div
+          {...swipeHandlers}
+          dir={contentDir}
+          lang={subject.lang}
+          className="flex-1 flex flex-col justify-center py-2 space-y-4 text-start"
+        >
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-tertiary)]">
+            <span dir="ltr" className="font-mono tabular-nums">
+              {subject.code} · {currentQuestion.id}
+            </span>
+            <span className="inline-flex items-center gap-2 font-mono tabular-nums">
+              <span className="text-[var(--status-correct)]">
+                ✓ {practiceCorrectCount}
+              </span>
+              <span className="text-[var(--status-wrong)]">
+                ✕ {practiceWrongCount}
+              </span>
+            </span>
+          </div>
+
+          <h2 className="text-[19px] sm:text-[22px] font-semibold leading-[1.48] text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
+            <RichText text={currentQuestion.question} />
+          </h2>
+
+          {currentQuestion.code && (
+            <CodeSnippetCard
+              code={currentQuestion.code}
+              subjectId={subject.id}
+              subjectCode={subject.code}
+              filename={`${currentQuestion.id}.cs`}
+              compact
+            />
+          )}
+
+          {isPracticeReveal && rapidShowExpl && (
+            <div
+              dir={explIsAr ? "rtl" : contentDir}
+              lang={explIsAr ? "ar" : subject.lang}
+              className={`rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-3.5 text-[13.5px] leading-[1.68] text-[var(--text-secondary)] ${
+                explIsAr ? "text-right tracking-normal" : "text-start"
+              }`}
+            >
+              <RichText text={currentQuestion.explanation} />
+            </div>
+          )}
+        </div>
+
+        {/* Bottom One-Thumb Reach Zone */}
+        <div className="sticky bottom-0 z-10 pt-2 pb-2 bg-[var(--bg-canvas)]/95 backdrop-blur-md space-y-2.5">
+          {/* Compact Post-Answer Feedback Strip */}
+          {isPracticeReveal && (
+            <div
+              dir={uiLang === "ar" ? "rtl" : "ltr"}
+              className={`rounded-[14px] border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 ${
+                isRight
+                  ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)]"
+                  : "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)]"
+              }`}
+            >
+              <span
+                className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold ${
+                  isRight
+                    ? "text-[var(--status-correct)]"
+                    : "text-[var(--status-wrong)]"
+                }`}
+              >
+                {isRight ? (
+                  <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                ) : (
+                  <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                )}
+                <span>
+                  {isRight
+                    ? copy.workspace.banks.runner.correctFeedback
+                    : copy.workspace.banks.runner.wrongFeedback}
+                </span>
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                {isRight && (
+                  <button
+                    type="button"
+                    onClick={handleToggleGuess}
+                    aria-pressed={isMarkedGuess}
+                    className={`inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                      isMarkedGuess
+                        ? "border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+                        : "border-[var(--border-hairline)] bg-[var(--surface-elevated)]/80 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {isMarkedGuess ? (
+                      <Check className="h-3 w-3" strokeWidth={2} />
+                    ) : (
+                      <HelpCircle className="h-3 w-3" strokeWidth={1.6} />
+                    )}
+                    <span>
+                      {isMarkedGuess
+                        ? copy.workspace.banks.runner.markedForReview
+                        : copy.workspace.banks.runner.markAsGuess}
+                    </span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    setRapidShowExpl((v) => !v);
+                  }}
+                  className="inline-flex h-7 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/85 px-2.5 text-[11px] font-medium text-[var(--text-primary)] cursor-pointer"
+                >
+                  {rapidShowExpl
+                    ? copy.workspace.banks.runner.rapidHideExplanation
+                    : copy.workspace.banks.runner.rapidShowExplanation}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Thumb-Anchored Option Stack */}
+          <div dir={contentDir} lang={subject.lang} className="space-y-2">
+            {currentOptions.map((optionText, idx) => {
+              const isSelected = chosenText === optionText;
+              const isCorrectOpt = gradeAnswer(optionText, currentQuestion);
+              const letter = isNativeAr
+                ? ARABIC_LETTERS[idx] ?? String(idx + 1)
+                : LATIN_LETTERS[idx] ?? String(idx + 1);
+
+              let optionClass =
+                "bg-[var(--surface-elevated)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[var(--text-primary)]";
+              let badgeClass =
+                "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)]";
+
+              if (isPracticeReveal) {
+                if (isCorrectOpt) {
+                  optionClass =
+                    "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)] text-[var(--text-primary)]";
+                  badgeClass =
+                    "bg-[var(--status-correct)] border-[var(--status-correct)] text-white";
+                } else if (isSelected && !isRight) {
+                  optionClass =
+                    "bg-[var(--status-wrong-bg)] border-[var(--status-wrong-border)] text-[var(--text-primary)]";
+                  badgeClass =
+                    "bg-[var(--status-wrong)] border-[var(--status-wrong)] text-white";
+                } else {
+                  optionClass =
+                    "bg-[var(--surface-subtle)]/35 border-[var(--border-hairline)] text-[var(--text-secondary)] opacity-50";
+                }
+              }
+
+              return (
+                <button
+                  key={optionText}
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    handleSelectOption(optionText);
+                  }}
+                  disabled={isPracticeReveal}
+                  className={`w-full min-h-[56px] rounded-[16px] border px-4 py-3 text-start flex items-center gap-3 text-[15px] transition-colors duration-150 active:scale-[0.988] disabled:active:scale-100 ${
+                    isPracticeReveal ? "cursor-default" : "cursor-pointer"
+                  } ${optionClass}`}
+                >
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[12px] font-semibold ${
+                      isNativeAr ? "" : "font-mono"
+                    } ${badgeClass}`}
+                  >
+                    {letter}
+                  </span>
+                  <span className="flex-1 leading-[1.45]">
+                    <RichText text={optionText} />
+                  </span>
+                  {isPracticeReveal && isCorrectOpt && (
+                    <CheckCircle2
+                      className="h-4.5 w-4.5 shrink-0 text-[var(--status-correct)]"
+                      strokeWidth={1.8}
+                    />
+                  )}
+                  {isPracticeReveal && isSelected && !isRight && (
+                    <XCircle
+                      className="h-4.5 w-4.5 shrink-0 text-[var(--status-wrong)]"
+                      strokeWidth={1.8}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Single-Thumb Bottom Edge Next / Finish CTA */}
+          {isPracticeReveal && (
+            <button
+              type="button"
+              onClick={() => {
+                if (currentIndex >= session.questions.length - 1) {
+                  requestFinish();
+                } else {
+                  goNext();
+                }
+              }}
+              className="w-full h-12 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors active:scale-[0.985] cursor-pointer"
+            >
+              <span>
+                {currentIndex >= session.questions.length - 1
+                  ? copy.workspace.banks.runner.finishAndView
+                  : copy.workspace.banks.runner.next}
+              </span>
+              <ArrowRight
+                className="h-4 w-4 rtl:rotate-180"
+                strokeWidth={1.8}
+              />
+            </button>
+          )}
+        </div>
+
+        {/* Formula Drawer (accessible mid-question without losing quiz state) */}
+        {showFormulaTool && (
+          <FormulaDrawer
+            subjectId={subject.id}
+            open={formulaDrawerOpen}
+            onClose={() => setFormulaDrawerOpen(false)}
+          />
+        )}
+      </div>
+    );
+  }
 
   const navigatorPanel = (
     <div className="space-y-4">
@@ -781,6 +1153,39 @@ export function QuizRunner({
 
             {/* Action Bar */}
             <div className="flex flex-wrap items-center gap-1.5">
+              {showFormulaTool && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.bloom(true);
+                    setFormulaDrawerOpen(true);
+                  }}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <FunctionSquare className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span className="hidden sm:inline">
+                    {copy.workspace.banks.runner.formulasShort}
+                  </span>
+                </button>
+              )}
+
+              {session.mode === "practice" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    setIsRapidFire(true);
+                  }}
+                  title={copy.workspace.banks.runner.rapidFireLabel}
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <Zap className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span className="hidden sm:inline">
+                    {copy.workspace.banks.runner.rapidFireToggle}
+                  </span>
+                </button>
+              )}
+
               {currentQuestion.hintAr && (
                 <button
                   type="button"
@@ -1266,6 +1671,15 @@ export function QuizRunner({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Collapsible Formula & SI-Unit Drawer (peek mid-question without losing quiz state) */}
+      {showFormulaTool && (
+        <FormulaDrawer
+          subjectId={subject.id}
+          open={formulaDrawerOpen}
+          onClose={() => setFormulaDrawerOpen(false)}
+        />
       )}
     </div>
   );

@@ -9,11 +9,13 @@ import {
   ClipboardCheck,
   FileDown,
   Flag,
+  FunctionSquare,
   Play,
   RotateCcw,
   Search,
   Table2,
   X,
+  Zap,
 } from "lucide-react";
 import type {
   Question,
@@ -23,17 +25,20 @@ import type {
 import {
   buildBalancedModels,
   buildSmartSession,
+  getBiteSizedMilestone,
   shuffleArray,
   type AttemptHistoryRecord,
   type BalancedExamModel,
   type QuizSessionMode,
 } from "@/lib/mastery";
+import { hasFormulaSheet } from "@/data/formulas";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -117,6 +122,7 @@ export function BanksTab({
     record: AttemptHistoryRecord;
     sourceSession?: ActiveQuizSession;
   } | null>(null);
+  const [formulaDrawerOpen, setFormulaDrawerOpen] = useState(false);
 
   // Models state
   const [showMatrix, setShowMatrix] = useState(false);
@@ -232,6 +238,7 @@ export function BanksTab({
       timerMinutes: number;
       shuffleQuestions: boolean;
       shuffleOptions: boolean;
+      rapidFire?: boolean;
     }) => {
       if (!params.qs.length) return;
       const orderedQs = params.shuffleQuestions
@@ -248,6 +255,7 @@ export function BanksTab({
         timerInitialSec: timerSec,
         timerRemainingSec: timerSec,
         startedAt: new Date().toISOString(),
+        rapidFire: params.rapidFire,
       };
       setCompletedResult(null);
       setActiveSession(session);
@@ -372,6 +380,34 @@ export function BanksTab({
     copy.quickPractice,
   ]);
 
+  const handleLaunchRapidFireSession = useCallback(() => {
+    if (!questions.length) return;
+    sound.thock();
+    const unseen = questions.filter((q) => !masteryState.questions[q.id]);
+    const pool =
+      unseen.length >= 10
+        ? shuffleArray(unseen).slice(0, 10)
+        : buildSmartSession(subject.id, questions, masteryState, 10).questions;
+    if (!pool.length) return;
+
+    launchNewSession({
+      title: copy.quickPractice.rapidSessionTitle(subject.code),
+      mode: "practice",
+      qs: pool,
+      timerMinutes: 0,
+      shuffleQuestions: false,
+      shuffleOptions: true,
+      rapidFire: true,
+    });
+  }, [
+    questions,
+    masteryState,
+    subject.id,
+    subject.code,
+    launchNewSession,
+    copy.quickPractice,
+  ]);
+
   const handleLaunchMistakesSession = useCallback(() => {
     if (!questions.length) return;
     const unmasteredMistakes = questions
@@ -423,6 +459,8 @@ export function BanksTab({
       handledQuickParamRef.current = paramQuick;
       if (paramQuick === "warmup") {
         handleLaunchWarmupSession();
+      } else if (paramQuick === "rapid") {
+        handleLaunchRapidFireSession();
       } else if (paramQuick === "mistakes") {
         handleLaunchMistakesSession();
       } else {
@@ -446,6 +484,7 @@ export function BanksTab({
     paramQuick,
     paramSmart,
     handleLaunchWarmupSession,
+    handleLaunchRapidFireSession,
     handleLaunchMistakesSession,
     handleLaunchSmartSession,
     router,
@@ -591,6 +630,20 @@ export function BanksTab({
 
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
+  const showFormulaTool = hasFormulaSheet(subject.id);
+  const answeredTotal = Object.keys(masteryState.questions).length;
+  const masteredTotal = Object.values(masteryState.questions).filter(
+    (q) => q.mastery === "mastered"
+  ).length;
+  const fullMasteryPct =
+    questions.length > 0
+      ? Math.round((masteredTotal / questions.length) * 100)
+      : 0;
+  const milestone = getBiteSizedMilestone(
+    answeredTotal,
+    questions.length,
+    fullMasteryPct
+  );
 
   // 1. Active Quiz Runner view
   if (activeSession) {
@@ -680,16 +733,41 @@ export function BanksTab({
         />
       </div>
 
-      {/* Practice Top-Level Switcher: Question Bank | Exam Studio */}
+      {/* Practice Top-Level Switcher: Question Bank | Exam Studio + Rapid-Fire & Formulas */}
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="overflow-x-auto max-w-full">
-          <SegmentedControl<PracticeTopView>
-            options={topViewOptions}
-            value={topView}
-            onChange={setTopView}
-            ariaLabel={copy.workspace.tabs.practice}
-            size="sm"
-          />
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
+          <div className="overflow-x-auto max-w-full">
+            <SegmentedControl<PracticeTopView>
+              options={topViewOptions}
+              value={topView}
+              onChange={setTopView}
+              ariaLabel={copy.workspace.tabs.practice}
+              size="sm"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLaunchRapidFireSession}
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-3 text-[12px] font-medium transition-colors active:scale-[0.985] cursor-pointer"
+          >
+            <Zap className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+            <span>{copy.workspace.banks.rapidFireBtn}</span>
+          </button>
+
+          {showFormulaTool && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.bloom(true);
+                setFormulaDrawerOpen(true);
+              }}
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+            >
+              <FunctionSquare className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+              <span>{copy.workspace.banks.formulasBtn}</span>
+            </button>
+          )}
         </div>
 
         {topView === "studio" && (
@@ -730,6 +808,35 @@ export function BanksTab({
           </div>
         )}
       </div>
+
+      {/* Quiet Bite-Sized Milestone Strip (Softens early progress like 5/169 -> 5/10 to first milestone) */}
+      {milestone.isEarly && (
+        <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print">
+          <span className="text-[12px] font-medium text-[var(--text-secondary)] tabular-nums">
+            {answeredTotal === 0
+              ? copy.workspace.banks.milestoneStripStart(milestone.target)
+              : copy.workspace.banks.milestoneStripProgress(
+                  milestone.current,
+                  milestone.target,
+                  milestone.total
+                )}
+          </span>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="w-28 h-1 rounded-full recessed-well overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
+                style={{ width: `${milestone.barPercent}%` }}
+              />
+            </div>
+            <span
+              dir="ltr"
+              className="font-mono text-[11px] font-medium text-[var(--text-tertiary)] tabular-nums"
+            >
+              {milestone.current}/{milestone.target}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* ===================================================================
           EXAM STUDIO -> EXAM MODELS + LECTURE COVERAGE MATRIX
@@ -1508,6 +1615,15 @@ export function BanksTab({
             </div>
           )}
         </div>
+      )}
+
+      {/* Collapsible Formula & SI-Unit Drawer (PHY211 & MAT114 only) */}
+      {showFormulaTool && (
+        <FormulaDrawer
+          subjectId={subject.id}
+          open={formulaDrawerOpen}
+          onClose={() => setFormulaDrawerOpen(false)}
+        />
       )}
     </div>
   );

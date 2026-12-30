@@ -18,6 +18,7 @@ const BODY_MAX_H =
 const CAPTURE_SCALE = 2;
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
+const LATIN_RE = /[A-Za-z]/;
 
 const LATIN_FONT =
   'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -35,11 +36,12 @@ function escapeHtml(raw: string): string {
 }
 
 /**
- * Formats inline backtick segments (`code`) cleanly while keeping Arabic text
- * strictly in proportional Arabic font (never monospace).
+ * Formats inline backtick segments (`code`) and **bold** terms cleanly while
+ * keeping Arabic text in proportional Arabic font and isolating English terms
+ * with dir="ltr" so bidi punctuation never breaks in Masri RTL PDFs.
  */
 function formatInlineRichHtml(text: string): string {
-  const parts = text.split(/(`[^`]+`)/g);
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
   return parts
     .map((part) => {
       if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
@@ -49,6 +51,14 @@ function formatInlineRichHtml(text: string): string {
           return `<strong dir="rtl" style="font-family:${ARABIC_FONT};color:#111111;">${escapeHtml(inner)}</strong>`;
         }
         return `<code dir="ltr" style="display:inline-block;padding:1px 5px;margin:0 1px;border-radius:4px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:0.88em;font-weight:500;color:#111111;">${escapeHtml(inner)}</code>`;
+      }
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const inner = part.slice(2, -2);
+        const isEnglishTerm = LATIN_RE.test(inner) && !ARABIC_RE.test(inner);
+        if (isEnglishTerm) {
+          return `<strong dir="ltr" style="display:inline-block;font-family:${LATIN_FONT};font-weight:700;color:#111111;">${escapeHtml(inner)}</strong>`;
+        }
+        return `<strong style="font-weight:700;color:#111111;">${escapeHtml(inner)}</strong>`;
       }
       return escapeHtml(part);
     })
@@ -435,7 +445,8 @@ function buildTableHtml(params: {
 export async function exportLearnLecturePdf(
   subject: Subject,
   lecture: Lecture,
-  copy: UiCopy
+  copy: UiCopy,
+  mode: "en" | "masri" = "en"
 ): Promise<string> {
   if (typeof document === "undefined") {
     throw new Error("PDF export is only available in the browser.");
@@ -457,8 +468,15 @@ export async function exportLearnLecturePdf(
   };
 
   const isNativeAr = subject.lang === "ar";
+  const hasMasriContent = Boolean(
+    lecture.masriSummary ||
+      (lecture.masriBody && lecture.masriBody.length > 0) ||
+      lecture.sections.some((s) => s.masriBody && s.masriBody.length > 0)
+  );
+  const isMasriMode = mode === "masri" && hasMasriContent;
+
   const dir: "ltr" | "rtl" = isNativeAr ? "rtl" : "ltr";
-  const align = isNativeAr ? "right" : "left";
+  const align: "left" | "right" = isNativeAr ? "right" : "left";
   const fontFamily = isNativeAr ? ARABIC_FONT : LATIN_FONT;
   const headingTracking = isNativeAr ? "0" : "-0.02em";
 
@@ -467,12 +485,19 @@ export async function exportLearnLecturePdf(
   try {
     const entries: PdfRenderEntry[] = [];
 
-    const makeCard = (html: string, keepWithNext = false): PdfRenderEntry => {
+    const makeCard = (
+      html: string,
+      keepWithNext = false,
+      overrideDir?: "ltr" | "rtl"
+    ): PdfRenderEntry => {
+      const cardDir = overrideDir ?? dir;
+      const cardAlign = cardDir === "rtl" ? "right" : "left";
+      const cardFont = cardDir === "rtl" ? ARABIC_FONT : LATIN_FONT;
       const el = document.createElement("div");
-      el.setAttribute("dir", dir);
+      el.setAttribute("dir", cardDir);
       el.style.cssText = `
-        font-family: ${fontFamily};
-        text-align: ${align};
+        font-family: ${cardFont};
+        text-align: ${cardAlign};
         color: #111111;
         margin-bottom: 12px;
       `;
@@ -480,37 +505,94 @@ export async function exportLearnLecturePdf(
       return { el, keepWithNext };
     };
 
-    // 1. Academic Title Masthead
-    const subjectTitle = isNativeAr ? subject.titleAr : subject.title;
+    // 1. Academic Title Masthead (Respects active EN | مصري reading mode)
+    const subjectTitle =
+      isMasriMode || isNativeAr ? subject.titleAr : subject.title;
+    const displayLectureTitle = isMasriMode
+      ? lecture.masriTitle ?? lecture.title
+      : lecture.title;
+    const displayLectureSummary = isMasriMode
+      ? lecture.masriSummary ?? lecture.summary
+      : lecture.summary;
     const minBadge = lecture.estimatedMinutes
       ? ` · ${lecture.estimatedMinutes} min`
       : "";
+    const modeTag = isMasriMode ? " · MASRI EDITION" : "";
+
     entries.push(
       makeCard(
         `
         <div style="padding-bottom:14px;border-bottom:1.5px solid #111111;margin-bottom:4px;">
-          <div dir="ltr" style="font-family:${MONO_FONT};font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555555;">
-            ${escapeHtml(subject.code)} · LECTURE ${String(lecture.number).padStart(2, "0")}${escapeHtml(minBadge)} · UPDATED ${escapeHtml(lecture.updatedAt)}
+          <div dir="ltr" style="font-family:${MONO_FONT};font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555555;text-align:${isMasriMode ? "right" : align};">
+            ${escapeHtml(subject.code)} · LECTURE ${String(lecture.number).padStart(2, "0")}${escapeHtml(minBadge)}${modeTag} · UPDATED ${escapeHtml(lecture.updatedAt)}
           </div>
           <div style="margin-top:4px;font-size:12.5px;font-weight:600;color:#444444;">
             ${escapeHtml(subjectTitle)}
           </div>
-          <h1 style="margin:6px 0 0 0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:${headingTracking};color:#111111;">
-            ${formatInlineRichHtml(lecture.title)}
+          <h1 style="margin:6px 0 0 0;font-size:21px;font-weight:700;line-height:${isMasriMode ? "1.38" : "1.25"};letter-spacing:${isMasriMode ? "0" : headingTracking};color:#111111;">
+            ${formatInlineRichHtml(displayLectureTitle)}
           </h1>
           ${
-            lecture.summary
-              ? `<p dir="auto" style="unicode-bidi:plaintext;margin:8px 0 0 0;font-size:12.5px;line-height:1.62;color:#444444;">${formatInlineRichHtml(lecture.summary)}</p>`
+            displayLectureSummary
+              ? `<p style="margin:8px 0 0 0;font-size:12.5px;line-height:${isMasriMode ? "1.8" : "1.62"};color:#444444;">${formatInlineRichHtml(displayLectureSummary)}</p>`
               : ""
           }
         </div>
       `,
-        true
+        true,
+        isMasriMode ? "rtl" : dir
       )
     );
 
+    // 1b. Lecture-Level Masri Exam Traps & Narrative Overview when exported in مصري mode
+    if (isMasriMode) {
+      if (lecture.examTraps && lecture.examTraps.length > 0) {
+        const trapsHtml = lecture.examTraps
+          .map(
+            (trap) =>
+              `<li style="margin-bottom:6px;font-size:12.5px;line-height:1.78;color:#111111;">${formatInlineRichHtml(trap)}</li>`
+          )
+          .join("");
+        entries.push(
+          makeCard(
+            `
+            <div style="border:1.5px solid #3f3f46;border-radius:10px;background:#f4f4f5;padding:12px 15px;">
+              <div style="font-size:12px;font-weight:700;color:#111111;margin-bottom:6px;">
+                أشهر خدع الامتحان · Exam Traps
+              </div>
+              <ul style="margin:0;padding-right:18px;padding-left:0;">
+                ${trapsHtml}
+              </ul>
+            </div>
+          `,
+            false,
+            "rtl"
+          )
+        );
+      }
+
+      if (lecture.masriBody && lecture.masriBody.length > 0) {
+        for (const para of lecture.masriBody) {
+          entries.push(
+            makeCard(
+              `<p style="margin:0;font-size:13px;line-height:1.86;color:#111111;">${formatInlineRichHtml(para)}</p>`,
+              false,
+              "rtl"
+            )
+          );
+        }
+      }
+    }
+
     // 2. Lecture Sections & All Modular Blocks (100% Auto-Expanded!)
     for (const section of lecture.sections) {
+      const hasSectionMasri = Boolean(
+        isMasriMode && section.masriBody && section.masriBody.length > 0
+      );
+      const useMasriSectionHeading = Boolean(isMasriMode && section.masriTitle);
+      const secDir: "ltr" | "rtl" =
+        hasSectionMasri || useMasriSectionHeading ? "rtl" : dir;
+
       entries.push(
         makeCard(
           `
@@ -519,23 +601,33 @@ export async function exportLearnLecturePdf(
               <span dir="ltr" style="display:inline-block;padding:1px 7px;border-radius:5px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10.5px;font-weight:600;color:#333333;">
                 ${escapeHtml(section.number)}
               </span>
-              <span style="font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:${headingTracking};color:#111111;">
-                ${formatInlineRichHtml(section.title)}
+              <span style="font-size:15.5px;font-weight:700;line-height:${secDir === "rtl" ? "1.42" : "1.3"};letter-spacing:${secDir === "rtl" ? "0" : headingTracking};color:#111111;">
+                ${formatInlineRichHtml(useMasriSectionHeading && section.masriTitle ? section.masriTitle : section.title)}
               </span>
             </div>
             ${
-              section.guidingQuestion
-                ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding-${isNativeAr ? "right" : "left"}:10px;border-${isNativeAr ? "right" : "left"}:2px solid #71717a;font-size:12.5px;font-weight:500;line-height:1.58;color:#444444;">${formatInlineRichHtml(section.guidingQuestion)}</div>`
-                : ""
-            }
-            ${
-              section.content
-                ? `<p dir="auto" style="unicode-bidi:plaintext;margin:8px 0 0 0;font-size:12.5px;line-height:1.68;color:#222222;">${formatInlineRichHtml(section.content)}</p>`
-                : ""
+              hasSectionMasri
+                ? (section.masriBody ?? [])
+                    .map(
+                      (para) =>
+                        `<p style="margin:8px 0 0 0;font-size:13px;line-height:1.85;color:#111111;">${formatInlineRichHtml(para)}</p>`
+                    )
+                    .join("")
+                : `${
+                    section.guidingQuestion
+                      ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding-${isNativeAr ? "right" : "left"}:10px;border-${isNativeAr ? "right" : "left"}:2px solid #71717a;font-size:12.5px;font-weight:500;line-height:1.58;color:#444444;">${formatInlineRichHtml(section.guidingQuestion)}</div>`
+                      : ""
+                  }
+                  ${
+                    section.content
+                      ? `<p dir="auto" style="unicode-bidi:plaintext;margin:8px 0 0 0;font-size:12.5px;line-height:1.68;color:#222222;">${formatInlineRichHtml(section.content)}</p>`
+                      : ""
+                  }`
             }
           </div>
         `,
-          true
+          true,
+          secDir
         )
       );
 
@@ -610,15 +702,19 @@ export async function exportLearnLecturePdf(
 
     const safeCode = sanitizeFileSegment(subject.code.toUpperCase()) || "COURSE";
     const lecNo = String(lecture.number).padStart(2, "0");
-    const filename = `Raim-${safeCode}-L${lecNo}.pdf`;
+    const filename = isMasriMode
+      ? `Raim-${safeCode}-L${lecNo}-Masri.pdf`
+      : `Raim-${safeCode}-L${lecNo}.pdf`;
 
     return await renderEntriesToPdf({
       host,
       entries,
-      runningLeft: `Raim · ${subject.code} · Lecture ${lecNo}`,
-      runningRight: lecture.title,
+      runningLeft: `Raim · ${subject.code} · Lecture ${lecNo}${isMasriMode ? " (Masri)" : ""}`,
+      runningRight: displayLectureTitle,
       courseCode: subject.code,
-      docKind: `Lecture ${lecNo} Study Sheet`,
+      docKind: isMasriMode
+        ? `Lecture ${lecNo} Study Sheet (Masri)`
+        : `Lecture ${lecNo} Study Sheet`,
       filename,
     });
   } finally {

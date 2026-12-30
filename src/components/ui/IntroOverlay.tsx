@@ -22,9 +22,10 @@ export function IntroOverlay() {
     clearTimers();
     setExiting(true);
     try {
+      window.localStorage.setItem(INTRO_SESSION_KEY, "1");
       window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
     } catch {
-      // Ignore restricted sessionStorage environments.
+      // Ignore restricted storage environments.
     }
     const hideId = window.setTimeout(() => {
       setVisible(false);
@@ -50,7 +51,37 @@ export function IntroOverlay() {
     return clearTimers;
   }, [clearTimers]);
 
-  // Play ONLY on explicit Preferences -> Replay Intro trigger (zero first-load auto-blocking)
+  // Auto-play once on first visit, bypassing shared deep-links and /compiler
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const seen =
+        window.localStorage.getItem(INTRO_SESSION_KEY) === "1" ||
+        window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+      if (seen) return;
+
+      const pathname = window.location.pathname || "/";
+      if (pathname === "/compiler" || pathname.startsWith("/compiler/")) {
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (
+        params.has("q") ||
+        params.has("question") ||
+        params.has("unit") ||
+        params.has("lesson")
+      ) {
+        return;
+      }
+
+      startSequence();
+    } catch {
+      // Ignore restricted storage environments.
+    }
+  }, [startSequence]);
+
+  // Also replay anytime on explicit Preferences -> Replay Intro trigger
   useEffect(() => {
     if (introReplayNonce === 0) return;
     startSequence();
@@ -73,6 +104,8 @@ export function IntroOverlay() {
     <div
       key={cycleId}
       role="presentation"
+      dir={uiLang === "ar" ? "rtl" : "ltr"}
+      lang={uiLang}
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-black text-[#F5F5F7] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] no-print ${
         exiting
           ? "opacity-0 scale-[1.025] pointer-events-none"

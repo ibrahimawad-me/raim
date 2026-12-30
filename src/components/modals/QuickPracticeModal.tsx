@@ -155,9 +155,9 @@ export function QuickPracticeModal() {
   const handleStart = () => {
     sound.thock();
     const targetId = activeSummary.subject.id;
-    recordVisit(targetId, "banks");
+    recordVisit(targetId, "practice");
     closeQuickPracticeModal();
-    router.push(`/subjects/${targetId}?tab=banks&quick=${selectedMode}`);
+    router.push(`/subjects/${targetId}?tab=practice&quick=${selectedMode}`);
   };
 
   const renderExamBadge = (item: SubjectOptionSummary) => {
@@ -213,6 +213,12 @@ export function QuickPracticeModal() {
       title: copy.quickPractice.modeWarmupTitle,
       meta: copy.quickPractice.modeWarmupMeta,
       desc: copy.quickPractice.modeWarmupDesc,
+    },
+    {
+      id: "rapid",
+      title: copy.quickPractice.modeRapidTitle,
+      meta: copy.quickPractice.modeRapidMeta,
+      desc: copy.quickPractice.modeRapidDesc,
     },
     {
       id: "smart",

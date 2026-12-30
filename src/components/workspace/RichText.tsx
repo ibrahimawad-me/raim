@@ -5,12 +5,16 @@ interface RichTextProps {
   className?: string;
 }
 
+const LATIN_ONLY_RE = /[A-Za-z]/;
+const ARABIC_CHAR_RE = /[\u0600-\u06FF]/;
+
 /**
  * Renders inline backtick-wrapped code segments (`int x`) as crisp monospace pills
+ * and **bold** segments (isolating English exam keywords with dir="ltr" inside RTL prose)
  * while keeping surrounding prose in its native proportional typeface.
  */
 export function RichText({ text, className = "" }: RichTextProps) {
-  const parts = text.split(/(`[^`]+`)/g);
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
 
   return (
     <span className={className}>
@@ -27,6 +31,24 @@ export function RichText({ text, className = "" }: RichTextProps) {
             </code>
           );
         }
+
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+          const boldText = part.slice(2, -2);
+          const isEnglishKeyword =
+            LATIN_ONLY_RE.test(boldText) && !ARABIC_CHAR_RE.test(boldText);
+          return (
+            <strong
+              key={index}
+              dir={isEnglishKeyword ? "ltr" : undefined}
+              className={`font-semibold text-[var(--text-primary)] ${
+                isEnglishKeyword ? "inline-block" : ""
+              }`}
+            >
+              {boldText}
+            </strong>
+          );
+        }
+
         return <React.Fragment key={index}>{part}</React.Fragment>;
       })}
     </span>
