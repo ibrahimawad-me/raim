@@ -1499,32 +1499,49 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 19,
     "relatedDeck": "Deck 3 · Lab 10 & Deck 4 · Ch. 8–10",
+    "masriTitle": "الفصل ٨ · الدوال، التحميل الزائد وتمرير المعاملات (`ref` والمصفوفات)",
+    "masriSummary": "تعريف واستدعاء الدوال الـ `static`، الفرق بين Parameters و Arguments، القيم الافتراضية والمسمّاة، **Method Overloading**، و **Pass by Value** مقابل **Pass by Reference** (`ref`) مع الأرقام والمصفوفات.",
+    "examTraps": [
+      "كلمة `ref` لازم تتكتب في مكانين: في تعريف الدالة وعند الاستدعاء (`Inc(ref y);`) — لو نسيتها في الاستدعاء تاخد **Compile Error** فورًا!",
+      "أي متغير يتبعت بـ `ref` لازم يكون متهيّأ بقيمة قبل الاستدعاء (`int y; Inc(ref y);` مبيعملش **Compile** — لأن `out` هي اللي بتسمح بتهيئته جوّا الدالة).",
+      "فخ **Method Overloading**: تغيير نوع الإرجاع (`return` type) لوحده (`int F(int x)` و `double F(int x)`) مبيعملش **Overloading** وبيدّي **Compile Error** — لازم **Method Signature** يختلف في عدد أو أنواع الـ Parameters!",
+      "تمرير مصفوفة بالقيمة (`void F(int[] a)`) بيسمح بتعديل عناصرها (`a[i]++`)، لكن إعادة التعيين (`a = new int[5];`) مبتغيّرش مصفوفة `Main` إلا لو استخدمت `ref int[]`!"
+    ],
     "sections": [
       {
         "id": "cse014-8-1",
         "number": "8.1",
         "title": "Intuition: Stack Frames, Photocopies vs. Aliases (`ref`) & Array References",
+        "masriTitle": "الحدس البرمجي: إطارات الـ Stack، التصوير مقابل المشاركة (`ref`) ومراجع المصفوفات",
         "guidingQuestion": "Why does modifying `a[0]++` inside `void F(int[] a)` change the caller's array, while `a = new int[5];` does NOT—unless `ref` is used?",
+        "masriGuidingQuestion": "ليه تعديل `a[0]++` جوّا `void F(int[] a)` بيغيّر مصفوفة `Main`، بينما `a = new int[5];` مبيغيّرهاش إلا لو حطّيت `ref`؟",
         "content": "Chapter 8.9 and 8.10 contain the single deepest memory concept in `CSE014.pdf`. Once you picture the stack and heap boxes, every method trace becomes effortless.",
+        "masriContent": "فصل `8.9` و `8.10` فيهم أعمق فكرة ذاكرة في كتاب `CSE014.pdf`. بمجرد ما تتخيل صناديق الـ **Stack Frame** والـ **Heap**، أي مسألة تتبّع دوال هتبقى لعبة سهلة في إيدك.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Photocopying a Sheet vs. Sharing Google Docs (`ref`)",
+            "masriTitle": "النموذج الذهني: تصوير ورقة مقابل مشاركة ملف Google Docs (`ref`)",
             "body": "When `Main` calls `Inc1(x)` by VALUE (`static void Inc1(int a)`), C# photocopies `x`'s number (`5`) onto a brand-new sheet `a`. Writing on `a` (`a++ -> 6`) leaves `Main`'s original sheet `x` (`5`) untouched. When `Main` calls `Inc2(ref y)` by REFERENCE (`static void Inc2(ref int b)`), no new box is created: `b` becomes a second nickname for `Main`'s exact memory box `y`, so `b++` turns `y` into `11`!\n\nNow apply the exact same rule to an array `int[] x = {1, 2, 3};` (Ch. 8.10): `x` holds a heap address (say `8200`). Passing `x` by VALUE (`void F(int[] a)`) photocopies address `8200` into `a`—so `a[i]++` follows `8200` and DOES mutate `{1,2,3}` -> `{2,3,4}`! But if `F` then writes `a = new int[5];` (new address `8400`), only the local photocopy `a` changes to `8400` while `Main`'s `x` still holds `8200` (`{2,3,4}`). If instead you pass `F(ref x)` (`void F(ref int[] a)`), `a` IS `x`, so `a = new int[5];` redirects `Main`'s `x` to the new 5-zero array `{0,0,0,0,0}`!",
-            "keyTakeaway": "Value `int` copies the number; `ref int` aliases the variable; `int[]` by value shares elements but isolates reassignment (`new`); `ref int[]` shares both elements AND reassignment."
+            "masriBody": "لما `Main` تستدعي `Inc1(x)` بـ **Pass by Value** (`static void Inc1(int a)`), لغة `C#` بتصوّر رقم `x` (`5`) على ورقة جديدة اسمها `a` جوّا الـ **Stack Frame** بتاع الدالة. فلو عدّلت `a` (`a++ -> 6`)، ورقة `x` الأصلية في `Main` بتفضل `5` زي ما هي. أما لما تستدعي `Inc2(ref y)` بـ **Pass by Reference** (`static void Inc2(ref int b)`), مفيش صندوق جديد بيتعمل: `b` بيبقى اسم تاني لنفس صندوق `y` في الذاكرة، فأي `b++` بتغيّر `y` نفسه مباشرةً!\n\nطبّق نفس القاعدة بالظبط على مصفوفة `int[] x = {1, 2, 3};` (فصل 8.10): المتغير `x` شايل عنوان في الـ **Heap** (مثلًا `8200`). لو بعتّ `x` بـ **Pass by Value** (`void F(int[] a)`), أنت بتصوّر العنوان `8200` جوّا `a` — فلو عملت `a[i]++` بتمشي ورا `8200` وتعدّل العناصر فعلاً من `{1,2,3}` لـ `{2,3,4}`! لكن لو كتبت بعدها `a = new int[5];` (عنوان جديد `8400`), النسخة المحلية `a` بس اللي بتتغير لـ `8400`، أما `x` في `Main` لسه ماسكة `8200` (`{2,3,4}`). لكن لو بعتّها بـ `ref` (`void F(ref int[] a)` و `F(ref x)`), يبقى `a` هي `x` نفسها، فـ `a = new int[5];` بتوجّه `x` في `Main` للمصفوفة الجديدة `{0,0,0,0,0}`!",
+            "keyTakeaway": "Value `int` copies the number; `ref int` aliases the variable; `int[]` by value shares elements but isolates reassignment (`new`); `ref int[]` shares both elements AND reassignment.",
+            "masriKeyTakeaway": "تمرير `int` بالقيمة بينسخ الرقم؛ `ref int` بيشارك نفس المتغير؛ `int[]` بالقيمة بيشارك العناصر لكن بيعزل `new`؛ أما `ref int[]` فبيشارك العناصر وإعادة التعيين مع بعض."
           },
           {
             "type": "code",
             "language": "csharp",
             "filename": "MethodsMastery.cs",
             "code": "using System;\n\nclass Program\n{\n    // Method Overloading: same name, different parameter types/counts\n    static int Calc(int a, int b) { return a + b; }\n    static double Calc(double a, double b) { return a + b; }\n\n    // Default parameter + Named arguments\n    static void Profile(string name = \"Nada\", int age = 20)\n    {\n        Console.WriteLine($\"{name}:{age}\");\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Calc(2, 3) + \" | \" + Calc(2.5, 1.5));\n        Profile(age: 25); // Named argument skips optional 'name'\n    }\n}",
-            "caption": "Output: 5 | 4, then Nada:25"
+            "caption": "Output: 5 | 4, then Nada:25",
+            "masriCaption": "الناتج: `5 | 4` في السطر الأول، ثم `Nada:25` (لأن المعامل المسمّى `age: 25` ساب `name` ياخد القيمة الافتراضية)."
           },
           {
             "type": "decisionMatrix",
             "title": "C# Method Parameter & Signature Matrix (Ch. 8 & Lab 10)",
+            "masriTitle": "جدول معاملات وتوقيعات الدوال في C# (فصل ٨ و `Lab 10`)",
             "headers": ["Parameter / Feature", "Header & Call Syntax", "Caller Variable After Method Returns"],
+            "masriHeaders": ["نوع المعامل / الميزة", "صيغة التعريف والاستدعاء", "حال المتغير في `Main` بعد انتهاء الدالة"],
             "rows": [
               ["Value type by value", "`void F(int a)` · `F(x);`", "Unchanged (`a` was an independent copy)"],
               ["Value type by `ref`", "`void F(ref int b)` · `F(ref y);`", "Updated (`y` MUST be initialized before `F(ref y)`)"],
@@ -1532,6 +1549,14 @@
               ["Array by `ref` (Ch. 8.10.2)", "`void F(ref int[] a)` · `F(ref arr);`", "BOTH element edits AND `a = new int[5]` replace `arr`"],
               ["Default & Named args", "`void F(int a = 1, int b = 2)` · `F(b: 9);`", "Omitted params use defaults; named `key: val` allows any order"],
               ["Method Overloading", "Same name, DIFFERENT param types or count", "Different return type ALONE is a compile error!"]
+            ],
+            "masriRows": [
+              ["نوع قيمة بـ **Pass by Value**", "`void F(int a)` · `F(x);`", "مش بيتغيّر (`a` كانت نسخة مستقلة)"],
+              ["نوع قيمة بـ `ref` (**Pass by Reference**)", "`void F(ref int b)` · `F(ref y);`", "بيتعدّل (ولازم `y` يكون واخد قيمة قبل `F(ref y)`)"],
+              ["مصفوفة بالقيمة (فصل 8.10.1)", "`void F(int[] a)` · `F(arr);`", "تعديل العناصر `a[i]++` بيفضل؛ أما `a = new int[5]` فمبيأثرش على `arr`"],
+              ["مصفوفة بـ `ref` (فصل 8.10.2)", "`void F(ref int[] a)` · `F(ref arr);`", "تعديل العناصر وكمان `a = new int[5]` الاتنين بيغيّروا `arr`"],
+              ["المعاملات الافتراضية والمسمّاة", "`void F(int a = 1, int b = 2)` · `F(b: 9);`", "اللي مش متبعت بياخد القيمة الافتراضية؛ و `key: val` يسمح بأي ترتيب"],
+              ["**Method Overloading**", "نفس الاسم مع اختلاف أنواع أو عدد الـ Parameters", "اختلاف نوع `return` لوحده بيدّي **Compile Error**!"]
             ]
           }
         ]
@@ -1540,20 +1565,31 @@
         "id": "cse014-8-2",
         "number": "8.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "Can you trace Ch. 8.9 (`int` vs `ref int`) and Ch. 8.10 (`int[]` vs `ref int[]`) line by line?",
+        "masriGuidingQuestion": "تقدر تتتبع أمثلة فصل `8.9` (`int` مقابل `ref int`) وفصل `8.10` (`int[]` مقابل `ref int[]`) سطر بسطر؟",
         "content": "These two traces come straight from pages 156–166 of `CSE014.pdf`—master them cold.",
+        "masriContent": "التتبّعين دول جايين مباشرةً من صفحات `156–166` في كتاب `CSE014.pdf` — اتقنهم تمامًا بإيدك.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Pass-by-Value vs. `ref` + Overloading Trace (Ch. 8.8–8.9)",
+            "masriTitle": "تتبّع **Pass by Value** مقابل `ref` مع **Method Overloading** (فصل 8.8–8.9)",
             "problem": "Trace the exact console output of `Main` below.",
+            "masriProblem": "تتبّع الناتج الدقيق اللي هتطبعه `Main` في الكود اللي تحت.",
             "code": "static int Step(int a) { a += 10; return a; }\nstatic int Step(ref int b) { b += 10; return b; }\n\nstatic void Main()\n{\n    int x = 5, y = 5;\n    int r1 = Step(x);\n    int r2 = Step(ref y);\n    Console.WriteLine($\"{x} {r1} | {y} {r2}\");\n}",
             "steps": [
               "Initialize `x = 5`, `y = 5`.",
               "`Step(x)` calls the by-value overload: `a` starts at `5`, becomes `15`, returns `r1 = 15`, while `x` in `Main` stays `5`.",
               "`Step(ref y)` calls the `ref` overload: `b` aliases `y`, so `b += 10` mutates `y` directly from `5` to `15` and returns `r2 = 15`.",
               "Prints `5 15 | 15 15`."
+            ],
+            "masriSteps": [
+              "التهيئة في `Main`: `x = 5` و `y = 5`.",
+              "الاستدعاء `Step(x)` بينادي نسخة **Pass by Value**: المعامل `a` بياخد نسخة `5`، يزيد يبقى `15`، ويرجّع `r1 = 15`، بينما `x` في `Main` بيفضل `5`.",
+              "الاستدعاء `Step(ref y)` بينادي نسخة `ref` (**Pass by Reference**): المعامل `b` هو اسم بديل لـ `y`، فـ `b += 10` بتغيّر `y` مباشرةً من `5` إلى `15` وترجّع `r2 = 15`.",
+              "جملة الطباعة بتطبع `5 15 | 15 15`."
             ],
             "traceTable": {
               "headers": ["Step", "x", "y", "r1", "r2", "Output"],
@@ -1564,17 +1600,25 @@
                 ["WriteLine", "5", "15", "15", "15", "5 15 | 15 15"]
               ]
             },
-            "finalAnswer": "5 15 | 15 15"
+            "finalAnswer": "5 15 | 15 15",
+            "masriFinalAnswer": "`5 15 | 15 15`"
           },
           {
             "type": "workedExample",
             "title": "Passing Arrays by Value vs. `ref` Memory Trace (Ch. 8.10.1 & 8.10.2)",
+            "masriTitle": "تتبّع الذاكرة عند تمرير المصفوفات بالقيمة مقابل `ref` (فصل 8.10.1 و 8.10.2)",
             "problem": "Compare `ByVal(x)` vs `ByRef(ref y)` when each method increments elements AND allocates `new int[5]`.",
+            "masriProblem": "قارن بين ناتج `ByVal(x)` و `ByRef(ref y)` لما كل دالة بتزوّد العناصر بـ `1` وبعدها بتنفّذ `a = new int[5];`.",
             "code": "static void ByVal(int[] a)\n{\n    for (int i = 0; i < a.Length; i++) a[i]++;\n    a = new int[5];\n}\nstatic void ByRef(ref int[] a)\n{\n    for (int i = 0; i < a.Length; i++) a[i]++;\n    a = new int[5];\n}\n// Inside Main:\nint[] x = { 1, 2, 3 };\nint[] y = { 1, 2, 3 };\nByVal(x);\nByRef(ref y);\nConsole.WriteLine($\"{x.Length}:{x[0]} | {y.Length}:{y[0]}\");",
             "steps": [
               "`ByVal(x)`: `a` receives a copy of `x`'s reference (`{1,2,3}`). The loop increments that shared array in place to `{2,3,4}` (`x[0]` is now `2`). Then `a = new int[5];` only points local `a` to a new 5-zero array; `x` still points to `{2,3,4}` (`x.Length == 3`, `x[0] == 2`).",
               "`ByRef(ref y)`: `a` aliases `y` itself. The loop increments `{1,2,3}` to `{2,3,4}`, and then `a = new int[5];` overwrites `y` itself to point to the new 5-element zero-initialized array `{0,0,0,0,0}` (`y.Length == 5`, `y[0] == 0`).",
               "Prints `3:2 | 5:0`."
+            ],
+            "masriSteps": [
+              "في `ByVal(x)`: المعامل `a` بياخد نسخة من مرجع `x` (`{1, 2, 3}`). اللوب بتزوّد عناصر المصفوفة المشتركة في مكانها فتبقى `{2, 3, 4}` (`x[0]` بقى `2`). بعدها `a = new int[5];` بتوجّه النسخة المحلية `a` بس لمصفوفة جديدة من `5` أصفار؛ أما `x` في `Main` فبتفضل على `{2, 3, 4}` (`x.Length == 3`, `x[0] == 2`).",
+              "في `ByRef(ref y)`: المعامل `a` هو نفسه المتغير `y`. اللوب بتزوّد `{1, 2, 3}` لـ `{2, 3, 4}`، وبعدها `a = new int[5];` بتغيّر `y` نفسه في `Main` وتخلّيه يشاور على مصفوفة جديدة من `5` أصفار `{0, 0, 0, 0, 0}` (`y.Length == 5`, `y[0] == 0`).",
+              "جملة الطباعة بتطبع `3:2 | 5:0`."
             ],
             "traceTable": {
               "headers": ["After Call", "Array `x` in Main", "Array `y` in Main", "Output"],
@@ -1584,7 +1628,8 @@
                 ["ByRef(ref y)", "{ 2, 3, 4 } (len 3)", "{ 0, 0, 0, 0, 0 } (len 5)", "3:2 | 5:0"]
               ]
             },
-            "finalAnswer": "3:2 | 5:0"
+            "finalAnswer": "3:2 | 5:0",
+            "masriFinalAnswer": "`3:2 | 5:0`"
           }
         ]
       },
@@ -1592,38 +1637,58 @@
         "id": "cse014-8-3",
         "number": "8.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What method rules trigger compiler errors in C#?",
+        "masriGuidingQuestion": "إيه قواعد الدوال في `C#` اللي بتطلّع **Compiler Error** فورًا؟",
         "content": "Watch out for these four C# method rules.",
+        "masriContent": "خلي بالك من الأربع قواعد دول في دوال `C#`.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 8 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٨",
             "items": [
               "Both the method declaration AND the call site must write `ref` (`Inc(ref y);` — writing `Inc(y);` for a `ref` parameter is a compile error!).",
               "A variable passed with `ref` MUST be initialized before the call (`int y; Inc(ref y);` fails to compile; `out` is used when the callee initializes it).",
               "Return-type-only overloading trap: `static int F(int x)` and `static double F(int x)` in the same class DO NOT COMPILE!",
               "Calling an instance (non-`static`) method directly inside `static void Main()` without creating an object fails to compile—helper methods called directly by `Main` must be marked `static`."
+            ],
+            "masriItems": [
+              "لازم تكتب `ref` في تعريف الدالة وكمان عند الاستدعاء (`Inc(ref y);` — كتابة `Inc(y);` لدالة `ref` خطأ ترجمة!).",
+              "المتغير المتبعت بـ `ref` لازم يكون متهيّأ قبل الاستدعاء (`int y; Inc(ref y);` مبيعملش **Compile**؛ أما `out` فبتتستخدم لما الدالة نفسها هي اللي هتدّيله القيمة).",
+              "فخ الـ **Method Overloading** بنوع الإرجاع بس: كتابة `static int F(int x)` و `static double F(int x)` في نفس الكلاس بتدّي **Compile Error**!",
+              "استدعاء دالة مش `static` مباشرة جوّا `static void Main()` من غير إنشاء `object` بيفشل وقت الترجمة — أي دالة مساعدة تناديها من `Main` لازم تتعلّم بـ `static`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 8 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٨",
             "items": [
               {
                 "question": "In `static void Show(string msg)`, is `msg` called a parameter or an argument? What about `\"Hi\"` in `Show(\"Hi\")`?",
+                "masriQuestion": "في `static void Show(string msg)`، هل `msg` اسمه **Parameter** ولا **Argument**؟ وطب و `\"Hi\"` في `Show(\"Hi\")`؟",
                 "answer": "`msg` is a parameter; `\"Hi\"` is an argument.",
-                "explanation": "Lab 10 p. 7: variables in the method definition are parameters; actual values passed when calling are arguments."
+                "masriAnswer": "`msg` هو **Parameter**؛ و `\"Hi\"` هي **Argument**.",
+                "explanation": "Lab 10 p. 7: variables in the method definition are parameters; actual values passed when calling are arguments.",
+                "masriExplanation": "في `Lab 10` ص ٧: المتغيرات المكتوبة في تعريف الدالة اسمها **Parameters**؛ والقيم الفعلية اللي بتتبعت وقت الاستدعاء اسمها **Arguments**."
               },
               {
                 "question": "What does `void` in `static void PrintReport()` specify?",
+                "masriQuestion": "كلمة `void` في `static void PrintReport()` بتحدّد إيه؟",
                 "answer": "The method does not return a value.",
-                "explanation": "If a method returns a value, `void` is replaced by the return type (`int`, `double`, `string`, etc.) and the body must execute `return value;`."
+                "masriAnswer": "إن الدالة مبترجّعش قيمة (**Does Not Return a Value**).",
+                "explanation": "If a method returns a value, `void` is replaced by the return type (`int`, `double`, `string`, etc.) and the body must execute `return value;`.",
+                "masriExplanation": "لو الدالة هترجّع قيمة، بنشيل `void` ونحط نوع الإرجاع (`int`, `double`, `string`...) ولازم ننفّذ `return value;` جوّاها."
               },
               {
                 "question": "Does `static int Calc(int a, int b = 10)` allow calling `Calc(5)`?",
+                "masriQuestion": "هل الدالة `static int Calc(int a, int b = 10)` تسمح باستدعاء `Calc(5)`؟",
                 "answer": "Yes — it returns `15`.",
-                "explanation": "When `b` is omitted, C# substitutes its default parameter value `10` (`5 + 10 = 15`)."
+                "masriAnswer": "أيوة — وبترجّع `15`.",
+                "explanation": "When `b` is omitted, C# substitutes its default parameter value `10` (`5 + 10 = 15`).",
+                "masriExplanation": "لما مبنبعتش `b`، لغة `C#` بتعوّض تلقائيًا بالقيمة الافتراضية `10` (`5 + 10 = 15`)."
               }
             ]
           }
@@ -1640,32 +1705,49 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 20,
     "relatedDeck": "Deck 4 · Chapter 9 Pointers in C#",
+    "masriTitle": "الفصل ٩ · المؤشّرات في C# (`unsafe`, `&`, `*`, `fixed`, `stackalloc`)",
+    "masriSummary": "الذاكرة المُدارة مقابل الكود الـ `unsafe`، تعريف المؤشّرات `T*`، معامل العنوان `&` وفك الإشارة `*`، تثبيت المصفوفات بـ `fixed` لمنع الـ **Garbage Collector** من نقلها، **Pointer Arithmetic**، و `stackalloc`.",
+    "examTraps": [
+      "استخدام `int*` من غير بلوك أو دالة `unsafe` (أو من غير تفعيل خيار **Unsafe code** في إعدادات المشروع) بيدّي **Compile Error** فورًا!",
+      "نسيان `fixed` مع مصفوفة مُدارة (`int[] arr = {1,2}; int* p = arr;`) بيدّي خطأ ترجمة `CS0212`؛ وكمان جوّا `fixed (int* p = arr)` المتغير `p` للقراءة فقط فممنوع تكتب `p++` مباشرة!",
+      "المؤشّرات في `C#` بتشتغل بس على **Unmanaged Value Types** (`int*`, `double*`, `char*`, `byte*`) — ممنوع تمامًا `string*` أو `object*`!",
+      "حسابات المؤشّرات (**Pointer Arithmetic**) بتقفز بمضاعفات `sizeof(T)`: لو `int* p` عند عنوان `1000`، فـ `p + 1` عنوانه `1004` (`4` بايت للـ `int`) مش `1001`!"
+    ],
     "sections": [
       {
         "id": "cse014-9-1",
         "number": "9.1",
         "title": "Intuition: Why Managed C# Needs `unsafe`, `fixed` & `stackalloc`",
+        "masriTitle": "الحدس البرمجي: ليه C# المُدارة محتاجة `unsafe` و `fixed` و `stackalloc`؟",
         "guidingQuestion": "Why can't you use `int*` anywhere in C# by default, and why MUST a managed array be wrapped in `fixed (int* p = arr)`?",
+        "masriGuidingQuestion": "ليه مينفعش تستخدم `int*` في أي حتة في `C#` افتراضيًا، وليه لازم تلف المصفوفة المُدارة بـ `fixed (int* p = arr)`؟",
         "content": "Chapter 9 of `CSE014.pdf` reveals how C# bridges safe managed `.NET` memory with direct, low-level pointer performance when interfacing with native libraries or high-speed buffers.",
+        "masriContent": "الفصل التاسع في `CSE014.pdf` بيشرح إزاي `C#` بتربط بين أمان الذاكرة المُدارة في `.NET` وبين الأداء المباشر للمؤشّرات (**Pointers**) وقت التعامل مع مكتبات أصلية أو مخازن عالية السرعة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: The Moving Warehouse (Garbage Collector) & Floor Pins (`fixed`)",
+            "masriTitle": "النموذج الذهني: مخزن بيتحرك (**Garbage Collector**) ومسامير التثبيت (`fixed`)",
             "body": "Normally, C#'s Garbage Collector (GC) automatically compacts and MOVES objects (like `int[] arr`) around on the heap to free fragmented space, silently updating managed references behind the scenes. Raw pointers (`int* p`) hold a naked numeric memory address—if the GC moved `arr` mid-loop, `p` would suddenly point to garbage memory!\n\nThat explains every single C# pointer rule in Chapter 9: (1) You must opt in by enabling **Unsafe code** in Project Properties → Build AND marking the block or method with the `unsafe` keyword. (2) Pointers can point ONLY to unmanaged value types (`int*`, `double*`, `char*`, `byte*`—NEVER reference types like `string*`!). (3) Stack variables (`int x = 10; int* p = &x;`) don't move, so `&x` works directly; heap arrays (`int[] arr`) CAN move, so `fixed (int* p = arr) { ... }` temporarily PINS the array to the floor until the `fixed` block finishes. (4) `stackalloc int[5]` allocates a small temporary array directly on the stack instead of the heap—so it needs no GC and no `fixed`!",
-            "keyTakeaway": "C# pointers require `unsafe` + compiler flag, work only on unmanaged value types, use `&` (address-of) and `*` (dereference), need `fixed` to pin heap arrays, and can allocate fast stack buffers with `stackalloc`."
+            "masriBody": "في العادي، جامع القمامة (**Garbage Collector / GC**) في `C#` بيرتّب الـ **Heap** تلقائيًا ويحرّك الكائنات (زي `int[] arr`) من مكان لمكان ويحدّث المراجع المُدارة في الخلفية من غير ما تحس. لكن المؤشّر الخام (**Pointer** زي `int* p`) شايل رقم عنوان خام في الذاكرة — فلو الـ **Garbage Collector** نقل `arr` في نص اللوب، `p` فجأة هيشاور على ذاكرة بايظة!\n\nده بيفسّر كل قواعد فصل ٩ بالمنطق: (1) لازم تفعّل **Unsafe code** من إعدادات المشروع وتحط كلمة `unsafe` على البلوك أو الدالة. (2) المؤشّرات تشاور بس على **Unmanaged Value Types** (`int*`, `double*`, `char*`, `byte*` — وممنوع `string*`!). (3) متغيرات الـ **Stack** (`int x = 10; int* p = &x;`) مبتتحركش، فعنوانها بـ **Address-Of Operator** (`&x`) شغّال مباشر؛ أما مصفوفات الـ **Heap** (`int[] arr`) فبتتحرك، عشان كده `fixed (int* p = arr) { ... }` بتعمل **Pinning** (تثبيت مؤقّت في الأرض) لحد ما بلوك `fixed` يخلص. (4) كلمة `stackalloc int[5]` بتعمل **Stack Allocation** لمخزن مؤقّت صغير على الـ **Stack** بدل الـ **Heap** — فلا محتاج GC ولا محتاج `fixed`!",
+            "keyTakeaway": "C# pointers require `unsafe` + compiler flag, work only on unmanaged value types, use `&` (address-of) and `*` (dereference), need `fixed` to pin heap arrays, and can allocate fast stack buffers with `stackalloc`.",
+            "masriKeyTakeaway": "مؤشّرات `C#` محتاجة `unsafe` + تفعيل خيار المترجم، وتشتغل بس على **Unmanaged Value Types**، وتستخدم `&` للعنوان و `*` للـ **Dereferencing**، و `fixed` لتثبيت مصفوفات الـ **Heap**، و `stackalloc` للحجز السريع على الـ **Stack**."
           },
           {
             "type": "code",
             "language": "csharp",
             "filename": "UnsafePointersCSharp.cs",
             "code": "using System;\n\nclass Program\n{\n    // Ch. 9.10 Practice Exercise: unsafe method summing an array with fixed\n    unsafe static int PointerSum(int[] arr)\n    {\n        int sum = 0;\n        fixed (int* p = arr)\n        {\n            for (int i = 0; i < arr.Length; i++)\n            {\n                sum += *(p + i); // Equivalent to p[i]\n            }\n        }\n        return sum;\n    }\n\n    static void Main()\n    {\n        int x = 5;\n        unsafe\n        {\n            int* ptr = &x;\n            *ptr = 20; // Modifies x directly through its address\n        }\n        int[] data = { 1, 2, 3, 4 };\n        Console.WriteLine(x + \" | \" + PointerSum(data));\n    }\n}",
-            "caption": "Output: 20 | 10 (Requires <AllowUnsafeBlocks>true</AllowUnsafeBlocks> / Build -> Unsafe code)."
+            "caption": "Output: 20 | 10 (Requires <AllowUnsafeBlocks>true</AllowUnsafeBlocks> / Build -> Unsafe code).",
+            "masriCaption": "الناتج: `20 | 10` (محتاج تفعيل `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>` أو `Build -> Unsafe code`)."
           },
           {
             "type": "decisionMatrix",
             "title": "Chapter 9 C# Pointer Syntax & Memory Matrix (Ch. 9.2–9.12)",
+            "masriTitle": "جدول صياغة وقواعد مؤشّرات C# في الذاكرة (فصل 9.2–9.12)",
             "headers": ["Feature / Operation", "Exact C# Syntax", "Critical Rule / Exam Trap"],
+            "masriHeaders": ["الميزة / العملية", "الصيغة الدقيقة في `C#`", "القاعدة الحاسمة / فخ الامتحان"],
             "rows": [
               ["Enable pointers in C#", "Visual Studio: Project Properties → Build → Unsafe code + `unsafe { }`", "Omitting EITHER the compiler option OR `unsafe` keyword fails to compile!"],
               ["Declare pointer & take address", "`int* p = &x;`", "In C#, `int* a, b;` makes BOTH `a` and `b` pointers (`int*`)! Only unmanaged value types allowed"],
@@ -1673,6 +1755,14 @@
               ["Point to managed `int[] arr`", "`fixed (int* p = arr) { ... }`", "Pins `arr` so GC cannot relocate it; `p` inside `fixed` is read-only (`p++` not allowed on `fixed` var!)"],
               ["Pointer arithmetic", "`*(p + i)` or `p[i]`", "`p + 1` advances by `sizeof(T)` bytes (e.g., `+4` bytes for `int*`, `+8` bytes for `double*`)"],
               ["Stack buffer (`stackalloc`)", "`int* buf = stackalloc int[5];`", "Allocates on stack (zero GC pressure); keep small to avoid `StackOverflowException`"]
+            ],
+            "masriRows": [
+              ["تفعيل المؤشّرات في `C#`", "في Visual Studio: `Project Properties → Build → Unsafe code` + `unsafe { }`", "لو نسيت خيار المترجم أو نسيت كلمة `unsafe` تاخد **Compile Error**!"],
+              ["تعريف مؤشّر وأخذ العنوان (`&`)", "`int* p = &x;`", "في `C#` جملة `int* a, b;` بتخلّي `a` و `b` الاتنين `int*`! وفقط **Unmanaged Value Types** مسموحة"],
+              ["فك الإشارة (**Dereferencing**)", "`int y = *p;` و `*p = 20;`", "`*p` بتوصل للقيمة المتخزّنة عند العنوان اللي شايله `p`"],
+              ["الإشارة لمصفوفة مُدارة `int[] arr`", "`fixed (int* p = arr) { ... }`", "بتعمل **Pinning** لـ `arr` عشان الـ GC مينقلهاش؛ ومتغير `p` جوّا `fixed` للقراءة فقط (`p++` ممنوعة عليه!)"],
+              ["**Pointer Arithmetic**", "`*(p + i)` أو `p[i]`", "`p + 1` بيتحرّك بمقدار `sizeof(T)` بايت (`+4` بايت لـ `int*`، و `+8` بايت لـ `double*`)"],
+              ["حجز على الـ **Stack** (`stackalloc`)", "`int* buf = stackalloc int[5];`", "بيحجز على الـ **Stack** (بدون حمل على الـ GC)؛ خليه صغير عشان ميعملش `StackOverflowException`"]
             ]
           }
         ]
@@ -1681,14 +1771,19 @@
         "id": "cse014-9-2",
         "number": "9.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you trace pointer dereferencing, `fixed` array arithmetic, and `stackalloc` buffers step by step?",
+        "masriGuidingQuestion": "إزاي تتتبع **Dereferencing** للمؤشّرات وحسابات `fixed` مع المصفوفات ومخزن `stackalloc` خطوة بخطوة؟",
         "content": "Trace every pointer address and dereferenced value carefully before revealing the solution.",
+        "masriContent": "تتبّع كل عنوان مؤشّر وكل قيمة بعد فك الإشارة بدقة بإيدك الأول قبل ما تكشف الحل.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Pointer Aliasing, `fixed` Array Pinning & Pointer Arithmetic Trace (Ch. 9.4–9.6)",
+            "masriTitle": "تتبّع تعديل المتغير بالمؤشّر، وتثبيت `fixed` و **Pointer Arithmetic** (فصل 9.4–9.6)",
             "problem": "Trace the exact values of `x`, array `arr`, and the console output of the `unsafe` C# block below.",
+            "masriProblem": "تتبّع القيم الدقيقة لـ `x` والمصفوفة `arr` والناتج النهائي اللي هيطبعه بلوك `unsafe` تحت.",
             "code": "int x = 10;\nint[] arr = { 2, 4, 6, 8 };\nunsafe\n{\n    int* px = &x;\n    *px += 5;\n\n    fixed (int* p = arr)\n    {\n        *(p + 1) = 30;\n        p[3] = *px;\n    }\n}\nConsole.WriteLine($\"{x} | {arr[0]} {arr[1]} {arr[2]} {arr[3]}\");",
             "steps": [
               "Line 1–2: `x = 10` on the stack; `arr = { 2, 4, 6, 8 }` on the managed heap.",
@@ -1697,6 +1792,14 @@
               "Line 10: `*(p + 1) = 30` advances `1 × sizeof(int)` (4 bytes) to `arr[1]` and overwrites `4` with `30`.",
               "Line 11: `p[3] = *px` writes `*px` (`15`) into `arr[3]`, replacing `8` with `15`.",
               "Line 14 prints `15 | 2 30 6 15`."
+            ],
+            "masriSteps": [
+              "السطور `1–2`: تخزين `x = 10` على الـ **Stack**؛ وحجز `arr = { 2, 4, 6, 8 }` على الـ **Managed Heap**.",
+              "السطر `5`: المؤشّر `px = &x` بيشاور مباشرةً على عنوان `x`. السطر `6`: `*px += 5` بتعمل **Dereferencing** وتزوّد `x` بـ `5` فيبقى `x = 15`.",
+              "السطر `8`: جملة `fixed (int* p = arr)` بتثبّت `arr` في الذاكرة وتخلّي `p` يشاور على أول عنصر `&arr[0]`.",
+              "السطر `10`: التعبير `*(p + 1) = 30` بيتقدّم بمقدار `1 × sizeof(int)` (`4` بايت) لحد `arr[1]` ويكتب `30` مكان `4`.",
+              "السطر `11`: السطر `p[3] = *px` بيكتب قيمة `*px` (`15`) جوّا `arr[3]` مكان `8`.",
+              "السطر `14`: بيطبع `15 | 2 30 6 15`."
             ],
             "traceTable": {
               "headers": ["Step", "x", "arr[0]", "arr[1]", "arr[2]", "arr[3]"],
@@ -1707,12 +1810,15 @@
                 ["p[3] = *px", "15", "2", "30", "6", "15"]
               ]
             },
-            "finalAnswer": "15 | 2 30 6 15"
+            "finalAnswer": "15 | 2 30 6 15",
+            "masriFinalAnswer": "`15 | 2 30 6 15`"
           },
           {
             "type": "workedExample",
             "title": "`stackalloc` Stack Buffer & Byte-Address Stepping Trace (Ch. 9.6 & 9.11)",
+            "masriTitle": "تتبّع مخزن `stackalloc` وتحريك المؤشّر بالـ **Pointer Arithmetic** (فصل 9.6 و 9.11)",
             "problem": "Trace the contents of `buffer` and the printed result of the C# `stackalloc` snippet below.",
+            "masriProblem": "تتبّع محتويات `buffer` والناتج المطبوع لكود `stackalloc` اللي تحت.",
             "code": "unsafe\n{\n    int* buffer = stackalloc int[4];\n    for (int i = 0; i < 4; i++)\n        buffer[i] = (i + 1) * 10;\n\n    int* q = buffer + 2;\n    *q = *q + buffer[0];\n    Console.WriteLine(buffer[1] + \" \" + buffer[2] + \" \" + *(buffer + 3));\n}",
             "steps": [
               "Line 3 allocates 4 contiguous `int` slots (`4 × 4 = 16` bytes) directly on the stack.",
@@ -1720,6 +1826,13 @@
               "Line 7: `int* q = buffer + 2;` points `q` to index 2 (`buffer[2]`, which holds `30`).",
               "Line 8: `*q = *q + buffer[0]` updates `buffer[2] = 30 + 10 = 40`.",
               "Line 9 prints `buffer[1]` (`20`), `buffer[2]` (`40`), and `*(buffer + 3)` (`40`) → `20 40 40`."
+            ],
+            "masriSteps": [
+              "السطر `3`: بيحجز `4` خانات `int` متجاورة (`4 × sizeof(int) = 16` بايت) مباشرةً على الـ **Stack** باستخدام `stackalloc`.",
+              "السطور `4–5`: اللوب بتملا `buffer`: عند `i = 0` ← `10`، `i = 1` ← `20`، `i = 2` ← `30`، `i = 3` ← `40` (`{ 10, 20, 30, 40 }`).",
+              "السطر `7`: `int* q = buffer + 2;` بتخلّي `q` يشاور على فهرس `2` (`buffer[2]` اللي جواه `30`، بإزاحة `+8` بايت).",
+              "السطر `8`: `*q = *q + buffer[0]` بتحدّث `buffer[2]` وتخلّيها `30 + 10 = 40`.",
+              "السطر `9`: بتطبع `buffer[1]` (`20`)، ثم `buffer[2]` (`40`)، ثم `*(buffer + 3)` (`40`) ← الناتج `20 40 40`."
             ],
             "traceTable": {
               "headers": ["Step", "buffer[0]", "buffer[1]", "buffer[2]", "buffer[3]", "Output"],
@@ -1730,7 +1843,8 @@
                 ["WriteLine", "10", "20", "40", "40", "20 40 40"]
               ]
             },
-            "finalAnswer": "20 40 40"
+            "finalAnswer": "20 40 40",
+            "masriFinalAnswer": "`20 40 40`"
           }
         ]
       },
@@ -1738,39 +1852,60 @@
         "id": "cse014-9-3",
         "number": "9.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which C#-specific pointer rules differ sharply from C/C++ and get tested on exams?",
+        "masriGuidingQuestion": "إيه قواعد المؤشّرات الخاصة بـ `C#` اللي بتختلف جامد عن C/C++ وبتيجي في الامتحان؟",
         "content": "Study these five pure-C# pointer traps carefully.",
+        "masriContent": "ذاكر الخمس فخاخ الخاصة بمؤشّرات `C#` دول بتركيز عالي.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 9 C# Pointer Exam Traps",
+            "masriTitle": "فخاخ امتحان مؤشّرات C# — الفصل ٩",
             "items": [
               "Using `int*` without an `unsafe` block/method modifier (OR without enabling Unsafe code in build settings) is a COMPILE ERROR.",
               "Forgetting `fixed` on a managed array (`int[] arr = {1,2}; int* p = arr;` or `&arr[0]` outside `fixed`) is a COMPILE ERROR (CS0212: You can only take the address of an unfixed expression inside of a fixed statement initializer).",
               "Managed reference-type restriction: `string* ps;` or `object* po;` is ILLEGAL in C#—pointers can only target unmanaged value types (`int`, `double`, `byte`, `char`, `bool`, or unmanaged structs).",
               "Inside `fixed (int* p = arr)`, variable `p` is READ-ONLY—writing `p++;` fails to compile! Use `*(p + i)` or copy `int* q = p; q++;`.",
               "Pointer arithmetic scales by `sizeof(T)`: if `int* p` is at address `1000`, `p + 1` is at address `1004` (`4` bytes per `int`), NOT `1001`! And `stackalloc` must NEVER be used for huge arrays (causes `StackOverflowException`)."
+            ],
+            "masriItems": [
+              "استخدام `int*` من غير بلوك/دالة `unsafe` (أو من غير تفعيل خيار **Unsafe code** في إعدادات البناء) بيدّي **Compile Error**.",
+              "نسيان `fixed` مع مصفوفة مُدارة (`int[] arr = {1,2}; int* p = arr;` أو `&arr[0]` برّا `fixed`) بيدّي خطأ ترجمة `CS0212`.",
+              "قيد الأنواع المُدارة: كتابة `string* ps;` أو `object* po;` ممنوعة في `C#` — المؤشّرات بتشاور بس على **Unmanaged Value Types** (`int`, `double`, `byte`, `char`, `bool`, أو `struct` غير مُدار).",
+              "جوّا `fixed (int* p = arr)`، المؤشّر `p` للقراءة فقط (**Read-Only**) — كتابة `p++;` بتفشل في الترجمة! استخدم `*(p + i)` أو اعمل نسخة `int* q = p; q++;`.",
+              "**Pointer Arithmetic** بيتضرب في `sizeof(T)`: لو `int* p` عند عنوان `1000`، فـ `p + 1` عند `1004` (`4` بايت للـ `int`) مش `1001`! وأوعى تستخدم `stackalloc` لمصفوفات ضخمة عشان بتعمل `StackOverflowException`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 9 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٩",
             "items": [
               {
                 "question": "Why is the `fixed` keyword required when pointing an `int*` to a C# `int[]` array?",
+                "masriQuestion": "ليه كلمة `fixed` إجبارية لما تخلّي مؤشّر `int*` يشاور على مصفوفة `int[]` في `C#`؟",
                 "answer": "It pins the managed array on the heap so the Garbage Collector (GC) cannot move it while the pointer is active.",
-                "explanation": "Without pinning, GC compaction could relocate the array and leave the raw pointer dangling."
+                "masriAnswer": "لأنها بتعمل **Pinning** (تثبيت) للمصفوفة المُدارة على الـ **Heap** عشان الـ **Garbage Collector** مينقلهاش طول ما المؤشّر شغّال.",
+                "explanation": "Without pinning, GC compaction could relocate the array and leave the raw pointer dangling.",
+                "masriExplanation": "من غير الـ **Pinning**، ممكن الـ GC ينقل المصفوفة وقت ضغط الذاكرة فيسيب المؤشّر بيشاور على عنوان غلط."
               },
               {
                 "question": "If `double* p` holds memory address `2000`, what numeric byte address does `p + 2` point to?",
+                "masriQuestion": "لو مؤشّر `double* p` شايل عنوان الذاكرة `2000`، إيه العنوان الرقمي بالبايت اللي `p + 2` بيشاور عليه؟",
                 "answer": "2016",
-                "explanation": "`double` is 8 bytes in C#, so `p + 2` advances by `2 × sizeof(double) = 2 × 8 = 16` bytes (`2000 + 16 = 2016`)."
+                "masriAnswer": "`2016`",
+                "explanation": "`double` is 8 bytes in C#, so `p + 2` advances by `2 × sizeof(double) = 2 × 8 = 16` bytes (`2000 + 16 = 2016`).",
+                "masriExplanation": "الـ `double` حجمه `8` بايت في `C#`، فـ `p + 2` بتتقدّم بمقدار `2 × sizeof(double) = 2 × 8 = 16` بايت (`2000 + 16 = 2016`)."
               },
               {
                 "question": "Where does `int* buf = stackalloc int[5];` allocate memory, and what is its main advantage?",
+                "masriQuestion": "السطر `int* buf = stackalloc int[5];` بيحجز الذاكرة فين، وإيه ميزته الأساسية؟",
                 "answer": "On the call stack (instead of the managed heap), eliminating Garbage Collector overhead for small temporary buffers.",
-                "explanation": "The stack memory is automatically freed as soon as the enclosing method returns."
+                "masriAnswer": "على الـ **Call Stack** (بدل الـ **Managed Heap**)، وده بيلغي حمل الـ **Garbage Collector** على المخازن المؤقتة الصغيرة.",
+                "explanation": "The stack memory is automatically freed as soon as the enclosing method returns.",
+                "masriExplanation": "ذاكرة الـ **Stack** بتتحرّر تلقائيًا وفوريًا أول ما الدالة تخلص وترجع."
               }
             ]
           }
@@ -1787,32 +1922,49 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 18,
     "relatedDeck": "Deck 4 · Chapters 9–10 Full-Book Synthesis",
+    "masriTitle": "الفصل ١٠ · دراسة حالة متكاملة في C#: معمارية دفتر درجات الطلاب",
+    "masriSummary": "تطبيق عملي كامل لكل فصول المادة: التحقق من المدخلات بـ `while (true)` + `return`، مصفوفات الدرجات الثنائية `float[,]`، حساب متوسط كل طالب، تصنيف التقديرات، والطباعة المنسّقة بنظام **Modular Design**.",
+    "examTraps": [
+      "فخ تصفير المجموع: لو عرّفت `float sum = 0;` برّا اللوب الخارجية بتاعة الطلاب `for (int s = ...)`, درجات الطالب الأول هتتجمع على الطالب التاني! لازم تصفر `sum = 0;` جوّا اللوب الخارجية لكل طالب.",
+      "الـ `return` المبكّر جوّا `GetGrade` بيخرج من الدالة فورًا، فسطور `if (...) return ...;` ورا بعض بتشتغل زي `else if` بالظبط وكمان بتكسر `while (true)` في دوال التحقق!",
+      "في الطباعة المنسّقة `Console.WriteLine(\"{0}\\t{1}\\t{2}\", ...)` الأماكن بتبدأ من `{0}` مش `{1}` — لو عكستهم زي `\"{1}-{0}\"` القيم بتتبدّل.",
+      "فخ القسمة في المتوسط: لو `sum` من نوع `float` فـ `sum / courses` بتحافظ على الكسور؛ لكن لو غلطت وعرّفت `sum` كـ `int` هتحصل **Integer Division** وتضيع الكسور!"
+    ],
     "sections": [
       {
         "id": "cse014-10-1",
         "number": "10.1",
         "title": "Intuition: Decomposing a Full Problem into Pure Pipeline Methods",
+        "masriTitle": "الحدس البرمجي: تقسيم برنامج كامل لخط إنتاج من دوال صافية",
         "guidingQuestion": "How does Chapter 10 turn a 160-line multi-student gradebook specification into 7 tiny, bug-free C# methods?",
+        "masriGuidingQuestion": "إزاي الفصل العاشر بيحوّل برنامج درجات طلاب طويل من `160` سطر لـ `7` دوال `C#` صغيرة ونضيفة وخالية من الـ **Bugs**؟",
         "content": "Chapter 10 ties together Chapters 1–8 into a complete, production-clean structured C# program. Look at `Main()`: it reads like plain English because every subtask is delegated to a focused static method.",
+        "masriContent": "الفصل العاشر بيربط الفصول `1–8` في برنامج **C#** هيكلي متكامل بتصميم **Modular Design** ومبدأ **Separation of Concerns**. لو بصّيت على `Main()` هتلاقيها بتتقري كأنها خطوات إنجليزية واضحة لأن كل مهمة متسلّمة لدالة `static` مركّزة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Assembly-Line Data Pipeline",
+            "masriTitle": "النموذج الذهني: خط تجميع متسلسل للبيانات (**Data Pipeline**)",
             "body": "Instead of cramming input loops, 2D arrays, math, and printing into one 150-line `Main()` block, Chapter 10 chains small methods where each method's RETURN VALUE feeds the next method's PARAMETER:\n\n1. `GetCount(prompt)` loops `while (true)` until the user enters a positive integer (`> 0`) and returns `students` and `courses`.\n2. `GetScores(students, courses)` allocates `float[students, courses]` and calls `GetScore(prompt, 0, 100)` inside nested loops to guarantee every mark lies in `[0, 100]`.\n3. `GetAverages(scores)` uses `scores.GetLength(0)` and `scores.GetLength(1)` to reduce the 2D `float[,]` matrix into a 1D `float[] averages` array.\n4. `GetGrades(averages)` maps each average through `GetGrade(avg)` (`>=85` Excellent, `>=75` Very Good, `>=65` Good, `>=50` Pass, else Fail) into `string[] grades`.\n5. `PrintResults(averages, grades)` prints the formatted tab-aligned report (`Student\\tAverage\\tGrade`).",
-            "keyTakeaway": "Structured decomposition isolates input validation, 2D data collection, 2D→1D computation, classification, and formatting into small single-purpose methods."
+            "masriBody": "بدل ما تحشر حلقات الإدخال والمصفوفات الثنائية والحسابات والطباعة كلها في `Main()` واحدة من `150` سطر، فصل `10` بيطبّق **Separation of Concerns** وبيربط دوال صغيرة ببعض بحيث الـ `return` بتاع كل دالة يغذي الـ **Parameter** بتاع الدالة اللي بعدها:\n\n1. دالة `GetCount(prompt)` بتلف بـ `while (true)` لحد ما المستخدم يدخّل عدد صحيح موجب (`> 0`) وترجّع `students` و `courses`.\n2. دالة `GetScores(students, courses)` بتحجز مصفوفة `float[students, courses]` وتنادي `GetScore(prompt, 0, 100)` جوّا **Nested Loops** عشان تضمن إن كل درجة بين `0` و `100`.\n3. دالة `GetAverages(scores)` بتستخدم `scores.GetLength(0)` و `scores.GetLength(1)` عشان تختزل المصفوفة الثنائية `float[,]` لمصفوفة أحادية `float[] averages`.\n4. دالة `GetGrades(averages)` بتحوّل كل متوسط عبر `GetGrade(avg)` (`>=85` Excellent، `>=75` Very Good، `>=65` Good، `>=50` Pass، وإلا Fail) لمصفوفة `string[] grades`.\n5. دالة `PrintResults(averages, grades)` بتطبع التقرير الجدولي المنسّق بالـ `\\t` (`Student\\tAverage\\tGrade`).",
+            "keyTakeaway": "Structured decomposition isolates input validation, 2D data collection, 2D→1D computation, classification, and formatting into small single-purpose methods.",
+            "masriKeyTakeaway": "التقسيم الهيكلي (**Modular Design**) بيعزل التحقق من المدخلات، وجمع مصفوفة `2D`، وحساب المتوسطات، والتصنيف، والطباعة في دوال صغيرة كل واحدة ليها وظيفة واحدة."
           },
           {
             "type": "code",
             "language": "csharp",
             "filename": "Chapter10GradebookCore.cs",
             "code": "using System;\n\nclass Program\n{\n    static float[] GetAverages(float[,] scores)\n    {\n        int students = scores.GetLength(0);\n        int courses = scores.GetLength(1);\n        float[] averages = new float[students];\n\n        for (int s = 0; s < students; s++)\n        {\n            float sum = 0; // Reset sum for EACH student!\n            for (int c = 0; c < courses; c++)\n                sum += scores[s, c];\n            averages[s] = sum / courses;\n        }\n        return averages;\n    }\n\n    static string GetGrade(float average)\n    {\n        if (average >= 85) return \"Excellent\";\n        if (average >= 75) return \"Very Good\";\n        if (average >= 65) return \"Good\";\n        if (average >= 50) return \"Pass\";\n        return \"Fail\";\n    }\n\n    static void Main()\n    {\n        float[,] demo = { { 90, 80, 100 }, { 50, 60, 40 } };\n        float[] avgs = GetAverages(demo);\n        for (int s = 0; s < avgs.Length; s++)\n            Console.WriteLine($\"S{s + 1}: {avgs[s]} -> {GetGrade(avgs[s])}\");\n    }\n}",
-            "caption": "Output: S1: 90 -> Excellent | S2: 50 -> Pass"
+            "caption": "Output: S1: 90 -> Excellent | S2: 50 -> Pass",
+            "masriCaption": "الناتج: `S1: 90 -> Excellent` في السطر الأول، و `S2: 50 -> Pass` في السطر التاني."
           },
           {
             "type": "decisionMatrix",
             "title": "Chapter 10 Case-Study Method Architecture Map",
+            "masriTitle": "خريطة معمارية الدوال في دراسة حالة الفصل ١٠",
             "headers": ["Method Signature", "Responsibility", "Key C# Pattern Used"],
+            "masriHeaders": ["توقيع الدالة (**Method Signature**)", "المسؤولية", "النمط البرمجي المستخدم في `C#`"],
             "rows": [
               ["`static int GetCount(string msg)`", "Read positive count (`> 0`)", "`while (true)` + `if (count > 0) return count;`"],
               ["`static float GetScore(string msg, int min, int max)`", "Read validated mark in `[0, 100]`", "`if (score >= min && score <= max) return score;`"],
@@ -1820,6 +1972,14 @@
               ["`static float[] GetAverages(float[,] scores)`", "Reduce 2D rows → 1D averages", "`GetLength(0)` rows, `GetLength(1)` cols, reset `sum = 0` per row"],
               ["`static string GetGrade(float average)`", "Classify numeric average", "Early `return` cascade (`>=85`, `>=75`, `>=65`, `>=50`, `Fail`)"],
               ["`static void PrintResults(float[] avg, string[] grd)`", "Display tabular report", "`Console.WriteLine(\"{0}\\t{1}\\t{2}\", s + 1, avg[s], grd[s]);`"]
+            ],
+            "masriRows": [
+              ["`static int GetCount(string msg)`", "قراءة عدد موجب (`> 0`)", "`while (true)` + `if (count > 0) return count;`"],
+              ["`static float GetScore(string msg, int min, int max)`", "قراءة درجة متحقَّق منها جوّا `[0, 100]`", "`if (score >= min && score <= max) return score;`"],
+              ["`static float[,] GetScores(int s, int c)`", "إنشاء وملء المصفوفة الثنائية", "`new float[s, c]` + `for` متداخلة + عرض `s + 1` للمستخدم"],
+              ["`static float[] GetAverages(float[,] scores)`", "اختزال صفوف `2D` إلى مصفوفة متوسطات `1D`", "`GetLength(0)` للصفوف، `GetLength(1)` للأعمدة، وتصفير `sum = 0` لكل صف"],
+              ["`static string GetGrade(float average)`", "تصنيف المتوسط الرقمي لتقدير", "سلسلة `return` مبكّر (`>=85`, `>=75`, `>=65`, `>=50`, `Fail`)"],
+              ["`static void PrintResults(float[] avg, string[] grd)`", "طباعة التقرير في شكل جدول", "`Console.WriteLine(\"{0}\\t{1}\\t{2}\", s + 1, avg[s], grd[s]);`"]
             ]
           }
         ]
@@ -1828,20 +1988,31 @@
         "id": "cse014-10-2",
         "number": "10.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do `while (true)` early-return validators and 2D-to-1D row reducers execute in memory?",
+        "masriGuidingQuestion": "إزاي دوال التحقق `while (true)` ذات الـ `return` المبكّر ودالة اختزال صفوف `2D` إلى `1D` بيشتغلوا في الذاكرة؟",
         "content": "Trace both Chapter 10 patterns cold before opening the trace tables.",
+        "masriContent": "تتبّع النمطين بتوع الفصل العاشر بإيدك الأول قبل ما تفتح جداول التتبّع.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Tracing `GetScore` Range-Validation `while (true)` Loop (Ch. 10, pp. 177–178)",
+            "masriTitle": "تتبّع حلقة التحقق `while (true)` في دالة `GetScore` (فصل ١٠، ص ١٧٧–١٧٨)",
             "problem": "Trace `GetScore` with `min = 0, max = 100` when the user types `-10`, then `105`, then `85`.",
+            "masriProblem": "تتبّع تنفيذ `GetScore` بالمدى `min = 0, max = 100` لما المستخدم يدخّل `-10` ثم `105` ثم `85`.",
             "code": "// Simulated user inputs: -10, 105, 85\nint[] typed = { -10, 105, 85 };\nint idx = 0;\nfloat accepted = 0;\nwhile (true)\n{\n    float score = typed[idx++];\n    if (score >= 0 && score <= 100)\n    {\n        accepted = score;\n        break; // (`return score;` inside GetScore)\n    }\n}\nConsole.WriteLine(accepted + \" after \" + idx + \" tries\");",
             "steps": [
               "Try 1 (`idx` 0→1): `score = -10`. Check `-10 >= 0 && -10 <= 100` → left side is `false` (short-circuits!), loop repeats.",
               "Try 2 (`idx` 1→2): `score = 105`. Check `105 >= 0 && 105 <= 100` → `true && false` = `false`, loop repeats.",
               "Try 3 (`idx` 2→3): `score = 85`. Check `85 >= 0 && 85 <= 100` → `true && true` = `true` → stores `85` and exits (`return score;`).",
               "Prints `85 after 3 tries`."
+            ],
+            "masriSteps": [
+              "المحاولة `1` (`idx` من `0` لـ `1`): `score = -10`. نفحص `-10 >= 0 && -10 <= 100` ← الطرف الشمال `false` (بيحصل **Short-Circuit**!) فاللوب بتتكرّر.",
+              "المحاولة `2` (`idx` من `1` لـ `2`): `score = 105`. نفحص `105 >= 0 && 105 <= 100` ← `true && false = false`، فاللوب بتتكرّر تاني.",
+              "المحاولة `3` (`idx` من `2` لـ `3`): `score = 85`. نفحص `85 >= 0 && 85 <= 100` ← `true && true = true` ← يخزّن `85` ويخرج فورًا (`break;` أو `return score;`).",
+              "جملة الطباعة بتطبع `85 after 3 tries`."
             ],
             "traceTable": {
               "headers": ["Try (idx)", "score", "score >= 0", "score <= 100", "Combined &&", "Action"],
@@ -1851,17 +2022,25 @@
                 ["3", "85", "true", "true", "true", "return 85"]
               ]
             },
-            "finalAnswer": "85 after 3 tries"
+            "finalAnswer": "85 after 3 tries",
+            "masriFinalAnswer": "`85 after 3 tries`"
           },
           {
             "type": "workedExample",
             "title": "Tracing 2D `GetAverages` + Early-Return `GetGrade` Cascade (Ch. 10, pp. 178–180)",
+            "masriTitle": "تتبّع `GetAverages` على مصفوفة `2D` مع سلسلة `GetGrade` (فصل ١٠، ص ١٧٨–١٨٠)",
             "problem": "Trace `GetAverages` and `GetGrade` on the 2-student × 2-course matrix `{{80, 70}, {60, 30}}`.",
+            "masriProblem": "تتبّع تنفيذ `GetAverages` و `GetGrade` على مصفوفة طالبين × مادتين `{{80, 70}, {60, 30}}`.",
             "code": "float[,] scores = { { 80, 70 }, { 60, 30 } };\nint S = scores.GetLength(0), C = scores.GetLength(1);\nfor (int s = 0; s < S; s++)\n{\n    float sum = 0;\n    for (int c = 0; c < C; c++)\n        sum += scores[s, c];\n    float avg = sum / C;\n    string g = avg >= 85 ? \"Excellent\" : avg >= 75 ? \"Very Good\" : avg >= 65 ? \"Good\" : avg >= 50 ? \"Pass\" : \"Fail\";\n    Console.WriteLine((s + 1) + \":\" + avg + \":\" + g);\n}",
             "steps": [
               "Dimensions: `S = GetLength(0) = 2` students, `C = GetLength(1) = 2` courses.",
               "Student `s = 0`: `sum` resets to `0`. `c=0 -> sum=80`; `c=1 -> sum=150`. Because `sum` is `float`, `avg = 150f / 2 = 75`. Grade check: `75 >= 85` false; `75 >= 75` true → `\"Very Good\"`. Prints `1:75:Very Good`.",
               "Student `s = 1`: `sum` resets to `0`! `c=0 -> sum=60`; `c=1 -> sum=90`. `avg = 90f / 2 = 45`. Grade check: `< 50` → `\"Fail\"`. Prints `2:45:Fail`."
+            ],
+            "masriSteps": [
+              "الأبعاد: عدد الطلاب `S = scores.GetLength(0) = 2`، وعدد المواد `C = scores.GetLength(1) = 2`.",
+              "الطالب الأول `s = 0`: نصفر `sum = 0`. عند `c = 0` ← `sum = 80`؛ عند `c = 1` ← `sum = 150`. ولأن `sum` من النوع `float`، فالمتوسط `avg = 150f / 2 = 75`. فحص التقدير: `75 >= 85` (`false`)، و `75 >= 75` (`true`) ← `\"Very Good\"`. يطبع `1:75:Very Good`.",
+              "الطالب التاني `s = 1`: نصفر `sum = 0` من جديد! عند `c = 0` ← `sum = 60`؛ عند `c = 1` ← `sum = 90`. المتوسط `avg = 90f / 2 = 45`. فحص التقدير: أقل من `50` ← `\"Fail\"`. يطبع `2:45:Fail`."
             ],
             "traceTable": {
               "headers": ["s", "Display s+1", "Row Sum", "avg (sum/2)", "Grade", "Printed Line"],
@@ -1870,7 +2049,8 @@
                 ["1", "2", "90", "45", "Fail", "2:45:Fail"]
               ]
             },
-            "finalAnswer": "Line 1: 1:75:Very Good | Line 2: 2:45:Fail"
+            "finalAnswer": "Line 1: 1:75:Very Good | Line 2: 2:45:Fail",
+            "masriFinalAnswer": "السطر `1`: `1:75:Very Good` | السطر `2`: `2:45:Fail`"
           }
         ]
       },
@@ -1878,38 +2058,57 @@
         "id": "cse014-10-3",
         "number": "10.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What three classic bugs break multi-row 2D gradebook programs on exams?",
+        "masriGuidingQuestion": "إيه التلات أخطاء الكلاسيكية اللي بتبوّظ برامج جدول الدرجات الثنائية `2D` في الامتحانات؟",
         "content": "Watch out for these three subtle bugs whenever tracing or writing multi-method C# programs.",
+        "masriContent": "خلي بالك من التلات أخطاء الدقيقة دول كل مرة تتتبع أو تكتب برنامج `C#` متعدد الدوال.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 10 Case-Study Exam Traps",
+            "masriTitle": "فخاخ امتحان دراسة الحالة — الفصل ١٠",
             "items": [
               "Accumulator reset bug: declaring `float sum = 0;` OUTSIDE the outer `for (int s = ...)` loop carries Student 1's marks into Student 2's sum! Always reset `sum = 0;` INSIDE the outer loop.",
               "Early `return` inside `GetGrade`: because `return \"Excellent\";` exits the method immediately, consecutive `if (...) return ...;` lines work identically to `else if`—and simultaneously terminate `while (true)` in `GetCount` / `GetScore`!",
               "Composite format string placeholders (`Console.WriteLine(\"{0}\\t{1}\\t{2}\", s + 1, averages[s], grades[s])`): placeholders are 0-indexed (`{0}`, `{1}`, `{2}`) matching the arguments after the format string."
+            ],
+            "masriItems": [
+              "خطأ تصفير المجموع (**Accumulator Reset Bug**): لو عرّفت `float sum = 0;` برّا اللوب الخارجية `for (int s = ...)`، درجات الطالب `1` هتترحّل لمجموع الطالب `2`! صفّر `sum = 0;` دايمًا جوّا اللوب الخارجية.",
+              "الإرجاع المبكّر (`return`) جوّا `GetGrade`: لأن `return \"Excellent\";` بتخرج من الدالة فورًا، فجمل `if (...) return ...;` المتتالية شغالة زي `else if` بالظبط — وكمان بتنهي `while (true)` في `GetCount` و `GetScore`!",
+              "أماكن التنسيق المركّب (`Console.WriteLine(\"{0}\\t{1}\\t{2}\", s + 1, averages[s], grades[s])`): الترقيم بيبدأ من الصفر (`{0}`, `{1}`, `{2}`) حسب ترتيب القيم بعد نص التنسيق."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 10 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ١٠",
             "items": [
               {
                 "question": "In `GetAverages(float[,] scores)`, why does `sum / courses` keep fractional decimals even though `courses` is an `int`?",
+                "masriQuestion": "في `GetAverages(float[,] scores)`، ليه القسمة `sum / courses` بتحافظ على الكسور العشرية رغم إن `courses` من نوع `int`؟",
                 "answer": "Because `sum` is declared as `float`, which promotes `courses` to `float` before division.",
-                "explanation": "If `sum` had been declared as `int`, `sum / courses` would truncate decimals!"
+                "masriAnswer": "لأن `sum` متعرّفة كـ `float`، فبترقّي `courses` لـ `float` تلقائيًا قبل القسمة.",
+                "explanation": "If `sum` had been declared as `int`, `sum / courses` would truncate decimals!",
+                "masriExplanation": "لو كانت `sum` متعرّفة كـ `int`، كانت `sum / courses` هتقطع الكسور بسبب القسمة الصحيحة!"
               },
               {
                 "question": "What does `Console.WriteLine(\"{1}-{0}\", 10, 20);` print?",
+                "masriQuestion": "السطر `Console.WriteLine(\"{1}-{0}\", 10, 20);` هيطبع إيه؟",
                 "code": "Console.WriteLine(\"{1}-{0}\", 10, 20);",
                 "answer": "20-10",
-                "explanation": "`{0}` refers to the first value (`10`) and `{1}` refers to the second value (`20`)."
+                "masriAnswer": "`20-10`",
+                "explanation": "`{0}` refers to the first value (`10`) and `{1}` refers to the second value (`20`).",
+                "masriExplanation": "المكان `{0}` بيشير لأول قيمة (`10`) والمكان `{1}` بيشير لتاني قيمة (`20`)."
               },
               {
                 "question": "In `float[,] scores = new float[4, 6];`, what do `scores.GetLength(0)`, `scores.GetLength(1)`, and `scores.Length` return?",
+                "masriQuestion": "في `float[,] scores = new float[4, 6];`، قيم `scores.GetLength(0)` و `scores.GetLength(1)` و `scores.Length` كام؟",
                 "answer": "`4`, `6`, and `24`",
-                "explanation": "`GetLength(0)` = 4 students (rows), `GetLength(1)` = 6 courses (columns), and `Length` = 4 × 6 = 24 total cells."
+                "masriAnswer": "`4` و `6` و `24`",
+                "explanation": "`GetLength(0)` = 4 students (rows), `GetLength(1)` = 6 courses (columns), and `Length` = 4 × 6 = 24 total cells.",
+                "masriExplanation": "`GetLength(0)` = `4` طلاب (صفوف)، و `GetLength(1)` = `6` مواد (أعمدة)، و `Length` = `4 × 6 = 24` خلية إجمالاً."
               }
             ]
           }
