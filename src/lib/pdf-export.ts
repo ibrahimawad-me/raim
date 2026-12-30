@@ -2,6 +2,7 @@ import type {
   ExamNightSheet,
   LearnBlock,
   Lecture,
+  LessonSection,
   Subject,
 } from "@/types/curriculum";
 import type { UiCopy } from "@/lib/i18n";
@@ -18,7 +19,77 @@ const BODY_MAX_H =
 const CAPTURE_SCALE = 2;
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
-const LATIN_RE = /[A-Za-z]/;
+const LATIN_OR_DIGIT_RE = /[A-Za-z0-9]/;
+
+function hasBlockMasri(block: LearnBlock): boolean {
+  switch (block.type) {
+    case "bullets":
+    case "traps":
+      return Boolean(block.masriTitle || block.masriItems?.length);
+    case "compare":
+    case "decisionMatrix":
+      return Boolean(
+        block.masriTitle ||
+          block.masriHeaders?.length ||
+          block.masriRows?.length
+      );
+    case "code":
+      return Boolean(block.masriCaption);
+    case "formula":
+      return Boolean(
+        block.masriTitle ||
+          block.masriNote ||
+          block.symbols.some((s) => Boolean(s.masriMeaning)) ||
+          block.workedExample?.masriGiven ||
+          block.workedExample?.masriSteps?.length ||
+          block.workedExample?.masriResult
+      );
+    case "intuition":
+      return Boolean(
+        block.masriTitle || block.masriBody || block.masriKeyTakeaway
+      );
+    case "workedExample":
+      return Boolean(
+        block.masriTitle ||
+          block.masriProblem ||
+          block.masriSteps?.length ||
+          block.masriFinalAnswer
+      );
+    case "selfCheck":
+      return Boolean(
+        block.masriTitle ||
+          block.items.some((item) =>
+            Boolean(
+              item.masriQuestion || item.masriAnswer || item.masriExplanation
+            )
+          )
+      );
+  }
+}
+
+function hasSectionStructuredMasri(section: LessonSection): boolean {
+  return Boolean(
+    section.masriTitle ||
+      section.masriGuidingQuestion ||
+      section.masriContent ||
+      section.masriBody?.length ||
+      section.masriExamNote ||
+      section.masriRememberBox ||
+      section.masriQuickSummary?.length ||
+      section.codeSnippet?.masriCaption ||
+      section.blocks?.some(hasBlockMasri)
+  );
+}
+
+function hasLectureMasri(lecture: Lecture): boolean {
+  return Boolean(
+    lecture.masriTitle ||
+      lecture.masriSummary ||
+      lecture.masriBody?.length ||
+      lecture.examTraps?.length ||
+      lecture.sections.some(hasSectionStructuredMasri)
+  );
+}
 
 const LATIN_FONT =
   'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -54,9 +125,10 @@ function formatInlineRichHtml(text: string): string {
       }
       if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
         const inner = part.slice(2, -2);
-        const isEnglishTerm = LATIN_RE.test(inner) && !ARABIC_RE.test(inner);
-        if (isEnglishTerm) {
-          return `<strong dir="ltr" style="display:inline-block;font-family:${LATIN_FONT};font-weight:700;color:#111111;">${escapeHtml(inner)}</strong>`;
+        const isLtrTerm =
+          LATIN_OR_DIGIT_RE.test(inner) && !ARABIC_RE.test(inner);
+        if (isLtrTerm) {
+          return `<strong style="font-weight:700;color:#111111;"><bdi dir="ltr" style="unicode-bidi:isolate;font-family:${LATIN_FONT};">${escapeHtml(inner)}</bdi></strong>`;
         }
         return `<strong style="font-weight:700;color:#111111;">${escapeHtml(inner)}</strong>`;
       }
@@ -376,12 +448,15 @@ function buildCodeSnippetHtml(params: {
   code: string;
   filename?: string;
   caption?: string;
+  captionIsMasri?: boolean;
 }): string {
   const headerHtml = params.filename
     ? `<div style="padding:6px 12px;border-bottom:1px solid #d4d4d8;background:#e4e4e7;font-family:${MONO_FONT};font-size:10.5px;font-weight:600;color:#333333;">${escapeHtml(params.filename)}</div>`
     : "";
   const captionHtml = params.caption
-    ? `<div style="padding:6px 12px;border-top:1px solid #d4d4d8;background:#f4f4f5;font-family:${MONO_FONT};font-size:10.5px;color:#555555;">${escapeHtml(params.caption)}</div>`
+    ? params.captionIsMasri
+      ? `<div dir="rtl" style="padding:7px 12px;border-top:1px solid #d4d4d8;background:#f4f4f5;font-family:${ARABIC_FONT};font-size:11.5px;line-height:1.65;text-align:right;color:#333333;">${formatInlineRichHtml(params.caption)}</div>`
+      : `<div style="padding:6px 12px;border-top:1px solid #d4d4d8;background:#f4f4f5;font-family:${MONO_FONT};font-size:10.5px;color:#555555;">${escapeHtml(params.caption)}</div>`
     : "";
   return `
     <div dir="ltr" style="margin-top:10px;border:1px solid #d4d4d8;border-radius:8px;overflow:hidden;background:#f4f4f5;text-align:left;">
@@ -468,12 +543,10 @@ export async function exportLearnLecturePdf(
   };
 
   const isNativeAr = subject.lang === "ar";
-  const hasMasriContent = Boolean(
-    lecture.masriSummary ||
-      (lecture.masriBody && lecture.masriBody.length > 0) ||
-      lecture.sections.some((s) => s.masriBody && s.masriBody.length > 0)
+  const isMasriMode = mode === "masri" && hasLectureMasri(lecture);
+  const hasPerSectionOrBlockMasri = lecture.sections.some(
+    hasSectionStructuredMasri
   );
-  const isMasriMode = mode === "masri" && hasMasriContent;
 
   const dir: "ltr" | "rtl" = isNativeAr ? "rtl" : "ltr";
   const align: "left" | "right" = isNativeAr ? "right" : "left";
@@ -571,7 +644,11 @@ export async function exportLearnLecturePdf(
         );
       }
 
-      if (lecture.masriBody && lecture.masriBody.length > 0) {
+      if (
+        !hasPerSectionOrBlockMasri &&
+        lecture.masriBody &&
+        lecture.masriBody.length > 0
+      ) {
         for (const para of lecture.masriBody) {
           entries.push(
             makeCard(
@@ -584,14 +661,47 @@ export async function exportLearnLecturePdf(
       }
     }
 
-    // 2. Lecture Sections & All Modular Blocks (100% Auto-Expanded!)
+    // 2. Lecture Sections & All Modular Blocks (1:1 Masri swap + 100% Auto-Expanded!)
     for (const section of lecture.sections) {
-      const hasSectionMasri = Boolean(
-        isMasriMode && section.masriBody && section.masriBody.length > 0
+      const useMasriTitle = Boolean(isMasriMode && section.masriTitle);
+      const useMasriGuiding = Boolean(
+        isMasriMode && section.masriGuidingQuestion
       );
-      const useMasriSectionHeading = Boolean(isMasriMode && section.masriTitle);
+      const useMasriContent = Boolean(isMasriMode && section.masriContent);
+      const useLegacyMasriBody = Boolean(
+        isMasriMode &&
+          !section.masriContent &&
+          section.masriBody &&
+          section.masriBody.length > 0
+      );
       const secDir: "ltr" | "rtl" =
-        hasSectionMasri || useMasriSectionHeading ? "rtl" : dir;
+        useMasriTitle ||
+        useMasriGuiding ||
+        useMasriContent ||
+        useLegacyMasriBody
+          ? "rtl"
+          : dir;
+
+      const guidingHtml =
+        useMasriGuiding && section.masriGuidingQuestion
+          ? `<div dir="rtl" style="margin-top:7px;padding-right:10px;border-right:2px solid #71717a;font-family:${ARABIC_FONT};font-size:12.5px;font-weight:500;line-height:1.75;text-align:right;color:#444444;">${formatInlineRichHtml(section.masriGuidingQuestion)}</div>`
+          : !useLegacyMasriBody && section.guidingQuestion
+            ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding-${isNativeAr ? "right" : "left"}:10px;border-${isNativeAr ? "right" : "left"}:2px solid #71717a;font-size:12.5px;font-weight:500;line-height:1.58;color:#444444;">${formatInlineRichHtml(section.guidingQuestion)}</div>`
+            : "";
+
+      const proseHtml =
+        useMasriContent && section.masriContent
+          ? `<p dir="rtl" style="margin:8px 0 0 0;font-family:${ARABIC_FONT};font-size:13px;line-height:1.85;text-align:right;color:#111111;">${formatInlineRichHtml(section.masriContent)}</p>`
+          : useLegacyMasriBody
+            ? (section.masriBody ?? [])
+                .map(
+                  (para) =>
+                    `<p dir="rtl" style="margin:8px 0 0 0;font-family:${ARABIC_FONT};font-size:13px;line-height:1.85;text-align:right;color:#111111;">${formatInlineRichHtml(para)}</p>`
+                )
+                .join("")
+            : section.content
+              ? `<p dir="auto" style="unicode-bidi:plaintext;margin:8px 0 0 0;font-size:12.5px;line-height:1.68;color:#222222;">${formatInlineRichHtml(section.content)}</p>`
+              : "";
 
       entries.push(
         makeCard(
@@ -602,28 +712,11 @@ export async function exportLearnLecturePdf(
                 ${escapeHtml(section.number)}
               </span>
               <span style="font-size:15.5px;font-weight:700;line-height:${secDir === "rtl" ? "1.42" : "1.3"};letter-spacing:${secDir === "rtl" ? "0" : headingTracking};color:#111111;">
-                ${formatInlineRichHtml(useMasriSectionHeading && section.masriTitle ? section.masriTitle : section.title)}
+                ${formatInlineRichHtml(useMasriTitle && section.masriTitle ? section.masriTitle : section.title)}
               </span>
             </div>
-            ${
-              hasSectionMasri
-                ? (section.masriBody ?? [])
-                    .map(
-                      (para) =>
-                        `<p style="margin:8px 0 0 0;font-size:13px;line-height:1.85;color:#111111;">${formatInlineRichHtml(para)}</p>`
-                    )
-                    .join("")
-                : `${
-                    section.guidingQuestion
-                      ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding-${isNativeAr ? "right" : "left"}:10px;border-${isNativeAr ? "right" : "left"}:2px solid #71717a;font-size:12.5px;font-weight:500;line-height:1.58;color:#444444;">${formatInlineRichHtml(section.guidingQuestion)}</div>`
-                      : ""
-                  }
-                  ${
-                    section.content
-                      ? `<p dir="auto" style="unicode-bidi:plaintext;margin:8px 0 0 0;font-size:12.5px;line-height:1.68;color:#222222;">${formatInlineRichHtml(section.content)}</p>`
-                      : ""
-                  }`
-            }
+            ${guidingHtml}
+            ${proseHtml}
           </div>
         `,
           true,
@@ -632,12 +725,18 @@ export async function exportLearnLecturePdf(
       );
 
       if (section.codeSnippet) {
+        const useMasriSnippetCap = Boolean(
+          isMasriMode && section.codeSnippet.masriCaption
+        );
         entries.push(
           makeCard(
             buildCodeSnippetHtml({
               code: section.codeSnippet.code,
               filename: section.codeSnippet.filename ?? "Program.cs",
-              caption: section.codeSnippet.caption,
+              caption: useMasriSnippetCap
+                ? section.codeSnippet.masriCaption
+                : section.codeSnippet.caption,
+              captionIsMasri: useMasriSnippetCap,
             })
           )
         );
@@ -651,6 +750,7 @@ export async function exportLearnLecturePdf(
               dir,
               align,
               isNativeAr,
+              isMasriMode,
               fontFamily,
               copy,
               renderKatex,
@@ -660,42 +760,71 @@ export async function exportLearnLecturePdf(
         }
       }
 
-      if (section.examNote) {
+      const useMasriExamNote = Boolean(isMasriMode && section.masriExamNote);
+      const examNoteVal = useMasriExamNote
+        ? section.masriExamNote
+        : section.examNote;
+      if (examNoteVal) {
         entries.push(
-          makeCard(`
+          makeCard(
+            `
             <div style="border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;padding:10px 14px;">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#111111;">${escapeHtml(copy.workspace.learn.examNoteTitle)}</div>
-              <div dir="auto" style="unicode-bidi:plaintext;margin-top:4px;font-size:12px;line-height:1.6;color:#333333;">${formatInlineRichHtml(section.examNote)}</div>
+              <div style="font-size:11px;font-weight:700;text-transform:${useMasriExamNote ? "none" : "uppercase"};color:#111111;">${escapeHtml(copy.workspace.learn.examNoteTitle)}</div>
+              <div style="margin-top:4px;font-size:12.5px;line-height:${useMasriExamNote ? "1.78" : "1.6"};color:#333333;">${formatInlineRichHtml(examNoteVal)}</div>
             </div>
-          `)
+          `,
+            false,
+            useMasriExamNote ? "rtl" : dir
+          )
         );
       }
 
-      if (section.rememberBox) {
+      const useMasriRemember = Boolean(isMasriMode && section.masriRememberBox);
+      const rememberVal = useMasriRemember
+        ? section.masriRememberBox
+        : section.rememberBox;
+      if (rememberVal) {
         entries.push(
-          makeCard(`
+          makeCard(
+            `
             <div style="border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;padding:10px 14px;">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#92400e;">${escapeHtml(copy.workspace.learn.rememberTitle)}</div>
-              <div dir="auto" style="unicode-bidi:plaintext;margin-top:4px;font-size:12px;line-height:1.6;color:#111111;">${formatInlineRichHtml(section.rememberBox)}</div>
+              <div style="font-size:11px;font-weight:700;text-transform:${useMasriRemember ? "none" : "uppercase"};color:#92400e;">${escapeHtml(copy.workspace.learn.rememberTitle)}</div>
+              <div style="margin-top:4px;font-size:12.5px;line-height:${useMasriRemember ? "1.78" : "1.6"};color:#111111;">${formatInlineRichHtml(rememberVal)}</div>
             </div>
-          `)
+          `,
+            false,
+            useMasriRemember ? "rtl" : dir
+          )
         );
       }
 
-      if (section.quickSummary && section.quickSummary.length > 0) {
-        const itemsHtml = section.quickSummary
+      const useMasriQuickSummary = Boolean(
+        isMasriMode &&
+          section.masriQuickSummary &&
+          section.masriQuickSummary.length > 0
+      );
+      const quickSummaryList = useMasriQuickSummary
+        ? section.masriQuickSummary
+        : section.quickSummary;
+      if (quickSummaryList && quickSummaryList.length > 0) {
+        const isRtlList = useMasriQuickSummary || isNativeAr;
+        const itemsHtml = quickSummaryList
           .map(
             (pt) =>
-              `<li dir="auto" style="unicode-bidi:plaintext;margin-bottom:4px;font-size:12px;line-height:1.58;color:#222222;">${formatInlineRichHtml(pt)}</li>`
+              `<li style="margin-bottom:4px;font-size:12.5px;line-height:${isRtlList ? "1.76" : "1.58"};color:#222222;">${formatInlineRichHtml(pt)}</li>`
           )
           .join("");
         entries.push(
-          makeCard(`
+          makeCard(
+            `
             <div style="border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;padding:10px 14px;">
               <div style="font-size:11.5px;font-weight:700;color:#111111;margin-bottom:6px;">${escapeHtml(copy.workspace.learn.quickSummaryTitle)}</div>
-              <ul style="margin:0;padding-${isNativeAr ? "right" : "left"}:18px;">${itemsHtml}</ul>
+              <ul style="margin:0;padding-${isRtlList ? "right" : "left"}:18px;">${itemsHtml}</ul>
             </div>
-          `)
+          `,
+            false,
+            useMasriQuickSummary ? "rtl" : dir
+          )
         );
       }
     }
@@ -729,60 +858,109 @@ function buildLearnBlockPdfEntries(params: {
   dir: "ltr" | "rtl";
   align: "left" | "right";
   isNativeAr: boolean;
+  isMasriMode: boolean;
   fontFamily: string;
   copy: UiCopy;
   renderKatex: (latex: string, displayMode: boolean) => string;
-  makeCard: (html: string, keepWithNext?: boolean) => PdfRenderEntry;
+  makeCard: (
+    html: string,
+    keepWithNext?: boolean,
+    overrideDir?: "ltr" | "rtl"
+  ) => PdfRenderEntry;
 }): PdfRenderEntry[] {
-  const { block, dir, isNativeAr, fontFamily, copy, renderKatex, makeCard } =
-    params;
+  const {
+    block,
+    dir,
+    isNativeAr,
+    isMasriMode,
+    fontFamily,
+    copy,
+    renderKatex,
+    makeCard,
+  } = params;
 
   switch (block.type) {
     case "intuition": {
-      const paras = block.body
+      const useMasri =
+        isMasriMode &&
+        Boolean(block.masriTitle || block.masriBody || block.masriKeyTakeaway);
+      const isRtl = useMasri || isNativeAr;
+      const titleText =
+        isMasriMode && block.masriTitle ? block.masriTitle : block.title;
+      const bodyText =
+        isMasriMode && block.masriBody ? block.masriBody : block.body;
+      const takeawayText =
+        isMasriMode && block.masriKeyTakeaway
+          ? block.masriKeyTakeaway
+          : block.keyTakeaway;
+
+      const paras = bodyText
         .split(/\n{2,}/)
         .map((p) => p.trim())
         .filter(Boolean)
         .map(
           (p) =>
-            `<p dir="auto" style="unicode-bidi:plaintext;margin:0 0 8px 0;font-size:12.5px;line-height:1.68;color:#111111;">${formatInlineRichHtml(p)}</p>`
+            `<p style="margin:0 0 8px 0;font-size:${useMasri ? "13px" : "12.5px"};line-height:${useMasri ? "1.84" : "1.68"};color:#111111;">${formatInlineRichHtml(p)}</p>`
         )
         .join("");
 
-      const takeaway = block.keyTakeaway
-        ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:8px;padding-top:8px;border-top:1px solid #d4d4d8;font-size:12px;line-height:1.58;color:#333333;"><strong style="color:#111111;">${escapeHtml(copy.workspace.learn.keyTakeawayLabel)}:</strong> ${formatInlineRichHtml(block.keyTakeaway)}</div>`
+      const takeaway = takeawayText
+        ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid #d4d4d8;font-size:12px;line-height:${useMasri ? "1.76" : "1.58"};color:#333333;"><strong style="color:#111111;">${escapeHtml(copy.workspace.learn.keyTakeawayLabel)}:</strong> ${formatInlineRichHtml(takeawayText)}</div>`
         : "";
 
       return [
-        makeCard(`
+        makeCard(
+          `
           <div style="border:1px solid #d4d4d8;border-radius:10px;background:#f4f4f5;padding:12px 14px;">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:${isNativeAr ? "0" : "0.05em"};color:#444444;margin-bottom:8px;">
-              ${escapeHtml(block.title)}
+            <div style="font-size:11.5px;font-weight:700;text-transform:${isRtl ? "none" : "uppercase"};letter-spacing:${isRtl ? "0" : "0.05em"};color:#444444;margin-bottom:8px;">
+              ${formatInlineRichHtml(titleText)}
             </div>
-            <div style="padding-${isNativeAr ? "right" : "left"}:10px;border-${isNativeAr ? "right" : "left"}:2px solid #3f3f46;">
+            <div style="padding-${isRtl ? "right" : "left"}:10px;border-${isRtl ? "right" : "left"}:2px solid #3f3f46;">
               ${paras}
             </div>
             ${takeaway}
           </div>
-        `),
+        `,
+          false,
+          useMasri ? "rtl" : dir
+        ),
       ];
     }
 
     case "decisionMatrix":
-    case "compare":
+    case "compare": {
+      const useMasri =
+        isMasriMode &&
+        Boolean(
+          block.masriTitle ||
+            block.masriHeaders?.length ||
+            block.masriRows?.length
+        );
+      const titleText =
+        isMasriMode && block.masriTitle ? block.masriTitle : block.title;
+      const headers =
+        isMasriMode && block.masriHeaders?.length
+          ? block.masriHeaders
+          : block.headers;
+      const rows =
+        isMasriMode && block.masriRows?.length ? block.masriRows : block.rows;
       return [
         makeCard(
           buildTableHtml({
-            title: block.title,
-            headers: block.headers,
-            rows: block.rows,
-            dir,
-            fontFamily,
-          })
+            title: titleText,
+            headers,
+            rows,
+            dir: useMasri ? "rtl" : dir,
+            fontFamily: useMasri ? ARABIC_FONT : fontFamily,
+          }),
+          false,
+          useMasri ? "rtl" : dir
         ),
       ];
+    }
 
-    case "code":
+    case "code": {
+      const useMasriCap = isMasriMode && Boolean(block.masriCaption);
       return [
         makeCard(
           buildCodeSnippetHtml({
@@ -790,52 +968,77 @@ function buildLearnBlockPdfEntries(params: {
             filename:
               block.filename ??
               (block.language === "cpp" ? "main.cpp" : "Program.cs"),
-            caption: block.caption,
+            caption: useMasriCap ? block.masriCaption : block.caption,
+            captionIsMasri: useMasriCap,
           })
         ),
       ];
+    }
 
     case "formula": {
+      const useMasriTitle = isMasriMode && Boolean(block.masriTitle);
+      const titleText =
+        useMasriTitle && block.masriTitle
+          ? block.masriTitle
+          : (block.title ?? copy.workspace.learn.formulaSymbolsTitle);
+      const masriNoteHtml =
+        isMasriMode && block.masriNote
+          ? `<div dir="rtl" style="margin-top:10px;padding:8px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;font-family:${ARABIC_FONT};font-size:12px;line-height:1.76;text-align:right;color:#111111;">${formatInlineRichHtml(block.masriNote)}</div>`
+          : "";
+
       const symbolsHtml =
         block.symbols.length > 0
           ? `<div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
               ${block.symbols
-                .map(
-                  (sym) => `
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border:1px solid #e4e4e7;border-radius:6px;background:#fafafa;font-size:11px;">
+                .map((sym) => {
+                  const useMasriSym = isMasriMode && Boolean(sym.masriMeaning);
+                  const meaningText =
+                    useMasriSym && sym.masriMeaning
+                      ? sym.masriMeaning
+                      : sym.meaning;
+                  return `
+                <div dir="${useMasriSym ? "rtl" : "ltr"}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border:1px solid #e4e4e7;border-radius:6px;background:#fafafa;font-family:${useMasriSym ? ARABIC_FONT : fontFamily};font-size:11px;">
                   <span style="display:flex;align-items:center;gap:6px;min-width:0;">
                     <span dir="ltr" style="display:inline-block;padding:1px 5px;border-radius:4px;background:#ffffff;border:1px solid #d4d4d8;color:#111111;">${renderKatex(sym.symbol, false)}</span>
-                    <span dir="auto" style="unicode-bidi:plaintext;color:#333333;">${escapeHtml(sym.meaning)}</span>
+                    <span style="color:#333333;">${formatInlineRichHtml(meaningText)}</span>
                   </span>
                   ${sym.unit ? `<span dir="ltr" style="font-family:${MONO_FONT};font-size:10px;color:#555555;white-space:nowrap;">${escapeHtml(sym.unit)}</span>` : ""}
                 </div>
-              `
-                )
+              `;
+                })
                 .join("")}
             </div>`
           : "";
 
-      const inlineWeHtml = block.workedExample
-        ? `<div style="margin-top:10px;padding:10px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;font-size:11.5px;line-height:1.58;">
+      const we = block.workedExample;
+      const useMasriWe = Boolean(
+        isMasriMode &&
+          we &&
+          (we.masriGiven || we.masriSteps?.length || we.masriResult)
+      );
+      const isWeRtl = useMasriWe || isNativeAr;
+      const inlineWeHtml = we
+        ? `<div dir="${isWeRtl ? "rtl" : "ltr"}" style="margin-top:10px;padding:10px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;font-family:${isWeRtl ? ARABIC_FONT : fontFamily};text-align:${isWeRtl ? "right" : "left"};font-size:11.5px;line-height:${isWeRtl ? "1.75" : "1.58"};">
             <div style="font-weight:700;color:#111111;margin-bottom:4px;">${escapeHtml(copy.workspace.learn.workedExampleTitle)}</div>
-            <div dir="auto" style="unicode-bidi:plaintext;color:#333333;"><strong>${escapeHtml(copy.workspace.learn.givenLabel)}:</strong> ${formatInlineRichHtml(block.workedExample.given)}</div>
-            <ol style="margin:6px 0;padding-${isNativeAr ? "right" : "left"}:18px;color:#222222;">
-              ${block.workedExample.steps.map((s) => `<li dir="auto" style="unicode-bidi:plaintext;margin-bottom:3px;">${formatInlineRichHtml(s)}</li>`).join("")}
+            <div style="color:#333333;"><strong>${escapeHtml(copy.workspace.learn.givenLabel)}:</strong> ${formatInlineRichHtml(isMasriMode && we.masriGiven ? we.masriGiven : we.given)}</div>
+            <ol style="margin:6px 0;padding-${isWeRtl ? "right" : "left"}:18px;color:#222222;">
+              ${(isMasriMode && we.masriSteps?.length ? we.masriSteps : we.steps).map((s) => `<li style="margin-bottom:3px;">${formatInlineRichHtml(s)}</li>`).join("")}
             </ol>
-            <div dir="auto" style="unicode-bidi:plaintext;padding-top:5px;border-top:1px solid #d4d4d8;font-weight:600;color:#111111;"><strong>${escapeHtml(copy.workspace.learn.resultLabel)}:</strong> ${formatInlineRichHtml(block.workedExample.result)}</div>
+            <div style="padding-top:5px;border-top:1px solid #d4d4d8;font-weight:600;color:#111111;"><strong>${escapeHtml(copy.workspace.learn.resultLabel)}:</strong> ${formatInlineRichHtml(isMasriMode && we.masriResult ? we.masriResult : we.result)}</div>
           </div>`
         : "";
 
       return [
         makeCard(`
           <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;overflow:hidden;">
-            <div style="padding:8px 12px;border-bottom:1px solid #d4d4d8;background:#f4f4f5;font-size:11.5px;font-weight:700;color:#111111;">
-              ${escapeHtml(block.title ?? copy.workspace.learn.formulaSymbolsTitle)}
+            <div dir="${useMasriTitle ? "rtl" : dir}" style="padding:8px 12px;border-bottom:1px solid #d4d4d8;background:#f4f4f5;font-family:${useMasriTitle ? ARABIC_FONT : fontFamily};text-align:${useMasriTitle ? "right" : isNativeAr ? "right" : "left"};font-size:11.5px;font-weight:700;color:#111111;">
+              ${formatInlineRichHtml(titleText)}
             </div>
             <div style="padding:12px 14px;">
               <div dir="ltr" style="padding:12px;border:1px solid #e4e4e7;border-radius:8px;background:#fafafa;text-align:center;color:#111111;font-size:13px;">
                 ${renderKatex(block.latex, true)}
               </div>
+              ${masriNoteHtml}
               ${symbolsHtml}
               ${inlineWeHtml}
             </div>
@@ -845,17 +1048,38 @@ function buildLearnBlockPdfEntries(params: {
     }
 
     case "workedExample": {
-      // Auto-expanded zero-skip solution + optional C# snippet + optional traceTable
+      const useMasri =
+        isMasriMode &&
+        Boolean(
+          block.masriTitle ||
+            block.masriProblem ||
+            block.masriSteps?.length ||
+            block.masriFinalAnswer
+        );
+      const titleText =
+        isMasriMode && block.masriTitle ? block.masriTitle : block.title;
+      const problemText =
+        isMasriMode && block.masriProblem ? block.masriProblem : block.problem;
+      const stepsList =
+        isMasriMode && block.masriSteps?.length
+          ? block.masriSteps
+          : block.steps;
+      const finalAnswerText =
+        isMasriMode && block.masriFinalAnswer
+          ? block.masriFinalAnswer
+          : block.finalAnswer;
+
+      // Auto-expanded zero-skip solution + optional C# snippet + optional traceTable (strictly LTR)
       const codeHtml = block.code
         ? buildCodeSnippetHtml({ code: block.code, filename: "Example.cs" })
         : "";
 
-      const stepsHtml = block.steps
+      const stepsHtml = stepsList
         .map(
           (step, idx) => `
           <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;">
-            <span dir="ltr" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10px;font-weight:600;color:#111111;flex-shrink:0;margin-top:1px;">${idx + 1}</span>
-            <span dir="auto" style="unicode-bidi:plaintext;font-size:12px;line-height:1.62;color:#111111;">${formatInlineRichHtml(step)}</span>
+            <span dir="ltr" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10px;font-weight:600;color:#111111;flex-shrink:0;margin-top:2px;">${idx + 1}</span>
+            <span style="font-size:${useMasri ? "12.5px" : "12px"};line-height:${useMasri ? "1.78" : "1.62"};color:#111111;">${formatInlineRichHtml(step)}</span>
           </div>
         `
         )
@@ -873,107 +1097,167 @@ function buildLearnBlockPdfEntries(params: {
         : "";
 
       return [
-        makeCard(`
+        makeCard(
+          `
           <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;overflow:hidden;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #d4d4d8;background:#f4f4f5;">
-              <span style="font-size:12px;font-weight:700;color:#111111;">${escapeHtml(block.title)}</span>
+              <span style="font-size:12px;font-weight:700;color:#111111;">${formatInlineRichHtml(titleText)}</span>
               <span style="font-size:10px;font-weight:600;color:#555555;">${escapeHtml(copy.workspace.learn.workedExampleTitle)}</span>
             </div>
             <div style="padding:12px 14px;">
-              <div dir="auto" style="unicode-bidi:plaintext;font-size:12.5px;line-height:1.65;color:#111111;font-weight:500;">
-                ${formatInlineRichHtml(block.problem)}
+              <div style="font-size:${useMasri ? "13px" : "12.5px"};line-height:${useMasri ? "1.8" : "1.65"};color:#111111;font-weight:500;">
+                ${formatInlineRichHtml(problemText)}
               </div>
               ${codeHtml}
               <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e4e4e7;">
                 ${stepsHtml}
                 ${traceHtml}
-                <div dir="auto" style="unicode-bidi:plaintext;margin-top:10px;padding:8px 12px;border-radius:6px;background:#f4f4f5;border:1px solid #a1a1aa;font-size:12px;color:#111111;">
+                <div style="margin-top:10px;padding:8px 12px;border-radius:6px;background:#f4f4f5;border:1px solid #a1a1aa;font-size:12px;line-height:${useMasri ? "1.72" : "1.55"};color:#111111;">
                   <strong style="color:#444444;">${escapeHtml(copy.workspace.learn.finalAnswerLabel)}:</strong>
-                  <strong style="color:#111111;"> ${formatInlineRichHtml(block.finalAnswer)}</strong>
+                  <strong style="color:#111111;"> ${formatInlineRichHtml(finalAnswerText)}</strong>
                 </div>
               </div>
             </div>
           </div>
-        `),
+        `,
+          false,
+          useMasri ? "rtl" : dir
+        ),
       ];
     }
 
     case "bullets": {
-      const lis = block.items
+      const useMasri =
+        isMasriMode && Boolean(block.masriTitle || block.masriItems?.length);
+      const isRtl = useMasri || isNativeAr;
+      const titleText =
+        isMasriMode && block.masriTitle
+          ? block.masriTitle
+          : (block.title ?? copy.workspace.learn.keyTakeawaysTitle);
+      const itemsList =
+        isMasriMode && block.masriItems?.length
+          ? block.masriItems
+          : block.items;
+      const lis = itemsList
         .map(
           (item) =>
-            `<li dir="auto" style="unicode-bidi:plaintext;margin-bottom:5px;font-size:12px;line-height:1.62;color:#111111;">${formatInlineRichHtml(item)}</li>`
+            `<li style="margin-bottom:5px;font-size:${useMasri ? "12.5px" : "12px"};line-height:${useMasri ? "1.78" : "1.62"};color:#111111;">${formatInlineRichHtml(item)}</li>`
         )
         .join("");
       return [
-        makeCard(`
+        makeCard(
+          `
           <div style="border:1px solid #d4d4d8;border-radius:10px;background:#fafafa;overflow:hidden;">
             <div style="padding:8px 12px;border-bottom:1px solid #d4d4d8;background:#f4f4f5;font-size:11.5px;font-weight:700;color:#111111;">
-              ${escapeHtml(block.title ?? copy.workspace.learn.keyTakeawaysTitle)}
+              ${formatInlineRichHtml(titleText)}
             </div>
-            <ul style="margin:0;padding:10px 14px 10px ${isNativeAr ? "14px" : "28px"};${isNativeAr ? "padding-right:28px;" : ""}">
+            <ul style="margin:0;padding:10px 14px 10px ${isRtl ? "14px" : "28px"};${isRtl ? "padding-right:28px;" : ""}">
               ${lis}
             </ul>
           </div>
-        `),
+        `,
+          false,
+          useMasri ? "rtl" : dir
+        ),
       ];
     }
 
     case "traps": {
-      const lis = block.items
+      const useMasri =
+        isMasriMode && Boolean(block.masriTitle || block.masriItems?.length);
+      const isRtl = useMasri || isNativeAr;
+      const titleText =
+        isMasriMode && block.masriTitle
+          ? block.masriTitle
+          : (block.title ?? copy.workspace.learn.trapsTitle);
+      const itemsList =
+        isMasriMode && block.masriItems?.length
+          ? block.masriItems
+          : block.items;
+      const lis = itemsList
         .map(
           (trap) =>
-            `<li dir="auto" style="unicode-bidi:plaintext;margin-bottom:5px;font-size:12px;line-height:1.62;color:#111111;">${formatInlineRichHtml(trap)}</li>`
+            `<li style="margin-bottom:5px;font-size:${useMasri ? "12.5px" : "12px"};line-height:${useMasri ? "1.78" : "1.62"};color:#111111;">${formatInlineRichHtml(trap)}</li>`
         )
         .join("");
       return [
-        makeCard(`
+        makeCard(
+          `
           <div style="border:1px solid #fcd34d;border-radius:10px;background:#fffbeb;padding:11px 14px;">
             <div style="font-size:11.5px;font-weight:700;color:#92400e;margin-bottom:6px;">
-              ${escapeHtml(block.title ?? copy.workspace.learn.trapsTitle)}
+              ${formatInlineRichHtml(titleText)}
             </div>
-            <ul style="margin:0;padding-${isNativeAr ? "right" : "left"}:18px;">
+            <ul style="margin:0;padding-${isRtl ? "right" : "left"}:18px;">
               ${lis}
             </ul>
           </div>
-        `),
+        `,
+          false,
+          useMasri ? "rtl" : dir
+        ),
       ];
     }
 
     case "selfCheck": {
+      const useMasriHeader = isMasriMode && Boolean(block.masriTitle);
+      const titleText =
+        isMasriMode && block.masriTitle
+          ? block.masriTitle
+          : (block.title ?? copy.workspace.learn.selfCheckTitle);
       // Emit header + each selfCheck question as an atomic entry so long lists paginate cleanly
       const out: PdfRenderEntry[] = [];
       out.push(
         makeCard(
           `
           <div style="padding:7px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#f4f4f5;font-size:11.5px;font-weight:700;color:#111111;">
-            ${escapeHtml(block.title ?? copy.workspace.learn.selfCheckTitle)} (${block.items.length})
+            ${formatInlineRichHtml(titleText)} (${block.items.length})
           </div>
         `,
-          true
+          true,
+          useMasriHeader ? "rtl" : dir
         )
       );
 
       block.items.forEach((item, idx) => {
+        const useMasriItem =
+          isMasriMode &&
+          Boolean(
+            item.masriQuestion || item.masriAnswer || item.masriExplanation
+          );
+        const qText =
+          isMasriMode && item.masriQuestion
+            ? item.masriQuestion
+            : item.question;
+        const aText =
+          isMasriMode && item.masriAnswer ? item.masriAnswer : item.answer;
+        const eText =
+          isMasriMode && item.masriExplanation
+            ? item.masriExplanation
+            : item.explanation;
+
         const snippet = item.code
           ? buildCodeSnippetHtml({ code: item.code })
           : "";
-        const expl = item.explanation
-          ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:4px;font-size:11.5px;line-height:1.58;color:#444444;">${formatInlineRichHtml(item.explanation)}</div>`
+        const expl = eText
+          ? `<div style="margin-top:4px;font-size:${useMasriItem ? "12px" : "11.5px"};line-height:${useMasriItem ? "1.74" : "1.58"};color:#444444;">${formatInlineRichHtml(eText)}</div>`
           : "";
         out.push(
-          makeCard(`
+          makeCard(
+            `
             <div style="border:1px solid #d4d4d8;border-radius:8px;background:#ffffff;padding:10px 12px;">
-              <div dir="auto" style="unicode-bidi:plaintext;font-size:12px;font-weight:600;line-height:1.6;color:#111111;">
-                <span dir="ltr" style="font-family:${MONO_FONT};color:#555555;">Q${idx + 1}.</span> ${formatInlineRichHtml(item.question)}
+              <div style="font-size:${useMasriItem ? "12.5px" : "12px"};font-weight:600;line-height:${useMasriItem ? "1.76" : "1.6"};color:#111111;">
+                <span dir="ltr" style="font-family:${MONO_FONT};color:#555555;">Q${idx + 1}.</span> ${formatInlineRichHtml(qText)}
               </div>
               ${snippet}
               <div style="margin-top:8px;padding:7px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #e4e4e7;">
-                <div dir="auto" style="unicode-bidi:plaintext;font-size:12px;font-weight:700;color:#111111;">${formatInlineRichHtml(item.answer)}</div>
+                <div style="font-size:12px;font-weight:700;line-height:${useMasriItem ? "1.7" : "1.55"};color:#111111;">${formatInlineRichHtml(aText)}</div>
                 ${expl}
               </div>
             </div>
-          `)
+          `,
+            false,
+            useMasriItem ? "rtl" : dir
+          )
         );
       });
 

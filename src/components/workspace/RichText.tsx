@@ -5,13 +5,13 @@ interface RichTextProps {
   className?: string;
 }
 
-const LATIN_ONLY_RE = /[A-Za-z]/;
+const LATIN_OR_DIGIT_RE = /[A-Za-z0-9]/;
 const ARABIC_CHAR_RE = /[\u0600-\u06FF]/;
 
 /**
- * Renders inline backtick-wrapped code segments (`int x`) as crisp monospace pills
- * and **bold** segments (isolating English exam keywords with dir="ltr" inside RTL prose)
- * while keeping surrounding prose in its native proportional typeface.
+ * Renders inline backtick-wrapped code/symbol segments (`int x`) as crisp LTR
+ * monospace pills and **bold** segments (isolating English exam keywords and
+ * signed tokens via <bdi dir="ltr"> so RTL prose wraps naturally without bidi flips).
  */
 export function RichText({ text, className = "" }: RichTextProps) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -21,6 +21,17 @@ export function RichText({ text, className = "" }: RichTextProps) {
       {parts.map((part, index) => {
         if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
           const code = part.slice(1, -1);
+          const isArabicCode = ARABIC_CHAR_RE.test(code);
+          if (isArabicCode) {
+            return (
+              <strong
+                key={index}
+                className="font-semibold text-[var(--text-primary)]"
+              >
+                <bdi dir="rtl">{code}</bdi>
+              </strong>
+            );
+          }
           return (
             <code
               key={index}
@@ -34,17 +45,14 @@ export function RichText({ text, className = "" }: RichTextProps) {
 
         if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
           const boldText = part.slice(2, -2);
-          const isEnglishKeyword =
-            LATIN_ONLY_RE.test(boldText) && !ARABIC_CHAR_RE.test(boldText);
+          const isLtrTerm =
+            LATIN_OR_DIGIT_RE.test(boldText) && !ARABIC_CHAR_RE.test(boldText);
           return (
             <strong
               key={index}
-              dir={isEnglishKeyword ? "ltr" : undefined}
-              className={`font-semibold text-[var(--text-primary)] ${
-                isEnglishKeyword ? "inline-block" : ""
-              }`}
+              className="font-semibold text-[var(--text-primary)]"
             >
-              {boldText}
+              {isLtrTerm ? <bdi dir="ltr">{boldText}</bdi> : boldText}
             </strong>
           );
         }

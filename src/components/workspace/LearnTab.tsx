@@ -77,6 +77,76 @@ function renderKatexHtml(latex: string, displayMode: boolean): string {
   }
 }
 
+function hasBlockMasri(block: LearnBlock): boolean {
+  switch (block.type) {
+    case "bullets":
+    case "traps":
+      return Boolean(block.masriTitle || block.masriItems?.length);
+    case "compare":
+    case "decisionMatrix":
+      return Boolean(
+        block.masriTitle ||
+          block.masriHeaders?.length ||
+          block.masriRows?.length
+      );
+    case "code":
+      return Boolean(block.masriCaption);
+    case "formula":
+      return Boolean(
+        block.masriTitle ||
+          block.masriNote ||
+          block.symbols.some((s) => Boolean(s.masriMeaning)) ||
+          block.workedExample?.masriGiven ||
+          block.workedExample?.masriSteps?.length ||
+          block.workedExample?.masriResult
+      );
+    case "intuition":
+      return Boolean(
+        block.masriTitle || block.masriBody || block.masriKeyTakeaway
+      );
+    case "workedExample":
+      return Boolean(
+        block.masriTitle ||
+          block.masriProblem ||
+          block.masriSteps?.length ||
+          block.masriFinalAnswer
+      );
+    case "selfCheck":
+      return Boolean(
+        block.masriTitle ||
+          block.items.some((item) =>
+            Boolean(
+              item.masriQuestion || item.masriAnswer || item.masriExplanation
+            )
+          )
+      );
+  }
+}
+
+function hasSectionStructuredMasri(section: LessonSection): boolean {
+  return Boolean(
+    section.masriTitle ||
+      section.masriGuidingQuestion ||
+      section.masriContent ||
+      section.masriBody?.length ||
+      section.masriExamNote ||
+      section.masriRememberBox ||
+      section.masriQuickSummary?.length ||
+      section.codeSnippet?.masriCaption ||
+      section.blocks?.some(hasBlockMasri)
+  );
+}
+
+function hasLectureMasri(lecture: Lecture): boolean {
+  return Boolean(
+    lecture.masriTitle ||
+      lecture.masriSummary ||
+      lecture.masriBody?.length ||
+      lecture.examTraps?.length ||
+      lecture.sections.some(hasSectionStructuredMasri)
+  );
+}
+
 export function LearnTab({
   bundle,
   activeLessonId,
@@ -298,16 +368,15 @@ export function LearnTab({
   const contentDir = isNativeAr ? "rtl" : "ltr";
   const showFormulaTool = hasFormulaSheet(subject.id);
 
-  const hasMasriContent = useMemo(() => {
-    if (!activeLecture) return false;
-    return Boolean(
-      activeLecture.masriSummary ||
-        (activeLecture.masriBody && activeLecture.masriBody.length > 0) ||
-        activeLecture.sections.some(
-          (sec) => sec.masriBody && sec.masriBody.length > 0
-        )
-    );
-  }, [activeLecture]);
+  const hasMasriContent = useMemo(
+    () => (activeLecture ? hasLectureMasri(activeLecture) : false),
+    [activeLecture]
+  );
+
+  const hasPerSectionOrBlockMasri = useMemo(
+    () => Boolean(activeLecture?.sections.some(hasSectionStructuredMasri)),
+    [activeLecture]
+  );
 
   const effectiveLessonMode: "en" | "masri" = hasMasriContent
     ? lessonMode
@@ -470,6 +539,7 @@ export function LearnTab({
     filename?: string;
     code: string;
     caption?: string;
+    captionIsMasri?: boolean;
     compact?: boolean;
   }) => {
     const defaultFilename =
@@ -540,8 +610,20 @@ export function LearnTab({
         </pre>
 
         {params.caption && (
-          <div className="border-t border-[var(--border-hairline)] px-4 py-2 font-mono text-[11.5px] text-[var(--text-tertiary)]">
-            {params.caption}
+          <div
+            dir={params.captionIsMasri ? "rtl" : "ltr"}
+            lang={params.captionIsMasri ? "ar" : "en"}
+            className={`border-t border-[var(--border-hairline)] px-4 py-2 ${
+              params.captionIsMasri
+                ? "text-right text-[12.5px] leading-[1.65] tracking-normal text-[var(--text-secondary)]"
+                : "font-mono text-[11.5px] text-[var(--text-tertiary)]"
+            }`}
+          >
+            {params.captionIsMasri ? (
+              <RichText text={params.caption} />
+            ) : (
+              params.caption
+            )}
           </div>
         )}
       </div>
@@ -554,24 +636,56 @@ export function LearnTab({
     lessonId: string
   ) => {
     const keyId = `${lessonId}-blk-${idx}`;
+    const isMasri = effectiveLessonMode === "masri";
 
     switch (block.type) {
       case "intuition": {
-        const paragraphs = block.body
+        const useMasri =
+          isMasri &&
+          Boolean(
+            block.masriTitle || block.masriBody || block.masriKeyTakeaway
+          );
+        const titleText =
+          isMasri && block.masriTitle ? block.masriTitle : block.title;
+        const bodyText =
+          isMasri && block.masriBody ? block.masriBody : block.body;
+        const takeawayText =
+          isMasri && block.masriKeyTakeaway
+            ? block.masriKeyTakeaway
+            : block.keyTakeaway;
+        const paragraphs = bodyText
           .split(/\n{2,}/)
           .map((p) => p.trim())
           .filter(Boolean);
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 p-5 sm:p-6 learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 p-5 sm:p-6 learn-block-card ${
+              useMasri ? "text-right tracking-normal" : ""
+            }`}
           >
-            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] rtl:tracking-normal">
+            <div
+              className={`flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)] ${
+                useMasri
+                  ? "tracking-normal"
+                  : "uppercase tracking-[0.06em] rtl:tracking-normal"
+              }`}
+            >
               <Lightbulb className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-              <span>{block.title}</span>
+              <span>
+                <RichText text={titleText} />
+              </span>
             </div>
 
-            <div className="mt-3 space-y-3 border-s-2 border-[var(--border-strong)] ps-4 text-[14.5px] leading-[1.78] text-[var(--text-primary)]">
+            <div
+              className={`mt-3 space-y-3 border-s-2 border-[var(--border-strong)] ps-4 text-[var(--text-primary)] ${
+                useMasri
+                  ? "text-[15px] leading-[1.88]"
+                  : "text-[14.5px] leading-[1.78]"
+              }`}
+            >
               {paragraphs.map((para, pIdx) => (
                 <p key={pIdx}>
                   <RichText text={para} />
@@ -579,36 +693,63 @@ export function LearnTab({
               ))}
             </div>
 
-            {block.keyTakeaway && (
-              <div className="mt-4 pt-3.5 border-t border-[var(--border-hairline)] text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
+            {takeawayText && (
+              <div
+                className={`mt-4 pt-3.5 border-t border-[var(--border-hairline)] text-[var(--text-secondary)] ${
+                  useMasri
+                    ? "text-[14px] leading-[1.8]"
+                    : "text-[13.5px] leading-[1.65]"
+                }`}
+              >
                 <span className="font-semibold text-[var(--text-primary)] me-1.5">
                   {copy.workspace.learn.keyTakeawayLabel}:
                 </span>
-                <RichText text={block.keyTakeaway} />
+                <RichText text={takeawayText} />
               </div>
             )}
           </div>
         );
       }
 
-      case "decisionMatrix":
+      case "decisionMatrix": {
+        const useMasri =
+          isMasri &&
+          Boolean(
+            block.masriTitle ||
+              block.masriHeaders?.length ||
+              block.masriRows?.length
+          );
+        const titleText =
+          isMasri && block.masriTitle ? block.masriTitle : block.title;
+        const headers =
+          isMasri && block.masriHeaders?.length
+            ? block.masriHeaders
+            : block.headers;
+        const rows =
+          isMasri && block.masriRows?.length ? block.masriRows : block.rows;
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card ${
+              useMasri ? "tracking-normal" : ""
+            }`}
           >
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
               <Compass
                 className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                 strokeWidth={1.6}
               />
-              <span>{block.title}</span>
+              <span>
+                <RichText text={titleText} />
+              </span>
             </div>
             <div className="max-w-full overflow-x-auto">
               <table className="w-full border-collapse text-start text-[13.5px]">
                 <thead>
                   <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/65">
-                    {block.headers.map((header, hIdx) => (
+                    {headers.map((header, hIdx) => (
                       <th
                         key={hIdx}
                         scope="col"
@@ -620,7 +761,7 @@ export function LearnTab({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {block.rows.map((row, rIdx) => (
+                  {rows.map((row, rIdx) => (
                     <tr
                       key={rIdx}
                       className="hover:bg-[var(--surface-subtle)]/30 transition-colors"
@@ -628,7 +769,9 @@ export function LearnTab({
                       {row.map((cell, cIdx) => (
                         <td
                           key={cIdx}
-                          className={`px-4 py-3 align-top leading-[1.65] ${
+                          className={`px-4 py-3 align-top ${
+                            useMasri ? "leading-[1.78]" : "leading-[1.65]"
+                          } ${
                             cIdx === 0
                               ? "font-medium text-[var(--text-primary)]"
                               : "text-[var(--text-secondary)]"
@@ -644,13 +787,37 @@ export function LearnTab({
             </div>
           </div>
         );
+      }
 
       case "workedExample": {
         const isExpanded = Boolean(expandedSolutions[keyId]);
+        const useMasri =
+          isMasri &&
+          Boolean(
+            block.masriTitle ||
+              block.masriProblem ||
+              block.masriSteps?.length ||
+              block.masriFinalAnswer
+          );
+        const titleText =
+          isMasri && block.masriTitle ? block.masriTitle : block.title;
+        const problemText =
+          isMasri && block.masriProblem ? block.masriProblem : block.problem;
+        const stepsList =
+          isMasri && block.masriSteps?.length ? block.masriSteps : block.steps;
+        const finalAnswerText =
+          isMasri && block.masriFinalAnswer
+            ? block.masriFinalAnswer
+            : block.finalAnswer;
+
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card ${
+              useMasri ? "text-right tracking-normal" : ""
+            }`}
           >
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3">
               <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)] min-w-0">
@@ -658,7 +825,9 @@ export function LearnTab({
                   className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                   strokeWidth={1.6}
                 />
-                <span className="truncate">{block.title}</span>
+                <span className="truncate">
+                  <RichText text={titleText} />
+                </span>
               </div>
               <span className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-tertiary)]">
                 {copy.workspace.learn.workedExampleTitle}
@@ -666,8 +835,14 @@ export function LearnTab({
             </div>
 
             <div className="p-4 sm:p-5">
-              <p className="text-[14.5px] leading-[1.72] text-[var(--text-primary)]">
-                <RichText text={block.problem} />
+              <p
+                className={`text-[var(--text-primary)] ${
+                  useMasri
+                    ? "text-[15px] leading-[1.85]"
+                    : "text-[14.5px] leading-[1.72]"
+                }`}
+              >
+                <RichText text={problemText} />
               </p>
 
               {block.code &&
@@ -711,7 +886,7 @@ export function LearnTab({
                 className="learn-collapsible-body mt-4 pt-4 border-t border-[var(--border-hairline)] space-y-4"
               >
                 <ol className="space-y-2.5 text-[14px] text-[var(--text-secondary)]">
-                  {block.steps.map((step, stIdx) => (
+                  {stepsList.map((step, stIdx) => (
                     <li key={stIdx} className="flex items-start gap-3">
                       <span
                         dir="ltr"
@@ -719,7 +894,11 @@ export function LearnTab({
                       >
                         {stIdx + 1}
                       </span>
-                      <span className="leading-[1.7] text-[var(--text-primary)]">
+                      <span
+                        className={`text-[var(--text-primary)] ${
+                          useMasri ? "leading-[1.82]" : "leading-[1.7]"
+                        }`}
+                      >
                         <RichText text={step} />
                       </span>
                     </li>
@@ -773,7 +952,7 @@ export function LearnTab({
                     {copy.workspace.learn.finalAnswerLabel}:
                   </span>
                   <span className="font-semibold text-[var(--text-primary)]">
-                    <RichText text={block.finalAnswer} />
+                    <RichText text={finalAnswerText} />
                   </span>
                 </div>
               </div>
@@ -782,11 +961,29 @@ export function LearnTab({
         );
       }
 
-      case "selfCheck":
+      case "selfCheck": {
+        const useMasriHeader = isMasri && Boolean(block.masriTitle);
+        const hasAnyMasriItem =
+          isMasri &&
+          block.items.some((item) =>
+            Boolean(
+              item.masriQuestion || item.masriAnswer || item.masriExplanation
+            )
+          );
+        const titleText =
+          isMasri && block.masriTitle
+            ? block.masriTitle
+            : (block.title ?? copy.workspace.learn.selfCheckTitle);
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+            dir={useMasriHeader || hasAnyMasriItem ? "rtl" : contentDir}
+            lang={useMasriHeader || hasAnyMasriItem ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card ${
+              useMasriHeader || hasAnyMasriItem
+                ? "text-right tracking-normal"
+                : ""
+            }`}
           >
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-4 py-3">
               <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)]">
@@ -794,7 +991,9 @@ export function LearnTab({
                   className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                   strokeWidth={1.6}
                 />
-                <span>{block.title ?? copy.workspace.learn.selfCheckTitle}</span>
+                <span>
+                  <RichText text={titleText} />
+                </span>
               </div>
               <span
                 dir="ltr"
@@ -808,8 +1007,33 @@ export function LearnTab({
               {block.items.map((item, iIdx) => {
                 const itemKey = `${keyId}-chk-${iIdx}`;
                 const isRevealed = Boolean(revealedChecks[itemKey]);
+                const itemMasri =
+                  isMasri &&
+                  Boolean(
+                    item.masriQuestion ||
+                      item.masriAnswer ||
+                      item.masriExplanation
+                  );
+                const questionText =
+                  isMasri && item.masriQuestion
+                    ? item.masriQuestion
+                    : item.question;
+                const answerText =
+                  isMasri && item.masriAnswer ? item.masriAnswer : item.answer;
+                const explanationText =
+                  isMasri && item.masriExplanation
+                    ? item.masriExplanation
+                    : item.explanation;
+
                 return (
-                  <div key={itemKey} className="p-4 sm:p-5">
+                  <div
+                    key={itemKey}
+                    dir={itemMasri ? "rtl" : contentDir}
+                    lang={itemMasri ? "ar" : subject.lang}
+                    className={`p-4 sm:p-5 ${
+                      itemMasri ? "text-right tracking-normal" : "text-start"
+                    }`}
+                  >
                     <div className="flex items-start gap-3">
                       <span
                         dir="ltr"
@@ -818,8 +1042,12 @@ export function LearnTab({
                         {iIdx + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-medium leading-[1.68] text-[var(--text-primary)]">
-                          <RichText text={item.question} />
+                        <p
+                          className={`text-[14.5px] font-medium text-[var(--text-primary)] ${
+                            itemMasri ? "leading-[1.82]" : "leading-[1.68]"
+                          }`}
+                        >
+                          <RichText text={questionText} />
                         </p>
 
                         {item.code && (
@@ -865,14 +1093,14 @@ export function LearnTab({
 
                         <div
                           data-expanded={isRevealed ? "true" : "false"}
-                          className="learn-collapsible-body mt-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-3.5 py-3 text-[13.5px] leading-[1.65]"
+                          className="learn-collapsible-body mt-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-3.5 py-3 text-[13.5px] leading-[1.72]"
                         >
                           <div className="font-semibold text-[var(--text-primary)]">
-                            <RichText text={item.answer} />
+                            <RichText text={answerText} />
                           </div>
-                          {item.explanation && (
+                          {explanationText && (
                             <p className="mt-1.5 text-[var(--text-secondary)]">
-                              <RichText text={item.explanation} />
+                              <RichText text={explanationText} />
                             </p>
                           )}
                         </div>
@@ -884,12 +1112,25 @@ export function LearnTab({
             </div>
           </div>
         );
+      }
 
-      case "bullets":
+      case "bullets": {
+        const useMasri =
+          isMasri && Boolean(block.masriTitle || block.masriItems?.length);
+        const titleText =
+          isMasri && block.masriTitle
+            ? block.masriTitle
+            : (block.title ?? copy.workspace.learn.keyTakeawaysTitle);
+        const itemsList =
+          isMasri && block.masriItems?.length ? block.masriItems : block.items;
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 overflow-hidden learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 overflow-hidden learn-block-card ${
+              useMasri ? "text-right tracking-normal" : ""
+            }`}
           >
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
               <ListChecks
@@ -897,11 +1138,17 @@ export function LearnTab({
                 strokeWidth={1.6}
               />
               <span>
-                {block.title ?? copy.workspace.learn.keyTakeawaysTitle}
+                <RichText text={titleText} />
               </span>
             </div>
-            <ul className="divide-y divide-[var(--border-hairline)] px-4 text-[14px] leading-[1.72] text-[var(--text-primary)]">
-              {block.items.map((item, i) => (
+            <ul
+              className={`divide-y divide-[var(--border-hairline)] px-4 text-[var(--text-primary)] ${
+                useMasri
+                  ? "text-[14.5px] leading-[1.85]"
+                  : "text-[14px] leading-[1.72]"
+              }`}
+            >
+              {itemsList.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 py-3">
                   <span
                     aria-hidden="true"
@@ -915,27 +1162,49 @@ export function LearnTab({
             </ul>
           </div>
         );
+      }
 
-      case "compare":
+      case "compare": {
+        const useMasri =
+          isMasri &&
+          Boolean(
+            block.masriTitle ||
+              block.masriHeaders?.length ||
+              block.masriRows?.length
+          );
+        const titleText =
+          isMasri && block.masriTitle ? block.masriTitle : block.title;
+        const headers =
+          isMasri && block.masriHeaders?.length
+            ? block.masriHeaders
+            : block.headers;
+        const rows =
+          isMasri && block.masriRows?.length ? block.masriRows : block.rows;
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card ${
+              useMasri ? "tracking-normal" : ""
+            }`}
           >
-            {block.title && (
+            {titleText && (
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
                 <Table2
                   className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                   strokeWidth={1.6}
                 />
-                <span>{block.title}</span>
+                <span>
+                  <RichText text={titleText} />
+                </span>
               </div>
             )}
             <div className="max-w-full overflow-x-auto">
               <table className="w-full border-collapse text-start text-[13.5px]">
                 <thead>
                   <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/65">
-                    {block.headers.map((header, hIdx) => (
+                    {headers.map((header, hIdx) => (
                       <th
                         key={hIdx}
                         scope="col"
@@ -947,7 +1216,7 @@ export function LearnTab({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-hairline)]">
-                  {block.rows.map((row, rIdx) => (
+                  {rows.map((row, rIdx) => (
                     <tr
                       key={rIdx}
                       className="hover:bg-[var(--surface-subtle)]/35 transition-colors"
@@ -955,7 +1224,9 @@ export function LearnTab({
                       {row.map((cell, cIdx) => (
                         <td
                           key={cIdx}
-                          className={`px-4 py-3 align-top leading-[1.6] ${
+                          className={`px-4 py-3 align-top ${
+                            useMasri ? "leading-[1.78]" : "leading-[1.6]"
+                          } ${
                             cIdx === 0
                               ? "font-medium text-[var(--text-primary)]"
                               : "text-[var(--text-secondary)]"
@@ -971,29 +1242,51 @@ export function LearnTab({
             </div>
           </div>
         );
+      }
 
-      case "code":
+      case "code": {
+        const useMasriCaption = isMasri && Boolean(block.masriCaption);
         return renderCodeCard({
           keyId,
           language: block.language,
           filename: block.filename,
           code: block.code,
-          caption: block.caption,
+          caption: useMasriCaption ? block.masriCaption : block.caption,
+          captionIsMasri: useMasriCaption,
         });
+      }
 
-      case "formula":
+      case "formula": {
+        const useMasriTitle = isMasri && Boolean(block.masriTitle);
+        const titleText =
+          useMasriTitle && block.masriTitle
+            ? block.masriTitle
+            : (block.title ?? copy.workspace.learn.formulaSymbolsTitle);
+        const we = block.workedExample;
+        const useMasriWe = Boolean(
+          isMasri &&
+            we &&
+            (we.masriGiven || we.masriSteps?.length || we.masriResult)
+        );
+
         return (
           <div
             key={keyId}
             className="mt-6 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] overflow-hidden learn-block-card"
           >
-            <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)]">
+            <div
+              dir={useMasriTitle ? "rtl" : contentDir}
+              lang={useMasriTitle ? "ar" : subject.lang}
+              className={`flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-4 py-3 text-[12.5px] font-semibold text-[var(--text-primary)] ${
+                useMasriTitle ? "text-right tracking-normal" : ""
+              }`}
+            >
               <FunctionSquare
                 className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
                 strokeWidth={1.6}
               />
               <span>
-                {block.title ?? copy.workspace.learn.formulaSymbolsTitle}
+                <RichText text={titleText} />
               </span>
             </div>
 
@@ -1008,48 +1301,83 @@ export function LearnTab({
                 }}
               />
 
-              {/* 2-Column Symbol Legend */}
+              {/* Optional Masri intuition note right beneath the equation */}
+              {isMasri && block.masriNote && (
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="mt-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/45 px-3.5 py-2.5 text-right text-[13.5px] leading-[1.8] tracking-normal text-[var(--text-primary)]"
+                >
+                  <RichText text={block.masriNote} />
+                </p>
+              )}
+
+              {/* 2-Column Symbol Legend (Symbols & SI units always LTR; meanings swap to Masri when provided) */}
               {block.symbols.length > 0 && (
                 <div className="mt-4">
-                  <div className="mb-2 text-[11.5px] font-semibold text-[var(--text-tertiary)]">
+                  <div
+                    dir={uiLang === "ar" ? "rtl" : "ltr"}
+                    className="mb-2 text-[11.5px] font-semibold text-[var(--text-tertiary)]"
+                  >
                     {copy.workspace.learn.formulaSymbolsTitle}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {block.symbols.map((sym, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-3 py-2 text-[13px]"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            dir="ltr"
-                            lang="en"
-                            className="shrink-0 rounded-md bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-2 py-0.5 text-[12.5px] text-[var(--text-primary)]"
-                            dangerouslySetInnerHTML={{
-                              __html: renderKatexHtml(sym.symbol, false),
-                            }}
-                          />
-                          <span className="truncate text-[var(--text-secondary)]">
-                            {sym.meaning}
-                          </span>
+                    {block.symbols.map((sym, sIdx) => {
+                      const useMasriSym = isMasri && Boolean(sym.masriMeaning);
+                      const meaningText =
+                        useMasriSym && sym.masriMeaning
+                          ? sym.masriMeaning
+                          : sym.meaning;
+                      return (
+                        <div
+                          key={sIdx}
+                          dir={useMasriSym ? "rtl" : "ltr"}
+                          className="flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-3 py-2 text-[13px]"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              dir="ltr"
+                              lang="en"
+                              className="shrink-0 rounded-md bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-2 py-0.5 text-[12.5px] text-[var(--text-primary)]"
+                              dangerouslySetInnerHTML={{
+                                __html: renderKatexHtml(sym.symbol, false),
+                              }}
+                            />
+                            <span
+                              lang={useMasriSym ? "ar" : subject.lang}
+                              className={`text-[var(--text-secondary)] ${
+                                useMasriSym
+                                  ? "leading-[1.55] tracking-normal"
+                                  : "truncate"
+                              }`}
+                            >
+                              <RichText text={meaningText} />
+                            </span>
+                          </div>
+                          {sym.unit && (
+                            <span
+                              dir="ltr"
+                              className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--text-tertiary)]"
+                            >
+                              {sym.unit}
+                            </span>
+                          )}
                         </div>
-                        {sym.unit && (
-                          <span
-                            dir="ltr"
-                            className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--text-tertiary)]"
-                          >
-                            {sym.unit}
-                          </span>
-                        )}
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
 
               {/* Optional Compact Worked Example attached to Formula */}
-              {block.workedExample && (
-                <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 p-3.5 sm:p-4 space-y-2.5 text-[13.5px]">
+              {we && (
+                <div
+                  dir={useMasriWe ? "rtl" : contentDir}
+                  lang={useMasriWe ? "ar" : subject.lang}
+                  className={`mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 p-3.5 sm:p-4 space-y-2.5 text-[13.5px] ${
+                    useMasriWe ? "text-right tracking-normal" : ""
+                  }`}
+                >
                   <div className="text-[12px] font-semibold text-[var(--text-primary)]">
                     {copy.workspace.learn.workedExampleTitle}
                   </div>
@@ -1057,10 +1385,17 @@ export function LearnTab({
                     <span className="font-semibold text-[var(--text-primary)] me-1.5">
                       {copy.workspace.learn.givenLabel}:
                     </span>
-                    <RichText text={block.workedExample.given} />
+                    <RichText
+                      text={
+                        isMasri && we.masriGiven ? we.masriGiven : we.given
+                      }
+                    />
                   </div>
                   <ol className="space-y-1.5 text-[var(--text-secondary)]">
-                    {block.workedExample.steps.map((step, stIdx) => (
+                    {(isMasri && we.masriSteps?.length
+                      ? we.masriSteps
+                      : we.steps
+                    ).map((step, stIdx) => (
                       <li key={stIdx} className="flex items-start gap-2">
                         <span
                           dir="ltr"
@@ -1068,7 +1403,11 @@ export function LearnTab({
                         >
                           {stIdx + 1}
                         </span>
-                        <span className="leading-[1.6]">
+                        <span
+                          className={
+                            useMasriWe ? "leading-[1.78]" : "leading-[1.6]"
+                          }
+                        >
                           <RichText text={step} />
                         </span>
                       </li>
@@ -1078,26 +1417,51 @@ export function LearnTab({
                     <span className="text-[var(--text-secondary)] me-1.5">
                       {copy.workspace.learn.resultLabel}:
                     </span>
-                    <RichText text={block.workedExample.result} />
+                    <RichText
+                      text={
+                        isMasri && we.masriResult ? we.masriResult : we.result
+                      }
+                    />
                   </div>
                 </div>
               )}
             </div>
           </div>
         );
+      }
 
-      case "traps":
+      case "traps": {
+        const useMasri =
+          isMasri && Boolean(block.masriTitle || block.masriItems?.length);
+        const titleText =
+          isMasri && block.masriTitle
+            ? block.masriTitle
+            : (block.title ?? copy.workspace.learn.trapsTitle);
+        const itemsList =
+          isMasri && block.masriItems?.length ? block.masriItems : block.items;
         return (
           <div
             key={keyId}
-            className="mt-6 rounded-[16px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-4 sm:p-5 learn-block-card"
+            dir={useMasri ? "rtl" : contentDir}
+            lang={useMasri ? "ar" : subject.lang}
+            className={`mt-6 rounded-[16px] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-4 sm:p-5 learn-block-card ${
+              useMasri ? "text-right tracking-normal" : ""
+            }`}
           >
             <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--status-warning)]">
               <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-              <span>{block.title ?? copy.workspace.learn.trapsTitle}</span>
+              <span>
+                <RichText text={titleText} />
+              </span>
             </div>
-            <ul className="mt-2.5 space-y-2 text-[14px] leading-[1.68] text-[var(--text-primary)]">
-              {block.items.map((trap, tIdx) => (
+            <ul
+              className={`mt-2.5 space-y-2 text-[var(--text-primary)] ${
+                useMasri
+                  ? "text-[14.5px] leading-[1.82]"
+                  : "text-[14px] leading-[1.68]"
+              }`}
+            >
+              {itemsList.map((trap, tIdx) => (
                 <li key={tIdx} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
@@ -1111,6 +1475,7 @@ export function LearnTab({
             </ul>
           </div>
         );
+      }
     }
   };
 
@@ -1722,64 +2087,101 @@ export function LearnTab({
               </header>
             )}
 
-            {/* Lecture-Level Masri Exam Traps & Overview (Shown above sections in مصري mode) */}
-            {effectiveLessonMode === "masri" && (
-              <div className="pt-6 pb-6 border-b border-[var(--border-hairline)] space-y-5">
-                {activeLecture.examTraps &&
-                  activeLecture.examTraps.length > 0 && (
-                    <section
-                      dir="rtl"
-                      lang="ar"
-                      className="rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-subtle)]/55 p-4 sm:p-5 text-right tracking-normal"
-                    >
-                      <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)]">
-                        <AlertTriangle
-                          className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
-                          strokeWidth={1.6}
-                        />
-                        <span>{copy.workspace.learn.examTrapsHeading}</span>
-                      </div>
-                      <ul className="mt-3 space-y-2.5 text-[14px] leading-[1.82] text-[var(--text-secondary)]">
-                        {activeLecture.examTraps.map((trap, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-primary)]"
-                            />
-                            <span className="min-w-0">
-                              <RichText text={trap} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
+            {/* Lecture-Level Masri Exam Traps (always when present) + Legacy masriBody (ONLY if no per-section/per-block Masri yet) */}
+            {effectiveLessonMode === "masri" &&
+              ((activeLecture.examTraps &&
+                activeLecture.examTraps.length > 0) ||
+                (!hasPerSectionOrBlockMasri &&
+                  activeLecture.masriBody &&
+                  activeLecture.masriBody.length > 0)) && (
+                <div className="pt-6 pb-6 border-b border-[var(--border-hairline)] space-y-5">
+                  {activeLecture.examTraps &&
+                    activeLecture.examTraps.length > 0 && (
+                      <section
+                        dir="rtl"
+                        lang="ar"
+                        className="rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-subtle)]/55 p-4 sm:p-5 text-right tracking-normal"
+                      >
+                        <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-primary)]">
+                          <AlertTriangle
+                            className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                            strokeWidth={1.6}
+                          />
+                          <span>{copy.workspace.learn.examTrapsHeading}</span>
+                        </div>
+                        <ul className="mt-3 space-y-2.5 text-[14px] leading-[1.82] text-[var(--text-secondary)]">
+                          {activeLecture.examTraps.map((trap, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-primary)]"
+                              />
+                              <span className="min-w-0">
+                                <RichText text={trap} />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
 
-                {activeLecture.masriBody &&
-                  activeLecture.masriBody.length > 0 && (
-                    <div
-                      dir="rtl"
-                      lang="ar"
-                      className="space-y-4 text-right text-[15.5px] leading-[1.92] tracking-normal text-[var(--text-primary)]/92"
-                    >
-                      {activeLecture.masriBody.map((para, pIdx) => (
-                        <p key={`masri-p-${pIdx}`}>
-                          <RichText text={para} />
-                        </p>
-                      ))}
-                    </div>
-                  )}
-              </div>
-            )}
+                  {!hasPerSectionOrBlockMasri &&
+                    activeLecture.masriBody &&
+                    activeLecture.masriBody.length > 0 && (
+                      <div
+                        dir="rtl"
+                        lang="ar"
+                        className="space-y-4 text-right text-[15.5px] leading-[1.92] tracking-normal text-[var(--text-primary)]/92"
+                      >
+                        {activeLecture.masriBody.map((para, pIdx) => (
+                          <p key={`masri-p-${pIdx}`}>
+                            <RichText text={para} />
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                </div>
+              )}
 
             {/* All Sections of the Active Lecture (Preserves #sec-<id> anchors & shared disclosure keys) */}
             <div className="divide-y divide-[var(--border-hairline)]">
               {activeLecture.sections.map((section) => {
                 const isMasriSec = effectiveLessonMode === "masri";
-                const hasSectionMasri = Boolean(
-                  isMasriSec && section.masriBody && section.masriBody.length > 0
+                const useMasriHeading = Boolean(
+                  isMasriSec && section.masriTitle
                 );
-                const useMasriHeading = Boolean(isMasriSec && section.masriTitle);
+                const useMasriGuiding = Boolean(
+                  isMasriSec && section.masriGuidingQuestion
+                );
+                const useMasriContent = Boolean(
+                  isMasriSec && section.masriContent
+                );
+                const useLegacyMasriBody = Boolean(
+                  isMasriSec &&
+                    !section.masriContent &&
+                    section.masriBody &&
+                    section.masriBody.length > 0
+                );
+                const useMasriExamNote = Boolean(
+                  isMasriSec && section.masriExamNote
+                );
+                const useMasriRemember = Boolean(
+                  isMasriSec && section.masriRememberBox
+                );
+                const useMasriQuickSummary = Boolean(
+                  isMasriSec &&
+                    section.masriQuickSummary &&
+                    section.masriQuickSummary.length > 0
+                );
+                const examNoteText = useMasriExamNote
+                  ? section.masriExamNote
+                  : section.examNote;
+                const rememberText = useMasriRemember
+                  ? section.masriRememberBox
+                  : section.rememberBox;
+                const quickSummaryItems = useMasriQuickSummary
+                  ? section.masriQuickSummary
+                  : section.quickSummary;
 
                 return (
                 <section
@@ -1814,12 +2216,12 @@ export function LearnTab({
                   <h3
                     dir={useMasriHeading ? "rtl" : contentDir}
                     lang={useMasriHeading ? "ar" : subject.lang}
-                    className={`mt-2.5 text-[20px] sm:text-[22px] font-semibold leading-[1.28] text-[var(--text-primary)] ${
+                    className={`mt-2.5 text-[20px] sm:text-[22px] font-semibold text-[var(--text-primary)] ${
                       useMasriHeading
                         ? "text-right tracking-normal leading-[1.4]"
                         : isNativeAr
-                          ? "tracking-normal"
-                          : "tracking-[-0.02em]"
+                          ? "leading-[1.28] tracking-normal"
+                          : "leading-[1.28] tracking-[-0.02em]"
                     }`}
                   >
                     <RichText
@@ -1831,8 +2233,38 @@ export function LearnTab({
                     />
                   </h3>
 
-                  {/* Section-Level Masri Body when present; otherwise English guiding question & prose */}
-                  {hasSectionMasri ? (
+                  {/* Editorial Guiding Question (1:1 Masri swap when present) */}
+                  {(useMasriGuiding ||
+                    (!useLegacyMasriBody && section.guidingQuestion)) && (
+                    <p
+                      dir={useMasriGuiding ? "rtl" : contentDir}
+                      lang={useMasriGuiding ? "ar" : subject.lang}
+                      className={`mt-3 border-s-2 border-[var(--border-strong)] ps-3.5 text-[14.5px] font-medium text-[var(--text-secondary)] ${
+                        useMasriGuiding
+                          ? "text-right leading-[1.8] tracking-normal"
+                          : "leading-[1.65]"
+                      }`}
+                    >
+                      <RichText
+                        text={
+                          useMasriGuiding && section.masriGuidingQuestion
+                            ? section.masriGuidingQuestion
+                            : section.guidingQuestion
+                        }
+                      />
+                    </p>
+                  )}
+
+                  {/* Section Prose (1:1 masriContent -> legacy masriBody -> English content) */}
+                  {useMasriContent && section.masriContent ? (
+                    <p
+                      dir="rtl"
+                      lang="ar"
+                      className="mt-4 text-right text-[15.5px] leading-[1.9] tracking-normal text-[var(--text-primary)]/92"
+                    >
+                      <RichText text={section.masriContent} />
+                    </p>
+                  ) : useLegacyMasriBody ? (
                     <div
                       dir="rtl"
                       lang="ar"
@@ -1845,21 +2277,11 @@ export function LearnTab({
                       ))}
                     </div>
                   ) : (
-                    <>
-                      {/* Editorial Guiding Question */}
-                      {section.guidingQuestion && (
-                        <p className="mt-3 border-s-2 border-[var(--border-strong)] ps-3.5 text-[14.5px] font-medium leading-[1.65] text-[var(--text-secondary)]">
-                          <RichText text={section.guidingQuestion} />
-                        </p>
-                      )}
-
-                      {/* Main Prose */}
-                      {section.content && (
-                        <p className="mt-4 text-[15px] leading-[1.78] text-[var(--text-primary)]/90">
-                          <RichText text={section.content} />
-                        </p>
-                      )}
-                    </>
+                    section.content && (
+                      <p className="mt-4 text-[15px] leading-[1.78] text-[var(--text-primary)]/90">
+                        <RichText text={section.content} />
+                      </p>
+                    )
                   )}
 
                   {/* Legacy Single Code Block */}
@@ -1869,10 +2291,16 @@ export function LearnTab({
                       language: section.codeSnippet.language,
                       filename: section.codeSnippet.filename,
                       code: section.codeSnippet.code,
-                      caption: section.codeSnippet.caption,
+                      caption:
+                        isMasriSec && section.codeSnippet.masriCaption
+                          ? section.codeSnippet.masriCaption
+                          : section.codeSnippet.caption,
+                      captionIsMasri: Boolean(
+                        isMasriSec && section.codeSnippet.masriCaption
+                      ),
                     })}
 
-                  {/* Modular Learn Blocks (Existing + New Self-Study Blocks) */}
+                  {/* Modular Learn Blocks (1:1 Masri swap + shared disclosure keys) */}
                   {section.blocks &&
                     section.blocks.length > 0 &&
                     section.blocks.map((block, bIdx) =>
@@ -1880,12 +2308,18 @@ export function LearnTab({
                     )}
 
                   {/* Optional Callout Boxes (examNote, rememberBox, quickSummary) */}
-                  {(section.examNote ||
-                    section.rememberBox ||
-                    (section.quickSummary && section.quickSummary.length > 0)) && (
+                  {(examNoteText ||
+                    rememberText ||
+                    (quickSummaryItems && quickSummaryItems.length > 0)) && (
                     <div className="mt-6 space-y-3.5">
-                      {section.examNote && (
-                        <div className="rounded-[14px] bg-[var(--surface-subtle)]/60 border border-[var(--border-strong)] p-4 sm:p-5 learn-block-card">
+                      {examNoteText && (
+                        <div
+                          dir={useMasriExamNote ? "rtl" : contentDir}
+                          lang={useMasriExamNote ? "ar" : subject.lang}
+                          className={`rounded-[14px] bg-[var(--surface-subtle)]/60 border border-[var(--border-strong)] p-4 sm:p-5 learn-block-card ${
+                            useMasriExamNote ? "text-right tracking-normal" : ""
+                          }`}
+                        >
                           <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-primary)]">
                             <Info
                               className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
@@ -1893,14 +2327,26 @@ export function LearnTab({
                             />
                             <span>{copy.workspace.learn.examNoteTitle}</span>
                           </div>
-                          <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-secondary)]">
-                            <RichText text={section.examNote} />
+                          <p
+                            className={`mt-1.5 text-[14px] text-[var(--text-secondary)] ${
+                              useMasriExamNote
+                                ? "leading-[1.82]"
+                                : "leading-[1.7]"
+                            }`}
+                          >
+                            <RichText text={examNoteText} />
                           </p>
                         </div>
                       )}
 
-                      {section.rememberBox && (
-                        <div className="rounded-[14px] bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 sm:p-5 learn-block-card">
+                      {rememberText && (
+                        <div
+                          dir={useMasriRemember ? "rtl" : contentDir}
+                          lang={useMasriRemember ? "ar" : subject.lang}
+                          className={`rounded-[14px] bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] p-4 sm:p-5 learn-block-card ${
+                            useMasriRemember ? "text-right tracking-normal" : ""
+                          }`}
+                        >
                           <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--status-warning)]">
                             <AlertTriangle
                               className="h-4 w-4 shrink-0"
@@ -1908,42 +2354,61 @@ export function LearnTab({
                             />
                             <span>{copy.workspace.learn.rememberTitle}</span>
                           </div>
-                          <p className="mt-1.5 text-[14px] leading-[1.7] text-[var(--text-primary)]">
-                            <RichText text={section.rememberBox} />
+                          <p
+                            className={`mt-1.5 text-[14px] text-[var(--text-primary)] ${
+                              useMasriRemember
+                                ? "leading-[1.82]"
+                                : "leading-[1.7]"
+                            }`}
+                          >
+                            <RichText text={rememberText} />
                           </p>
                         </div>
                       )}
 
-                      {section.quickSummary &&
-                        section.quickSummary.length > 0 && (
-                          <div className="rounded-[14px] bg-[var(--surface-subtle)]/50 border border-[var(--border-hairline)] p-4 sm:p-5 learn-block-card">
-                            <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
-                              <ListChecks
-                                className="h-4 w-4 shrink-0"
-                                strokeWidth={1.6}
-                              />
-                              <span>
-                                {copy.workspace.learn.quickSummaryTitle}
-                              </span>
-                            </div>
-                            <ul className="mt-2.5 space-y-2 text-[14px] leading-[1.68] text-[var(--text-primary)]">
-                              {section.quickSummary.map((point, idx) => (
-                                <li
-                                  key={idx}
-                                  className="flex items-start gap-2.5"
-                                >
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-tertiary)]"
-                                  />
-                                  <span className="min-w-0">
-                                    <RichText text={point} />
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
+                      {quickSummaryItems && quickSummaryItems.length > 0 && (
+                        <div
+                          dir={useMasriQuickSummary ? "rtl" : contentDir}
+                          lang={useMasriQuickSummary ? "ar" : subject.lang}
+                          className={`rounded-[14px] bg-[var(--surface-subtle)]/50 border border-[var(--border-hairline)] p-4 sm:p-5 learn-block-card ${
+                            useMasriQuickSummary
+                              ? "text-right tracking-normal"
+                              : ""
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
+                            <ListChecks
+                              className="h-4 w-4 shrink-0"
+                              strokeWidth={1.6}
+                            />
+                            <span>
+                              {copy.workspace.learn.quickSummaryTitle}
+                            </span>
                           </div>
-                        )}
+                          <ul
+                            className={`mt-2.5 space-y-2 text-[14px] text-[var(--text-primary)] ${
+                              useMasriQuickSummary
+                                ? "leading-[1.82]"
+                                : "leading-[1.68]"
+                            }`}
+                          >
+                            {quickSummaryItems.map((point, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2.5"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-tertiary)]"
+                                />
+                                <span className="min-w-0">
+                                  <RichText text={point} />
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
                   )}
                 </section>

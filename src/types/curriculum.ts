@@ -43,6 +43,8 @@ export interface LearnBulletsBlock {
   type: "bullets";
   title?: string;
   items: string[];
+  masriTitle?: string;
+  masriItems?: string[];
 }
 
 export interface LearnCompareBlock {
@@ -50,6 +52,9 @@ export interface LearnCompareBlock {
   title?: string;
   headers: string[];
   rows: string[][];
+  masriTitle?: string;
+  masriHeaders?: string[];
+  masriRows?: string[][];
 }
 
 export interface LearnCodeBlock {
@@ -58,18 +63,23 @@ export interface LearnCodeBlock {
   filename?: string;
   code: string;
   caption?: string;
+  masriCaption?: string;
 }
 
 export interface LearnFormulaSymbol {
   symbol: string;
   meaning: string;
   unit?: string;
+  masriMeaning?: string;
 }
 
 export interface LearnFormulaWorkedExample {
   given: string;
   steps: string[];
   result: string;
+  masriGiven?: string;
+  masriSteps?: string[];
+  masriResult?: string;
 }
 
 export interface LearnFormulaBlock {
@@ -78,12 +88,16 @@ export interface LearnFormulaBlock {
   latex: string;
   symbols: LearnFormulaSymbol[];
   workedExample?: LearnFormulaWorkedExample;
+  masriTitle?: string;
+  masriNote?: string;
 }
 
 export interface LearnTrapsBlock {
   type: "traps";
   title?: string;
   items: string[];
+  masriTitle?: string;
+  masriItems?: string[];
 }
 
 export interface LearnIntuitionBlock {
@@ -91,6 +105,9 @@ export interface LearnIntuitionBlock {
   title: string;
   body: string;
   keyTakeaway?: string;
+  masriTitle?: string;
+  masriBody?: string;
+  masriKeyTakeaway?: string;
 }
 
 export interface LearnDecisionMatrixBlock {
@@ -98,6 +115,9 @@ export interface LearnDecisionMatrixBlock {
   title: string;
   headers: string[];
   rows: string[][];
+  masriTitle?: string;
+  masriHeaders?: string[];
+  masriRows?: string[][];
 }
 
 export interface LearnWorkedExampleTraceTable {
@@ -113,6 +133,10 @@ export interface LearnWorkedExampleBlock {
   steps: string[];
   traceTable?: LearnWorkedExampleTraceTable;
   finalAnswer: string;
+  masriTitle?: string;
+  masriProblem?: string;
+  masriSteps?: string[];
+  masriFinalAnswer?: string;
 }
 
 export interface LearnSelfCheckItem {
@@ -120,12 +144,16 @@ export interface LearnSelfCheckItem {
   code?: string;
   answer: string;
   explanation?: string;
+  masriQuestion?: string;
+  masriAnswer?: string;
+  masriExplanation?: string;
 }
 
 export interface LearnSelfCheckBlock {
   type: "selfCheck";
   title?: string;
   items: LearnSelfCheckItem[];
+  masriTitle?: string;
 }
 
 export type LearnBlock =
@@ -152,13 +180,19 @@ export interface LessonSection {
     filename?: string;
     code: string;
     caption?: string;
+    masriCaption?: string;
   };
   blocks?: LearnBlock[];
   examNote?: string;
   rememberBox?: string;
   quickSummary?: string[];
   masriTitle?: string;
+  masriGuidingQuestion?: string;
+  masriContent?: string;
   masriBody?: string[];
+  masriExamNote?: string;
+  masriRememberBox?: string;
+  masriQuickSummary?: string[];
 }
 
 export interface Lecture {

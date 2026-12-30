@@ -96,6 +96,76 @@ function isNonEmptyString(val) {
   return typeof val === "string" && val.trim().length > 0;
 }
 
+function validateOptionalString(val, scope, fieldName) {
+  if (val !== undefined && !isNonEmptyString(val)) {
+    addError(scope, `\`${fieldName}\` must be a non-empty string when present.`);
+  }
+}
+
+function validateOptionalStringArray(val, scope, fieldName) {
+  if (val === undefined) return;
+  if (!Array.isArray(val) || val.length === 0) {
+    addError(
+      scope,
+      `\`${fieldName}\` must be a non-empty string array when present.`
+    );
+    return;
+  }
+  val.forEach((item, idx) => {
+    if (!isNonEmptyString(item)) {
+      addError(
+        scope,
+        `\`${fieldName}[${idx}]\` must be a non-empty string.`
+      );
+    }
+  });
+}
+
+function validateOptionalMasriTable(block, blockRef, blockType) {
+  if (block.masriHeaders !== undefined) {
+    if (
+      !Array.isArray(block.masriHeaders) ||
+      block.masriHeaders.length !== block.headers.length
+    ) {
+      addError(
+        blockRef,
+        `\`${blockType}.masriHeaders\` must match \`headers\` length (${block.headers.length}) when present.`
+      );
+    } else {
+      block.masriHeaders.forEach((h, idx) => {
+        if (!isNonEmptyString(h)) {
+          addError(
+            blockRef,
+            `\`${blockType}.masriHeaders[${idx}]\` must be a non-empty string.`
+          );
+        }
+      });
+    }
+  }
+  if (block.masriRows !== undefined) {
+    if (!Array.isArray(block.masriRows) || block.masriRows.length === 0) {
+      addError(
+        blockRef,
+        `\`${blockType}.masriRows\` must be a non-empty 2D array when present.`
+      );
+    } else {
+      const expectedCols = Array.isArray(block.masriHeaders)
+        ? block.masriHeaders.length
+        : block.headers.length;
+      block.masriRows.forEach((row, rIdx) => {
+        if (!Array.isArray(row) || row.length !== expectedCols) {
+          addError(
+            blockRef,
+            `\`${blockType}.masriRows[${rIdx}]\` length (${
+              Array.isArray(row) ? row.length : "non-array"
+            }) must match column count (${expectedCols}).`
+          );
+        }
+      });
+    }
+  }
+}
+
 function validateQuestionList(questions, sourceLabel, globalSeenIds) {
   if (!Array.isArray(questions)) {
     addError(sourceLabel, `Expected questions array, got ${typeof questions}`);
@@ -219,6 +289,8 @@ function validateLearnBlock(block, blockRef) {
           }
         });
       }
+      validateOptionalString(block.masriTitle, blockRef, `${block.type}.masriTitle`);
+      validateOptionalStringArray(block.masriItems, blockRef, `${block.type}.masriItems`);
       break;
     }
 
@@ -247,6 +319,8 @@ function validateLearnBlock(block, blockRef) {
           );
         }
       });
+      validateOptionalString(block.masriTitle, blockRef, "compare.masriTitle");
+      validateOptionalMasriTable(block, blockRef, "compare");
       break;
     }
 
@@ -260,6 +334,7 @@ function validateLearnBlock(block, blockRef) {
       if (!isNonEmptyString(block.code)) {
         addError(blockRef, "`code` block requires non-empty `code` string.");
       }
+      validateOptionalString(block.masriCaption, blockRef, "code.masriCaption");
       break;
     }
 
@@ -267,6 +342,8 @@ function validateLearnBlock(block, blockRef) {
       if (!isNonEmptyString(block.latex)) {
         addError(blockRef, "`formula` block requires non-empty `latex` string.");
       }
+      validateOptionalString(block.masriTitle, blockRef, "formula.masriTitle");
+      validateOptionalString(block.masriNote, blockRef, "formula.masriNote");
       if (!Array.isArray(block.symbols)) {
         addError(blockRef, "`formula` block requires `symbols` array.");
       } else {
@@ -280,6 +357,12 @@ function validateLearnBlock(block, blockRef) {
             addError(
               blockRef,
               `\`formula.symbols[${sIdx}]\` requires non-empty \`symbol\` and \`meaning\`.`
+            );
+          } else {
+            validateOptionalString(
+              sym.masriMeaning,
+              blockRef,
+              `formula.symbols[${sIdx}].masriMeaning`
             );
           }
         });
@@ -297,6 +380,22 @@ function validateLearnBlock(block, blockRef) {
           addError(
             blockRef,
             "`formula.workedExample` requires non-empty `given`, `steps[]`, and `result`."
+          );
+        } else {
+          validateOptionalString(
+            we.masriGiven,
+            blockRef,
+            "formula.workedExample.masriGiven"
+          );
+          validateOptionalStringArray(
+            we.masriSteps,
+            blockRef,
+            "formula.workedExample.masriSteps"
+          );
+          validateOptionalString(
+            we.masriResult,
+            blockRef,
+            "formula.workedExample.masriResult"
           );
         }
       }
@@ -319,6 +418,13 @@ function validateLearnBlock(block, blockRef) {
           "`intuition.keyTakeaway` must be a non-empty string when present."
         );
       }
+      validateOptionalString(block.masriTitle, blockRef, "intuition.masriTitle");
+      validateOptionalString(block.masriBody, blockRef, "intuition.masriBody");
+      validateOptionalString(
+        block.masriKeyTakeaway,
+        blockRef,
+        "intuition.masriKeyTakeaway"
+      );
       break;
     }
 
@@ -353,6 +459,12 @@ function validateLearnBlock(block, blockRef) {
           );
         }
       });
+      validateOptionalString(
+        block.masriTitle,
+        blockRef,
+        "decisionMatrix.masriTitle"
+      );
+      validateOptionalMasriTable(block, blockRef, "decisionMatrix");
       break;
     }
 
@@ -423,6 +535,26 @@ function validateLearnBlock(block, blockRef) {
           "`workedExample` block requires non-empty `finalAnswer` string."
         );
       }
+      validateOptionalString(
+        block.masriTitle,
+        blockRef,
+        "workedExample.masriTitle"
+      );
+      validateOptionalString(
+        block.masriProblem,
+        blockRef,
+        "workedExample.masriProblem"
+      );
+      validateOptionalStringArray(
+        block.masriSteps,
+        blockRef,
+        "workedExample.masriSteps"
+      );
+      validateOptionalString(
+        block.masriFinalAnswer,
+        blockRef,
+        "workedExample.masriFinalAnswer"
+      );
       break;
     }
 
@@ -433,6 +565,11 @@ function validateLearnBlock(block, blockRef) {
           "`selfCheck.title` must be a non-empty string when present."
         );
       }
+      validateOptionalString(
+        block.masriTitle,
+        blockRef,
+        "selfCheck.masriTitle"
+      );
       if (!Array.isArray(block.items) || block.items.length === 0) {
         addError(
           blockRef,
@@ -466,6 +603,21 @@ function validateLearnBlock(block, blockRef) {
                 `\`selfCheck.items[${iIdx}].explanation\` must be a non-empty string when present.`
               );
             }
+            validateOptionalString(
+              item.masriQuestion,
+              blockRef,
+              `selfCheck.items[${iIdx}].masriQuestion`
+            );
+            validateOptionalString(
+              item.masriAnswer,
+              blockRef,
+              `selfCheck.items[${iIdx}].masriAnswer`
+            );
+            validateOptionalString(
+              item.masriExplanation,
+              blockRef,
+              `selfCheck.items[${iIdx}].masriExplanation`
+            );
           }
         });
       }
@@ -517,6 +669,10 @@ function validateLectures(lectures, sourceLabel) {
     ) {
       addError(lRef, "`relatedDeck` must be a non-empty string when present.");
     }
+    validateOptionalString(lec.masriTitle, lRef, "masriTitle");
+    validateOptionalString(lec.masriSummary, lRef, "masriSummary");
+    validateOptionalStringArray(lec.masriBody, lRef, "masriBody");
+    validateOptionalStringArray(lec.examTraps, lRef, "examTraps");
     if (!Array.isArray(lec.sections)) {
       addError(lRef, "Lecture requires `sections` array.");
       return;
@@ -540,6 +696,20 @@ function validateLectures(lectures, sourceLabel) {
         addError(
           sRef,
           "Lesson section must have non-empty `content` or at least one `blocks` item."
+        );
+      }
+      validateOptionalString(sec.masriTitle, sRef, "masriTitle");
+      validateOptionalString(sec.masriGuidingQuestion, sRef, "masriGuidingQuestion");
+      validateOptionalString(sec.masriContent, sRef, "masriContent");
+      validateOptionalStringArray(sec.masriBody, sRef, "masriBody");
+      validateOptionalString(sec.masriExamNote, sRef, "masriExamNote");
+      validateOptionalString(sec.masriRememberBox, sRef, "masriRememberBox");
+      validateOptionalStringArray(sec.masriQuickSummary, sRef, "masriQuickSummary");
+      if (sec.codeSnippet && typeof sec.codeSnippet === "object") {
+        validateOptionalString(
+          sec.codeSnippet.masriCaption,
+          sRef,
+          "codeSnippet.masriCaption"
         );
       }
       if (Array.isArray(sec.blocks)) {
