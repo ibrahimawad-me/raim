@@ -9,38 +9,40 @@
     "estimatedMinutes": 14,
     "relatedDeck": "Deck 2A · Exercise 1",
     "masriTitle": "الفصل ١ · مكونات الحاسب والبرمجة الهيكلية وخرائط التدفق",
-    "masriSummary": "افهم طبقات الكمبيوتر، الفرق بين RAM و ROM، دور الـ Compiler والـ IDE، وليه بنقسم كود C# في Structured Programming ونخطط بالـ Pseudocode والـ Flowcharts قبل الكتابة.",
+    "masriSummary": "افهم طبقات الكمبيوتر، الفرق بين `RAM` و `ROM`، دور **Compiler** و **IDE**، وليه بنقسّم كود C# في **Structured Programming** ونخطّط بالـ **Pseudocode** والـ **Flowcharts** قبل ما نكتب.",
     "examTraps": [
-      "فخ **Exercise 1** المشهور: نظام التشغيل (**Operating System**) هو اللي بيتحكم في الـ **Hardware** (`controls hardware`)، أما البرامج التطبيقية (**Application Programs**) هي اللي بتحدد الموارد تتوظّف إزاي لحل مشكلة المستخدم (`define how resources are used`).",
-      "الـ **Pseudocode** مكتوب لقراءة البشر (**Human Reading**) والتخطيط فقط — أوعى تختار إنه بيتعمله **Compile** أو إنه للـ **Machine Reading**.",
-      "أشكال الـ **Flowchart**: الـ **Oval** للـ Start/End، الـ **Parallelogram** للـ Input/Output، الـ **Rectangle** لأي عملية حسابية (**Process**)، والـ **Diamond** دايمًا للقرارات (**Decision**: Yes/No)."
-    ],
-    "masriBody": [
-      "قبل ما نكتب أي سطر **C#**، الفصل الأول بيبني الصورة الكبيرة لإزاي جهاز الكمبيوتر شغال. أي **Computer System** متقسم لأربع طبقات واضحة: أول طبقة هي الـ **Hardware** (المعالج **CPU** والذاكرة وأجهزة الإدخال والإخراج متوصلين ببعض عن طريق **Common Bus**) ودي اللي بتوفر الموارد الأساسية. فوقها الـ **Operating System (OS)** زي **Windows** وده اللي بينظم ويتحكم في الهاردوير. فوقه الـ **Application Programs** زي **Word** والمتصفح، وأخيرًا الـ **Users** اللي بيطلبوا المهام.",
-      "جوا الـ **CPU** فيه أربع حاجات أساسية بتيجي في الاختيارات: وحدة الحساب والمنطق **ALU**، وحدة التحكم **Control Unit (CU)**، السجلات السريعة **Registers**، وذاكرة **Cache**. أما بالنسبة للذاكرة، فـ **RAM** ذاكرة مؤقتة (**Volatile**) يعني بياناتها بتطير لما الجهاز يفصل، عكس **ROM** الدائمة (**Non-volatile**) اللي متخزّن جواها الـ **BIOS** المسؤول عن تشغيل اختبار **POST** للتأكد إن الـ **RAM** والـ **I/O** سليمين وقت الإقلاع.",
-      "خلي بالك من الفرق بين أداتين بنستخدمهم طول الترم: الـ **Compiler** هو البرنامج اللي بيترجم كود **C#** اللي أنت كاتبه لملف تنفيذي (**Executable**) يفهمه الجهاز ويتأكد إنك ملتزم بقواعد الـ **Syntax**. أما الـ **IDE** زي **Visual Studio** فهو بيئة العمل الكاملة اللي بتساعدك تكتب الكود وتكتشف الأخطاء وتعمل **Debug** بسهولة. ولغة **C#** مبنية أصلًا لمنصة **Microsoft .NET** وكمان مشهورة جدًا في محرك الألعاب **Unity**.",
-      "الفرق الجوهري في اسم المادة نفسها هو **Structured (Modular) Programming** قصاد **Unstructured Programming**. في البرمجة غير المهيكلة، الكود كله محطوط في بلوك واحد طويل بـ `goto` عشوائي، فبيحصل تكرار وأي تعديل يبوظ باقي البرنامج. في **Structured Programming** بنقسم المشكلة لـ **Modules / Functions** مستقلة بتعتمد على 3 هياكل بس: تتابع (**Sequence**)، شروط (**Selection** زي `if`/`switch`)، وتكرار (**Repetition** زي `for`/`while`) — وده بيخلي اكتشاف الأخطاء وصيانة الكود أسهل بكتير.",
-      "أخيرًا، قبل ما تفتح المحرر بتحط خطة الحل (**Algorithm**) بطريقتين: يا إما **Pseudocode** (خطوات إنجليزية بسيطة بكلمات كابيتال زي `READ` و `COMPUTE` و `PRINT` عشان البشر يفهموها)، يا إما **Flowchart** بالرسومات القياسية. وكل شرط **Diamond** أو حلقة **Loop** في رسومات **Lab 1** بتترجم سطر بسطر مباشرة لكود **C#** زي الأمثلة المحلولة تحت."
+      "فخ **Exercise 1** المشهور: نظام التشغيل (**Operating System**) هو اللي بيتحكم في الـ **Hardware** (`controls hardware`)، أما البرامج التطبيقية (**Application Programs**) هي اللي بتحدّد الموارد تتوظّف إزاي لحل مشكلة المستخدم.",
+      "الـ **Pseudocode** مكتوب لقراءة البشر (**Human Reading**) وتخطيط المنطق بس — أوعى تختار إنه بيتعملّه **Compile** أو إنه للـ **Machine Reading**.",
+      "أشكال الـ **Flowchart**: **Oval** للـ Start/End، و **Parallelogram** للـ Input/Output، و **Rectangle** للعمليات الحسابية (**Process**)، و **Diamond** دايمًا للقرارات (**Decision**: Yes/No).",
+      "ذاكرة `RAM` مؤقتة (**Volatile**) بتفقد بياناتها لما الكهربا تفصل، أما `ROM` فدائمة (**Non-volatile**) وبتشيل الـ **BIOS** اللي بيشغّل اختبار `POST` وقت الإقلاع."
     ],
     "sections": [
       {
         "id": "cse014-1-1",
         "number": "1.1",
         "title": "Intuition: Layered Computer Systems & Modular Thinking",
+        "masriTitle": "الحدس البرمجي: طبقات الحاسب والتفكير الهيكلي المقسّم",
         "guidingQuestion": "Why do we plan algorithms in pseudocode/flowcharts and split C# programs into structured modules instead of writing one giant block?",
+        "masriGuidingQuestion": "ليه بنخطّط الخوارزميات بالـ **Pseudocode** و **Flowcharts** ونقسّم برامج C# لوحدات في **Structured Programming** بدل ما نكتبها كلها في بلوك واحد ضخم؟",
         "content": "Before writing C# syntax, Chapter 1 establishes how a computer executes instructions and why structured (modular) design prevents bugs as programs grow.",
+        "masriContent": "قبل ما نكتب أي سطر **C#**، الفصل الأول بيشرح إزاي الكمبيوتر بينفّذ التعليمات وليه التصميم الهيكلي المقسّم (**Structured / Modular Programming**) بيمنع الكوارث والـ **Bugs** لما البرنامج يكبر.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Factory Floor vs. One Tangled Wire",
+            "masriTitle": "النموذج الذهني: مصنع منظّم في أقسام مقابل سلك واحد متشابك",
             "body": "A computer system has four clear layers: Hardware (CPUs, RAM/ROM, and I/O devices linked by a common bus) provides raw computing resources; the Operating System (e.g., Windows) controls and coordinates hardware access; Application Programs (e.g., Word, browsers) define how those resources solve user tasks; and Users (humans or other machines) issue goals.\n\nIn unstructured programming, all instructions sit in one continuous block connected by arbitrary jumps (`goto`), causing duplicated code and chain-reaction bugs. Structured (modular) programming organizes logic into independent functions/modules driven strictly by sequence, selection (`if`/`switch`), and repetition (`for`/`while`)—so you can test and fix one module without breaking the rest.",
-            "keyTakeaway": "Hardware provides resources, the OS controls hardware, applications solve user tasks, compilers translate source code to executables, and structured programming divides logic into reusable modules."
+            "masriBody": "أي **Computer System** متقسم لأربع طبقات واضحة: أول طبقة هي الـ **Hardware** (المعالج `CPU` وذاكرة `RAM`/`ROM` وأجهزة الـ `I/O` متوصلين بـ **Common Bus**) ودي اللي بتوفّر الموارد الخام؛ فوقها الـ **Operating System** (زي `Windows`) اللي بيتحكم وينسّق الوصول للهاردوير؛ فوقه الـ **Application Programs** (زي `Word` والمتصفح) اللي بتوظّف الموارد دي لحل مشاكل المستخدم؛ وأخيرًا الـ **Users** (بشر أو أجهزة تانية) اللي بيطلبوا المهام.\n\nفي **Unstructured Programming**، كل الأوامر مرمية في بلوك واحد طويل متوصل بقفزات عشوائية (`goto`)، فبيحصل تكرار كود وأي تعديل صغير يبوّظ باقي البرنامج. أما **Structured Programming** فبيقسّم المنطق لـ **Modules / Functions** مستقلة بتشتغل بـ `3` هياكل بس: تتابع (**Sequence**)، واختيار (**Selection** زي `if`/`switch`)، وتكرار (**Repetition** زي `for`/`while`) — فتقدر تختبر وتصلّح جزء واحد من غير ما تكسّر الباقي.",
+            "keyTakeaway": "Hardware provides resources, the OS controls hardware, applications solve user tasks, compilers translate source code to executables, and structured programming divides logic into reusable modules.",
+            "masriKeyTakeaway": "الـ **Hardware** بيوفّر الموارد، والـ **OS** بيتحكم فيه، والتطبيقات بتحل مهام المستخدم، والـ **Compiler** بيترجم الكود لملف تنفيذي، والـ **Structured Programming** بيقسّم المنطق لوحدات قابلة لإعادة الاستخدام."
           },
           {
             "type": "decisionMatrix",
             "title": "Chapter 1 Concept & Flowchart Symbol Picker",
+            "masriTitle": "دليل مفاهيم الفصل ١ وأشكال الـ Flowchart",
             "headers": ["If the exam asks about...", "Exact Answer / Symbol", "Watch out for"],
+            "masriHeaders": ["لو الامتحان سألك عن...", "الإجابة / الشكل الصح", "خلي بالك من الفخ ده"],
             "rows": [
               ["Provides basic computing resources / connects I/O", "Hardware / A common bus", "CPU = ALU + Control Unit (CU) + Registers + Cache"],
               ["Controls hardware vs. defines resource usage", "OS controls hardware · Applications define usage", "Windows = OS; Word / Chrome / Visual Studio = Apps/IDE"],
@@ -48,6 +50,14 @@
               ["Translates source code vs. helps write/debug code", "Compiler translates · IDE helps write & debug", "C# targets Microsoft .NET and Unity Game Engine"],
               ["Pseudocode purpose", "Human reading & logic planning", "Capitalize keywords (READ, COMPUTE, PRINT); never compiled"],
               ["Flowchart shapes (Start/End, I/O, Process, Decision, Flow)", "Oval, Parallelogram, Rectangle, Diamond, Arrow", "Diamond ALWAYS represents a Yes/No decision branch"]
+            ],
+            "masriRows": [
+              ["بيوفّر موارد الحوسبة الأساسية / بيربط أجهزة الـ `I/O`", "**Hardware** / **Common Bus**", "`CPU = ALU + Control Unit (CU) + Registers + Cache`"],
+              ["بيتحكم في الهاردوير مقابل بيحدّد استخدام الموارد", "**OS** بيتحكم في الهاردوير · **Applications** بتحدّد الاستخدام", "`Windows` = **OS**؛ `Word` / `Chrome` / `Visual Studio` = تطبيقات / **IDE**"],
+              ["الفرق بين `RAM` و `ROM` وقت الإقلاع (`BIOS` و `POST`)", "`RAM` مؤقتة (**Volatile**) · `ROM` دائمة (**Non-volatile**)", "`ROM` شايلة الـ **BIOS** اللي بيشغّل اختبار `POST` لفحص `RAM` والـ `I/O`"],
+              ["بيترجم الكود مقابل بيساعدك تكتب وتعمل **Debug**", "**Compiler** بيترجم · **IDE** بيساعدك تكتب وتصحّح", "لغة `C#` مبنية لمنصة `Microsoft .NET` ومحرك الألعاب `Unity`"],
+              ["الغرض من الـ **Pseudocode**", "قراءة البشر (**Human Reading**) وتخطيط المنطق", "بنكتب الكلمات الأساسية كابيتال (`READ`, `COMPUTE`, `PRINT`) وعمره ما بيتعملّه **Compile**"],
+              ["أشكال الـ **Flowchart** (بداية/نهاية، إدخال/إخراج، عملية، قرار، تدفق)", "**Oval**, **Parallelogram**, **Rectangle**, **Diamond**, **Arrow**", "الـ **Diamond** دايمًا معناه قرار (**Decision**: Yes/No)"]
             ]
           }
         ]
@@ -56,8 +66,11 @@
         "id": "cse014-1-2",
         "number": "1.2",
         "title": "From Flowchart & Pseudocode to Pure C# + Worked Traces",
+        "masriTitle": "من الـ Flowchart والـ Pseudocode لكود C# + تتبّع محلول",
         "guidingQuestion": "How does a flowchart decision or counter loop translate directly into C# execution?",
+        "masriGuidingQuestion": "إزاي شرط الـ **Diamond** أو حلقة العداد في الـ **Flowchart** بيترجموا مباشرةً لتنفيذ كود C#؟",
         "content": "Every flowchart in Lab 1 maps line-for-line to structured C#. Practice tracing the two classic Lab 1 flowcharts below.",
+        "masriContent": "كل **Flowchart** في `Lab 1` بيترجم سطر بسطر لكود **C#** هيكلي. اتدرّب على تتبّع المثالين الكلاسيكيين بتوع `Lab 1` تحت.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -65,12 +78,15 @@
             "language": "csharp",
             "filename": "FlowchartToCSharp.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int n1 = 15, n2 = 0;\n        if (n2 == 0)\n            Console.WriteLine(\"Invalid result!\");\n        else\n            Console.WriteLine(n1 / n2);\n    }\n}",
-            "caption": "Lab 1 Flowchart Ex. 7: Diamond checks n2 == 0 before dividing."
+            "caption": "Lab 1 Flowchart Ex. 7: Diamond checks n2 == 0 before dividing.",
+            "masriCaption": "مثال ٧ في `Lab 1`: شكل الـ **Diamond** بيتأكد الأول إن `n2 == 0` قبل ما يقسم عشان يمنع القسمة على صفر."
           },
           {
             "type": "workedExample",
             "title": "Tracing a Counter-Controlled Sum Flowchart in C# (Lab 1, Ex. 9)",
+            "masriTitle": "تتبّع خريطة تدفق جمع الأرقام بعداد في C# (`Lab 1`، مثال ٩)",
             "problem": "Trace the exact values of `count`, `sum`, and console output for this 3-iteration version of Lab 1's summation flowchart when the inputs are 4, 6, and 10.",
+            "masriProblem": "تتبّع القيم الدقيقة لـ `count` و `sum` وناتج الشاشة لنسخة `3` لفات من خريطة الجمع بتاعة `Lab 1` لما تكون المدخلات `4` و `6` و `10`.",
             "code": "int[] inputs = { 4, 6, 10 };\nint sum = 0;\nint count = 0;\nwhile (count < 3)\n{\n    int n = inputs[count];\n    sum = sum + n;\n    count = count + 1;\n}\nConsole.WriteLine(sum);",
             "steps": [
               "Initialize `sum = 0` and `count = 0`.",
@@ -78,6 +94,13 @@
               "Check `count < 3` (1 < 3 is true): read `n = 6`, update `sum = 4 + 6 = 10`, increment `count = 2`.",
               "Check `count < 3` (2 < 3 is true): read `n = 10`, update `sum = 10 + 10 = 20`, increment `count = 3`.",
               "Check `count < 3` (3 < 3 is false): exit loop and print `20`."
+            ],
+            "masriSteps": [
+              "التهيئة الأولية: `sum = 0` و `count = 0`.",
+              "اللفة `1` — نفحص `count < 3` (`0 < 3` = `true`): نقرا `n = inputs[0] = 4`، نحدّث `sum = 0 + 4 = 4`، ونزوّد `count = 1`.",
+              "اللفة `2` — نفحص `count < 3` (`1 < 3` = `true`): نقرا `n = inputs[1] = 6`، نحدّث `sum = 4 + 6 = 10`، ونزوّد `count = 2`.",
+              "اللفة `3` — نفحص `count < 3` (`2 < 3` = `true`): نقرا `n = inputs[2] = 10`، نحدّث `sum = 10 + 10 = 20`، ونزوّد `count = 3`.",
+              "الخروج — نفحص `count < 3` (`3 < 3` = `false`): اللوب تقف وينفّذ `Console.WriteLine(sum)` فيطبع `20`."
             ],
             "traceTable": {
               "headers": ["Step", "count < 3", "n", "sum", "count (end)", "Output"],
@@ -89,18 +112,27 @@
                 ["Exit", "false (3<3)", "—", "20", "3", "20"]
               ]
             },
-            "finalAnswer": "20"
+            "finalAnswer": "20",
+            "masriFinalAnswer": "`20`"
           },
           {
             "type": "workedExample",
             "title": "Tracing the Lab 1 Student Grade Flowchart (Lab 1 Assignment, p. 45)",
+            "masriTitle": "تتبّع خريطة تدفق تقديرات الطالب (`Lab 1` Assignment، ص ٤٥)",
             "problem": "Lab 1's assignment computes the average of three marks and prints Excellent (>= 85), Very Good (>= 75), Good (>= 65), Pass (>= 50), or Fail (< 50). Trace the output for marks 70, 80, and 75.",
+            "masriProblem": "مهمة `Lab 1` بتحسب متوسط تلات درجات وتطبع `Excellent` (`>= 85`)، `Very Good` (`>= 75`)، `Good` (`>= 65`)، `Pass` (`>= 50`)، أو `Fail` (`< 50`). تتبّع الناتج للدرجات `70` و `80` و `75`.",
             "code": "double m1 = 70, m2 = 80, m3 = 75;\ndouble avg = (m1 + m2 + m3) / 3.0;\nif (avg >= 85) Console.WriteLine(\"Excellent\");\nelse if (avg >= 75) Console.WriteLine(\"Very Good\");\nelse if (avg >= 65) Console.WriteLine(\"Good\");\nelse if (avg >= 50) Console.WriteLine(\"Pass\");\nelse Console.WriteLine(\"Fail\");",
             "steps": [
               "Sum the three marks: `70 + 80 + 75 = 225.0`.",
               "Divide by `3.0`: `avg = 225.0 / 3.0 = 75.0`.",
               "Test `avg >= 85` (`75.0 >= 85` is false).",
               "Test `avg >= 75` (`75.0 >= 75` is true because of `>=`!): print `Very Good` and skip all remaining `else if` / `else` branches."
+            ],
+            "masriSteps": [
+              "اجمع التلات درجات: `70 + 80 + 75 = 225.0`.",
+              "اقسم على `3.0`: يطلع `avg = 225.0 / 3.0 = 75.0`.",
+              "افحص الشرط الأول `avg >= 85` (`75.0 >= 85` = `false`) — يكمّل للي بعده.",
+              "افحص الشرط التاني `avg >= 75` (`75.0 >= 75` = `true` عشان فيه يساوي `>=`!): يطبع `Very Good` ويتخطّى باقي فروع `else if` و `else` كلها."
             ],
             "traceTable": {
               "headers": ["Expression", "Evaluated Value", "Branch Taken", "Output"],
@@ -110,7 +142,8 @@
                 ["avg >= 75", "true", "execute & exit ladder", "Very Good"]
               ]
             },
-            "finalAnswer": "Very Good"
+            "finalAnswer": "Very Good",
+            "masriFinalAnswer": "`Very Good`"
           }
         ]
       },
@@ -118,38 +151,58 @@
         "id": "cse014-1-3",
         "number": "1.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which Chapter 1 & Exercise 1 distinctions trip students up?",
+        "masriGuidingQuestion": "إيه الفروقات في الفصل ١ وشيت ١ اللي بتلخبط الطلبة في الامتحان؟",
         "content": "Verify these four distinctions before moving to Chapter 2.",
+        "masriContent": "ثبّت الفروقات الأربعة دول في دماغك قبل ما تنقل على الفصل التاني.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 1 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ١",
             "items": [
               "OS vs. Application trap (Exercise 1 Q4 vs Q6): The Operating System CONTROLS hardware usage; Application Programs DEFINE how resources are used to solve user problems.",
               "Structured = Modular programming (divides code into functions/modules); Unstructured = one single block with code duplication.",
               "Pseudocode is strictly for HUMAN reading—never say machine reading or direct compilation.",
               "In a flowchart, Rectangle = Process (`sum = a + b`), Parallelogram = Input/Output (`Read a`, `Print sum`), Diamond = Decision (`a > b?`)."
+            ],
+            "masriItems": [
+              "فخ نظام التشغيل مقابل التطبيقات (`Exercise 1` سؤال ٤ ضد سؤال ٦): **Operating System** بيتحكم في استخدام الهاردوير؛ **Application Programs** بتحدّد إزاي الموارد تتحل بيها مشاكل المستخدم.",
+              "**Structured Programming** = **Modular Programming** (بيقسّم الكود لـ **Functions / Modules**)؛ أما **Unstructured** فبلوك واحد طويل فيه تكرار كود.",
+              "الـ **Pseudocode** مخصّص لقراءة البشر (**Human Reading**) بس — أوعى تقول للآلة أو للـ **Compilation** المباشر.",
+              "في الـ **Flowchart**: **Rectangle** للعملية (`sum = a + b`)، **Parallelogram** للإدخال والإخراج (`Read a`, `Print sum`)، و **Diamond** للقرار (`a > b?`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 1 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ١",
             "items": [
               {
                 "question": "What converts high-level C# source code into an executable program?",
+                "masriQuestion": "إيه الأداة اللي بتحوّل كود `C#` عالي المستوى لبرنامج تنفيذي (**Executable**)؟",
                 "answer": "Compiler",
-                "explanation": "A compiler translates source code following language syntax rules into executable code."
+                "masriAnswer": "**Compiler**",
+                "explanation": "A compiler translates source code following language syntax rules into executable code.",
+                "masriExplanation": "الـ **Compiler** بيترجم الكود المصدري بعد ما يتأكد إنه ملتزم بقواعد الـ **Syntax** لملف تنفيذي يفهمه الجهاز."
               },
               {
                 "question": "Which flowchart shape represents a Yes/No condition such as `Num % 2 == 0`?",
+                "masriQuestion": "إيه شكل الـ **Flowchart** اللي بيمثّل شرط Yes/No زي `Num % 2 == 0`؟",
                 "answer": "Diamond",
-                "explanation": "Diamonds represent decisions; rectangles represent calculations/processes; ovals represent Start/End."
+                "masriAnswer": "المعيّن (**Diamond**)",
+                "explanation": "Diamonds represent decisions; rectangles represent calculations/processes; ovals represent Start/End.",
+                "masriExplanation": "الـ **Diamond** للقرارات (**Decisions**)؛ والـ **Rectangle** للحسابات (**Processes**)؛ والـ **Oval** للبداية والنهاية."
               },
               {
                 "question": "Why is structured programming easier to debug than unstructured programming?",
+                "masriQuestion": "ليه اكتشاف الأخطاء (**Debugging**) أسهل في **Structured Programming** عن **Unstructured Programming**؟",
                 "answer": "Tasks are isolated in separate modules/functions.",
-                "explanation": "Each module can be inspected, tested, and repaired independently without unintended side effects elsewhere."
+                "masriAnswer": "لأن كل مهمة معزولة في **Module / Function** مستقل لوحده.",
+                "explanation": "Each module can be inspected, tested, and repaired independently without unintended side effects elsewhere.",
+                "masriExplanation": "كل وحدة نقدر نفحصها ونختبرها ونصلّحها لوحدها من غير ما نبوظ باقي أجزاء البرنامج."
               }
             ]
           }
@@ -166,32 +219,49 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 15,
     "relatedDeck": "Deck 2B · Exercise 2",
+    "masriTitle": "الفصل ٢ · أساسيات C# والإدخال والإخراج والمتغيرات والثوابت",
+    "masriSummary": "هيكل برنامج C# (`using`, `namespace`, `class`, `Main`)، الفرق بين `Write` و `WriteLine`، قواعد أسماء المتغيرات (**Identifiers**)، وتهيئة المتغيرات المحلية والثوابت (`const`).",
+    "examTraps": [
+      "فخ علامات التنصيص: `Console.WriteLine(\"x\");` بتطبع الحرف `x` نفسه كنص — عمرها ما تطبع الرقم المتخزّن جوّا المتغير `x`!",
+      "لغة `C#` حسّاسة لحالة الحروف (**Case-Sensitive**): يعني `myVar` غير `myvar`، و `main()` بحرف صغير مش نقطة بداية البرنامج (`Main()` لازم `M` كابيتال).",
+      "الثابت (`const`) لازم ياخد قيمته في نفس سطر التعريف وممنوع يتعدّل بعد كده — يعني `const float PI; PI = 3.14f;` بيدّي **Compilation Error** فورًا.",
+      "في `C#` ممنوع تقرا متغير محلي (**Local Variable**) قبل ما تدّيله قيمة الأول — `int a; Console.WriteLine(a);` بيدّي خطأ ترجمة (`CS0165`)."
+    ],
     "sections": [
       {
         "id": "cse014-2-1",
         "number": "2.1",
         "title": "Intuition: C# Containers & Definite Assignment Safety",
+        "masriTitle": "الحدس البرمجي: حاويات C# وأمان التهيئة الإجبارية",
         "guidingQuestion": "How are namespaces, classes, and methods nested in C#, and why does the C# compiler reject unassigned local variables?",
+        "masriGuidingQuestion": "إزاي الـ `namespace` والـ `class` والـ `method` متداخلين جوا بعض في `C#`، وليه الـ **Compiler** بيرفض المتغيرات المحلية اللي من غير قيمة؟",
         "content": "Every C# console program follows a strict nesting hierarchy and enforces compile-time safety on variables and constants.",
+        "masriContent": "أي برنامج **C#** بيتبع تدرّج تنظيمي صارم، والـ **Compiler** بيفرض أمان وقت الترجمة على المتغيرات والثوابت (**Constants**) عشان يمنع القيم العشوائية.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Filing Cabinets, Folders & Sealed Constants",
+            "masriTitle": "النموذج الذهني: دولاب ملفات وفولدرات وصناديق متشمّعة للثوابت",
             "body": "Think of a `namespace` (like `System` or `Section1`) as a filing cabinet that groups related classes. A `class` (like `Console` or `Program`) is a folder inside that cabinet, and a `method` (like `Main()`, `WriteLine()`, `Write()`, or `ReadKey()`) is an executable action inside a class—always recognizable by its parentheses `()`. Every C# program starts running at `Main()`.\n\nUnlike older languages that let an uninitialized local variable read random leftover garbage bits from RAM, C# enforces DEFINITE ASSIGNMENT: `int x;` reserves a labeled box, and the compiler refuses to read `x` until you put a value inside. Conversely, adding `const` (`const float PI = 3.14f;`) permanently seals the box on the exact line it is created—omitting the initial value or trying to overwrite it later is an immediate compile error.",
-            "keyTakeaway": "Namespaces hold classes, classes hold methods (`Main()` is the entry point), local variables MUST be assigned before reading, and `const` MUST be initialized at declaration and never modified."
+            "masriBody": "تخيّل الـ `namespace` (زي `System` أو `Section1`) كأنه دولاب ملفات بيجمّع الكلاسات المترابطة. الـ `class` (زي `Console` أو `Program`) هو فولدر جوّا الدولاب ده، والـ `method` (زي `Main()` أو `WriteLine()` أو `Write()` أو `ReadKey()`) هي إجراء بيتنفّذ جوّا الكلاس — ودايمًا بتعرفها من الأقواس `()`. وأي برنامج `C#` بيبدأ تشغيله من عند `Main()`.\n\nبعكس لغات أقدم بتسمح لمتغير محلي مش متهيّأ إنه يقرا قيم عشوائية (**Garbage**) من الـ `RAM`، لغة `C#` بتطبّق قاعدة **Definite Assignment**: السطر `int x;` بيحجز صندوق متسمّي `x`، لكن الـ **Compiler** بيرفض تقرا `x` قبل ما تحط فيه قيمة. وعلى الناحية التانية، كلمة `const` (`const float PI = 3.14f;`) بتشمّع الصندوق بالشمع الأحمر في نفس سطر إنشائه — لو نسيت القيمة الابتدائية أو حاولت تغيّرها بعد كده تاخد **Compilation Error** فورًا.",
+            "keyTakeaway": "Namespaces hold classes, classes hold methods (`Main()` is the entry point), local variables MUST be assigned before reading, and `const` MUST be initialized at declaration and never modified.",
+            "masriKeyTakeaway": "الـ `namespace` بيشيل كلاسات، والكلاس بيشيل `methods` (`Main()` هي نقطة البداية)، والمتغير المحلي لازم ياخد قيمة قبل القراءة، والـ `const` لازم يتهيّأ وقت التعريف وممنوع يتعدّل."
           },
           {
             "type": "code",
             "language": "csharp",
             "filename": "ProgramAnatomy.cs",
             "code": "using System; // Imports the System namespace\n\nnamespace Section1\n{\n    class Program\n    {\n        static void Main(string[] args)\n        {\n            // WriteLine appends a newline; Write keeps cursor on the same line\n            Console.Write(\"A\");\n            Console.WriteLine(\"B\");\n            Console.Write(\"C\\n\"); // \\n explicitly moves to a new line\n        }\n    }\n}",
-            "caption": "Output line 1: AB · Output line 2: C (followed by newline)."
+            "caption": "Output line 1: AB · Output line 2: C (followed by newline).",
+            "masriCaption": "السطر الأول في الناتج: `AB` · السطر التاني: `C` (وبعدها سطر جديد بسبب `\\n`)."
           },
           {
             "type": "decisionMatrix",
             "title": "Chapter 2 Syntax & Identifier Validator",
+            "masriTitle": "دليل تصنيف الكود وصحة أسماء المتغيرات (**Identifiers**) — الفصل ٢",
             "headers": ["Code / Token", "Classification / Result", "Why (Exercise 2 Rules)"],
+            "masriHeaders": ["الكود / الرمز", "التصنيف / النتيجة", "السبب (قواعد `Exercise 2`)"],
             "rows": [
               ["`System` or `Section1`", "Namespace", "Declared with `namespace` or imported via `using`"],
               ["`Console` or `Program`", "Class", "Contains methods (`Console.WriteLine`, `Program.Main`)"],
@@ -199,6 +269,14 @@
               ["`WriteLine()` vs `Write(\"\\n\")`", "BOTH insert a new line", "`WriteLine()` adds newline automatically; `\\n` adds it explicitly"],
               ["`_name`, `total2`, `myVar`", "VALID identifiers", "Starts with letter or `_`; digits allowed after 1st char; case-sensitive"],
               ["`123Name`, `My name`, `My-name`, `int`", "INVALID (Compile Error)", "Digit start, space, hyphen `-`, or reserved C# keyword"]
+            ],
+            "masriRows": [
+              ["`System` أو `Section1`", "**Namespace**", "متعرّف بكلمة `namespace` أو مستورد بـ `using`"],
+              ["`Console` أو `Program`", "**Class**", "بيحتوي على `methods` زي `Console.WriteLine` و `Program.Main`"],
+              ["`Main()`, `WriteLine()`, `Write()`, `ReadKey()`", "**Method**", "`Main()` نقطة البداية؛ و `ReadKey()` بتستنّى ضغطة زرار"],
+              ["`WriteLine()` مقابل `Write(\"\\n\")`", "الاتنين بينزلوا سطر جديد", "`WriteLine()` بتضيف سطر تلقائي؛ و `\\n` بتضيفه صراحةً"],
+              ["`_name`, `total2`, `myVar`", "**Identifiers** صحيحة", "بتبدأ بحرف أو `_`؛ الأرقام مسموحة بعد أول حرف؛ وحسّاسة لحالة الحروف"],
+              ["`123Name`, `My name`, `My-name`, `int`", "غلط (**Compile Error**)", "بادئة برقم، أو فيها مسافة، أو شرطة `-`، أو كلمة محجوزة في `C#`"]
             ]
           }
         ]
@@ -207,14 +285,19 @@
         "id": "cse014-2-2",
         "number": "2.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you distinguish literal strings from variables and spot compile-time `const` / unassigned errors?",
+        "masriGuidingQuestion": "إزاي تفرّق بين النص الثابت والمتغير وتلقط أخطاء `const` والمتغيرات غير المهيّأة وقت الترجمة؟",
         "content": "Trace each snippet cold before opening the trace table.",
+        "masriContent": "تتبّع كل كود بإيدك الأول قبل ما تفتح جدول التتبّع.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Cursor Position, Quoted Literals & Variable Overwrite Trace (Exercise 2, Q5–Q11)",
+            "masriTitle": "تتبّع مكان المؤشّر، النصوص بين علامات تنصيص وتعديل المتغير (`Exercise 2`، س ٥–١١)",
             "problem": "Determine the exact two-line console output produced by the C# program below.",
+            "masriProblem": "حدّد الناتج الدقيق المكوّن من سطرين اللي هيطبعه برنامج `C#` اللي تحت.",
             "code": "int x = 5;\nx = 10;\nConsole.Write(\"x\");\nConsole.Write(\" = \");\nConsole.WriteLine(x);\nConsole.Write(\"Done\");",
             "steps": [
               "Line 1 declares `x` and stores `5`.",
@@ -223,6 +306,14 @@
               "Line 4: `Console.Write(\" = \")` prints ` = ` on the same line (`x = `).",
               "Line 5: `Console.WriteLine(x)` evaluates variable `x` (`10`), prints `10` on the same line (`x = 10`), and moves the cursor to line 2.",
               "Line 6: `Console.Write(\"Done\")` prints `Done` on line 2."
+            ],
+            "masriSteps": [
+              "السطر `1` بيعرّف `x` ويخزّن فيه `5`.",
+              "السطر `2` بيمسح القيمة القديمة ويخزّن `10` في `x`.",
+              "السطر `3`: `\"x\"` جوّا علامات تنصيص (**String Literal**!)، فـ `Console.Write(\"x\")` بيطبع الحرف `x` من غير سطر جديد.",
+              "السطر `4`: `Console.Write(\" = \")` بيطبع ` = ` على نفس السطر فالشاشة دلوقتي فيها `x = `.",
+              "السطر `5`: `Console.WriteLine(x)` بيجيب قيمة المتغير `x` (`10`) ويطبعها على نفس السطر (`x = 10`) وبعدها ينزل بالمؤشّر للسطر `2`.",
+              "السطر `6`: `Console.Write(\"Done\")` بيطبع `Done` في السطر `2`."
             ],
             "traceTable": {
               "headers": ["Line", "x", "Current Line Buffer", "Cursor Moves to Next Line?"],
@@ -235,17 +326,25 @@
                 ["6", "10", "Done (on line 2)", "No (Write)"]
               ]
             },
-            "finalAnswer": "Line 1: x = 10 | Line 2: Done"
+            "finalAnswer": "Line 1: x = 10 | Line 2: Done",
+            "masriFinalAnswer": "السطر `1`: `x = 10` | السطر `2`: `Done`"
           },
           {
             "type": "workedExample",
             "title": "Auditing Local Initialization & `const` Rules (Exercise 2, Q12–Q15)",
+            "masriTitle": "فحص قواعد تهيئة المتغيرات المحلية والثوابت `const` (`Exercise 2`، س ١٢–١٥)",
             "problem": "Classify each of the three snippets (A, B, and C) as either a Compilation Error or its exact printed output.",
+            "masriProblem": "صنّف كل كود من التلات أكواد (`A`, `B`, `C`) هل هيطلع **Compilation Error** ولا هيطبع ناتج، واذكر الناتج بالظبط.",
             "code": "// Snippet A:\nint a;\nConsole.WriteLine(a);\n\n// Snippet B:\nconst float PI;\nPI = 3.14f;\n\n// Snippet C:\nconst float RATE = 3.14f;\nConsole.WriteLine(RATE);",
             "steps": [
               "Snippet A: `int a;` is declared inside a method without initialization. Reading `a` in `Console.WriteLine(a)` triggers CS0165 (Use of unassigned local variable) → Compilation Error.",
               "Snippet B: `const float PI;` omits an initializer at declaration, triggering CS0145 (A const field requires a value to be provided), AND `PI = 3.14f;` tries to assign to a constant → Compilation Error.",
               "Snippet C: `const float RATE = 3.14f;` initializes the `float` constant on declaration with the required `f` suffix and never mutates it → compiles cleanly and prints `3.14`."
+            ],
+            "masriSteps": [
+              "الكود `A`: المتغير `int a;` اتعرّف جوّا `method` من غير قيمة ابتدائية. محاولة قراءته في `Console.WriteLine(a)` بتطلّع `CS0165` (متغير محلي غير مهيّأ) ← **Compilation Error**.",
+              "الكود `B`: الثابت `const float PI;` اتعرّف من غير قيمة (`CS0145`) وكمان `PI = 3.14f;` بيحاول يغيّر ثابت بعد تعريفه ← **Compilation Error**.",
+              "الكود `C`: الثابت `const float RATE = 3.14f;` أخد قيمته وقت التعريف بلاحقة `f` المطلوبة للـ `float` ومحدّش عدّله بعدها ← بيشتغل صح ويطبع `3.14`."
             ],
             "traceTable": {
               "headers": ["Snippet", "Initialized on Declaration?", "Mutated Later?", "Compiler Result"],
@@ -255,7 +354,8 @@
                 ["C (`const float RATE = 3.14f;`)", "Yes (`3.14f`)", "No", "Valid — prints 3.14"]
               ]
             },
-            "finalAnswer": "Snippet A: Error · Snippet B: Error · Snippet C: 3.14"
+            "finalAnswer": "Snippet A: Error · Snippet B: Error · Snippet C: 3.14",
+            "masriFinalAnswer": "كود `A`: خطأ ترجمة · كود `B`: خطأ ترجمة · كود `C`: `3.14`"
           }
         ]
       },
@@ -263,38 +363,58 @@
         "id": "cse014-2-3",
         "number": "2.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What subtle Chapter 2 traps appear on Exercise 2?",
+        "masriGuidingQuestion": "إيه فخاخ الفصل التاني الدقيقة اللي بتتكرر في `Exercise 2`؟",
         "content": "Lock in these four syntax rules before moving to Data Types.",
+        "masriContent": "ثبّت قواعد الـ **Syntax** الأربعة دول كويس قبل ما تدخل على أنواع البيانات (**Data Types**).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 2 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٢",
             "items": [
               "Quoted variable trap: `Console.WriteLine(\"x\");` prints `x`, NEVER the number stored in `x`!",
               "Case-sensitivity trap: `myVar` and `myvar` are two completely different variables, and `main()` (lowercase) is NOT the C# entry point (`Main()`).",
               "Multiple declaration rule: `int a = 5, b = 6;` and `int x, y, z; x = y = z = 50;` are valid, whereas `int a = 5, double b = 2.0;` in one statement is a compile error.",
               "Escape sequences inside strings (`CSE014.pdf` Ch. 4.10): `\\n` = newline, `\\t` = tab, `\\\\` = literal backslash, `\\\"` = literal double quote."
+            ],
+            "masriItems": [
+              "فخ المتغير جوّا علامات تنصيص: `Console.WriteLine(\"x\");` بتطبع الحرف `x`، وعمرها ما تطبع الرقم المتخزّن في `x`!",
+              "فخ **Case-Sensitivity**: المتغير `myVar` مختلف تمامًا عن `myvar`، و `main()` بحرف صغير مش نقطة بداية البرنامج (`Main()` لازم `M` كابيتال).",
+              "قاعدة التعريف المتعدد: `int a = 5, b = 6;` و `int x, y, z; x = y = z = 50;` صح، لكن `int a = 5, double b = 2.0;` في سطر واحد بفاصلة خطأ ترجمة (**Compile Error**).",
+              "رموز الهروب (**Escape Sequences** في `CSE014.pdf` فصل 4.10): `\\n` سطر جديد، `\\t` مسافة Tab، `\\\\` شرطة مائلة، و `\\\"` علامة تنصيص."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 2 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٢",
             "items": [
               {
                 "question": "What happens if you compile `const float PI = 3.14f; PI = 3.144; Console.WriteLine(PI);`?",
+                "masriQuestion": "إيه اللي هيحصل لو عملت **Compile** للكود `const float PI = 3.14f; PI = 3.144; Console.WriteLine(PI);`؟",
                 "answer": "Compilation Error",
-                "explanation": "A `const` variable cannot be reassigned after declaration (and `3.144` is also a `double` without `f`)."
+                "masriAnswer": "خطأ ترجمة (**Compilation Error**)",
+                "explanation": "A `const` variable cannot be reassigned after declaration (and `3.144` is also a `double` without `f`).",
+                "masriExplanation": "ممنوع تعدّل قيمة متغير `const` بعد تعريفه (وكمان `3.144` من غير `f` نوعها `double` مش `float`)."
               },
               {
                 "question": "Between `WriteLine()` and `Write(\"\\n\")`, which inserts a new line at the end of output?",
+                "masriQuestion": "بين `WriteLine()` و `Write(\"\\n\")`، مين فيهم بينزّل سطر جديد في آخر الطباعة؟",
                 "answer": "Both",
-                "explanation": "`WriteLine()` appends a line terminator automatically; `Write(\"\\n\")` outputs the newline character explicitly."
+                "masriAnswer": "الاتنين (**Both**)",
+                "explanation": "`WriteLine()` appends a line terminator automatically; `Write(\"\\n\")` outputs the newline character explicitly.",
+                "masriExplanation": "`WriteLine()` بتضيف سطر جديد تلقائيًا؛ و `Write(\"\\n\")` بتطبع رمز السطر الجديد `\\n` صراحةً."
               },
               {
                 "question": "Which identifier is valid in C#: `1stPlace`, `user-age`, `_count`, or `double`?",
+                "masriQuestion": "مين في دول **Identifier** صحيح في `C#`: `1stPlace`، ولا `user-age`، ولا `_count`، ولا `double`؟",
                 "answer": "`_count`",
-                "explanation": "Identifiers may begin with `_` or a letter, never a digit, never contain `-`, and never match a reserved keyword."
+                "masriAnswer": "`_count`",
+                "explanation": "Identifiers may begin with `_` or a letter, never a digit, never contain `-`, and never match a reserved keyword.",
+                "masriExplanation": "أسماء المتغيرات ينفع تبدأ بـ `_` أو حرف، لكن ممنوع تبدأ برقم، وممنوع فيها `-`، وممنوع تكون كلمة محجوزة زي `double`."
               }
             ]
           }
@@ -311,25 +431,41 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 16,
     "relatedDeck": "Deck 1 · Test Bank & Deck 2B · Exercise 2",
+    "masriTitle": "الفصل ٣ · أنواع البيانات، التحويلات وقراءة مدخلات المستخدم",
+    "masriSummary": "أنواع بيانات C# الأساسية (`bool`, `int`, `uint`, `float`, `double`, `char`, `string`)، الفرق بين **Value Type** و **Reference Type**، التحويل الضمني والصريح، و `Console.ReadLine()`.",
+    "examTraps": [
+      "فخ السطور الخمسة بتاع `Exercise 2`: `uint x = -5;` (سالب في غير موقّع)، `float xy = 5.2;` (ناقص `f`)، `byte b = 150000;` (أكبر من `255`)، `bool ok = True;` (`T` كابيتال غلط)، `int aa = 5.5;` (`double` في `int`).",
+      "`int age = Console.ReadLine();` عمره ما يعمل **Compile** — لأن `Console.ReadLine()` دايمًا بترجّع `string` ولازم `int.Parse` أو `Convert.ToInt32`.",
+      "فخ القسمة الصحيحة: `(double)(5 / 2)` بيدّي `2` لأن القسمة حصلت الأول كـ `int / int`! لازم تعمل **Explicit Casting** قبل القسمة: `(double)5 / 2` يدّي `2.5`.",
+      "الفرق بين `(int)9.78` و `Convert.ToInt32(9.78)`: الأول بيقطع الكسر (**Truncates**) ويدّي `9`، والتاني بيقرّب (**Rounds**) ويدّي `10`!"
+    ],
     "sections": [
       {
         "id": "cse014-3-1",
         "number": "3.1",
         "title": "Intuition: Stack Boxes, Heap References & Lossless Widening",
+        "masriTitle": "الحدس البرمجي: صناديق الـ Stack ومراجع الـ Heap والتحويل الآمن",
         "guidingQuestion": "Why does `double x = 3;` compile automatically while `int x = 3.0;` and `float f = 5.2;` fail?",
+        "masriGuidingQuestion": "ليه `double x = 3;` بيشتغل تلقائي بينما `int x = 3.0;` و `float f = 5.2;` بيضربوا **Compile Error**؟",
         "content": "C# is strongly typed: every variable and literal has an exact compile-time type, and the compiler blocks any conversion that could silently lose precision or sign.",
+        "masriContent": "لغة `C#` صارمة في الأنواع (**Strongly Typed**): كل متغير وكل رقم مكتوب ليه نوع محدّد وقت الترجمة، والـ **Compiler** بيمنع أي تحويل ممكن يضيّع دقّة أو إشارة من غير ما تقولّه صراحةً.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Pouring Cups & Stack vs. Heap Storage",
+            "masriTitle": "النموذج الذهني: صبّ كوبايات والفرق بين الـ Stack والـ Heap",
             "body": "Pouring a small cup (`int`, 4 bytes) into a wide pitcher (`double`, 8 bytes) can never spill—so C# performs IMPLICIT widening automatically (`char -> int -> long -> float -> double`). Pouring a pitcher (`double`, even `3.0`!) into a small cup (`int` or `float`) risks spilling fractional digits, so C# refuses unless you write an EXPLICIT cast `(int)d` or add the literal suffix `5.2f`.\n\nChapter 3.8 also introduces C#'s two memory families: Value Types (`int`, `double`, `char`, `bool`, `byte`, `uint`) store their actual data bits directly in their own variable slot, while Reference Types (`string`, arrays `int[]`) store a memory address pointing to data on the managed heap.",
-            "keyTakeaway": "Widening (`int -> double`) is automatic; narrowing (`double -> int` or `double -> float`) requires an explicit `(type)` cast or `f` suffix; `Console.ReadLine()` always returns a `string`."
+            "masriBody": "لو صبّيت كوباية صغيرة (`int`, `4` بايت) في شفشق كبير (`double`, `8` بايت) مستحيل حاجة تتكب — عشان كده `C#` بتعمل **Implicit Casting** (توسيع تلقائي: `char -> int -> long -> float -> double`). لكن لو صبّيت شفشق (`double` حتى لو كان `3.0`!) في كوباية صغيرة (`int` أو `float`)، فيه خطر إن أرقام عشرية تضيع، فـ `C#` بترفض إلا لو كتبت **Explicit Casting** زي `(int)d` أو ضفت اللاحقة `5.2f`.\n\nوكمان فصل `3.8` بيفرّق بين عيلتين في الذاكرة: **Value Type** (زي `int`, `double`, `decimal`, `char`, `bool`, `byte`, `uint`) ودي بتخزّن القيمة نفسها مباشرةً جوّا مكان المتغير في الـ **Stack**؛ أما **Reference Type** (زي `string` والمصفوفات `int[]`) فبتخزّن عنوان في الذاكرة بيشاور على البيانات الفعلية في الـ **Managed Heap**.",
+            "keyTakeaway": "Widening (`int -> double`) is automatic; narrowing (`double -> int` or `double -> float`) requires an explicit `(type)` cast or `f` suffix; `Console.ReadLine()` always returns a `string`.",
+            "masriKeyTakeaway": "التوسيع (**Implicit Casting** زي `int -> double`) تلقائي؛ والتضييق (`double -> int` أو `double -> float`) محتاج `(type)` صريح أو لاحقة `f`؛ و `Console.ReadLine()` دايمًا بترجّع `string`."
           },
           {
             "type": "decisionMatrix",
             "title": "C# Data Type, Casting & Input Conversion Matrix",
+            "masriTitle": "جدول أنواع بيانات C# والتحويل وقراءة المدخلات",
             "headers": ["Statement / Scenario", "Valid or Error?", "Exact Rule to Remember"],
+            "masriHeaders": ["الجملة / الحالة", "صح ولا خطأ؟", "القاعدة الدقيقة اللي تفتكرها"],
             "rows": [
               ["`uint x = -5;`", "Compile Error", "`uint` is unsigned (`0` to `4,294,967,295`) — cannot hold negative numbers"],
               ["`byte b = 150000;`", "Compile Error", "`byte` is 8-bit unsigned (`0` to `255` only)"],
@@ -338,6 +474,15 @@
               ["`char c = 'A';` vs `string s = \"A\";`", "Valid", "Single quotes `'A'` = `char` (2B); double quotes `\"A\"` = `string`"],
               ["`(int)9.78` vs `Convert.ToInt32(9.78)`", "`9` vs `10`", "Explicit `(int)` TRUNCATES toward zero (`9`); `Convert.ToInt32` ROUNDS (`10`)"],
               ["Reading an `int` from keyboard", "`int.Parse(Console.ReadLine())`", "Or `Convert.ToInt32(Console.ReadLine())` — `ReadLine()` returns `string`"]
+            ],
+            "masriRows": [
+              ["`uint x = -5;`", "**Compile Error**", "`uint` غير موقّع (`0` إلى `4,294,967,295`) — مبيشيلش أرقام سالبة"],
+              ["`byte b = 150000;`", "**Compile Error**", "`byte` حجمه `8-bit` غير موقّع (`0` إلى `255` بس)"],
+              ["`float xy = 5.2;`", "**Compile Error**", "`5.2` افتراضيًا `double`؛ لازم تكتب `float xy = 5.2f;`"],
+              ["`bool ok = True;` أو `bool ok = 1;`", "**Compile Error**", "`bool` بيقبل `true` أو `false` بحروف صغيرة بس (لا `True` ولا `1`)"],
+              ["`char c = 'A';` مقابل `string s = \"A\";`", "صح (**Valid**)", "علامة مفردة `'A'` = `char` (`2` بايت)؛ علامتين `\"A\"` = `string`"],
+              ["`(int)9.78` مقابل `Convert.ToInt32(9.78)`", "`9` مقابل `10`", "التحويل `(int)` بيقطع الكسر (`9`)؛ أما `Convert.ToInt32` فبيقرّب (`10`)"],
+              ["قراءة `int` من الكيبورد", "`int.Parse(Console.ReadLine())`", "أو `Convert.ToInt32(Console.ReadLine())` — لأن `ReadLine()` بترجّع `string`"]
             ]
           }
         ]
@@ -346,8 +491,11 @@
         "id": "cse014-3-2",
         "number": "3.2",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "أمثلة تتبّع محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How does cast placement change `(double)(5 / 2)` vs `5 / 2.0`, and how do `(int)` and `Convert.ToInt32` differ?",
+        "masriGuidingQuestion": "إزاي مكان الـ **Cast** بيغيّر الناتج بين `(double)(5 / 2)` و `(double)5 / 2`، وإيه الفرق العملي بين `(int)` و `Convert.ToInt32`؟",
         "content": "Trace both conversion snippets step by step.",
+        "masriContent": "تتبّع مثالين التحويلات دول سطر بسطر بإيدك الأول.",
         "isExamFocused": true,
         "blocks": [
           {
@@ -355,18 +503,27 @@
             "language": "csharp",
             "filename": "InputAndConversion.cs",
             "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string raw = \"42\";\n        int n = Convert.ToInt32(raw);\n        double half = n / 2.0; // 21.0 as double\n        Console.WriteLine(half);\n    }\n}",
-            "caption": "Convert.ToInt32 / int.Parse converts string input into numeric int."
+            "caption": "Convert.ToInt32 / int.Parse converts string input into numeric int.",
+            "masriCaption": "دالة `Convert.ToInt32` أو `int.Parse` بتحوّل النص `string` لرقم `int`، والقسمة على `2.0` بتخلّي الناتج عشري `double`."
           },
           {
             "type": "workedExample",
             "title": "Integer Division vs. Cast Timing Trace (Test Bank, Q2–Q4)",
+            "masriTitle": "تتبّع القسمة الصحيحة وتوقيت الـ Casting (`Test Bank`، س ٢–٤)",
             "problem": "Trace the exact values stored in `a`, `b`, `c`, and `d`, and the final printed line.",
+            "masriProblem": "تتبّع القيم الدقيقة المتخزّنة في `a` و `b` و `c` و `d` والسطر النهائي اللي هيطبع على الشاشة.",
             "code": "double a = 5 / 2;\ndouble b = (double)(5 / 2);\ndouble c = (double)5 / 2;\nint d = (int)(5.0 / 2);\nConsole.WriteLine($\"{a} | {b} | {c} | {d}\");",
             "steps": [
               "Line 1: `5` and `2` are both `int`, so `5 / 2` performs integer division (`2`), then implicitly widens `2` into `double a = 2`.",
               "Line 2: Parentheses force `(5 / 2)` to execute FIRST as `int / int = 2`; casting `2` to `double` afterward still gives `b = 2`.",
               "Line 3: Unary cast `(double)5` binds tighter than `/`, promoting `5` to `5.0` BEFORE division: `5.0 / 2 = 2.5`, so `c = 2.5`.",
               "Line 4: `5.0 / 2` evaluates to `2.5`, then `(int)2.5` truncates the `.5` fraction toward zero, giving `d = 2`."
+            ],
+            "masriSteps": [
+              "السطر `1`: الرقمين `5` و `2` الاتنين `int`، فـ `5 / 2` بتعمل قسمة صحيحة (`2`) وبعدها بيحصل **Implicit Casting** فتتخزّن في `double a = 2`.",
+              "السطر `2`: الأقواس بتجبر `(5 / 2)` تتنفّذ الأول كـ `int / int = 2`؛ فالتحويل `(double)` بعدها متأخر ولسه بيدّي `b = 2`.",
+              "السطر `3`: معامل التحويل `(double)5` أولويته أعلى من `/`، فبيرقّي `5` لـ `5.0` قبل القسمة: `5.0 / 2 = 2.5`، إذن `c = 2.5`.",
+              "السطر `4`: القسمة `5.0 / 2` بتدّي `2.5`، وبعدها `(int)2.5` بيقطع الـ `.5` ناحية الصفر فيطلع `d = 2`."
             ],
             "traceTable": {
               "headers": ["Line", "Inner Division", "After Cast / Assignment", "Stored Value"],
@@ -377,12 +534,15 @@
                 ["4 (`d`)", "5.0 / 2 -> double 2.5", "(int)2.5 truncates", "2"]
               ]
             },
-            "finalAnswer": "2 | 2 | 2.5 | 2"
+            "finalAnswer": "2 | 2 | 2.5 | 2",
+            "masriFinalAnswer": "`2 | 2 | 2.5 | 2`"
           },
           {
             "type": "workedExample",
             "title": "Explicit `(int)` Truncation vs. `Convert.ToInt32` Rounding (Ch. 3.9.2–3.9.3)",
+            "masriTitle": "تتبّع قطع الكسر بـ `(int)` مقابل التقريب بـ `Convert.ToInt32` (فصل 3.9.2–3.9.3)",
             "problem": "Trace the exact output comparing explicit `(int)` casting against `Convert.ToInt32()`.",
+            "masriProblem": "تتبّع الناتج الدقيق اللي بيقارن بين **Explicit Casting** بـ `(int)` وبين `Convert.ToInt32()` وتحويل `char` إلى `int`.",
             "code": "double p = 9.78;\nint cut = (int)p;\nint rnd = Convert.ToInt32(p);\nchar ch = 'A';\nint code = ch;\nConsole.WriteLine($\"{cut} {rnd} {code}\");",
             "steps": [
               "Line 1: `p = 9.78` (`double`).",
@@ -390,6 +550,13 @@
               "Line 3: `Convert.ToInt32(9.78)` rounds to the nearest integer → `rnd = 10`.",
               "Line 4–5: Implicit widening `char -> int` stores the Unicode/ASCII code of `'A'`, which is `65` (`code = 65`).",
               "Line 6 prints `9 10 65`."
+            ],
+            "masriSteps": [
+              "السطر `1`: تخزين `p = 9.78` من النوع `double`.",
+              "السطر `2`: التحويل الصريح `(int)p` بيرمي كل اللي بعد العلامة العشرية من غير تقريب ← `cut = 9`.",
+              "السطر `3`: دالة `Convert.ToInt32(9.78)` بتقرّب لأقرب رقم صحيح ← `rnd = 10`.",
+              "السطور `4–5`: توسيع تلقائي (**Implicit Casting**) من `char` إلى `int` بيخزّن كود الـ `ASCII`/`Unicode` بتاع الحرف `'A'` وهو `65` (`code = 65`).",
+              "السطر `6`: بيطبع `9 10 65`."
             ],
             "traceTable": {
               "headers": ["Variable", "Type", "Operation", "Value"],
@@ -400,7 +567,8 @@
                 ["code", "int", "implicit char 'A' -> int", "65"]
               ]
             },
-            "finalAnswer": "9 10 65"
+            "finalAnswer": "9 10 65",
+            "masriFinalAnswer": "`9 10 65`"
           }
         ]
       },
@@ -408,38 +576,58 @@
         "id": "cse014-3-3",
         "number": "3.3",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which 5 type errors appear verbatim in Exercise 2 and the Test Bank?",
+        "masriGuidingQuestion": "إيه الـ `5` أخطاء بتوع أنواع البيانات اللي بييجوا بالنص في `Exercise 2` وبنك الأسئلة؟",
         "content": "Review these traps until every compile error jumps off the page immediately.",
+        "masriContent": "راجع الفخاخ دي لحد ما تلقط أي **Compile Error** بمجرد ما عينك تقع على السطر.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Chapter 3 Exam Traps",
+            "masriTitle": "فخاخ امتحان الفصل ٣",
             "items": [
               "The Exercise 2 5-line error gauntlet: `uint x = -5;` (signed in unsigned), `float xy = 5.2;` (missing `f`), `byte xyx = 150000;` (> 255), `bool xyc = True;` (capital `T`), `int aa = 5.5;` (`double` into `int`).",
               "`int age = Console.ReadLine();` NEVER compiles—`ReadLine()` returns `string`!",
               "`(double)(a / b)` with `int a, b` is ALWAYS too late—cast BEFORE dividing: `(double)a / b`.",
               "Unchecked integer overflow (`CSE014.pdf` Ch. 3.4): adding 1 to `int.MaxValue` (`2,147,483,647`) wraps around to `int.MinValue` (`-2,147,483,648`) unless inside a `checked` context."
+            ],
+            "masriItems": [
+              "مجموعة الـ `5` أخطاء في `Exercise 2`: `uint x = -5;` (سالب في غير موقّع)، `float xy = 5.2;` (ناقص `f`)، `byte xyx = 150000;` (أكبر من `255`)، `bool xyc = True;` (`T` كابيتال)، `int aa = 5.5;` (`double` في `int`).",
+              "السطر `int age = Console.ReadLine();` عمره ما يعمل **Compile** — لأن `Console.ReadLine()` بترجّع `string`!",
+              "`(double)(a / b)` لما يكون `a` و `b` من نوع `int` دايمًا متأخر — اعمل **Cast** قبل القسمة: `(double)a / b`.",
+              "فيضان الأعداد الصحيحة (**Integer Overflow** في فصل 3.4): جمع `1` على `int.MaxValue` (`2,147,483,647`) بيلف ويرجع لـ `int.MinValue` (`-2,147,483,648`) إلا لو جوّا بلوك `checked`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Chapter 3 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — الفصل ٣",
             "items": [
               {
                 "question": "Which compiles without an explicit cast: `int x = 3.0;`, `double x = 3;`, `bool x = 1;`, or `float x = 3.2;`?",
+                "masriQuestion": "مين في السطور دي بيعمل **Compile** من غير **Explicit Casting**: `int x = 3.0;`، ولا `double x = 3;`، ولا `bool x = 1;`، ولا `float x = 3.2;`؟",
                 "answer": "`double x = 3;`",
-                "explanation": "Widening `int` (3) to `double` (3.0) is safe and implicit; all other three require casts, suffixes, or valid booleans."
+                "masriAnswer": "`double x = 3;`",
+                "explanation": "Widening `int` (3) to `double` (3.0) is safe and implicit; all other three require casts, suffixes, or valid booleans.",
+                "masriExplanation": "التوسيع من `int` (`3`) إلى `double` (`3.0`) آمن وبيحصل تلقائي (**Implicit Casting**)؛ أما التلاتة التانيين فمحتاجين **Cast** أو لاحقة `f` أو قيمة `bool` صحيحة."
               },
               {
                 "question": "What does `Console.WriteLine((int)7.99);` print?",
+                "masriQuestion": "السطر `Console.WriteLine((int)7.99);` هيطبع إيه؟",
                 "answer": "7",
-                "explanation": "Explicit `(int)` casting truncates toward zero; it never rounds up."
+                "masriAnswer": "`7`",
+                "explanation": "Explicit `(int)` casting truncates toward zero; it never rounds up.",
+                "masriExplanation": "التحويل الصريح `(int)` بيقطع الكسر ناحية الصفر (**Truncates**) وعمره ما يقرّب لأعلى."
               },
               {
                 "question": "What method in `Convert` turns a `string` into a `float` (single-precision) in Lab 2?",
+                "masriQuestion": "إيه الدالة في كلاس `Convert` اللي بتحوّل `string` إلى `float` (**Single-Precision**) في `Lab 2`؟",
                 "answer": "`Convert.ToSingle(str)` (or `float.Parse(str)`)",
-                "explanation": "In .NET, `int` = `ToInt32`, `float` = `ToSingle`, and `double` = `ToDouble`."
+                "masriAnswer": "`Convert.ToSingle(str)` (أو `float.Parse(str)`)",
+                "explanation": "In .NET, `int` = `ToInt32`, `float` = `ToSingle`, and `double` = `ToDouble`.",
+                "masriExplanation": "في `.NET`: الـ `int` قصاده `ToInt32`، والـ `float` قصاده `ToSingle`، والـ `double` قصاده `ToDouble`."
               }
             ]
           }
