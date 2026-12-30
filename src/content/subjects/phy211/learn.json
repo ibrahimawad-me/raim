@@ -1548,20 +1548,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 18,
     "relatedDeck": "Deck 4 · Assignments 6–9",
+    "masriTitle": "المحاضرة ٨ · المغناطيسية وقانون فاراداي للحث",
+    "masriSummary": "القوة المغناطيسية على الشحنات المتحركة والأسلاك، المدارات الدائرية، قوة لورنتز، الفيض المغناطيسي، قانون فاراداي ولنز، الحث الذاتي، ومولّدات التيار المتردد.",
+    "examTraps": [
+      "فخ إشارة الشحنة: مقدار القوة المغناطيسية `F_B = |q|vB sin θ` مبيعتمدش على إشارة `q` — الإشارة بتقلب الاتجاه بس بـ **Right-Hand Rule**!",
+      "فخ وحدة التردد الزاوي (**Angular Frequency**): عند `60 Hz` بتطلع `ω = 2π(60) = 377 rad/s` — أوعى تقع في الاختيار الخادع `377 Hz`!",
+      "فخ الـ `rpm` في المولّد (**AC Generator**): لازم دايمًا تضرب `rpm × (2π / 60)` عشان تحوّل لـ `rad/s` قبل ما تعوّض في `ε_max = NBAω`.",
+      "لو الملف فيه `N` لفة، الفيض الكلي (**Flux Linkage**) هو `N·B·A·cos θ` — متنساش تضرب في `N` وتحوّل `cm² → 10⁻⁴ m²`."
+    ],
     "sections": [
       {
         "id": "phy211-8-1",
         "number": "8.1",
         "title": "Physical Intuition: Sideways Magnetic Steering & Changing Flux",
+        "masriTitle": "الحدس الفيزيائي: توجيه مغناطيسي جانبي وتغيّر الفيض",
         "guidingQuestion": "Why does a magnetic field never speed up a charge, and why does a stationary magnet inside a coil induce ZERO current?",
+        "masriGuidingQuestion": "ليه المجال المغناطيسي عمره ما بيزوّد سرعة شحنة، وليه مغناطيس ثابت جوا ملف بيولّد تيار بيساوي صفر؟",
         "content": "Magnetic fields behave completely differently from electric fields: they act ONLY on moving charges and always push sideways, perpendicular to velocity.",
+        "masriContent": "المجالات المغناطيسية بتتصرف بشكل مختلف تمامًا عن المجالات الكهربائية: بتأثر بس على الشحنات المتحركة، ودايمًا بتزق بالجنب عمودي على اتجاه السرعة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Steering Wheel vs. Gas Pedal",
+            "masriTitle": "النموذج الذهني: ديريكسيون العربية مقابل دواسة البنزين",
             "body": "An electric field E is a gas pedal—it pushes along the field line even if a charge starts from rest. A magnetic field B is purely a steering wheel: it pushes ONLY when a charge is already moving (and not parallel to B), and always pushes perpendicular to v. Because a perpendicular force bends the path without speeding the particle up, a charge entering a uniform B-field perpendicularly locks into a neat circle of radius r = mv/(qB).\n\nIn Faraday's law, holding a strong magnet still inside a wire loop produces ZERO induced voltage—nature only responds to CHANGE (dΦ_B/dt). Rotating a coil continuously in a magnetic field keeps changing the flux angle θ = ωt, generating smooth sinusoidal AC voltage ε = NBAω sin(ωt).",
-            "keyTakeaway": "Magnetic force requires motion and acts sideways (steering into circular orbits); induced emf requires a CHANGING magnetic flux (dΦ_B/dt ≠ 0)."
+            "masriBody": "المجال الكهربائي `E` عامل زي دواسة البنزين — بيزق الشحنة على خط المجال حتى لو كانت واقفة من السكون. أما المجال المغناطيسي `B` فهو ديريكسيون بس: بيأثر بس لما الشحنة تكون ماشية فعلًا (ومش موازية لـ `B`)، ودايمًا بيزقها عمودي على سرعتها `v` (**Lorentz Force**). وبما إن القوة العمودية بتلف المسار من غير ما تزوّد السرعة، فأي شحنة تدخل مجال `B` منتظم بزاوية عمودية بتلف في دايرة مظبوطة نصف قطرها `r = mv/(|q|B)`.\n\nوفي **Faraday's Law**، لو مسكت مغناطيس قوي جدًا وثبّته جوا ملف سلك من غير حركة، الجهد المستحث هيبقى صفر — الطبيعة بتتفاعل بس مع التغيّر (`dΦ_B/dt`)، وبموجب **Lenz's Law** التيار المستحث دايمًا بيعاكس التغيّر ده. عشان كده تدوير ملف باستمرار جوا مجال مغناطيسي بيغيّر زاوية الفيض `θ = ωt` لحظة بلحظة ويولّد جهد متردد جيبي ناعم `ε = NBAω sin(ωt)`.",
+            "keyTakeaway": "Magnetic force requires motion and acts sideways (steering into circular orbits); induced emf requires a CHANGING magnetic flux (dΦ_B/dt ≠ 0).",
+            "masriKeyTakeaway": "القوة المغناطيسية محتاجة حركة وبتزق بالجنب (فبتعمل مدار دائري)؛ والقوة الدافعة المستحثة محتاجة تغيّر مستمر في الفيض المغناطيسي (`dΦ_B/dt ≠ 0`)."
           }
         ]
       },
@@ -1569,36 +1583,45 @@
         "id": "phy211-8-2",
         "number": "8.2",
         "title": "Core Equations & Formula Picker",
+        "masriTitle": "القوانين الأساسية ودليل اختيار القانون",
         "guidingQuestion": "Which magnetism or induction equation matches charges, wires, orbits, inductors, and generators?",
+        "masriGuidingQuestion": "إيه قانون المغناطيسية أو الحث المناسب للشحنات والأسلاك والمدارات والملفات والمولّدات؟",
         "content": "Keep the four unit identities handy: 1 T = 1 N/(A·m) = 1 Wb/m² = 10⁴ G, and 1 H = 1 V·s/A.",
+        "masriContent": "خلّي تحويلات الوحدات الأربعة دول جاهزين في دماغك دايمًا: `1 T = 1 N/(A·m) = 1 Wb/m² = 10⁴ G`، و `1 H = 1 V·s/A`.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Magnetic Force, Circular Orbit & Wire Force",
+            "masriTitle": "القوة المغناطيسية، المدار الدائري وقوة السلك",
+            "masriNote": "استخدم `F_B = |q|vB sin θ` لشحنة متحركة، وساويها بالقوة المركزية عشان تجيب نصف قطر المدار `r = mv/(|q|B)` لما `v ⊥ B`، واستخدم `F_wire = ILB sin θ` لسلك ماشي فيه تيار `I` جوا مجال `B`.",
             "latex": "F_B = |q|vB\\sin\\theta, \\qquad r = \\frac{mv}{|q|B}, \\qquad F_{\\text{wire}} = ILB\\sin\\theta",
             "symbols": [
-              { "symbol": "F_B", "meaning": "Magnetic force magnitude", "unit": "N" },
-              { "symbol": "B", "meaning": "Magnetic field (1 T = 10⁴ G)", "unit": "T = N/(A·m)" },
-              { "symbol": "r", "meaning": "Circular orbit radius when v ⊥ B", "unit": "m" },
-              { "symbol": "m", "meaning": "Mass (m_e = 9.11×10⁻³¹ kg, m_p = 1.67×10⁻²⁷ kg)", "unit": "kg" },
-              { "symbol": "L", "meaning": "Length of current-carrying wire segment", "unit": "m" }
+              { "symbol": "F_B", "meaning": "Magnetic force magnitude", "masriMeaning": "مقدار القوة المغناطيسية (**Magnetic Force**)", "unit": "N" },
+              { "symbol": "B", "meaning": "Magnetic field (1 T = 10⁴ G)", "masriMeaning": "كثافة المجال المغناطيسي (`1 T = 10⁴ G`)", "unit": "T = N/(A·m)" },
+              { "symbol": "r", "meaning": "Circular orbit radius when v ⊥ B", "masriMeaning": "نصف قطر المدار الدائري لما `v ⊥ B`", "unit": "m" },
+              { "symbol": "m", "meaning": "Mass (m_e = 9.11×10⁻³¹ kg, m_p = 1.67×10⁻²⁷ kg)", "masriMeaning": "كتلة الجسيم (`m_e = 9.11×10⁻³¹ kg`، و `m_p = 1.67×10⁻²⁷ kg`)", "unit": "kg" },
+              { "symbol": "L", "meaning": "Length of current-carrying wire segment", "masriMeaning": "طول جزء السلك اللي ماشي فيه التيار", "unit": "m" }
             ]
           },
           {
             "type": "formula",
             "title": "Magnetic Flux, Faraday's Law, Generator & Self-Inductance",
+            "masriTitle": "الفيض المغناطيسي، قانون فاراداي، المولّد والحث الذاتي",
+            "masriNote": "الإشارة السالبة في **Faraday's Law** (`ε = −N dΦ_B/dt`) والحث الذاتي (`ε_L = −L dI/dt`) هي **Lenz's Law** (الجهد المستحث بيعاكس سبب تغيّره). وللمولّد الدوّار أقصى جهد هو `ε_max = NBAω`.",
             "latex": "\\Phi_B = BA\\cos\\theta, \\qquad \\varepsilon = -N\\frac{d\\Phi_B}{dt}, \\qquad \\varepsilon_{\\max} = NBA\\omega, \\qquad \\varepsilon_L = -L\\frac{dI}{dt}",
             "symbols": [
-              { "symbol": "\\Phi_B", "meaning": "Magnetic flux through one loop (total linkage = NΦ_B)", "unit": "Wb (T·m²)" },
-              { "symbol": "\\omega", "meaning": "Angular speed (ω = 2πf = rpm × 2π/60)", "unit": "rad/s" },
-              { "symbol": "L", "meaning": "Self-inductance", "unit": "H (V·s/A)" }
+              { "symbol": "\\Phi_B", "meaning": "Magnetic flux through one loop (total linkage = NΦ_B)", "masriMeaning": "الفيض المغناطيسي (**Magnetic Flux**) للفة واحدة (الكلي `= NΦ_B`)", "unit": "Wb (T·m²)" },
+              { "symbol": "\\omega", "meaning": "Angular speed (ω = 2πf = rpm × 2π/60)", "masriMeaning": "السرعة الزاوية (`ω = 2πf = rpm × 2π/60`)", "unit": "rad/s" },
+              { "symbol": "L", "meaning": "Self-inductance", "masriMeaning": "معامل الحث الذاتي (**Self-Inductance**)", "unit": "H (V·s/A)" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 8 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٨",
             "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["Moving charge q, speed v, field B, angle θ", "F_B = |q|vB sin θ", "θ = 0° or 180° ⇒ F = 0; sign of q flips direction ONLY"],
               ["Particle orbiting perpendicularly in B", "r = mv / (|q|B)", "Use m_e = 9.11×10⁻³¹ kg for electron, m_p = 1.67×10⁻²⁷ kg for proton"],
@@ -1606,6 +1629,14 @@
               ["N-turn coil total flux (normal parallel to B)", "Φ_total = NBA cos θ", "Convert cm² → ×10⁻⁴ m² and multiply by N turns"],
               ["Rotating AC generator (N, B, A, f or rpm)", "ε_max = NBAω (ω = 2πf)", "Convert rpm → rad/s via × (2π/60); halve diameter for r"],
               ["Inductor L with changing current dI/dt", "|ε_L| = L |dI/dt|", "Convert mH → 10⁻³ H; 1 H = 1 V·s/A"]
+            ],
+            "masriRows": [
+              ["شحنة متحركة `q` وسرعة `v` ومجال `B` وزاوية `θ`", "`F_B = |q|vB sin θ`", "عند `θ = 0°` أو `180°` القوة `F = 0`؛ إشارة `q` بتقلب الاتجاه بس"],
+              ["جسيم بيلف عمودي جوا مجال `B`", "`r = mv / (|q|B)`", "استخدم `m_e = 9.11×10⁻³¹ kg` للإلكترون، و `m_p = 1.67×10⁻²⁷ kg` للبروتون"],
+              ["سلك طوله `L` ماشي فيه تيار جوا `B`", "`F = ILB sin θ`", "سلك شرق-غرب في مجال شمال-جنوب `⇒ θ = 90°` (`sin 90° = 1`)"],
+              ["الفيض الكلي لملف من `N` لفة (العمودي موازي لـ `B`)", "`Φ_total = NBA cos θ`", "حوّل `cm² → ×10⁻⁴ m²` واضرب في عدد اللفات `N`"],
+              ["مولّد AC دوّار (`N`, `B`, `A`, `f` أو `rpm`)", "`ε_max = NBAω` (`ω = 2πf`)", "حوّل `rpm → rad/s` بالضرب في `2π/60`؛ واقسم القطر على `2` عشان `r`"],
+              ["ملف حث `L` والتيار فيه بيتغير بمعدل `dI/dt`", "`|ε_L| = L |dI/dt|`", "حوّل `mH → 10⁻³ H`؛ وافتكر `1 H = 1 V·s/A`"]
             ]
           }
         ]
@@ -1614,14 +1645,19 @@
         "id": "phy211-8-3",
         "number": "8.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you execute electron orbit and rpm-generator problems with zero conversion errors?",
+        "masriGuidingQuestion": "إزاي تحل مسائل مدار الإلكترون ومسائل مولّد الـ `rpm` من غير ولا غلطة تحويل وحدات؟",
         "content": "Attempt both problems cold before expanding the steps.",
+        "masriContent": "جرّب تحل المسألتين بإيدك الأول قبل ما تفتح خطوات الحل.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Electron Circular Orbit Radius (Assignments 6–9, Q14)",
+            "masriTitle": "نصف قطر المدار الدائري لإلكترون (شيت ٦–٩، سؤال ١٤)",
             "problem": "An electron moves at speed v = 2.5 × 10⁶ m/s perpendicular to a uniform B = 3.5 mT magnetic field. Find the radius r of its circular path.",
+            "masriProblem": "إلكترون بيتحرك بسرعة `v = 2.5 × 10⁶ m/s` عمودي على مجال مغناطيسي منتظم `B = 3.5 mT`. احسب نصف قطر مساره الدائري `r`.",
             "steps": [
               "List exact SI values: m_e = 9.11 × 10⁻³¹ kg, |q| = e = 1.60 × 10⁻¹⁹ C, v = 2.5 × 10⁶ m/s, B = 3.5 mT = 3.5 × 10⁻³ T.",
               "Equate magnetic force to centripetal force: |q|vB = mv² / r ⇒ r = mv / (|q|B).",
@@ -1629,12 +1665,22 @@
               "Compute numerator = 2.2775 × 10⁻²⁴ kg·m/s; denominator = 5.60 × 10⁻²² C·T.",
               "Divide: r = 4.067 × 10⁻³ m ≈ 4.1 mm."
             ],
-            "finalAnswer": "r = 4.1 mm"
+            "masriSteps": [
+              "اكتب كل القيم بالـ **SI Units**: `m_e = 9.11 × 10⁻³¹ kg`، `|q| = e = 1.60 × 10⁻¹⁹ C`، `v = 2.5 × 10⁶ m/s`، `B = 3.5 mT = 3.5 × 10⁻³ T`.",
+              "ساوي القوة المغناطيسية بالقوة الجاذبة المركزية (**Centripetal Force**): `|q|vB = mv² / r ⇒ r = mv / (|q|B)`.",
+              "عوّض بالأرقام: `r = (9.11 × 10⁻³¹ kg)(2.5 × 10⁶ m/s) / [(1.60 × 10⁻¹⁹ C)(3.5 × 10⁻³ T)]`.",
+              "احسب البسط `= 2.2775 × 10⁻²⁴ kg·m/s`؛ والمقام `= 5.60 × 10⁻²² C·T`.",
+              "اقسمهم: `r = 4.067 × 10⁻³ m ≈ 4.1 mm`."
+            ],
+            "finalAnswer": "r = 4.1 mm",
+            "masriFinalAnswer": "`r = 4.1 mm`"
           },
           {
             "type": "workedExample",
             "title": "AC Generator Magnetic Field with rpm & Diameter Conversions (Assignments 6–9, Q24)",
+            "masriTitle": "المجال المغناطيسي لمولّد تيار متردد مع تحويلات `rpm` والقطر (شيت ٦–٩، سؤال ٢٤)",
             "problem": "A generator produces ε_max = 170 V while rotating at 3200 rpm. Its N = 1531 circular coils have diameter d = 7.5 cm. Find the required magnetic field B.",
+            "masriProblem": "مولّد (**AC Generator**) بيطلّع أقصى جهد `ε_max = 170 V` وهو بيدور بسرعة `3200 rpm`. عدد لفاته الدائرية `N = 1531` لفة وقطر اللفة `d = 7.5 cm`. احسب المجال المغناطيسي المطلوب `B`.",
             "steps": [
               "Convert angular speed from rpm to rad/s: ω = 3200 × (2π / 60) = 335.10 rad/s.",
               "Convert diameter to radius in meters: r = d / 2 = 7.5 cm / 2 = 3.75 cm = 0.0375 m.",
@@ -1642,7 +1688,15 @@
               "Rearrange ε_max = NBAω for B: B = ε_max / (N A ω).",
               "Substitute: B = 170 / (1531 × 4.418 × 10⁻³ × 335.10) = 170 / 2266.6 = 0.0750 T."
             ],
-            "finalAnswer": "B = 0.075 T"
+            "masriSteps": [
+              "حوّل السرعة الزاوية من `rpm` إلى `rad/s`: `ω = 3200 × (2π / 60) = 335.10 rad/s`.",
+              "حوّل القطر لنصف قطر بالمتر: `r = d / 2 = 7.5 cm / 2 = 3.75 cm = 0.0375 m`.",
+              "احسب مساحة اللفة الدائرية: `A = πr² = π(0.0375 m)² = 4.418 × 10⁻³ m²`.",
+              "هات `B` في طرف من `ε_max = NBAω`: تبقى `B = ε_max / (N A ω)`.",
+              "عوّض: `B = 170 / (1531 × 4.418 × 10⁻³ × 335.10) = 170 / 2266.6 = 0.0750 T`."
+            ],
+            "finalAnswer": "B = 0.075 T",
+            "masriFinalAnswer": "`B = 0.075 T`"
           }
         ]
       },
@@ -1650,38 +1704,58 @@
         "id": "phy211-8-4",
         "number": "8.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which magnetism & induction traps appear in Assignments 6–9?",
+        "masriGuidingQuestion": "إيه فخاخ المغناطيسية والحث اللي بتيجي في شيت ٦–٩؟",
         "content": "Master these four traps to protect easy marks.",
+        "masriContent": "اتقن الفخاخ الأربعة دول عشان تحمي درجات سهلة في الامتحان.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 8 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٨",
             "items": [
               "Sign of charge trap (Q12): Magnitude F_B = |q|vB sin θ does NOT depend on the sign of q—sign only reverses direction!",
               "Angular frequency unit trap (Q19): ω = 2π(60 Hz) = 377 rad/s (watch out for the distractor '377 Hz'!).",
               "Generator rpm trap: ALWAYS multiply rpm by 2π / 60 to get rad/s before using ε_max = NBAω.",
               "Total flux through an N-turn coil is N·B·A·cos θ (remember to multiply by N and convert cm² → 10⁻⁴ m²)."
+            ],
+            "masriItems": [
+              "فخ إشارة الشحنة (سؤال ١٢): مقدار `F_B = |q|vB sin θ` مبيعتمدش على إشارة `q` — الإشارة بتعكس الاتجاه بس!",
+              "فخ وحدة التردد الزاوي (سؤال ١٩): `ω = 2π(60 Hz) = 377 rad/s` (أوعى تختار الفخ `377 Hz`!).",
+              "فخ `rpm` في المولّد: دايمًا اضرب `rpm` في `2π / 60` عشان تحوّل لـ `rad/s` قبل ما تستخدم `ε_max = NBAω`.",
+              "إجمالي الفيض خلال ملف من `N` لفة هو `N·B·A·cos θ` (افتكر تضرب في `N` وتحوّل `cm² → 10⁻⁴ m²`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 8 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٨",
             "items": [
               {
                 "question": "A 33 mH inductor carries a current increasing at 2.3 A/s. What is the magnitude of the induced emf?",
+                "masriQuestion": "ملف حثه الذاتي `33 mH` بيمر فيه تيار بيزيد بمعدل `2.3 A/s`. مقدار القوة الدافعة المستحثة (**Induced emf**) كام؟",
                 "answer": "76 mV",
-                "explanation": "|ε_L| = L|dI/dt| = (33 × 10⁻³ H)(2.3 A/s) = 0.0759 V = 76 mV."
+                "masriAnswer": "`76 mV`",
+                "explanation": "|ε_L| = L|dI/dt| = (33 × 10⁻³ H)(2.3 A/s) = 0.0759 V = 76 mV.",
+                "masriExplanation": "عوّض في قانون الحث الذاتي: `|ε_L| = L|dI/dt| = (33 × 10⁻³ H)(2.3 A/s) = 0.0759 V = 76 mV`."
               },
               {
                 "question": "What are the SI equivalents of 1 Tesla (T) and 1 Henry (H)?",
+                "masriQuestion": "إيه الوحدات المكافئة لـ `1 Tesla` (`T`) و `1 Henry` (`H`) في **SI Units**؟",
                 "answer": "1 T = 1 N/(A·m) = 1 Wb/m²; 1 H = 1 V·s/A",
-                "explanation": "From F = ILB (T = N/(A·m)) and ε = −L dI/dt (H = V·s/A)."
+                "masriAnswer": "`1 T = 1 N/(A·m) = 1 Wb/m²`؛ و `1 H = 1 V·s/A`",
+                "explanation": "From F = ILB (T = N/(A·m)) and ε = −L dI/dt (H = V·s/A).",
+                "masriExplanation": "من `F = ILB` بتطلع `T = N/(A·m)`، ومن `ε = −L dI/dt` بتطلع `H = V·s/A`."
               },
               {
                 "question": "If both speed v and magnetic field B are doubled at fixed angle 45°, what happens to F_B?",
+                "masriQuestion": "لو كل من السرعة `v` والمجال المغناطيسي `B` اتضاعفوا عند زاوية ثابتة `45°`، إيه اللي يحصل للقوة `F_B`؟",
                 "answer": "It quadruples (4×).",
-                "explanation": "F_B = |q|vB sin θ scales linearly with both v and B: 2 × 2 = 4."
+                "masriAnswer": "بتتضرب في `4` (`4×`).",
+                "explanation": "F_B = |q|vB sin θ scales linearly with both v and B: 2 × 2 = 4.",
+                "masriExplanation": "لأن `F_B = |q|vB sin θ` بتتناسب طرديًا مع كل من `v` و `B`: إذن `2 × 2 = 4`."
               }
             ]
           }
@@ -1698,20 +1772,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 17,
     "relatedDeck": "Deck 4 · Assignments 6–9",
+    "masriTitle": "المحاضرة ٩ · التيار المتردد ودوائر RLC على التوالي",
+    "masriSummary": "إشارات التيار المتردد الجيبية، القيم الفعالة `rms`، المفاعلة الحثية والسعوية، علاقات الطور (`ELI/ICE`)، المعاوقة الكلية `Z`، زاوية الطور، وتردد الرنين.",
+    "examTraps": [
+      "فخ الآلة الحاسبة (**RADIAN MODE TRAP**): لو سبت الآلة على `DEG` وأنت بتحسب `120 sin(377 × 3×10⁻³)` هتطلع `2.37 V` وده اختيار فخ مزروع في الامتحان! حوّل الآلة لـ `RAD` دايمًا مع `sin(ωt)`.",
+      "فخ `ω` مقابل `f`: في `v(t) = 120 sin(60t)` الرقم `60` هو `ω` (`rad/s`) مش التردد `f` — عشان تجيب `f` اقسم على `2π` (`60 / 2π = 9.5 Hz`)!",
+      "فخ إشارة زاوية الطور (**Phase Angle**): لما `X_C > X_L` الفرق `(X_L − X_C)` بيكون سالب، فزاوية الطور `φ` لازم تطلع سالبة (مثلًا `−37°` مش `+37°`).",
+      "الرنين (**Resonance Frequency**) بيحصل لما `X_L = X_C` (`ω₀ = 1/√(LC)`)، وعندها `Z = R` (أقل معاوقة وأعلى تيار) ومعامل القدرة (**Power Factor**) `cos φ = 1`."
+    ],
     "sections": [
       {
         "id": "phy211-9-1",
         "number": "9.1",
         "title": "Physical Intuition: Frequency Filters & Phasor Triangles",
+        "masriTitle": "الحدس الفيزيائي: فلاتر التردد ومثلث المتجهات الدوّارة",
         "guidingQuestion": "Why can't you just add R + X_L + X_C directly in an AC circuit?",
+        "masriGuidingQuestion": "ليه مينفعش تجمع `R + X_L + X_C` جمع جبري عادي في دايرة تيار متردد؟",
         "content": "In AC circuits, voltage and current oscillate sinusoidally at angular frequency ω = 2πf. Resistors, inductors, and capacitors reach their peak voltages at different moments in each cycle.",
+        "masriContent": "في دوائر التيار المتردد (**AC Circuits**)، الجهد والتيار بيتذبذبوا بشكل جيبي بتردد زاوي `ω = 2πf`. المقاومة والملف والمكثف مبيوصلوش لقمة جهدهم في نفس اللحظة جوا الدورة الواحدة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: ELI the ICE Man & a Right Triangle",
+            "masriTitle": "النموذج الذهني: قاعدة ELI / ICE ومثلث فيثاغورس",
             "body": "An inductor fights rapid current changes, so its opposition X_L = ωL GROWS at high frequency and its current LAGS voltage by 90° ('ELI': voltage E before current I in L). A capacitor charges and discharges rapidly at high frequency, so its opposition X_C = 1/(ωC) SHRINKS at high frequency and its current LEADS voltage by 90° ('ICE': current I before voltage E in C).\n\nBecause inductor voltage points +90° (straight up) and capacitor voltage points −90° (straight down), they directly CANCEL each other to (X_L − X_C), sitting perpendicular to horizontal resistor R. That is why total impedance Z = √[R² + (X_L − X_C)²] uses Pythagoras—and at resonance (X_L = X_C), they cancel completely, leaving Z_min = R and maximum current!",
-            "keyTakeaway": "Inductors block high f (I lags V by 90°); capacitors block low f (I leads V by 90°); series RLC impedance is the hypotenuse Z = √[R² + (X_L − X_C)²]."
+            "masriBody": "الملف (**Inductor**) بيقاوم التغير السريع في التيار، فمفاعلته `X_L = ωL` بتكبر مع التردد العالي وتياره بيتأخر عن الجهد بـ `90°` (افتكر `ELI`: الجهد `E` قبل التيار `I` في الملف `L`). أما المكثف (**Capacitor**) فبيشحن ويفرّغ بسرعة في التردد العالي، فمفاعلته `X_C = 1/(ωC)` بتصغر مع التردد العالي وتياره بيسبق الجهد بـ `90°` (افتكر `ICE`: التيار `I` قبل الجهد `E` في المكثف `C`).\n\nوعشان جهد الملف بيشاور لفوق (`+90°`) وجهد المكثف بيشاور لتحت (`−90°`)، الاتنين بيطرحوا من بعض مباشرةً ويدّونا `(X_L − X_C)` عمودي على المقاومة الأفقية `R`. عشان كده المعاوقة الكلية (**Impedance**) بتتحسب بفيثاغورس `Z = √[R² + (X_L − X_C)²]` — وعند **Resonance** (`X_L = X_C`) بيطيروا بعض تمامًا ويتبقى أقل معاوقة `Z_min = R` وأكبر تيار في الدايرة!",
+            "keyTakeaway": "Inductors block high f (I lags V by 90°); capacitors block low f (I leads V by 90°); series RLC impedance is the hypotenuse Z = √[R² + (X_L − X_C)²].",
+            "masriKeyTakeaway": "الملفات بتصدّ التردد العالي (`I` يتأخر `90°`)؛ والمكثفات بتصدّ التردد المنخفض (`I` يسبق `90°`)؛ والمعاوقة الكلية هي الوتر `Z = √[R² + (X_L − X_C)²]`."
           }
         ]
       },
@@ -1719,41 +1807,57 @@
         "id": "phy211-9-2",
         "number": "9.2",
         "title": "Core AC Equations, Phase Table & Formula Picker",
+        "masriTitle": "معادلات التيار المتردد الأساسية ودليل اختيار القانون",
         "guidingQuestion": "How do rms values, reactances, impedance, phase angle, and resonance connect?",
+        "masriGuidingQuestion": "إزاي القيم الفعالة `rms` والمفاعلات والمعاوقة وزاوية الطور والرنين بيتربطوا ببعض؟",
         "content": "AC voltmeters and ammeters always display rms values (V_max / √2 ≈ 0.707 V_max).",
+        "masriContent": "أجهزة الفولتميتر والأميتر بتاعة التيار المتردد دايمًا بتقرا القيم الفعالة **RMS Values** (`V_max / √2 ≈ 0.707 V_max`).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Sinusoidal AC, RMS Values & Reactances",
+            "masriTitle": "جهد التيار المتردد الجيبي، القيم الفعالة والمفاعلات",
+            "masriNote": "من معادلة الجهد اللحظي `Δv(t) = ΔV_max sin(ωt)` بتطلّع `V_max` و `ω` مباشرة. اقسم `V_max` على `√2` عشان تجيب `V_rms`، واحسب `X_L = 2πfL` للملف و `X_C = 1/(2πfC)` للمكثف (الاتنين وحدتهم `Ω`).",
             "latex": "\\Delta v(t) = \\Delta V_{\\max}\\sin(\\omega t), \\quad V_{\\text{rms}} = \\frac{V_{\\max}}{\\sqrt{2}}, \\quad X_L = 2\\pi f L, \\quad X_C = \\frac{1}{2\\pi f C}",
             "symbols": [
-              { "symbol": "\\omega", "meaning": "Angular frequency (ω = 2πf = 2π/T)", "unit": "rad/s" },
-              { "symbol": "V_{\\text{rms}}", "meaning": "Root-mean-square voltage (0.707 V_max)", "unit": "V" },
-              { "symbol": "X_L", "meaning": "Inductive reactance", "unit": "Ω" },
-              { "symbol": "X_C", "meaning": "Capacitive reactance", "unit": "Ω" }
+              { "symbol": "\\omega", "meaning": "Angular frequency (ω = 2πf = 2π/T)", "masriMeaning": "التردد الزاوي (`ω = 2πf = 2π/T`)", "unit": "rad/s" },
+              { "symbol": "V_{\\text{rms}}", "meaning": "Root-mean-square voltage (0.707 V_max)", "masriMeaning": "الجهد الفعّال (**RMS Voltage** `= 0.707 V_max`)", "unit": "V" },
+              { "symbol": "X_L", "meaning": "Inductive reactance", "masriMeaning": "المفاعلة الحثية (**Inductive Reactance**)", "unit": "Ω" },
+              { "symbol": "X_C", "meaning": "Capacitive reactance", "masriMeaning": "المفاعلة السعوية (**Capacitive Reactance**)", "unit": "Ω" }
             ]
           },
           {
             "type": "formula",
             "title": "Series RLC Impedance, Phase Constant & Resonance",
+            "masriTitle": "معاوقة دائرة RLC توالي، زاوية الطور وتردد الرنين",
+            "masriNote": "المعاوقة الكلية `Z` هي اللي بتقسّم عليها `V_rms` عشان تجيب `I_rms = V_rms / Z`. دايمًا ابدأ بـ `X_L` في `(X_L − X_C)` عشان إشارة زاوية الطور `φ` تطلع صح (ومعامل القدرة **Power Factor** هو `cos φ = R/Z`).",
             "latex": "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\varphi = \\tan^{-1}\\!\\left(\\frac{X_L - X_C}{R}\\right), \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}",
             "symbols": [
-              { "symbol": "Z", "meaning": "Total series RLC impedance (I_rms = V_rms / Z)", "unit": "Ω" },
-              { "symbol": "\\varphi", "meaning": "Phase angle (+ if X_L > X_C, − if X_C > X_L)", "unit": "deg / rad" },
-              { "symbol": "\\omega_0", "meaning": "Resonance angular frequency (X_L = X_C, Z = R)", "unit": "rad/s" }
+              { "symbol": "Z", "meaning": "Total series RLC impedance (I_rms = V_rms / Z)", "masriMeaning": "المعاوقة الكلية (**Impedance** — ومنها `I_rms = V_rms / Z`)", "unit": "Ω" },
+              { "symbol": "\\varphi", "meaning": "Phase angle (+ if X_L > X_C, − if X_C > X_L)", "masriMeaning": "زاوية الطور (**Phase Angle**: موجبة لو `X_L > X_C` وسالبة لو `X_C > X_L`)", "unit": "deg / rad" },
+              { "symbol": "\\omega_0", "meaning": "Resonance angular frequency (X_L = X_C, Z = R)", "masriMeaning": "التردد الزاوي للرنين (**Resonance Frequency** عند `X_L = X_C` و `Z = R`)", "unit": "rad/s" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 9 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٩",
             "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["v(t) = V_max sin(ωt) and time t", "Plug t directly into sin(ωt)", "SET CALCULATOR TO RADIANS! ωt is in radians!"],
               ["v(t) = 120 sin(60t), find V_rms and f", "V_rms = 120/√2; f = ω/(2π) = 60/(2π)", "The coefficient of t is ω (rad/s), NOT frequency f!"],
               ["Capacitor C, V_rms, f (find X_C or I_rms)", "X_C = 1/(2πfC); I_rms = V_rms / X_C", "Convert μF → 10⁻⁶ F"],
               ["Inductor L, V_rms, f (find X_L or I_rms)", "X_L = 2πfL; I_rms = V_rms / X_L", "Convert mH → 10⁻³ H"],
               ["Series RLC values R, X_L, X_C", "Z = √[R² + (X_L − X_C)²]; φ = tan⁻¹((X_L − X_C)/R)", "X_L goes FIRST in (X_L − X_C); if X_C > X_L then φ < 0"]
+            ],
+            "masriRows": [
+              ["`v(t) = V_max sin(ωt)` وزمن `t`", "عوّض بـ `t` مباشرةً جوا `sin(ωt)`", "اظبط الآلة الحاسبة على **RADIANS**! لأن `ωt` بالراديان!"],
+              ["`v(t) = 120 sin(60t)` وطلب `V_rms` و `f`", "`V_rms = 120/√2`؛ و `f = ω/(2π) = 60/(2π)`", "الرقم المضروب في `t` هو `ω` (`rad/s`) مش التردد `f`!"],
+              ["مكثف `C` و `V_rms` و `f` (وطلب `X_C` أو `I_rms`)", "`X_C = 1/(2πfC)`؛ و `I_rms = V_rms / X_C`", "حوّل `μF → 10⁻⁶ F`"],
+              ["ملف `L` و `V_rms` و `f` (وطلب `X_L` أو `I_rms`)", "`X_L = 2πfL`؛ و `I_rms = V_rms / X_L`", "حوّل `mH → 10⁻³ H`"],
+              ["دايرة RLC توالي فيها `R` و `X_L` و `X_C`", "`Z = √[R² + (X_L − X_C)²]`؛ و `φ = tan⁻¹((X_L − X_C)/R)`", "ابدأ دايمًا بـ `X_L` في `(X_L − X_C)`؛ ولو `X_C > X_L` تبقى `φ < 0`"]
             ]
           }
         ]
@@ -1762,14 +1866,19 @@
         "id": "phy211-9-3",
         "number": "9.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you avoid the radian trap and solve a complete series RLC circuit?",
+        "masriGuidingQuestion": "إزاي تتفادى فخ الراديان وتحل مسألة دائرة `RLC` توالي كاملة من الأول للآخر؟",
         "content": "Work through both problems before opening the solutions.",
+        "masriContent": "حل المسألتين بإيدك الأول قبل ما تكشف الحلول.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Instantaneous AC Voltage & RMS/Frequency Extraction (Assignments 6–9, Q26–27)",
+            "masriTitle": "الجهد اللحظي واستخراج RMS والتردد من معادلة AC (شيت ٦–٩، سؤال ٢٦–٢٧)",
             "problem": "An AC source supplies v(t) = (120 V) sin(377t). Find (a) the instantaneous voltage at t = 3.00 × 10⁻³ s, (b) the rms voltage, and (c) the source frequency f.",
+            "masriProblem": "مصدر تيار متردد بيدّي جهد `v(t) = (120 V) sin(377t)`. احسب (a) الجهد اللحظي عند `t = 3.00 × 10⁻³ s`، و (b) الجهد الفعّال `V_rms`، و (c) تردد المصدر `f`.",
             "steps": [
               "Read parameters directly from v(t) = V_max sin(ωt): V_max = 120 V and ω = 377 rad/s.",
               "For (a), compute the phase angle in RADIANS: ωt = (377 rad/s)(3.00 × 10⁻³ s) = 1.131 rad (equivalent to 1.131 × 180/π = 64.8°).",
@@ -1777,19 +1886,36 @@
               "For (b), divide peak voltage by √2: V_rms = 120 / √2 = 84.85 V ≈ 85 V.",
               "For (c), divide ω by 2π: f = 377 / (2π) = 60.0 Hz (period T = 1/60 s)."
             ],
-            "finalAnswer": "(a) v = 109 V · (b) V_rms = 85 V · (c) f = 60.0 Hz"
+            "masriSteps": [
+              "اقرا المعاملات مباشرةً من `v(t) = V_max sin(ωt)`: عندك `V_max = 120 V` و `ω = 377 rad/s`.",
+              "في المطلوب (a)، احسب زاوية الطور بالراديان (**Radians**): `ωt = (377 rad/s)(3.00 × 10⁻³ s) = 1.131 rad` (بتكافئ بالدرجات `1.131 × 180/π = 64.8°`).",
+              "احسب الـ `sin` والآلة على وضع `RAD`: يطلع `sin(1.131 rad) = 0.9048 ⇒ v = 120 × 0.9048 = 108.6 V ≈ 109 V`.",
+              "في المطلوب (b)، اقسم القيمة العظمى على `√2`: `V_rms = 120 / √2 = 84.85 V ≈ 85 V`.",
+              "في المطلوب (c)، اقسم `ω` على `2π`: `f = 377 / (2π) = 60.0 Hz` (والزمن الدوري `T = 1/60 s`)."
+            ],
+            "finalAnswer": "(a) v = 109 V · (b) V_rms = 85 V · (c) f = 60.0 Hz",
+            "masriFinalAnswer": "(a) `v = 109 V` · (b) `V_rms = 85 V` · (c) `f = 60.0 Hz`"
           },
           {
             "type": "workedExample",
             "title": "Series RLC Impedance, Phase Constant & RMS Current (Assignments 6–9, Q33–34)",
+            "masriTitle": "المعاوقة وزاوية الطور والتيار الفعال في دائرة RLC توالي (شيت ٦–٩، سؤال ٣٣–٣٤)",
             "problem": "A series RLC circuit has resistance R = 40 Ω, inductive reactance X_L = 25 Ω, and capacitive reactance X_C = 55 Ω connected to a 120 V rms source. Find (a) impedance Z, (b) phase constant φ, and (c) rms current I_rms.",
+            "masriProblem": "دايرة **Series RLC** فيها مقاومة `R = 40 Ω`، ومفاعلة حثية `X_L = 25 Ω`، ومفاعلة سعوية `X_C = 55 Ω`، متوصلة بمصدر `120 V rms`. احسب (a) المعاوقة الكلية `Z`، و (b) زاوية الطور `φ`، و (c) التيار الفعّال `I_rms`.",
             "steps": [
               "Compute net reactance difference (always X_L − X_C): X_L − X_C = 25 − 55 = −30 Ω.",
               "Apply Pythagorean impedance formula: Z = √[R² + (X_L − X_C)²] = √[40² + (−30)²] = √(1600 + 900) = √2500 = 50 Ω.",
               "Compute phase angle φ = tan⁻¹[(X_L − X_C) / R] = tan⁻¹(−30 / 40) = tan⁻¹(−0.75) = −36.87° ≈ −37° (negative because X_C > X_L, meaning capacitive).",
               "Compute rms current: I_rms = V_rms / Z = 120 V / 50 Ω = 2.4 A."
             ],
-            "finalAnswer": "(a) Z = 50 Ω · (b) φ = −37° · (c) I_rms = 2.4 A"
+            "masriSteps": [
+              "احسب صافي فرق المفاعلتين (دايمًا `X_L − X_C`): `X_L − X_C = 25 − 55 = −30 Ω`.",
+              "طبّق قانون فيثاغورس للمعاوقة (**Impedance**): `Z = √[R² + (X_L − X_C)²] = √[40² + (−30)²] = √(1600 + 900) = √2500 = 50 Ω`.",
+              "احسب زاوية الطور: `φ = tan⁻¹[(X_L − X_C) / R] = tan⁻¹(−30 / 40) = tan⁻¹(−0.75) = −36.87° ≈ −37°` (سالبة لأن `X_C > X_L` يعني خواص الدايرة سعوية **Capacitive**).",
+              "احسب التيار الفعّال: `I_rms = V_rms / Z = 120 V / 50 Ω = 2.4 A`."
+            ],
+            "finalAnswer": "(a) Z = 50 Ω · (b) φ = −37° · (c) I_rms = 2.4 A",
+            "masriFinalAnswer": "(a) `Z = 50 Ω` · (b) `φ = −37°` · (c) `I_rms = 2.4 A`"
           }
         ]
       },
@@ -1797,38 +1923,58 @@
         "id": "phy211-9-4",
         "number": "9.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What are the top three calculator and conceptual traps in AC circuits?",
+        "masriGuidingQuestion": "إيه أهم فخاخ الآلة الحاسبة والمفاهيم في دوائر التيار المتردد؟",
         "content": "Double-check these before moving to Lecture 10 Optics.",
+        "masriContent": "راجع الفخاخ دي كويس قبل ما تنقل على المحاضرة العاشرة (البصريات).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 9 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٩",
             "items": [
               "RADIAN MODE TRAP (Q26): Leaving your calculator in DEG gives 120 sin(1.131°) = 2.37 V (a planted distractor!). Always switch to RAD for sin(ωt).",
               "ω vs. f trap (Q27): In v(t) = 120 sin(60t), 60 is ω (rad/s), so f = 60 / (2π) = 9.5 Hz—NOT 60 Hz!",
               "Phase sign trap (Q34): When X_C > X_L, (X_L − X_C) is negative, so φ is NEGATIVE (−37°, NOT +37°).",
               "Resonance occurs when X_L = X_C (ω₀ = 1/√(LC)), independent of resistance R."
+            ],
+            "masriItems": [
+              "فخ وضع الراديان (سؤال ٢٦): لو سبت الآلة على `DEG` هتحسب `120 sin(1.131°) = 2.37 V` (وده اختيار فخ في السؤال!). حوّل لـ `RAD` دايمًا مع `sin(ωt)`.",
+              "فخ `ω` مقابل `f` (سؤال ٢٧): في `v(t) = 120 sin(60t)` الرقم `60` هو `ω` (`rad/s`)، إذن `f = 60 / (2π) = 9.5 Hz` — مش `60 Hz`!",
+              "فخ إشارة الطور (سؤال ٣٤): لما `X_C > X_L` الفرق `(X_L − X_C)` سالب، يبقى `φ` سالبة (`−37°` مش `+37°`).",
+              "الرنين (**Resonance**) بيحصل لما `X_L = X_C` (`ω₀ = 1/√(LC)`), ومبيعتمدش على المقاومة `R` خالص."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 9 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٩",
             "items": [
               {
                 "question": "In a purely capacitive AC circuit, how does the current phase compare to the voltage?",
+                "masriQuestion": "في دايرة تيار متردد فيها مكثف بس (**Purely Capacitive**)، علاقة طور التيار بالجهد إيه؟",
                 "answer": "Current LEADS voltage by 90° (π/2 rad).",
-                "explanation": "Remember ICE: I comes before E in a capacitor C; ELI: E comes before I in an inductor L."
+                "masriAnswer": "التيار بيسبق الجهد (**Leads**) بزاوية `90°` (`π/2 rad`).",
+                "explanation": "Remember ICE: I comes before E in a capacitor C; ELI: E comes before I in an inductor L.",
+                "masriExplanation": "افتكر `ICE`: التيار `I` قبل الجهد `E` في المكثف `C`؛ و `ELI`: الجهد `E` قبل التيار `I` في الملف `L`."
               },
               {
                 "question": "What is the capacitive reactance of an 8.00 μF capacitor at 60.0 Hz?",
+                "masriQuestion": "المفاعلة السعوية `X_C` لمكثف `8.00 μF` عند تردد `60.0 Hz` كام؟",
                 "answer": "332 Ω",
-                "explanation": "X_C = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω."
+                "masriAnswer": "`332 Ω`",
+                "explanation": "X_C = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω.",
+                "masriExplanation": "عوّض في القانون: `X_C = 1 / [2π(60.0)(8.00 × 10⁻⁶)] = 331.6 Ω ≈ 332 Ω`."
               },
               {
                 "question": "At what frequency does a 20.0 mH inductor have reactance X_L = 18.8 Ω?",
+                "masriQuestion": "عند أي تردد `f` تكون المفاعلة الحثية لملف `20.0 mH` بتساوي `18.8 Ω`؟",
                 "answer": "150 Hz",
-                "explanation": "f = X_L / (2πL) = 18.8 / [2π(20.0 × 10⁻³)] = 149.6 Hz ≈ 150 Hz."
+                "masriAnswer": "`150 Hz`",
+                "explanation": "f = X_L / (2πL) = 18.8 / [2π(20.0 × 10⁻³)] = 149.6 Hz ≈ 150 Hz.",
+                "masriExplanation": "من `X_L = 2πfL` نحسب `f = X_L / (2πL) = 18.8 / [2π(20.0 × 10⁻³)] = 149.6 Hz ≈ 150 Hz`."
               }
             ]
           }
@@ -1845,20 +1991,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 22,
     "relatedDeck": "Deck 5 · Lecture 10 Optics & Deck 4 Q35–40",
+    "masriTitle": "المحاضرة ١٠ · الموجات الكهرومغناطيسية والبصريات (سؤال الـ ٥ درجات)",
+    "masriSummary": "الطيف الكهرومغناطيسي، الانعكاس وقانون سنل والانعكاس الكلي الداخلي، المرايا الكروية والعدسات الرقيقة، وإتقان مسألة المقالي المضمونة بـ `5` درجات في الفاينل.",
+    "examTraps": [
+      "أوعى تقلب إشارة `f` بين المرايا والعدسات: **Concave Mirror** مجمّعة (`f > 0`) بينما **Concave Lens** مفرّقة (`f < 0`)! و **Convex Mirror** مفرّقة (`f < 0`) بينما **Convex Lens** مجمّعة (`f > 0`).",
+      "فخ الزاوية بين الشعاع الساقط والمنعكس: زاوية السقوط والانعكاس (`θ_i = θ_r = 24°`) بتتقاس من العمودي، فالزاوية الكلية بين الشعاعين `24° + 24° = 48°`!",
+      "لما الضوء يدخل من هوا لمية أو زجاج، التردد `f` بيفضل ثابت تمامًا — اللي بيقل بس هما السرعة `v = c/n` والطول الموجي `λ_n = λ/n`.",
+      "في مسألة المقالي الـ `5` درجات: أوعى تنسى تقلب `1/x_i` في الآخر، ولازم تكتب الأربعة مطالب بوضوح: موضع الصورة `x_i`، التكبير `M`، الاعتدال (مقلوبة/معتدلة)، والطبيعة (حقيقية/تخيلية)."
+    ],
     "sections": [
       {
         "id": "phy211-10-1",
         "number": "10.1",
         "title": "Physical Intuition: Light Rays, Bending & Image Formation",
+        "masriTitle": "الحدس الفيزيائي: انكسار الضوء وتكوين الصور في المرايا والعدسات",
         "guidingQuestion": "Why does light bend at glass/water boundaries, and what separates a Real image from a Virtual image?",
+        "masriGuidingQuestion": "ليه الضوء بينكسر عند حدود الزجاج والمية، وإيه الفرق الحقيقي بين **Real Image** و **Virtual Image**؟",
         "content": "Lecture 10 carries both multiple-choice questions AND the guaranteed 5-mark written essay problem on the final exam. Build the visual intuition first so sign conventions never feel arbitrary.",
+        "masriContent": "المحاضرة العاشرة عليها أسئلة MCQ وكمان المسألة المقالية المضمونة بـ `5` درجات في امتحان الفاينل. افهم الصورة الذهنية الأول عشان قواعد الإشارات تبقى منطقية ومش مجرد حفظ.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Car Tires Entering Mud & Projectors vs. Magnifying Glasses",
+            "masriTitle": "النموذج الذهني: عجل عربية داخل طينة، والبروجكتور مقابل العدسة المكبّرة",
             "body": "When a car drives at an angle from fast pavement (air, n = 1) into sticky mud (water/glass, n > 1), the front tire that hits the mud first slows down while the other tire keeps moving fast—swinging the car TOWARD the normal line. Leaving mud back onto pavement swings it AWAY from the normal. If you leave mud at too steep an angle (θ₁ > θ_c), the beam cannot escape at all and bounces 100% back inside (Total Internal Reflection—how fiber optics pipe light!).\n\nFor lenses and mirrors, a REAL image (x_i > 0) is formed where actual light rays physically cross (like a cinema projector throwing an upside-down image onto a wall—always inverted, M < 0). A VIRTUAL image (x_i < 0) is formed where rays only APPEAR to diverge from when traced backward (like looking through a magnifying glass or a bathroom mirror—always upright, M > 0).",
-            "keyTakeaway": "Across any boundary frequency f stays CONSTANT; for any single lens or mirror, Real (x_i > 0) pairs with Inverted (M < 0), and Virtual (x_i < 0) pairs with Upright (M > 0)."
+            "masriBody": "تخيّل عربية داخلة بميل من أسفلت سريع (الهوا، `n = 1`) لطينة لزجة (مية أو زجاج، `n > 1`): العجلة القدّامية اللي بتلمس الطينة الأول بتبطّأ بينما العجلة التانية لسه سريعة — فتلف العربية وتقرب من العمودي (**Toward the Normal**). ولما تخرج من الطينة للأسفلت بتلف وتبعد عن العمودي. ولو خرجت بزاوية كبيرة زيادة (`θ₁ > θ_c`)، الشعاع ميعرفش يخرج خالص ويرتد `100%` لجوا — وده **Total Internal Reflection** اللي شغالة بيه كابلات **Fiber Optics**!\n\nأما في العدسات والمرايا (**Real vs. Virtual Image**): الصورة الحقيقية (**Real Image**، `x_i > 0`) بتتكون لما أشعة الضوء الفعلية تتقاطع بجد (زي بروجكتور السينما اللي بيرمي صورة مقلوبة على الحيطة — دايمًا مقلوبة `M < 0`). أما الصورة التخيلية (**Virtual Image**، `x_i < 0`) فبتتكون من امتدادات الأشعة لورا (زي العدسة المكبّرة أو مراية الحمام — دايمًا معتدلة `M > 0`).",
+            "keyTakeaway": "Across any boundary frequency f stays CONSTANT; for any single lens or mirror, Real (x_i > 0) pairs with Inverted (M < 0), and Virtual (x_i < 0) pairs with Upright (M > 0).",
+            "masriKeyTakeaway": "عند انتقال الضوء بين أي وسطين التردد `f` بيفضل ثابت؛ ولأي عدسة أو مراية مفردة: حقيقية (`x_i > 0`) دايمًا معاها مقلوبة (`M < 0`)، وتخيلية (`x_i < 0`) دايمًا معاها معتدلة (`M > 0`)."
           }
         ]
       },
@@ -1866,37 +2026,46 @@
         "id": "phy211-10-2",
         "number": "10.2",
         "title": "Core Optics Laws, Sign Conventions & Formula Picker",
+        "masriTitle": "قوانين البصريات الأساسية، قواعد الإشارات ودليل اختيار القانون",
         "guidingQuestion": "Which exact equations and sign rules govern Snell's law, critical angle, mirrors, and thin lenses?",
+        "masriGuidingQuestion": "إيه القوانين وقواعد الإشارات الدقيقة اللي بتحكم **Snell's Law** و **Critical Angle** والمرايا والعدسات الرقيقة؟",
         "content": "Both spherical mirrors and thin lenses share the exact same Gaussian imaging equation—watch only the focal-length sign flip between mirrors and lenses.",
+        "masriContent": "المرايا الكروية والعدسات الرقيقة بيستخدموا نفس معادلة تكوين الصورة بالظبط — بس ركّز في عكس إشارة البُعد البؤري `f` بين المرايا والعدسات.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Light Speed, Photon Energy, Snell's Law & Critical Angle",
+            "masriTitle": "سرعة الضوء، طاقة الفوتون، قانون سنل والزاوية الحرجة",
+            "masriNote": "استخدم **Snell's Law** (`n₁ sin θ₁ = n₂ sin θ₂`) في مسائل الانكسار، و **Critical Angle** (`sin θ_c = n₂ / n₁`) بس لما الضوء يمشي من الوسط الأعلى كثافة ضوئية للأقل (`n₁ > n₂`).",
             "latex": "c = f\\lambda, \\quad E = hf, \\quad n = \\frac{c}{v} = \\frac{\\lambda}{\\lambda_n}, \\quad n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\quad \\sin\\theta_c = \\frac{n_2}{n_1}\\;(n_1 > n_2)",
             "symbols": [
-              { "symbol": "c", "meaning": "Speed of light in vacuum (3.00 × 10⁸)", "unit": "m/s" },
-              { "symbol": "h", "meaning": "Planck's constant (6.63 × 10⁻³⁴)", "unit": "J·s" },
-              { "symbol": "n", "meaning": "Index of refraction (n = 1 vacuum, n > 1 media)", "unit": "dimensionless" },
-              { "symbol": "\\theta_c", "meaning": "Critical angle for total internal reflection (θ₂ = 90°)", "unit": "deg" }
+              { "symbol": "c", "meaning": "Speed of light in vacuum (3.00 × 10⁸)", "masriMeaning": "سرعة الضوء في الفراغ (`3.00 × 10⁸`)", "unit": "m/s" },
+              { "symbol": "h", "meaning": "Planck's constant (6.63 × 10⁻³⁴)", "masriMeaning": "ثابت بلانك (**Planck's Constant** `6.63 × 10⁻³⁴`)", "unit": "J·s" },
+              { "symbol": "n", "meaning": "Index of refraction (n = 1 vacuum, n > 1 media)", "masriMeaning": "معامل الانكسار (**Index of Refraction**: للفراغ `1` وللأوساط `> 1`)", "unit": "dimensionless" },
+              { "symbol": "\\theta_c", "meaning": "Critical angle for total internal reflection (θ₂ = 90°)", "masriMeaning": "الزاوية الحرجة للانعكاس الكلي الداخلي (**Critical Angle** عند `θ₂ = 90°`)", "unit": "deg" }
             ]
           },
           {
             "type": "formula",
             "title": "Mirror/Lens Equation, Magnification & Optical Power (5-Mark Essay Core)",
+            "masriTitle": "معادلة المرايا والعدسات، التكبير وقوة العدسة (قلب سؤال الـ ٥ درجات)",
+            "masriNote": "المعادلة `1/x_o + 1/x_i = 1/f` شغّالة بالسنتيمتر مباشر طالما كل المسافات بالـ `cm`! وبعد ما تجيب `x_i`، عوّض بإشارته جوا `M = −x_i / x_o` عشان تجيب التكبير والاعتدال، وقوة العدسة `F = 100 / f(cm)` بالـ `diopters`.",
             "latex": "\\frac{1}{x_o} + \\frac{1}{x_i} = \\frac{1}{f}, \\qquad M = \\frac{h_i}{h_o} = -\\frac{x_i}{x_o}, \\qquad F = \\frac{100}{f\\,(\\text{cm})}, \\qquad |f_{\\text{mirror}}| = \\frac{R}{2}",
             "symbols": [
-              { "symbol": "x_o", "meaning": "Object distance (always positive for single lens/mirror)", "unit": "cm or m" },
-              { "symbol": "x_i", "meaning": "Image distance (+ Real, − Virtual)", "unit": "cm or m" },
-              { "symbol": "f", "meaning": "Focal length (+ converging, − diverging)", "unit": "cm or m" },
-              { "symbol": "M", "meaning": "Magnification (+ Upright, − Inverted)", "unit": "dimensionless" },
-              { "symbol": "F", "meaning": "Lens optical power", "unit": "m⁻¹ (diopters)" }
+              { "symbol": "x_o", "meaning": "Object distance (always positive for single lens/mirror)", "masriMeaning": "بُعد الجسم عن العدسة أو المراية (دايمًا موجب في النظام المفرد)", "unit": "cm or m" },
+              { "symbol": "x_i", "meaning": "Image distance (+ Real, − Virtual)", "masriMeaning": "بُعد الصورة (`+` حقيقية **Real**، و `−` تخيلية **Virtual**)", "unit": "cm or m" },
+              { "symbol": "f", "meaning": "Focal length (+ converging, − diverging)", "masriMeaning": "البُعد البؤري (**Focal Length**: `+` مجمّعة، `−` مفرّقة)", "unit": "cm or m" },
+              { "symbol": "M", "meaning": "Magnification (+ Upright, − Inverted)", "masriMeaning": "التكبير (**Magnification**: `+` معتدلة، `−` مقلوبة)", "unit": "dimensionless" },
+              { "symbol": "F", "meaning": "Lens optical power", "masriMeaning": "القوة الضوئية للعدسة (**Optical Power**)", "unit": "m⁻¹ (diopters)" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 10 Sign-Convention & Formula Picker",
+            "masriTitle": "دليل قواعد الإشارات والقوانين — المحاضرة ١٠",
             "headers": ["If the exam gives you...", "Sign / Formula Rule", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "قاعدة الإشارة / القانون", "خلي بالك من الفخ ده"],
             "rows": [
               ["Convex (converging) lens OR Concave mirror", "f > 0 (positive)", "Can form Real OR Virtual images depending on x_o vs. f"],
               ["Concave (diverging) lens OR Convex mirror", "f < 0 (negative)", "ALWAYS forms Virtual, Upright, Reduced image"],
@@ -1904,6 +2073,14 @@
               ["Computed x_i < 0", "VIRTUAL image (تخيلية)", "Same side as object for lens / behind mirror"],
               ["Computed M < 0 vs. M > 0", "M < 0 Inverted (مقلوبة) · M > 0 Upright (معتدلة)", "|M| > 1 enlarged, |M| < 1 reduced, |M| = 1 same size"],
               ["Critical angle θ_c between two media", "sin θ_c = n_smaller / n_larger", "Light MUST start in the denser medium (n₁ > n₂)"]
+            ],
+            "masriRows": [
+              ["عدسة محدّبة (**Convex Lens**) أو مراية مقعّرة (**Concave Mirror**)", "`f > 0` (موجب — مجمّعة)", "ممكن تكوّن صورة حقيقية أو تخيلية حسب `x_o` مقارنة بـ `f`"],
+              ["عدسة مقعّرة (**Concave Lens**) أو مراية محدّبة (**Convex Mirror**)", "`f < 0` (سالب — مفرّقة)", "دايمًا بتكوّن صورة تخيلية (**Virtual**)، معتدلة (**Upright**)، ومصغّرة"],
+              ["طلع معاك `x_i > 0`", "صورة حقيقية (**Real Image**)", "في الجهة المقابلة للعدسة / قدام المراية"],
+              ["طلع معاك `x_i < 0`", "صورة تخيلية (**Virtual Image**)", "في نفس جهة الجسم للعدسة / خلف المراية"],
+              ["طلع معاك `M < 0` مقابل `M > 0`", "`M < 0` مقلوبة (**Inverted**) · `M > 0` معتدلة (**Upright**)", "`|M| > 1` مكبّرة، `|M| < 1` مصغّرة، `|M| = 1` نفس الحجم"],
+              ["الزاوية الحرجة `θ_c` بين وسطين", "`sin θ_c = n_smaller / n_larger`", "الضوء لازم يبدأ في الوسط الأكبر كثافة (`n₁ > n₂`)"]
             ]
           }
         ]
@@ -1912,14 +2089,19 @@
         "id": "phy211-10-3",
         "number": "10.3",
         "title": "Zero-Skip 5-Mark Essay Walkthroughs (All 3 Converging Cases)",
+        "masriTitle": "حلول كاملة لسؤال الـ ٥ درجات المقالي (التلات حالات للعدسة المجمّعة)",
         "guidingQuestion": "How do you structure every line of the 5-mark written Optics problem to guarantee 5/5 full credit?",
+        "masriGuidingQuestion": "إزاي تكتب كل سطر في مسألة البصريات المقالية عشان تضمن `5/5` الدرجة النهائية؟",
         "content": "On the final exam, ALWAYS label all 4 graded outputs cleanly: (a) Image position x_i, (b) Magnification M, (c) Orientation (Inverted vs. Upright), and (d) Nature (Real vs. Virtual). Practice all three object zones below.",
+        "masriContent": "في الفاينل لازم تكتب الأربعة مطالب اللي عليهم الدرجات بوضوح وترقيم: (a) موضع الصورة `x_i`، (b) التكبير `M`، (c) الوضع/الاعتدال (**Inverted** vs. **Upright**)، و (d) الطبيعة (**Real** vs. **Virtual**). اتدرّب على التلات مناطق للجسم تحت.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "5-Mark Essay Case 1 · Object Beyond 2f (Converging Lens)",
+            "masriTitle": "حالة ١ لسؤال الـ ٥ درجات · الجسم أبعد من `2f` (عدسة مجمّعة)",
             "problem": "An object is placed x_o = 30 cm to the left of a converging (convex) lens with focal length f = +10 cm (notice x_o > 2f = 20 cm). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "masriProblem": "جسم محطوط على بُعد `x_o = 30 cm` شمال عدسة مجمّعة (**Converging Lens**) بُعدها البؤري `f = +10 cm` (لاحظ إن `x_o > 2f = 20 cm`). احسب: (a) موضع الصورة `x_i`، (b) التكبير `M`، (c) الاعتدال (**Orientation**)، و (d) طبيعة الصورة (**Nature**).",
             "steps": [
               "List given values with signs (all distances in cm, so keep cm consistently): x_o = +30 cm, f = +10 cm (converging lens).",
               "(a) Image position — write thin lens equation: 1/x_o + 1/x_i = 1/f ⇒ 1/x_i = 1/f − 1/x_o = 1/10 − 1/30.",
@@ -1928,12 +2110,23 @@
               "(c) Orientation — because M = −0.5 < 0 (negative), the image is Inverted (مقلوبة).",
               "(d) Nature — because x_i = +15 cm > 0 (positive, on the transmitted side), the image is Real (حقيقية)."
             ],
-            "finalAnswer": "(a) x_i = +15 cm (opposite side) · (b) M = −0.5 (reduced) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)"
+            "masriSteps": [
+              "اكتب المعطيات بالإشارات (كل المسافات بالـ `cm` فخليك على `cm` للاخر): `x_o = +30 cm`، و `f = +10 cm` (**Converging Lens**).",
+              "(a) موضع الصورة — اكتب معادلة العدسة الرقيقة: `1/x_o + 1/x_i = 1/f ⇒ 1/x_i = 1/f − 1/x_o = 1/10 − 1/30`.",
+              "وحّد المقام على `30`: `1/x_i = (3 − 1) / 30 = 2/30 = 1/15` ← اقلب الكسر تطلع `x_i = +15 cm` (على بُعد `15 cm` في الجهة المقابلة للجسم).",
+              "(b) التكبير — عوّض بـ `x_i` و `x_o` في `M = −x_i / x_o`: تطلع `M = −(+15 cm) / (30 cm) = −0.5` (الصورة نص طول الجسم — مصغّرة **Reduced**).",
+              "(c) الاعتدال (**Orientation**) — بما إن `M = −0.5 < 0` (سالب)، إذن الصورة مقلوبة (**Inverted**).",
+              "(d) الطبيعة (**Nature**) — بما إن `x_i = +15 cm > 0` (موجب في جهة الأشعة النافذة)، إذن الصورة حقيقية (**Real**)."
+            ],
+            "finalAnswer": "(a) x_i = +15 cm (opposite side) · (b) M = −0.5 (reduced) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)",
+            "masriFinalAnswer": "(a) `x_i = +15 cm` (الجهة المقابلة) · (b) `M = −0.5` (مصغّرة) · (c) مقلوبة (**Inverted**) · (d) حقيقية (**Real**)"
           },
           {
             "type": "workedExample",
             "title": "5-Mark Essay Case 2 · Object Between f and 2f (Exact Lecture 10, Ex. 3)",
+            "masriTitle": "حالة ٢ لسؤال الـ ٥ درجات · الجسم بين `f` و `2f` (مثال ٣ في المحاضرة ١٠)",
             "problem": "An object is placed x_o = 12 cm to the left of a converging lens that has focal length f = +8 cm (notice f < x_o < 2f). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "masriProblem": "جسم محطوط على بُعد `x_o = 12 cm` شمال عدسة مجمّعة بُعدها البؤري `f = +8 cm` (لاحظ إن `f < x_o < 2f`). احسب: (a) موضع الصورة `x_i`، (b) التكبير `M`، (c) الاعتدال، و (d) طبيعة الصورة.",
             "steps": [
               "List given values with signs: x_o = +12 cm, f = +8 cm (converging lens; 2f = 16 cm).",
               "(a) Image position — apply thin lens equation: 1/12 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/12.",
@@ -1942,12 +2135,23 @@
               "(c) Orientation — since M = −2 < 0, the image is Inverted (مقلوبة).",
               "(d) Nature — since x_i = +24 cm > 0, the image is Real (حقيقية)."
             ],
-            "finalAnswer": "(a) x_i = +24 cm (opposite side) · (b) M = −2 (enlarged 2×) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)"
+            "masriSteps": [
+              "اكتب المعطيات بالإشارات: `x_o = +12 cm`، و `f = +8 cm` (عدسة مجمّعة؛ وعندك `2f = 16 cm`).",
+              "(a) موضع الصورة — طبّق معادلة العدسة الرقيقة: `1/12 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/12`.",
+              "وحّد المقام على `24`: `1/x_i = (3 − 2) / 24 = 1/24` ← اقلب الكسر تطلع `x_i = +24 cm` (`24 cm` في الجهة المقابلة من العدسة).",
+              "(b) التكبير — احسب `M = −x_i / x_o = −(+24 cm) / (12 cm) = −2` (الصورة مكبّرة مرتين `2×`).",
+              "(c) الاعتدال — بما إن `M = −2 < 0`، إذن الصورة مقلوبة (**Inverted**).",
+              "(d) الطبيعة — بما إن `x_i = +24 cm > 0`، إذن الصورة حقيقية (**Real**)."
+            ],
+            "finalAnswer": "(a) x_i = +24 cm (opposite side) · (b) M = −2 (enlarged 2×) · (c) Inverted (مقلوبة) · (d) Real (حقيقية)",
+            "masriFinalAnswer": "(a) `x_i = +24 cm` (الجهة المقابلة) · (b) `M = −2` (مكبّرة `2×`) · (c) مقلوبة (**Inverted**) · (d) حقيقية (**Real**)"
           },
           {
             "type": "workedExample",
             "title": "5-Mark Essay Case 3 · Object Inside f (Exact Lecture 10, Ex. 4)",
+            "masriTitle": "حالة ٣ لسؤال الـ ٥ درجات · الجسم جوّا البُعد البؤري `f` (مثال ٤ في المحاضرة ١٠)",
             "problem": "The object in the previous problem is moved closer to the f = +8 cm converging lens so that x_o = 6 cm (inside the focal point, x_o < f). Determine: (a) image position x_i, (b) magnification M, (c) orientation, and (d) nature of the image.",
+            "masriProblem": "حرّكنا الجسم في المسألة اللي فاتت وقربناه للعدسة المجمّعة (`f = +8 cm`) بحيث بقى `x_o = 6 cm` (جوّا البؤرة `x_o < f`). احسب: (a) موضع الصورة `x_i`، (b) التكبير `M`، (c) الاعتدال، و (d) طبيعة الصورة.",
             "steps": [
               "List given values with signs: x_o = +6 cm, f = +8 cm (converging lens acting as a magnifying glass).",
               "(a) Image position — apply thin lens equation: 1/6 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/6.",
@@ -1956,7 +2160,16 @@
               "(c) Orientation — since M = +4 > 0 (positive), the image is Upright / Erect (معتدلة).",
               "(d) Nature — since x_i = −24 cm < 0 (negative), the image is Virtual (تخيلية)."
             ],
-            "finalAnswer": "(a) x_i = −24 cm (same side as object) · (b) M = +4 (enlarged 4×) · (c) Upright (معتدلة) · (d) Virtual (تخيلية)"
+            "masriSteps": [
+              "اكتب المعطيات بالإشارات: `x_o = +6 cm`، و `f = +8 cm` (هنا العدسة المجمّعة شغالة كعدسة مكبّرة **Magnifying Glass**).",
+              "(a) موضع الصورة — طبّق معادلة العدسة الرقيقة: `1/6 + 1/x_i = 1/8 ⇒ 1/x_i = 1/8 − 1/6`.",
+              "وحّد المقام على `24`: `1/x_i = (3 − 4) / 24 = −1/24` ← اقلب الكسر تطلع `x_i = −24 cm` (الإشارة السالبة معناها على بُعد `24 cm` في نفس جهة الجسم).",
+              "(b) التكبير — احسب `M = −x_i / x_o = −(−24 cm) / (6 cm) = +4` (الصورة مكبّرة `4` مرات `4×`).",
+              "(c) الاعتدال — بما إن `M = +4 > 0` (موجب)، إذن الصورة معتدلة (**Upright / Erect**).",
+              "(d) الطبيعة — بما إن `x_i = −24 cm < 0` (سالب)، إذن الصورة تخيلية (**Virtual**)."
+            ],
+            "finalAnswer": "(a) x_i = −24 cm (same side as object) · (b) M = +4 (enlarged 4×) · (c) Upright (معتدلة) · (d) Virtual (تخيلية)",
+            "masriFinalAnswer": "(a) `x_i = −24 cm` (نفس جهة الجسم) · (b) `M = +4` (مكبّرة `4×`) · (c) معتدلة (**Upright**) · (d) تخيلية (**Virtual**)"
           }
         ]
       },
@@ -1964,39 +2177,60 @@
         "id": "phy211-10-4",
         "number": "10.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which Optics traps appear in Lecture 10 MCQs and the 5-mark written problem?",
+        "masriGuidingQuestion": "إيه فخاخ البصريات اللي بتتكرر في MCQ المحاضرة ١٠ وفي مسألة المقالي الـ ٥ درجات؟",
         "content": "Review every trap below—this single checklist protects both MCQ and essay marks.",
+        "masriContent": "راجع كل فخ تحت — القائمة دي لوحدها بتحمي درجاتك في الـ MCQ والمقالي مع بعض.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 10 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ١٠",
             "items": [
               "NEVER invert the mirror/lens flip: Concave MIRROR is converging (f > 0), whereas Concave LENS is diverging (f < 0). Convex MIRROR is diverging (f < 0), whereas Convex LENS is converging (f > 0).",
               "Angle between incident and reflected ray (Assignments 6–9 Q36): θ_i = θ_r = 24° is measured from the NORMAL, so total angle between the two rays is 24° + 24° = 48°!",
               "Frequency stays CONSTANT when light enters water/glass—ONLY speed v = c/n and wavelength λ_n = λ/n decrease.",
               "In fiber optics, the outer cladding MUST have a LOWER refractive index than the inner core (n_core > n_cladding).",
               "In the 5-mark essay, forgetting to flip 1/x_i at the end or forgetting to write all 4 parts (x_i, M, Orientation, Nature) costs easy marks."
+            ],
+            "masriItems": [
+              "أوعى تلخبط عكس المرايا والعدسات: **Concave Mirror** مجمّعة (`f > 0`) بينما **Concave Lens** مفرّقة (`f < 0`). و **Convex Mirror** مفرّقة (`f < 0`) بينما **Convex Lens** مجمّعة (`f > 0`).",
+              "الزاوية بين الشعاع الساقط والمنعكس (شيت ٦–٩، سؤال ٣٦): الزاوية `θ_i = θ_r = 24°` بتتقاس من العمودي (**Normal**)، فالزاوية الكلية بين الشعاعين `24° + 24° = 48°`!",
+              "التردد `f` بيفضل ثابت لما الضوء يدخل مية أو زجاج — بس السرعة `v = c/n` والطول الموجي `λ_n = λ/n` هما اللي بيقلوا.",
+              "في الألياف الضوئية (**Fiber Optics**)، الغلاف الخارجي (**Cladding**) لازم معامل انكساره يكون أقل من القلب الداخلي (**Core**) يعني `n_core > n_cladding`.",
+              "في سؤال المقالي الـ `5` درجات، نسيان قلب الكسر `1/x_i` في الآخر أو نسيان كتابة الأربعة مطالب (`x_i`, `M`, الاعتدال، الطبيعة) بيضيّع درجات مضمونة."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 10 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ١٠",
             "items": [
               {
                 "question": "A convex mirror has radius of curvature R = 10 cm. What is its focal length f?",
+                "masriQuestion": "مراية محدّبة (**Convex Mirror**) نصف قطر تكورها `R = 10 cm`. بُعدها البؤري `f` كام؟",
                 "answer": "−5.0 cm",
-                "explanation": "|f| = R / 2 = 5.0 cm, and a convex mirror is diverging so f is negative (−5.0 cm)."
+                "masriAnswer": "`−5.0 cm`",
+                "explanation": "|f| = R / 2 = 5.0 cm, and a convex mirror is diverging so f is negative (−5.0 cm).",
+                "masriExplanation": "مقدار البُعد البؤري `|f| = R / 2 = 5.0 cm`، ولأن **Convex Mirror** مفرّقة فإشارة `f` سالبة (`−5.0 cm`)."
               },
               {
                 "question": "What is the critical angle θ_c for diamond (n = 2.42) in air (n = 1.00)?",
+                "masriQuestion": "إيه هي **Critical Angle** (`θ_c`) للماس (`n = 2.42`) في الهوا (`n = 1.00`)؟",
                 "answer": "24.4°",
-                "explanation": "sin θ_c = n₂ / n₁ = 1.00 / 2.42 = 0.4132 ⇒ θ_c = sin⁻¹(0.4132) = 24.4°."
+                "masriAnswer": "`24.4°`",
+                "explanation": "sin θ_c = n₂ / n₁ = 1.00 / 2.42 = 0.4132 ⇒ θ_c = sin⁻¹(0.4132) = 24.4°.",
+                "masriExplanation": "عوّض في قانون الزاوية الحرجة: `sin θ_c = n₂ / n₁ = 1.00 / 2.42 = 0.4132 ⇒ θ_c = sin⁻¹(0.4132) = 24.4°`."
               },
               {
                 "question": "What is the optical power F of a converging lens with f = +25 cm?",
+                "masriQuestion": "إيه هي القوة الضوئية `F` (**Optical Power**) لعدسة مجمّعة بُعدها البؤري `f = +25 cm`؟",
                 "answer": "+4.0 m⁻¹ (diopters)",
-                "explanation": "F = 100 / f(cm) = 100 / 25 = +4.0 m⁻¹."
+                "masriAnswer": "`+4.0 m⁻¹` (`diopters`)",
+                "explanation": "F = 100 / f(cm) = 100 / 25 = +4.0 m⁻¹.",
+                "masriExplanation": "عوّض في قانون قوة العدسة: `F = 100 / f(cm) = 100 / 25 = +4.0 m⁻¹`."
               }
             ]
           }
