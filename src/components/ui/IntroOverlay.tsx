@@ -4,8 +4,12 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { INTRO_SESSION_KEY } from "@/lib/storage";
 import { useRaim } from "@/lib/providers";
 
+const INTRO_CAPTION_EN = "4-Year Computer Science Curriculum";
+const INTRO_FOUNDER_EN = "Designed & Built by Ibrahim Awad";
+const INTRO_SKIP_EN = "Skip";
+
 export function IntroOverlay() {
-  const { introReplayNonce, copy, uiLang } = useRaim();
+  const { introReplayNonce } = useRaim();
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [cycleId, setCycleId] = useState(0);
@@ -104,8 +108,8 @@ export function IntroOverlay() {
     <div
       key={cycleId}
       role="presentation"
-      dir={uiLang === "ar" ? "rtl" : "ltr"}
-      lang={uiLang}
+      dir="ltr"
+      lang="en"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-black text-[#F5F5F7] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] no-print ${
         exiting
           ? "opacity-0 scale-[1.025] pointer-events-none"
@@ -118,37 +122,21 @@ export function IntroOverlay() {
         <div dir="ltr" lang="en" className="intro-wordmark select-none">
           Raim
         </div>
-        <p
-          className={`intro-caption mt-5 text-[12px] text-[#98989D] ${
-            uiLang === "ar"
-              ? "tracking-normal"
-              : "font-mono text-[11px] uppercase tracking-[0.22em]"
-          }`}
-        >
-          {copy.intro.caption}
+        <p className="intro-caption mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#98989D]">
+          {INTRO_CAPTION_EN}
         </p>
         <div className="intro-rule my-4" />
-        <p
-          className={`intro-founder text-[#86868B] ${
-            uiLang === "ar"
-              ? "text-[12px] tracking-normal"
-              : "font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em]"
-          }`}
-        >
-          {copy.intro.founder}
+        <p className="intro-founder font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#86868B]">
+          {INTRO_FOUNDER_EN}
         </p>
       </div>
 
       <button
         type="button"
         onClick={dismiss}
-        className={`fixed bottom-6 end-6 z-20 h-8 rounded-full border border-white/15 bg-white/5 px-3.5 text-[11.5px] text-[#98989D] hover:border-white/30 hover:text-[#F5F5F7] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF] ${
-          uiLang === "ar"
-            ? "tracking-normal font-medium"
-            : "font-mono uppercase tracking-[0.1em]"
-        }`}
+        className="fixed bottom-6 right-6 z-20 h-8 rounded-full border border-white/15 bg-white/5 px-3.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#98989D] hover:border-white/30 hover:text-[#F5F5F7] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF]"
       >
-        {copy.intro.skip}
+        {INTRO_SKIP_EN}
       </button>
     </div>
   );

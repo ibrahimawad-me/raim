@@ -4,6 +4,7 @@ export const runtime = "edge";
 
 const MAX_CODE_BYTES = 16 * 1024;
 const MAX_STDIN_BYTES = 4 * 1024;
+const ROSLYN_TIMEOUT_MS = 5000;
 const FETCH_TIMEOUT_MS = 12000;
 const HEDGE_DELAY_MS = 3000;
 
@@ -81,6 +82,24 @@ function writeEdgeCache(key: string, outcome: ProviderExecutionOutcome): void {
     response: { ...outcome.response },
     expiresAt: now + EDGE_CACHE_TTL_MS,
   });
+}
+
+interface RoslynDiagnostic {
+  line?: number;
+  column?: number;
+  code?: string;
+  message?: string;
+  severity?: string;
+}
+
+interface RoslynRunnerResponse {
+  stdout?: string;
+  stderr?: string;
+  exitCode?: number;
+  diagnostics?: RoslynDiagnostic[];
+  durationMs?: number;
+  engine?: string;
+  timedOut?: boolean;
 }
 
 interface GodboltLine {
@@ -219,6 +238,96 @@ async function fetchWithTimeout(
     if (parentSignal) {
       parentSignal.removeEventListener("abort", onParentAbort);
     }
+  }
+}
+
+/**
+ * Fast-path warm in-memory Roslyn microservice (services/csharp-runner).
+ * Activated automatically for C# when CSHARP_RUNNER_URL is configured; returns
+ * null on timeout/5xx/network failure so callers fall back silently to Godbolt/Wandbox.
+ */
+async function runViaRoslynRunner(
+  baseUrl: string,
+  code: string,
+  stdin: string,
+  apiKey?: string,
+  signal?: AbortSignal
+): Promise<ProviderExecutionOutcome | null> {
+  const start = Date.now();
+  const normalizedBase = baseUrl.replace(/\/+$/, "");
+  const endpoint = `${normalizedBase}/run`;
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  if (apiKey) {
+    headers["X-Raim-Runner-Key"] = apiKey;
+  }
+
+  try {
+    const res = await fetchWithTimeout(
+      endpoint,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ code, stdin }),
+      },
+      ROSLYN_TIMEOUT_MS,
+      signal
+    );
+
+    if (!res.ok) {
+      console.warn(`[compile] Roslyn runner (${normalizedBase}) HTTP ${res.status}`);
+      return null;
+    }
+
+    const data = (await res.json()) as RoslynRunnerResponse;
+    const wallMs = Math.max(1, Date.now() - start);
+    const runtimeMs =
+      typeof data.durationMs === "number" && data.durationMs > 0
+        ? Math.round(data.durationMs)
+        : wallMs;
+
+    const timedOut = Boolean(data.timedOut);
+    const diagnostics = Array.isArray(data.diagnostics) ? data.diagnostics : [];
+    const formattedDiagnostics = diagnostics
+      .filter((d) => Boolean(d && typeof d.message === "string" && d.message.trim()))
+      .map((d) => {
+        const line = typeof d.line === "number" && d.line > 0 ? d.line : 1;
+        const col = typeof d.column === "number" && d.column > 0 ? d.column : 1;
+        const codeTag = d.code ? `${d.code}: ` : "";
+        return `Line ${line}, Col ${col}: ${codeTag}${d.message!.trim()}`;
+      })
+      .join("\n");
+
+    const stdout = stripAnsi(data.stdout ?? "");
+    const stderr = cleanCompilerDiagnostics(data.stderr ?? "");
+    const exitCode = typeof data.exitCode === "number" ? data.exitCode : 0;
+    const hasCompileErrors = formattedDiagnostics.length > 0;
+    const ok = !hasCompileErrors && !timedOut && exitCode === 0;
+
+    return {
+      response: {
+        ok,
+        stdout,
+        stderr: timedOut ? stderr || "Execution timed out." : stderr,
+        compileOutput: hasCompileErrors ? formattedDiagnostics : "",
+        exitCode: hasCompileErrors ? exitCode || 1 : exitCode,
+        runtimeMs,
+        provider: "live",
+        engineLabel: "Roslyn Warm .NET",
+      },
+      cacheable: !timedOut,
+    };
+  } catch (err) {
+    if (!signal?.aborted) {
+      console.warn(
+        `[compile] Roslyn runner (${normalizedBase}) error:`,
+        err instanceof Error ? err.message : String(err)
+      );
+    }
+    return null;
   }
 }
 
@@ -716,7 +825,24 @@ export async function POST(request: Request) {
 
   const start = Date.now();
 
-  // 1. Optional custom Judge0 endpoint via environment variables
+  // 1. Primary Warm Roslyn Microservice fast path for C# (when CSHARP_RUNNER_URL is configured)
+  const roslynRunnerUrl = process.env.CSHARP_RUNNER_URL?.trim();
+  const roslynRunnerKey = process.env.CSHARP_RUNNER_KEY?.trim();
+  if (language === "csharp" && roslynRunnerUrl) {
+    const roslynOutcome = await runViaRoslynRunner(
+      roslynRunnerUrl,
+      code,
+      stdin,
+      roslynRunnerKey,
+      request.signal
+    );
+    if (roslynOutcome) {
+      writeEdgeCache(cacheKey, roslynOutcome);
+      return NextResponse.json(roslynOutcome.response);
+    }
+  }
+
+  // 2. Optional custom Judge0 endpoint via environment variables
   const customJudge0Url = process.env.JUDGE0_API_URL?.trim();
   const customJudge0Key = process.env.JUDGE0_API_KEY?.trim();
   if (customJudge0Url) {
