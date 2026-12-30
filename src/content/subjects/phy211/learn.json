@@ -664,20 +664,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 16,
     "relatedDeck": "Deck 3 · Assignments 3 & 4",
+    "masriTitle": "المحاضرة ٤ · الجهد الكهربائي وطاقة الوضع الكهربائية",
+    "masriSummary": "فهم فرق الجهد في مجال منتظم، أسطح تساوي الجهد، الجهد القياسي للشحنات النقطية `V`، طاقة وضع نظام شحنات `U`، ووحدة الإلكترون-فولت (`eV`).",
+    "examTraps": [
+      "فخ الاتجاه (**Direction Trap**): لو سألك «ما اتجاه **Electric Potential** عند نقطة الأصل؟» ده سؤال خادع — الجهد كمية قياسية (**Scalar**) ومالوش اتجاه أبدًا!",
+      "فخ `1/r` مقابل `1/r²`: لو المسافة بين شحنتين اتضربت في `3`، القوة `F` والمجال `E` بيتقسموا على `9` (`1/r²`)، لكن الجهد `V` وطاقة الوضع `U` بيتقسموا على `3` بس (`1/r`).",
+      "على عكس القوة والمجال، في قوانين `V = kq/r` و `U = kq₁q₂/r` لازم تعوّض بإشارات الشحنات (`+` و `−`) جوّا القانون بالظبط!",
+      "فرّق بين جهد الموضع `V₁ = U₁ / q` وبين فرق الجهد `ΔV = (U₂ − U₁) / q` — أوعى تطرح `U₂` لو السؤال طالب الجهد عند موضع واحد بس."
+    ],
     "sections": [
       {
         "id": "phy211-4-1",
         "number": "4.1",
         "title": "Physical Intuition: Electric Potential as Elevation on a Hill",
+        "masriTitle": "الحدس الفيزيائي: الجهد الكهربائي كأنه ارتفاع على جبل",
         "guidingQuestion": "Why does electric potential V have NO direction, and why do electric field lines always point downhill?",
+        "masriGuidingQuestion": "ليه **Electric Potential** (`V`) مالوش اتجاه خالص، وليه خطوط المجال الكهربائي دايمًا بتشاور لتحت المنحدر؟",
         "content": "Working with vector forces in 2D can be tedious. Electric potential V simplifies electrostatics by replacing vector arrows with a single scalar number (volts) at every point in space.",
+        "masriContent": "الشغل مع المتجهات والزوايا في بُعدين ممكن يبقى مُتعب. عشان كده **Electric Potential** (`V`) بيسهّل الكهرباء الساكنة بإنّه يستبدل الأسهم والاتجاهات برقم قياسي واحد (**Scalar**) بالفولت عند كل نقطة في الفراغ.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Topographic Contour Map",
+            "masriTitle": "النموذج الذهني: خريطة كنتورية لارتفاعات جبل",
             "body": "Think of electric potential V as elevation (height) on a mountain, and an equipotential surface as a contour line of constant altitude. Elevation is a pure scalar—asking 'what direction is 200 meters high?' makes no sense! Likewise, electric potential V has NO direction; you simply add positive and negative contributions algebraically.\n\nElectric field lines E always point steeply DOWNHILL—toward DECREASING electric potential—and cross equipotential surfaces at 90°. Moving a positive charge uphill (toward a positive plate) requires positive work and INCREASES its potential energy U = qV, whereas releasing a positive charge lets the field push it downhill, lowering U.",
-            "keyTakeaway": "V and U are pure SCALARS scaling as 1/r (keep charge signs!), and E always points in the direction of decreasing potential."
+            "masriBody": "تخيّل **Electric Potential** (`V`) كأنه ارتفاع عن سطح البحر على جبل، وتخيّل **Equipotential Surface** كأنه خط كنتور كل النقط عليه لها نفس الارتفاع. الارتفاع ده **Scalar** صرف — مفيش حاجة اسمها «ارتفاع 200 متر في اتجاه الشرق»! بنفس المنطق، الجهد `V` مالوش اتجاه؛ أنت بس بتجمع الجهد الموجب والسالب جمع جبري عادي.\n\nأما خطوط المجال `E` فدايمًا بتشاور في اتجاه النزول (**Downhill**) — يعني في اتجاه نقصان الجهد (**Decreasing Potential**) — وبتقطع **Equipotential Surfaces** بزاوية عمودية `90°`. لو زقّيت شحنة موجبة لفوق المنحدر (ناحية لوح موجب)، ده محتاج شغل موجب وبيزوّد طاقة وضعها `U = qV`؛ ولو سبتها حرة، المجال هيزقها لتحت المنحدر وتقل طاقة وضعها `U`.",
+            "keyTakeaway": "V and U are pure SCALARS scaling as 1/r (keep charge signs!), and E always points in the direction of decreasing potential.",
+            "masriKeyTakeaway": "الجهد `V` وطاقة الوضع `U` كميات قياسية صرفة (**Scalars**) بتتناسب مع `1/r` (حافظ على إشارات الشحنات!)، والمجال `E` دايمًا بيشاور في اتجاه نقصان الجهد."
           }
         ]
       },
@@ -685,41 +699,57 @@
         "id": "phy211-4-2",
         "number": "4.2",
         "title": "Core Equations & Formula Picker",
+        "masriTitle": "القوانين الأساسية ودليل اختيار القانون",
         "guidingQuestion": "When do you use ΔV = −Ed vs. V = kq/r vs. U = kq₁q₂/r?",
+        "masriGuidingQuestion": "إمتى تستخدم `ΔV = −Ed`، وإمتى تستخدم `V = kq/r`، وإمتى `U = kq₁q₂/r`؟",
         "content": "Keep the distinction between potential V (volts = J/C) and potential energy U (joules = V·C) crystal clear.",
+        "masriContent": "خلّي الفرق بين الجهد `V` (وحدته فولت `V = J/C`) وطاقة الوضع `U` (وحدتها جول `J = V·C`) واضح زي الشمس في دماغك.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Potential Difference, Work & Uniform Field",
+            "masriTitle": "فرق الجهد، الشغل، والمجال المنتظم",
+            "masriNote": "استخدم `ΔV = −Ed` بس لما يكون المجال الكهربائي منتظم (**Uniform Electric Field**)، وخلي بالك إن الحركة في نفس اتجاه `E` بتخلّي `ΔV` سالب. والشغل المبذول لتحريك شحنة عبر فرق جهد هو `W = ΔU = qΔV`، ووحدة الطاقة الذرية `1 eV = 1.60 × 10⁻¹⁹ J`.",
             "latex": "\\Delta V = \\frac{\\Delta U}{q_0} = -E\\,d, \\qquad W = \\Delta U = q\\Delta V, \\qquad 1\\,\\text{eV} = 1.60 \\times 10^{-19}\\,\\text{J}",
             "symbols": [
-              { "symbol": "\\Delta V", "meaning": "Potential difference V_B − V_A", "unit": "V (J/C)" },
-              { "symbol": "\\Delta U", "meaning": "Change in potential energy", "unit": "J (V·C)" },
-              { "symbol": "E", "meaning": "Uniform electric field magnitude", "unit": "V/m = N/C" },
-              { "symbol": "d", "meaning": "Displacement along the direction of E", "unit": "m" }
+              { "symbol": "\\Delta V", "meaning": "Potential difference V_B − V_A", "masriMeaning": "فرق الجهد الكهربائي (**Potential Difference** `V_B − V_A`)", "unit": "V (J/C)" },
+              { "symbol": "\\Delta U", "meaning": "Change in potential energy", "masriMeaning": "التغيّر في طاقة الوضع الكهربائية (**Potential Energy**)", "unit": "J (V·C)" },
+              { "symbol": "E", "meaning": "Uniform electric field magnitude", "masriMeaning": "مقدار المجال الكهربائي المنتظم (**Uniform Field**)", "unit": "V/m = N/C" },
+              { "symbol": "d", "meaning": "Displacement along the direction of E", "masriMeaning": "الإزاحة في نفس اتجاه المجال `E`", "unit": "m" }
             ]
           },
           {
             "type": "formula",
             "title": "Point-Charge Potential & Multi-Charge System Energy",
+            "masriTitle": "جهد الشحنة النقطية وطاقة نظام من عدة شحنات",
+            "masriNote": "في القانونين دول مفيش متجهات ولا تحليل زوايا — اجمع جبريًا مع الاحتفاظ بإشارة كل شحنة (`+` أو `−`) ومتنساش إن المقام فيه `r` مش `r²`! وللكورة الموصلة المعزولة طاقتها الذاتية `U_sphere = kQ² / (2R)`.",
             "latex": "V = k\\sum_i \\frac{q_i}{r_i}, \\qquad U_{\\text{pair}} = k\\frac{q_1 q_2}{r_{12}}, \\qquad U_{\\text{sphere}} = \\frac{k Q^2}{2 R}",
             "symbols": [
-              { "symbol": "V", "meaning": "Scalar potential at a point (reference V(∞) = 0)", "unit": "V" },
-              { "symbol": "U_{\\text{pair}}", "meaning": "Potential energy of two charges separated by r₁₂", "unit": "J" },
-              { "symbol": "U_{\\text{sphere}}", "meaning": "Self-energy of isolated conducting sphere of radius R", "unit": "J" }
+              { "symbol": "V", "meaning": "Scalar potential at a point (reference V(∞) = 0)", "masriMeaning": "الجهد القياسي عند نقطة (بمرجع `V(∞) = 0`)", "unit": "V" },
+              { "symbol": "U_{\\text{pair}}", "meaning": "Potential energy of two charges separated by r₁₂", "masriMeaning": "طاقة الوضع الكهربائية لزوج شحنات المسافة بينهم `r₁₂`", "unit": "J" },
+              { "symbol": "U_{\\text{sphere}}", "meaning": "Self-energy of isolated conducting sphere of radius R", "masriMeaning": "الطاقة الذاتية لكورة موصلة معزولة نصف قطرها `R`", "unit": "J" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 4 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٤",
             "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["Uniform field E and distance d along E", "ΔV = −Ed, then ΔU = qΔV", "Moving WITH E makes ΔV negative"],
               ["Charge q and potential difference ΔV", "W = ΔU = qΔV", "1 V = 1 J/C, so 1 J = 1 V·C"],
               ["Potential V at distance r from point charge(s)", "V = k Σ(q_i / r_i)", "SCALAR! Keep ± signs; r is NOT squared!"],
               ["Energy U of 3 charges at triangle vertices", "U = k(q₁q₂/r₁₂ + q₁q₃/r₁₃ + q₂q₃/r₂₃)", "Count all 3 unique pairs; keep ± signs"],
               ["Two spheres (R and 3R) with same charge Q", "U = kQ² / (2R)", "Smaller radius R stores MORE energy (3× more)"]
+            ],
+            "masriRows": [
+              ["مجال منتظم `E` ومسافة `d` في اتجاه `E`", "`ΔV = −Ed`، وبعدها `ΔU = qΔV`", "الحركة مع اتجاه `E` بتخلّي `ΔV` سالب"],
+              ["شحنة `q` وفرق جهد `ΔV`", "`W = ΔU = qΔV`", "`1 V = 1 J/C`، يعني `1 J = 1 V·C`"],
+              ["الجهد `V` على مسافة `r` من شحنة أو عدة شحنات نقطية", "`V = k Σ(q_i / r_i)`", "كمية **Scalar**! حافظ على إشارات `±`، و `r` مش متربّعة!"],
+              ["طاقة `U` لـ `3` شحنات على رؤوس مثلث", "`U = k(q₁q₂/r₁₂ + q₁q₃/r₁₃ + q₂q₃/r₂₃)`", "عدّ التلات أزواج الفريدة كلها، وحافظ على إشارات `±`"],
+              ["كرتين (`R` و `3R`) شايلين نفس الشحنة `Q`", "`U = kQ² / (2R)`", "الكورة الأصغر (`R`) بتخزّن طاقة أكتر (`3` أضعاف)"]
             ]
           }
         ]
@@ -728,14 +758,19 @@
         "id": "phy211-4-3",
         "number": "4.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you compute multi-charge scalar potential and uniform-field energy changes with exact signs?",
+        "masriGuidingQuestion": "إزاي تحسب الجهد القياسي لعدة شحنات والتغيّر في الطاقة جوا مجال منتظم بالإشارات الصح؟",
         "content": "Solve each example cold before opening the steps.",
+        "masriContent": "حل كل مثال بإيدك الأول قبل ما تفتح خطوات الحل.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Potential & Assembly Energy of Multiple Point Charges (Lecture 4, Ex. 3)",
+            "masriTitle": "الجهد وطاقة تجميع عدة شحنات نقطية (مثال ٣ في المحاضرة ٤)",
             "problem": "A charge q₁ = +2.0 μC sits at the origin (0, 0) and q₂ = −6.0 μC sits at (0, 3.0) m. (a) Find the total electric potential V_P at point P(4.0, 0) m. (b) Find the change in potential energy when a third charge q₃ = +3.0 μC is brought from infinity to point P.",
+            "masriProblem": "شحنة `q₁ = +2.0 μC` موجودة عند نقطة الأصل `(0, 0)`، وشحنة `q₂ = −6.0 μC` عند `(0, 3.0) m`. (a) احسب إجمالي الجهد الكهربائي `V_P` عند النقطة `P(4.0, 0) m`. (b) احسب التغيّر في طاقة الوضع `ΔU` لما نجيب شحنة تالتة `q₃ = +3.0 μC` من المالانهاية للنقطة `P`.",
             "steps": [
               "Convert charges to SI: q₁ = +2.0 × 10⁻⁶ C, q₂ = −6.0 × 10⁻⁶ C, q₃ = +3.0 × 10⁻⁶ C.",
               "Find distances to P(4.0, 0): r₁ = 4.0 m; r₂ = √[(4.0 − 0)² + (0 − 3.0)²] = √(16 + 9) = 5.0 m.",
@@ -744,19 +779,37 @@
               "Evaluate V_P: V_P = (8.99 × 10⁹)(−0.70 × 10⁻⁶) = −6.29 × 10³ V.",
               "Find energy change bringing q₃ from ∞ (where V = 0) to P: ΔU = q₃ V_P = (3.0 × 10⁻⁶ C)(−6.29 × 10³ V) = −1.89 × 10⁻² J."
             ],
-            "finalAnswer": "(a) V_P = −6.29 × 10³ V · (b) ΔU = −1.89 × 10⁻² J"
+            "masriSteps": [
+              "حوّل الشحنات لـ **SI Units**: `q₁ = +2.0 × 10⁻⁶ C`، و `q₂ = −6.0 × 10⁻⁶ C`، و `q₃ = +3.0 × 10⁻⁶ C`.",
+              "احسب المسافات لحد النقطة `P(4.0, 0)`: عندك `r₁ = 4.0 m`، و `r₂ = √[(4.0 − 0)² + (0 − 3.0)²] = √(16 + 9) = 5.0 m`.",
+              "اجمع الجهود القياسية جبريًا (مفيش أي زوايا ولا تحليل مركّبات!): `V_P = k(q₁/r₁ + q₂/r₂)`.",
+              "عوّض بالأرقام بإشاراتها: `V_P = (8.99 × 10⁹)[(2.0 × 10⁻⁶)/4.0 + (−6.0 × 10⁻⁶)/5.0] = (8.99 × 10⁹)(0.50 × 10⁻⁶ − 1.20 × 10⁻⁶)`.",
+              "احسب `V_P`: تطلع `V_P = (8.99 × 10⁹)(−0.70 × 10⁻⁶) = −6.29 × 10³ V`.",
+              "احسب التغيّر في طاقة الوضع عند إحضار `q₃` من `∞` (حيث `V = 0`) إلى `P`: `ΔU = q₃ V_P = (3.0 × 10⁻⁶ C)(−6.29 × 10³ V) = −1.89 × 10⁻² J`."
+            ],
+            "finalAnswer": "(a) V_P = −6.29 × 10³ V · (b) ΔU = −1.89 × 10⁻² J",
+            "masriFinalAnswer": "(a) `V_P = −6.29 × 10³ V` · (b) `ΔU = −1.89 × 10⁻² J`"
           },
           {
             "type": "workedExample",
             "title": "Proton Released in a Uniform Electric Field (Lecture 4, Ex. 2)",
+            "masriTitle": "بروتون اتحرّر من السكون جوا مجال كهربائي منتظم (مثال ٢ في المحاضرة ٤)",
             "problem": "A proton is released from rest in a uniform electric field E = 8.0 × 10⁴ V/m directed along +x and undergoes a displacement d = 0.50 m in the direction of E. Find (a) ΔV and (b) ΔU.",
+            "masriProblem": "بروتون اتحرّر من السكون (**Released from Rest**) في **Uniform Electric Field** قيمته `E = 8.0 × 10⁴ V/m` متجه مع `+x`، واتحرك إزاحة `d = 0.50 m` في نفس اتجاه `E`. احسب (a) `ΔV` و (b) `ΔU`.",
             "steps": [
               "Identify constants: proton charge q = +e = +1.60 × 10⁻¹⁹ C; displacement d = +0.50 m is parallel to E.",
               "Compute potential change along E: ΔV = −Ed = −(8.0 × 10⁴ V/m)(0.50 m) = −4.0 × 10⁴ V (potential decreases along E).",
               "Compute potential energy change: ΔU = qΔV = (+1.60 × 10⁻¹⁹ C)(−4.0 × 10⁴ V) = −6.4 × 10⁻¹⁵ J.",
               "Physical check: the proton lost potential energy (−6.4 × 10⁻¹⁵ J) and gained an equal amount of kinetic energy as the field accelerated it."
             ],
-            "finalAnswer": "(a) ΔV = −4.0 × 10⁴ V · (b) ΔU = −6.4 × 10⁻¹⁵ J"
+            "masriSteps": [
+              "حدّد الثوابت: شحنة البروتون `q = +e = +1.60 × 10⁻¹⁹ C`، والإزاحة `d = +0.50 m` في نفس اتجاه `E`.",
+              "احسب التغيّر في الجهد مع اتجاه `E`: `ΔV = −Ed = −(8.0 × 10⁴ V/m)(0.50 m) = −4.0 × 10⁴ V` (الجهد بيقل لما تمشي مع `E`).",
+              "احسب التغيّر في طاقة الوضع: `ΔU = qΔV = (+1.60 × 10⁻¹⁹ C)(−4.0 × 10⁴ V) = −6.4 × 10⁻¹⁵ J`.",
+              "تشييك فيزيائي: البروتون خسر طاقة وضع (`−6.4 × 10⁻¹⁵ J`) وكسب قدّها بالظبط طاقة حركة (**Kinetic Energy**) لما المجال زقّه وعجّله."
+            ],
+            "finalAnswer": "(a) ΔV = −4.0 × 10⁴ V · (b) ΔU = −6.4 × 10⁻¹⁵ J",
+            "masriFinalAnswer": "(a) `ΔV = −4.0 × 10⁴ V` · (b) `ΔU = −6.4 × 10⁻¹⁵ J`"
           }
         ]
       },
@@ -764,38 +817,58 @@
         "id": "phy211-4-4",
         "number": "4.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which traps in Assignments 3 & 4 cost students easy marks?",
+        "masriGuidingQuestion": "إيه الفخاخ في شيت ٣ و ٤ اللي بتضيع درجات سهلة من الطلبة؟",
         "content": "Memorize these four potential/energy traps.",
+        "masriContent": "احفظ الفخاخ الأربعة بتوع الجهد والطاقة دول صم.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 4 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٤",
             "items": [
               "Direction trap (Assignments 3–4 Q8): Asking for the 'direction of the electric potential at the origin' is a trick—potential is a SCALAR and has NO direction!",
               "1/r vs. 1/r² trap: Tripling separation divides F and E by 9 (1/r²), but divides V and U by 3 (1/r).",
               "Equilateral triangle zero-energy check (Q5–Q6): When q₁ = q₂, setting U = 0 requires q₁² + 2q₁q₃ = 0 ⇒ q₃ = −0.5 q₁.",
               "Position potential vs. potential difference (Q9): V₁ at position 1 is simply U₁ / q (do NOT subtract U₂ unless ΔV is asked)."
+            ],
+            "masriItems": [
+              "فخ الاتجاه (شيت ٣–٤، سؤال ٨): لو طلب «اتجاه **Electric Potential** عند نقطة الأصل» فده كمين — الجهد **Scalar** ومالوش اتجاه!",
+              "فخ `1/r` مقابل `1/r²`: مضاعفة المسافة `3` مرات بتقسم `F` و `E` على `9` (`1/r²`)، لكن بتقسم `V` و `U` على `3` بس (`1/r`).",
+              "فخ المثلث المتساوي الأضلاع بطاقة صفرية (سؤال ٥–٦): لما `q₁ = q₂` عشان تبقى `U = 0` لازم `q₁² + 2q₁q₃ = 0 ⇒ q₃ = −0.5 q₁`.",
+              "جهد الموضع مقابل فرق الجهد (سؤال ٩): الجهد `V₁` عند موضع `1` هو ببساطة `U₁ / q` (أوعى تطرح `U₂` إلا لو طلب فرق الجهد `ΔV`)."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 4 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٤",
             "items": [
               {
                 "question": "If the separation between two point charges is tripled, by what factor does their potential energy U change?",
+                "masriQuestion": "لو المسافة بين شحنتين نقطيتين اتضربت في `3`، طاقة الوضع `U` بتتغير بمعامل كام؟",
                 "answer": "1/3",
-                "explanation": "Because U = kq₁q₂ / r scales inversely with r (not r²), tripling r multiplies U by 1/3."
+                "masriAnswer": "`1/3`",
+                "explanation": "Because U = kq₁q₂ / r scales inversely with r (not r²), tripling r multiplies U by 1/3.",
+                "masriExplanation": "لأن `U = kq₁q₂ / r` بتتناسب عكسيًا مع `r` (مش `r²`)، فمضاعفة `r` تلات مرات بتضرب `U` في `1/3`."
               },
               {
                 "question": "What is the SI unit of electric potential (1 Volt), and what is 1 eV in Joules?",
+                "masriQuestion": "إيه هي **SI Unit** للجهد الكهربائي (`1 Volt`)، وكام جول بيساوي `1 eV`؟",
                 "answer": "1 V = 1 J/C; 1 eV = 1.60 × 10⁻¹⁹ J",
-                "explanation": "V = U / q gives J/C; moving charge e through 1 V gives e × 1 V = 1.60 × 10⁻¹⁹ J."
+                "masriAnswer": "`1 V = 1 J/C`؛ و `1 eV = 1.60 × 10⁻¹⁹ J`",
+                "explanation": "V = U / q gives J/C; moving charge e through 1 V gives e × 1 V = 1.60 × 10⁻¹⁹ J.",
+                "masriExplanation": "من `V = U / q` بتطلع الوحدة `J/C`؛ وتحريك شحنة الإلكترون `e` عبر `1 V` بيدّي `e × 1 V = 1.60 × 10⁻¹⁹ J`."
               },
               {
                 "question": "A 2 nC point charge sits at the origin. What is V at (1, 0, 0) m?",
+                "masriQuestion": "شحنة نقطية `2 nC` موجودة عند نقطة الأصل. قيمة الجهد `V` عند النقطة `(1, 0, 0) m` كام؟",
                 "answer": "18 V",
-                "explanation": "V = kq / r = (9 × 10⁹)(2 × 10⁻⁹) / 1 = 18 V."
+                "masriAnswer": "`18 V`",
+                "explanation": "V = kq / r = (9 × 10⁹)(2 × 10⁻⁹) / 1 = 18 V.",
+                "masriExplanation": "عوّض مباشر في `V = kq / r = (9 × 10⁹)(2 × 10⁻⁹) / 1 = 18 V`."
               }
             ]
           }
@@ -812,20 +885,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 15,
     "relatedDeck": "Deck 3 · Assignments 3 & 4",
+    "masriTitle": "المحاضرة ٥ · السعة الكهربائية والمواد العازلة",
+    "masriSummary": "فهم المكثف ذو اللوحين المتوازيين، تغيّر السعة مع الأبعاد، توصيل المكثفات توالي وتوازي، الطاقة المخزّنة وكثافة الطاقة، وتأثير **Dielectric Constant** (`κ`).",
+    "examTraps": [
+      "فخ تحويل المساحة: `1 cm² = (10⁻² m)² = 10⁻⁴ m²` (مش `10⁻² m²`!) — لو نسيت تربع التحويلة إجابتك هتبقى غلط بـ `100` ضعف.",
+      "عكس المقاومات تمامًا: المكثفات على التوازي (**Parallel**) بتتجمع جمع مباشر (`C_eq = C₁ + C₂`)، أما على التوالي (**Series**) فبتتجمع بالمقلوب (`1/C_eq = 1/C₁ + 1/C₂`).",
+      "أوعى تلخبط بين **Dielectric Strength** (أقصى مجال قبل الانهيار زي `8.0 kV/mm`) وبين **Dielectric Constant** (`κ` اللي مالوش وحدة وبتدخّله في قانون السعة).",
+      "السعة `C` بتعتمد على الهندسة (`A`, `d`) والعازل (`κ`) بس — مضاعفة جهد البطارية `ΔV` بتضاعف الشحنة `Q` وتضرب الطاقة `U` في `4`، لكن السعة `C` تفضل ثابتة!"
+    ],
     "sections": [
       {
         "id": "phy211-5-1",
         "number": "5.1",
         "title": "Physical Intuition: Capacitors as Charge-Storage Tanks",
+        "masriTitle": "الحدس الفيزيائي: المكثف كأنه خزان شحنات",
         "guidingQuestion": "Why does capacitance depend ONLY on geometry and the dielectric—never on the battery voltage?",
+        "masriGuidingQuestion": "ليه السعة الكهربائية (`C`) بتعتمد بس على الأبعاد الهندسية والمادة العازلة — وعمرها ما تعتمد على جهد البطارية؟",
         "content": "A capacitor is a pair of conductors carrying equal and opposite charges (+Q and −Q) separated by an insulating gap. Its capacitance C measures how much charge it can hold per volt of applied pressure.",
+        "masriContent": "المكثف (**Capacitor**) عبارة عن موصلين شايلين شحنتين متساويتين ومتضادتين (`+Q` و `−Q`) وبينهم فراغ أو عازل. السعة `C` (**Capacitance**) بتقيس المكثف يقدر يشيل شحنة قد إيه لكل فولت واحد بيتسلّط عليه.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Tank Size vs. Water Pressure",
+            "masriTitle": "النموذج الذهني: مقاس الخزان مقابل ضغط المية",
             "body": "Picture a capacitor as a water tank: voltage ΔV is the water pressure, charge Q is the amount of water stored, and capacitance C = Q/ΔV is the tank's cross-sectional size. Doubling the pressure (ΔV) simply doubles the water inside (Q)—it does NOT change the size of the tank (C)!\n\nTo make a bigger tank (larger C), you must change the physical hardware: increase plate area A, bring the plates closer together (smaller d), or slide an insulating dielectric (κ > 1) into the gap. Inside the dielectric, molecular dipoles align against the external field (E = E₀ − E_ind), lowering the net field and voltage for the same Q—which boosts capacitance by factor κ.",
-            "keyTakeaway": "C = κε₀A/d depends strictly on geometry and dielectric κ; capacitors in parallel ADD directly (C₁ + C₂), opposite to resistors."
+            "masriBody": "تخيّل **Capacitor** زي خزان مية: فرق الجهد `ΔV` هو ضغط المية، والشحنة `Q` هي كمية المية اللي جواه، والسعة `C = Q/ΔV` هي مقاس الخزان نفسه. لو ضاعفت الضغط (`ΔV`)، كمية المية (`Q`) هتتضاعف — لكن مقاس الخزان (`C`) عمره ما بيتغير!\n\nعشان تكبّر الخزان (تزوّد `C`) لازم تغيّر في تصميمه الفعلي: تكبّر مساحة اللوحين `A`، تقرّبهم من بعض (تقلل `d`)، أو تدخّل مادة عازلة **Dielectric** (`κ > 1`) بين اللوحين. جوا العازل، ثنائيات الأقطاب الجزيئية بتصطف عكس المجال الخارجي (`E = E₀ − E_ind`) فبتقلل صافي المجال والجهد عند نفس الشحنة `Q` — وده بيرفع السعة بمقدار `κ`.",
+            "keyTakeaway": "C = κε₀A/d depends strictly on geometry and dielectric κ; capacitors in parallel ADD directly (C₁ + C₂), opposite to resistors.",
+            "masriKeyTakeaway": "السعة `C = κε₀A/d` بتعتمد بس على الهندسة وثابت العزل `κ`؛ والمكثفات على التوازي بتتجمع جمع مباشر (`C₁ + C₂`) عكس المقاومات بالظبط."
           }
         ]
       },
@@ -833,50 +920,72 @@
         "id": "phy211-5-2",
         "number": "5.2",
         "title": "Core Equations, Series vs. Parallel & Formula Picker",
+        "masriTitle": "القوانين الأساسية، التوالي ضد التوازي، ودليل اختيار القانون",
         "guidingQuestion": "Which capacitance or energy formula matches each given pair of quantities?",
+        "masriGuidingQuestion": "إيه قانون السعة أو الطاقة الأنسب لكل معطيين يدّيهملك الامتحان؟",
         "content": "Notice that energy U has three equivalent forms—pick whichever uses the two variables already given.",
+        "masriContent": "لاحظ إن الطاقة المخزّنة `U` ليها تلات صور متكافئة — اختار الصورة اللي فيها المتغيرين الموجودين في المسألة على طول من غير خطوات زيادة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Capacitance & Dielectric Relation",
+            "masriTitle": "السعة الكهربائية وعلاقة ثابت العزل",
+            "masriNote": "استخدم `C = Q / ΔV` للربط بين الشحنة والجهد، و `C = κε₀A / d` لما يكون معاك أبعاد اللوحين. إدخال عازل بيزوّد السعة `C = κC₀` وبيقلل المجال جوا المكثف المعزول إلى `E = E₀ / κ`.",
             "latex": "C = \\frac{Q}{\\Delta V} = \\kappa\\frac{\\varepsilon_0 A}{d}, \\qquad \\kappa = \\frac{C}{C_0} = \\frac{E_0}{E}",
             "symbols": [
-              { "symbol": "C", "meaning": "Capacitance (always positive)", "unit": "F (C/V)" },
-              { "symbol": "Q", "meaning": "Magnitude of charge on either plate", "unit": "C" },
-              { "symbol": "\\kappa", "meaning": "Dielectric constant (κ = 1 air/vacuum, κ > 1 dielectric)", "unit": "dimensionless" },
-              { "symbol": "A", "meaning": "Area of one plate", "unit": "m²" },
-              { "symbol": "d", "meaning": "Plate separation distance", "unit": "m" }
+              { "symbol": "C", "meaning": "Capacitance (always positive)", "masriMeaning": "السعة الكهربائية (**Capacitance** — دايمًا موجبة)", "unit": "F (C/V)" },
+              { "symbol": "Q", "meaning": "Magnitude of charge on either plate", "masriMeaning": "مقدار الشحنة على أي من اللوحين", "unit": "C" },
+              { "symbol": "\\kappa", "meaning": "Dielectric constant (κ = 1 air/vacuum, κ > 1 dielectric)", "masriMeaning": "ثابت العزل (**Dielectric Constant**: للهواء والفراغ `κ = 1` وللعوازل `κ > 1`)", "unit": "dimensionless" },
+              { "symbol": "A", "meaning": "Area of one plate", "masriMeaning": "مساحة أحد اللوحين المتقابلين", "unit": "m²" },
+              { "symbol": "d", "meaning": "Plate separation distance", "masriMeaning": "المسافة الفاصلة بين اللوحين", "unit": "m" }
             ]
           },
           {
             "type": "formula",
             "title": "Stored Energy, Energy Density & Combinations",
+            "masriTitle": "الطاقة المخزّنة وكثافة الطاقة الكهربائية",
+            "masriNote": "الطاقة `U` بتتخزّن جوا المجال الكهربائي بين اللوحين. لو معاك `C` و `ΔV` استخدم `½C(ΔV)²`؛ ولو معاك `Q` و `C` استخدم `Q²/(2C)`. أما `u = ½ε₀E²` فهي كثافة الطاقة لكل متر مكعب.",
             "latex": "U = \\frac{1}{2}C(\\Delta V)^2 = \\frac{1}{2}Q\\Delta V = \\frac{Q^2}{2C}, \\qquad u = \\frac{1}{2}\\varepsilon_0 E^2",
             "symbols": [
-              { "symbol": "U", "meaning": "Total electrostatic energy stored in capacitor", "unit": "J" },
-              { "symbol": "u", "meaning": "Energy density (energy per unit volume A·d)", "unit": "J/m³" }
+              { "symbol": "U", "meaning": "Total electrostatic energy stored in capacitor", "masriMeaning": "إجمالي الطاقة الكهروستاتيكية المخزّنة في المكثف (**Stored Energy**)", "unit": "J" },
+              { "symbol": "u", "meaning": "Energy density (energy per unit volume A·d)", "masriMeaning": "كثافة الطاقة (**Energy Density** — الطاقة في وحدة الحجوم `A·d`)", "unit": "J/m³" }
             ]
           },
           {
             "type": "compare",
             "title": "Capacitor Combinations: Parallel vs. Series",
+            "masriTitle": "توصيل المكثفات: التوازي مقابل التوالي",
             "headers": ["Property", "Parallel Capacitors", "Series Capacitors"],
+            "masriHeaders": ["الخاصية", "مكثفات على التوازي (**Parallel**)", "مكثفات على التوالي (**Series**)"],
             "rows": [
               ["Shared Quantity", "Same voltage: ΔV₁ = ΔV₂ = ΔV", "Same charge: Q₁ = Q₂ = Q"],
               ["Equivalent Capacitance", "C_eq = C₁ + C₂ + ...", "1/C_eq = 1/C₁ + 1/C₂ + ..."],
               ["Size Check", "C_eq > largest individual C", "C_eq < smallest individual C"]
+            ],
+            "masriRows": [
+              ["الكمية المتساوية", "نفس فرق الجهد: `ΔV₁ = ΔV₂ = ΔV`", "نفس الشحنة: `Q₁ = Q₂ = Q`"],
+              ["السعة المكافئة (**Equivalent Capacitance**)", "`C_eq = C₁ + C₂ + ...`", "`1/C_eq = 1/C₁ + 1/C₂ + ...`"],
+              ["تشييك سريع للقيمة", "`C_eq` أكبر من أكبر مكثف لوحده", "`C_eq` أصغر من أصغر مكثف لوحده"]
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 5 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٥",
             "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["Plate area A, separation d, dielectric κ", "C = κε₀A / d", "Convert cm² → ×10⁻⁴ m² and mm → ×10⁻³ m!"],
               ["Scaling A, d, or κ", "C'/C = (κ'/κ)(A'/A) / (d'/d)", "Halving d DOUBLES C; tripling A & halving d gives 6C"],
               ["C and ΔV, find stored energy U", "U = ½ C (ΔV)²", "Doubling ΔV QUADRUPLES U (factor of 4)"],
               ["U and C, find needed voltage ΔV", "ΔV = √(2U / C)", "Convert mJ → 10⁻³ J and μF → 10⁻⁶ F before √"]
+            ],
+            "masriRows": [
+              ["مساحة اللوح `A` والمسافة `d` وثابت العزل `κ`", "`C = κε₀A / d`", "حوّل `cm² → ×10⁻⁴ m²` و `mm → ×10⁻³ m`!"],
+              ["تغيير نسب `A` أو `d` أو `κ`", "`C'/C = (κ'/κ)(A'/A) / (d'/d)`", "تخفيض `d` للنص يضاعف `C`؛ وتكبير `A` لـ `3` أضعاف مع نص `d` يدّي `6C`"],
+              ["معاك `C` و `ΔV` وعايز الطاقة المخزّنة `U`", "`U = ½ C (ΔV)²`", "مضاعفة `ΔV` بتضرب الطاقة `U` في `4`"],
+              ["معاك `U` و `C` وعايز الجهد المطلوب `ΔV`", "`ΔV = √(2U / C)`", "حوّل `mJ → 10⁻³ J` و `μF → 10⁻⁶ F` قبل ما تاخد الجذر"]
             ]
           }
         ]
@@ -885,14 +994,19 @@
         "id": "phy211-5-3",
         "number": "5.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you convert cm²/mm units cleanly in parallel-plate and energy problems?",
+        "masriGuidingQuestion": "إزاي تحوّل وحدات `cm²` و `mm` صح من غير غلطة في مسائل المكثف المتوازي والطاقة؟",
         "content": "Solve each problem cold before opening the full steps.",
+        "masriContent": "حل كل مسألة بإيدك الأول قبل ما تفتح خطوات الحل الكاملة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Paper-Dielectric Capacitor: Capacitance & Charge (Assignments 3–4, Q13–14)",
+            "masriTitle": "مكثف بعازل ورقي: السعة والشحنة (شيت ٣–٤، سؤال ١٣–١٤)",
             "problem": "A parallel-plate capacitor has a paper dielectric with dielectric constant κ = 3.00, plate area A = 3000 cm², and plate separation d = 0.500 mm. (a) Find its capacitance C. (b) If ΔV = 10.0 V is applied, find the stored charge Q.",
+            "masriProblem": "مكثف ذو لوحين متوازيين (**Parallel-Plate Capacitor**) جواه ورق عازل ثابت عزله `κ = 3.00`، ومساحة اللوح `A = 3000 cm²`، والمسافة بين اللوحين `d = 0.500 mm`. (a) احسب سعته `C`. (b) لو وصلناه بفرق جهد `ΔV = 10.0 V`، احسب الشحنة المخزّنة `Q`.",
             "steps": [
               "Convert plate area from cm² to m² (1 cm² = 10⁻⁴ m²): A = 3000 × 10⁻⁴ m² = 0.300 m².",
               "Convert separation from mm to m (1 mm = 10⁻³ m): d = 0.500 × 10⁻³ m = 5.00 × 10⁻⁴ m.",
@@ -900,19 +1014,36 @@
               "Evaluate C: numerator = 7.9686 × 10⁻¹²; divide by 5.00 × 10⁻⁴ gives C = 1.594 × 10⁻⁸ F = 15.94 nF ≈ 16 nF.",
               "Compute charge Q = CΔV using unrounded C: Q = (15.94 × 10⁻⁹ F)(10.0 V) = 159.4 × 10⁻⁹ C ≈ 159 nC."
             ],
-            "finalAnswer": "(a) C = 16 nF (15.94 nF) · (b) Q = 159 nC"
+            "masriSteps": [
+              "حوّل مساحة اللوح من `cm²` إلى `m²` (`1 cm² = 10⁻⁴ m²`): `A = 3000 × 10⁻⁴ m² = 0.300 m²`.",
+              "حوّل المسافة من `mm` إلى `m` (`1 mm = 10⁻³ m`): `d = 0.500 × 10⁻³ m = 5.00 × 10⁻⁴ m`.",
+              "طبّق `C = κε₀A / d` مع `ε₀ = 8.854 × 10⁻¹² C²/(N·m²)`: إذن `C = (3.00)(8.854 × 10⁻¹²)(0.300) / (5.00 × 10⁻⁴)`.",
+              "احسب `C`: البسط `= 7.9686 × 10⁻¹²`؛ اقسم على `5.00 × 10⁻⁴` يدّيك `C = 1.594 × 10⁻⁸ F = 15.94 nF ≈ 16 nF`.",
+              "احسب الشحنة `Q = CΔV` باستخدام قيمة `C` قبل التقريب: `Q = (15.94 × 10⁻⁹ F)(10.0 V) = 159.4 × 10⁻⁹ C ≈ 159 nC`."
+            ],
+            "finalAnswer": "(a) C = 16 nF (15.94 nF) · (b) Q = 159 nC",
+            "masriFinalAnswer": "(a) `C = 16 nF` (`15.94 nF`) · (b) `Q = 159 nC`"
           },
           {
             "type": "workedExample",
             "title": "Voltage Required to Store Energy (Assignments 3–4, Q20)",
+            "masriTitle": "الجهد المطلوب لتخزين طاقة محددة في مكثف (شيت ٣–٤، سؤال ٢٠)",
             "problem": "What potential difference ΔV must be applied across a 100 μF capacitor to store 80 mJ of electric energy?",
+            "masriProblem": "ما هو فرق الجهد `ΔV` اللي لازم نسلّطه على مكثف سعته `100 μF` عشان يخزّن طاقة كهربائية مقدارها `80 mJ`؟",
             "steps": [
               "Convert to SI units: U = 80 mJ = 80 × 10⁻³ J = 0.080 J; C = 100 μF = 100 × 10⁻⁶ F = 1.00 × 10⁻⁴ F.",
               "Start from U = ½ C(ΔV)² and solve for ΔV: (ΔV)² = 2U / C ⇒ ΔV = √(2U / C).",
               "Substitute SI values: ΔV = √[(2 × 0.080 J) / (1.00 × 10⁻⁴ F)] = √(0.160 / 10⁻⁴) = √1600.",
               "Take the square root: ΔV = 40 V."
             ],
-            "finalAnswer": "ΔV = 40 V"
+            "masriSteps": [
+              "حوّل المعطيات لـ **SI Units**: `U = 80 mJ = 80 × 10⁻³ J = 0.080 J`، و `C = 100 μF = 100 × 10⁻⁶ F = 1.00 × 10⁻⁴ F`.",
+              "ابدأ من `U = ½ C(ΔV)²` وهات `ΔV` في طرف لوحدها: `(ΔV)² = 2U / C ⇒ ΔV = √(2U / C)`.",
+              "عوّض بالقيم في **SI Units**: `ΔV = √[(2 × 0.080 J) / (1.00 × 10⁻⁴ F)] = √(0.160 / 10⁻⁴) = √1600`.",
+              "خد الجذر التربيعي: `ΔV = 40 V`."
+            ],
+            "finalAnswer": "ΔV = 40 V",
+            "masriFinalAnswer": "`ΔV = 40 V`"
           }
         ]
       },
@@ -920,38 +1051,58 @@
         "id": "phy211-5-4",
         "number": "5.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which capacitance traps appear most frequently in Assignments 3 & 4?",
+        "masriGuidingQuestion": "إيه أكتر فخاخ السعة الكهربائية اللي بتتكرر في شيت ٣ و ٤؟",
         "content": "Double-check these four traps before moving to DC circuits.",
+        "masriContent": "راجع الفخاخ الأربعة دول كويس قبل ما تدخل على دوائر التيار المستمر (**DC Circuits**).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 5 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٥",
             "items": [
               "Area unit trap: 1 cm² = (10⁻² m)² = 10⁻⁴ m² (NOT 10⁻² m²!). Using 10⁻² puts your answer off by a factor of 100.",
               "Capacitors vs. Resistors flip: Parallel capacitors ADD directly (C₁ + C₂), while series capacitors add reciprocally—the exact reverse of resistors.",
               "Dielectric strength (e.g., 8.0 kV/mm in Q13–14) is breakdown limit info—do NOT confuse it with the dimensionless dielectric constant κ = 3.0!",
               "Three advantages of dielectrics: (1) higher C, (2) higher maximum operating voltage, (3) mechanical support between plates."
+            ],
+            "masriItems": [
+              "فخ وحدة المساحة: `1 cm² = (10⁻² m)² = 10⁻⁴ m²` (مش `10⁻² m²`!) — لو استخدمت `10⁻²` ناتجك هيبقى غلط بمعامل `100`.",
+              "عكس المكثفات والمقاومات: المكثفات على التوازي (**Parallel**) بتتجمع جمع مباشر (`C₁ + C₂`)، وعلى التوالي (**Series**) بالمقلوب — عكس المقاومات بالظبط.",
+              "شدة العزل (**Dielectric Strength** زي `8.0 kV/mm` في سؤال ١٣–١٤) دي أقصى جهد قبل الانهيار — أوعى تخلطها بـ **Dielectric Constant** (`κ = 3.0`) اللي مالوش وحدة!",
+              "التلات مميزات للمادة العازلة (**Dielectric**): (1) تزوّد السعة `C`، (2) ترفع أقصى جهد تشغيل، (3) تدّي دعم ميكانيكي يمنع اللوحين يلمسوا بعض."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 5 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٥",
             "items": [
               {
                 "question": "If plate area A, separation d, and dielectric constant κ are ALL doubled, what happens to C?",
+                "masriQuestion": "لو مساحة اللوح `A` والمسافة `d` وثابت العزل `κ` كلهم اتضاعفوا مع بعض، إيه اللي يحصل للسعة `C`؟",
                 "answer": "It doubles (2C).",
-                "explanation": "C' = (2κ)ε₀(2A) / (2d) = 2(κε₀A / d) = 2C."
+                "masriAnswer": "بتتضاعف (`2C`).",
+                "explanation": "C' = (2κ)ε₀(2A) / (2d) = 2(κε₀A / d) = 2C.",
+                "masriExplanation": "عوّض في القانون: `C' = (2κ)ε₀(2A) / (2d) = 2(κε₀A / d) = 2C`."
               },
               {
                 "question": "What is the SI unit of capacitance (1 Farad) equivalent to?",
+                "masriQuestion": "وحدة السعة الكهربائية `1 Farad` بتكافئ إيه؟",
                 "answer": "1 C/V (Coulomb per Volt)",
-                "explanation": "Directly from C = Q / ΔV."
+                "masriAnswer": "`1 C/V` (كولوم لكل فولت)",
+                "explanation": "Directly from C = Q / ΔV.",
+                "masriExplanation": "مباشرةً من تعريف السعة `C = Q / ΔV`."
               },
               {
                 "question": "A 22 μF capacitor is charged to 100 V. How much energy is stored?",
+                "masriQuestion": "مكثف سعته `22 μF` اتشحن بجهد `100 V`. الطاقة المخزّنة فيه قد إيه؟",
                 "answer": "0.11 J",
-                "explanation": "U = ½(22 × 10⁻⁶)(100)² = (11 × 10⁻⁶)(10⁴) = 0.11 J."
+                "masriAnswer": "`0.11 J`",
+                "explanation": "U = ½(22 × 10⁻⁶)(100)² = (11 × 10⁻⁶)(10⁴) = 0.11 J.",
+                "masriExplanation": "من قانون الطاقة: `U = ½(22 × 10⁻⁶)(100)² = (11 × 10⁻⁶)(10⁴) = 0.11 J`."
               }
             ]
           }
@@ -968,20 +1119,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 16,
     "relatedDeck": "Deck 4 · Assignments 6–9",
+    "masriTitle": "المحاضرة ٦ · التيار، المقاومة ودوائر التيار المستمر",
+    "masriSummary": "فهم التيار الكهربائي، سرعة الانجراف `v_d`، قانون أوم، المقاومة النوعية `ρ`، القدرة الكهربائية، المقاومة الداخلية للبطارية الحقيقية، وتوصيل المقاومات توالي وتوازي.",
+    "examTraps": [
+      "فخ `mm²`: خد بالك إن `1 mm² = (10⁻³ m)² = 10⁻⁶ m²` (مش `10⁻³ m²`!) — دايمًا ربّع التحويلة لما تحول مساحات.",
+      "في الأسلاك المعدنية، الإلكترونات بتتحرك عكس اتجاه **Conventional Current** (`I`) — أوعى تختار إن البروتونات هي اللي بتمشي في السلك!",
+      "المواد الأومية (**Ohmic Materials**) علاقة `I–V` فيها خط مستقيم (مقاومة ثابتة)، أما **Junction Diode** فهو غير أومي (**Nonohmic**).",
+      "فخ التيار في الفرع: في **Series** اقسم `V` على `R₁ + R₂`؛ أما في **Parallel** فكل فرع بياخد جهد البطارية الكامل فاقسم `V` على مقاومة الفرع ده لوحدها."
+    ],
     "sections": [
       {
         "id": "phy211-6-1",
         "number": "6.1",
         "title": "Physical Intuition: Water Flow Through Pipes & Real Batteries",
+        "masriTitle": "الحدس الفيزيائي: سريان المية في المواسير والبطاريات الحقيقية",
         "guidingQuestion": "Why do electrons move opposite to conventional current, and why is a real battery's terminal voltage lower than its emf?",
+        "masriGuidingQuestion": "ليه الإلكترونات بتمشي عكس **Conventional Current**، وليه الجهد الطرفي لبطارية حقيقية أقل من قوتها الدافعة `ε`؟",
         "content": "Moving from electrostatics into circuits means charges are now flowing continuously around closed conducting loops driven by a battery.",
+        "masriContent": "الانتقال من الكهرباء الساكنة للدوائر الكهربائية معناه إن الشحنات دلوقتي بتتحرك بشكل مستمر جوا مسارات مغلقة موصّلة بتزقّها بطارية.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Pipe Friction & Internal Pump Drag",
+            "masriTitle": "النموذج الذهني: احتكاك المواسير ومقاومة المضخة الداخلية",
             "body": "Picture current I as water flow rate (coulombs per second), voltage ΔV as pump pressure, and resistance R = ρL/A as pipe friction. A longer pipe (larger L) increases friction, while a wider pipe (larger cross-sectional area A) lets water flow more easily (lower R).\n\nBy historical convention, current I points in the direction POSITIVE charges would flow—so in a metal wire, negatively charged electrons actually drift OPPOSITE to I. And no real battery is an ideal pump: it has small built-in internal resistance r, so whenever current flows, a tiny voltage drop Ir is lost inside the battery itself, leaving terminal voltage ΔV = ε − Ir across the external load.",
-            "keyTakeaway": "Electrons drift opposite to conventional current I; series resistors share the same I (maximum R_eq), while parallel resistors share the same ΔV (minimum R_eq)."
+            "masriBody": "تخيّل التيار `I` كمعدل تدفّق المية (كولوم في الثانية)، والجهد `ΔV` كضغط المضخة، والمقاومة `R = ρL/A` كاحتكاك الماسورة. الماسورة الأطول (`L` أكبر) احتكاكها أعلى، والماسورة الأوسع (مساحة مقطع `A` أكبر) المية بتمشي فيها أسهل (مقاومة `R` أقل).\n\nوبالاتفاق التاريخي، **Conventional Current** (`I`) بيشاور في اتجاه حركة الشحنات الموجبة — عشان كده في سلك معدني، الإلكترونات السالبة فعلًا بتنجرف عكس اتجاه `I` (**Drift Velocity**). ومفيش بطارية حقيقية مثالية: أي بطارية جواها **Internal Resistance** (`r`) صغيرة، فكل ما تيار يمشي فيها، بيضيع هبوط جهد داخلي `Ir` جوا البطارية نفسها، ويتبقى **Terminal Voltage** برّا على الحمل بيساوي `ΔV = ε − Ir`.",
+            "keyTakeaway": "Electrons drift opposite to conventional current I; series resistors share the same I (maximum R_eq), while parallel resistors share the same ΔV (minimum R_eq).",
+            "masriKeyTakeaway": "الإلكترونات بتنجرف عكس التيار الاصطلاحي `I`؛ ومقاومات **Series** ليها نفس التيار (أكبر `R_eq`)، أما مقاومات **Parallel** فليها نفس فرق الجهد `ΔV` (أصغر `R_eq`)."
           }
         ]
       },
@@ -989,42 +1154,58 @@
         "id": "phy211-6-2",
         "number": "6.2",
         "title": "Core Equations, Ohmic vs. Nonohmic & Formula Picker",
+        "masriTitle": "القوانين الأساسية، الأومي ضد غير الأومي، ودليل اختيار القانون",
         "guidingQuestion": "Which equation connects current, wire geometry, power, and real battery circuits?",
+        "masriGuidingQuestion": "إيه القوانين اللي بتربط التيار، وأبعاد السلك، والقدرة الكهربائية، ودوائر البطارية الحقيقية؟",
         "content": "Know all three forms of electrical power and how to compute equivalent resistance cleanly.",
+        "masriContent": "لازم تكون حافظ التلات صور بتوع القدرة الكهربائية (**Electrical Power**) وتعرف تحسب المقاومة المكافئة بنضافة.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Current, Drift Speed, Resistance & Power",
+            "masriTitle": "التيار، سرعة الانجراف، المقاومة والقدرة الكهربائية",
+            "masriNote": "قانون أوم (**Ohm's Law**) هو `ΔV = IR`، ومقاومة السلك بتتحدد من خامته وأبعاده `R = ρL/A`. وللقدرَة `P` اختار أسرع صورة: `IΔV` عامة، `I²R` للتوالي (تيار ثابت)، و `(ΔV)²/R` للتوازي (جهد ثابت).",
             "latex": "I = \\frac{\\Delta Q}{\\Delta t} = n A v_d q, \\qquad R = \\frac{\\Delta V}{I} = \\rho\\frac{L}{A}, \\qquad P = I\\Delta V = I^2 R = \\frac{(\\Delta V)^2}{R}",
             "symbols": [
-              { "symbol": "I", "meaning": "Electric current", "unit": "A (C/s)" },
-              { "symbol": "v_d", "meaning": "Charge-carrier drift speed", "unit": "m/s" },
-              { "symbol": "R", "meaning": "Resistance", "unit": "Ω (V/A)" },
-              { "symbol": "\\rho", "meaning": "Material resistivity (ρ = 1/σ)", "unit": "Ω·m" },
-              { "symbol": "P", "meaning": "Electrical power delivered", "unit": "W (J/s)" }
+              { "symbol": "I", "meaning": "Electric current", "masriMeaning": "شدة التيار الكهربائي (**Electric Current**)", "unit": "A (C/s)" },
+              { "symbol": "v_d", "meaning": "Charge-carrier drift speed", "masriMeaning": "سرعة انجراف حاملات الشحنة (**Drift Velocity**)", "unit": "m/s" },
+              { "symbol": "R", "meaning": "Resistance", "masriMeaning": "المقاومة الكهربائية (**Resistance**)", "unit": "Ω (V/A)" },
+              { "symbol": "\\rho", "meaning": "Material resistivity (ρ = 1/σ)", "masriMeaning": "المقاومة النوعية للمادة (**Resistivity** `ρ = 1/σ`)", "unit": "Ω·m" },
+              { "symbol": "P", "meaning": "Electrical power delivered", "masriMeaning": "القدرة الكهربائية المستهلكة أو المُنتَجة (**Power**)", "unit": "W (J/s)" }
             ]
           },
           {
             "type": "formula",
             "title": "Real Battery & Series/Parallel Resistors",
+            "masriTitle": "البطارية الحقيقية وتوصيل المقاومات توالي وتوازي",
+            "masriNote": "في البطارية الحقيقية، المقاومة الداخلية `r` بتتوصل على التوالي مع مقاومة الحمل `R`، فالتيار الكلي `I = ε / (R + r)` والجهد الطرفي `ΔV = ε − Ir = IR`. وللمقاومات: **Series** جمع مباشر، و **Parallel** جمع بالمقلوب.",
             "latex": "\\Delta V = \\varepsilon - Ir = IR, \\qquad I = \\frac{\\varepsilon}{R + r}, \\qquad R_{\\text{ser}} = \\sum R_i, \\qquad \\frac{1}{R_{\\text{par}}} = \\sum \\frac{1}{R_i}",
             "symbols": [
-              { "symbol": "\\varepsilon", "meaning": "Battery emf (open-circuit max voltage)", "unit": "V" },
-              { "symbol": "r", "meaning": "Battery internal resistance", "unit": "Ω" },
-              { "symbol": "R", "meaning": "External load resistance", "unit": "Ω" }
+              { "symbol": "\\varepsilon", "meaning": "Battery emf (open-circuit max voltage)", "masriMeaning": "القوة الدافعة الكهربائية للبطارية (**emf** — أقصى جهد والدايرة مفتوحة)", "unit": "V" },
+              { "symbol": "r", "meaning": "Battery internal resistance", "masriMeaning": "المقاومة الداخلية للبطارية (**Internal Resistance**)", "unit": "Ω" },
+              { "symbol": "R", "meaning": "External load resistance", "masriMeaning": "مقاومة الحمل الخارجي (**Load Resistance**)", "unit": "Ω" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Lecture 6 Formula Picker",
+            "masriTitle": "دليل اختيار القانون — المحاضرة ٦",
             "headers": ["If the exam gives you...", "Use this formula", "Watch out for"],
+            "masriHeaders": ["لو الامتحان ادّاك...", "استخدم القانون ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["Charge ΔQ flowing in time Δt", "I = ΔQ / Δt", "1 A = 1 C/s; convert minutes → seconds if needed"],
               ["Resistivity ρ, length L, wire area A", "R = ρL / A", "1 mm² = 10⁻⁶ m² (NOT 10⁻³ m²!)"],
               ["Battery ε, load R, and measured I (find r)", "r = (ε / I) − R", "Total loop resistance is R + r"],
               ["Max vs. min resistance of N equal resistors R", "Max (series) = N·R; Min (parallel) = R / N", "Parallel R_eq is ALWAYS smaller than the smallest resistor"],
               ["Current in one branch of parallel resistors", "I_branch = ΔV / R_branch", "Every parallel branch receives the FULL battery voltage ΔV"]
+            ],
+            "masriRows": [
+              ["شحنة `ΔQ` بتعدّي في زمن `Δt`", "`I = ΔQ / Δt`", "`1 A = 1 C/s`؛ حوّل الدقايق لثواني لو جت بالدقايق"],
+              ["المقاومة النوعية `ρ` والطول `L` ومساحة مقطع السلك `A`", "`R = ρL / A`", "`1 mm² = 10⁻⁶ m²` (مش `10⁻³ m²`!)"],
+              ["بطارية `ε` وحمل `R` وتيار مقاس `I` (وطلب `r`)", "`r = (ε / I) − R`", "المقاومة الكلية للمسار هي `R + r`"],
+              ["أكبر وأصغر مقاومة مكافئة من `N` مقاومات متساوية `R`", "أكبر (**Series**) = `N·R`؛ أصغر (**Parallel**) = `R / N`", "في **Parallel** دايمًا `R_eq` أصغر من أصغر مقاومة لوحدها"],
+              ["التيار في فرع واحد من مقاومات على التوازي", "`I_branch = ΔV / R_branch`", "كل فرع توازي بياخد جهد البطارية الكامل `ΔV`"]
             ]
           }
         ]
@@ -1033,26 +1214,40 @@
         "id": "phy211-6-3",
         "number": "6.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you convert mm² areas and analyze real batteries step by step?",
+        "masriGuidingQuestion": "إزاي تحوّل مساحات `mm²` وتحلل دوائر البطارية الحقيقية خطوة بخطوة؟",
         "content": "Solve both problems cold before expanding the walkthroughs.",
+        "masriContent": "حل المسألتين بإيدك الأول قبل ما تفتح الحل التفصيلي.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Wire Resistance with mm² Area Conversion (Assignments 6–9, Q5)",
+            "masriTitle": "مقاومة سلك مع تحويل مساحة `mm²` (شيت ٦–٩، سؤال ٥)",
             "problem": "Aluminum has resistivity ρ = 2.65 × 10⁻⁸ Ω·m. Calculate the resistance of a 15 m length of aluminum wire with cross-sectional area A = 1.0 mm².",
+            "masriProblem": "المقاومة النوعية للألومنيوم (**Resistivity**) هي `ρ = 2.65 × 10⁻⁸ Ω·m`. احسب مقاومة سلك ألومنيوم طوله `15 m` ومساحة مقطعه `A = 1.0 mm²`.",
             "steps": [
               "Convert cross-sectional area carefully: 1 mm = 10⁻³ m, so 1 mm² = (10⁻³ m)² = 10⁻⁶ m². Thus A = 1.0 × 10⁻⁶ m².",
               "Write the resistivity formula: R = ρL / A.",
               "Substitute SI values: R = (2.65 × 10⁻⁸ Ω·m)(15 m) / (1.0 × 10⁻⁶ m²).",
               "Evaluate: numerator = 3.975 × 10⁻⁷ Ω·m²; divide by 1.0 × 10⁻⁶ m² gives R = 0.3975 Ω ≈ 0.40 Ω."
             ],
-            "finalAnswer": "R = 0.40 Ω"
+            "masriSteps": [
+              "حوّل مساحة المقطع بحرص شديد: `1 mm = 10⁻³ m`، إذن `1 mm² = (10⁻³ m)² = 10⁻⁶ m²`. يبقى `A = 1.0 × 10⁻⁶ m²`.",
+              "اكتب قانون المقاومة: `R = ρL / A`.",
+              "عوّض بالقيم في **SI Units**: `R = (2.65 × 10⁻⁸ Ω·m)(15 m) / (1.0 × 10⁻⁶ m²)`.",
+              "احسب الناتج: البسط `= 3.975 × 10⁻⁷ Ω·m²`؛ اقسم على `1.0 × 10⁻⁶ m²` يدّيك `R = 0.3975 Ω ≈ 0.40 Ω`."
+            ],
+            "finalAnswer": "R = 0.40 Ω",
+            "masriFinalAnswer": "`R = 0.40 Ω`"
           },
           {
             "type": "workedExample",
             "title": "Real Battery Terminal Voltage & Power Split (Lecture 6, Ex. 3)",
+            "masriTitle": "الجهد الطرفي وتوزيع القدرة في بطارية حقيقية (مثال ٣ في المحاضرة ٦)",
             "problem": "A battery has emf ε = 12.0 V and internal resistance r = 0.050 Ω, connected to a load resistor R = 3.00 Ω. Find (a) circuit current I, (b) terminal voltage ΔV, and (c) power delivered to R, power dissipated in r, and total battery power.",
+            "masriProblem": "بطارية قوتها الدافعة `ε = 12.0 V` ومقاومتها الداخلية `r = 0.050 Ω`، متوصلة بمقاومة حمل `R = 3.00 Ω`. احسب (a) تيار الدايرة `I`، (b) الجهد الطرفي `ΔV`، و (c) القدرة الواصلة للحمل `R`، والقدرة المفقودة في `r`، والقدرة الكلية للبطارية.",
             "steps": [
               "Find total circuit resistance: R_total = R + r = 3.00 + 0.050 = 3.05 Ω.",
               "Compute current: I = ε / (R + r) = 12.0 V / 3.05 Ω = 3.934 A ≈ 3.93 A.",
@@ -1061,7 +1256,16 @@
               "Compute internal power loss: P_r = I²r = (3.934)²(0.050) = 0.774 W (0.772 W with 3.93 A).",
               "Total battery power: P_total = Iε = P_R + P_r = 46.3 + 0.772 = 47.1 W."
             ],
-            "finalAnswer": "(a) I = 3.93 A · (b) ΔV = 11.8 V · (c) P_R = 46.3 W, P_r = 0.772 W, P_total = 47.1 W"
+            "masriSteps": [
+              "احسب المقاومة الكلية للدايرة: `R_total = R + r = 3.00 + 0.050 = 3.05 Ω`.",
+              "احسب التيار: `I = ε / (R + r) = 12.0 V / 3.05 Ω = 3.934 A ≈ 3.93 A`.",
+              "احسب **Terminal Voltage** بطريقتين لازم يطابقوا بعض: `ΔV = ε − Ir = 12.0 − (3.934)(0.050) = 11.8 V` (تشييك: `IR = 3.934 × 3.00 = 11.8 V`).",
+              "احسب قدرة الحمل: `P_R = I²R = (3.934)²(3.00) = 46.4 W` (السلايدات بتعوض بالقيمة المقرّبة `3.93 A` فتطلع `46.3 W`).",
+              "احسب القدرة المفقودة داخليًا: `P_r = I²r = (3.934)²(0.050) = 0.774 W` (`0.772 W` باستخدام `3.93 A`).",
+              "القدرة الكلية للبطارية: `P_total = Iε = P_R + P_r = 46.3 + 0.772 = 47.1 W`."
+            ],
+            "finalAnswer": "(a) I = 3.93 A · (b) ΔV = 11.8 V · (c) P_R = 46.3 W, P_r = 0.772 W, P_total = 47.1 W",
+            "masriFinalAnswer": "(a) `I = 3.93 A` · (b) `ΔV = 11.8 V` · (c) `P_R = 46.3 W`، `P_r = 0.772 W`، `P_total = 47.1 W`"
           }
         ]
       },
@@ -1069,38 +1273,58 @@
         "id": "phy211-6-4",
         "number": "6.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "Which DC circuit traps appear in Assignments 6–9?",
+        "masriGuidingQuestion": "إيه فخاخ دوائر التيار المستمر اللي بتيجي في شيت ٦–٩؟",
         "content": "Review these high-yield traps before Kirchhoff's Rules.",
+        "masriContent": "راجع الفخاخ المهمة دي كويس قبل ما تدخل على قوانين كيرشوف (**Kirchhoff's Rules**).",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 6 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٦",
             "items": [
               "1 mm² = 10⁻⁶ m² (NOT 10⁻³ m²!). Square the 10⁻³ prefix when converting areas.",
               "Electrons move OPPOSITE to conventional current—never pick 'protons move in the direction of current' in solid metal wires.",
               "Ohmic materials have linear I–V graphs (constant R); junction diodes are nonohmic (nonlinear I–V).",
               "Series vs. parallel branch current trap (Q9 vs. Q10): In series, divide V by R₁ + R₂; in parallel, divide V by that single resistor R₂ directly."
+            ],
+            "masriItems": [
+              "`1 mm² = 10⁻⁶ m²` (مش `10⁻³ m²`!). ربّع معامل `10⁻³` دايمًا وأنت بتحوّل المساحات.",
+              "الإلكترونات بتتحرك عكس **Conventional Current** — أوعى تختار إن البروتونات بتتحرك مع اتجاه التيار في الأسلاك المعدنية الصلبة.",
+              "المواد **Ohmic** منحنى `I–V` بتاعها خط مستقيم (`R` ثابتة)؛ أما **Junction Diodes** فغير أومية (**Nonohmic** ومنحناها غير خطي).",
+              "فخ تيار الفرع توالي مقابل توازي (سؤال ٩ مقابل سؤال ١٠): في **Series** اقسم `V` على `R₁ + R₂`؛ أما في **Parallel** اقسم `V` على المقاومة الواحدة `R₂` مباشرة."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 6 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٦",
             "items": [
               {
                 "question": "Four 12 Ω resistors are available. What are the MAXIMUM and MINIMUM equivalent resistances you can make?",
+                "masriQuestion": "معاك `4` مقاومات كل واحدة `12 Ω`. إيه أكبر (**Maximum**) وأصغر (**Minimum**) مقاومة مكافئة تقدر تكوّنها منهم؟",
                 "answer": "Max = 48 Ω (all series); Min = 3.0 Ω (all parallel)",
-                "explanation": "Series: 4 × 12 = 48 Ω. Parallel: 12 / 4 = 3.0 Ω."
+                "masriAnswer": "أكبر مقاومة `= 48 Ω` (كلهم **Series**)؛ أصغر مقاومة `= 3.0 Ω` (كلهم **Parallel**)",
+                "explanation": "Series: 4 × 12 = 48 Ω. Parallel: 12 / 4 = 3.0 Ω.",
+                "masriExplanation": "في التوالي: `4 × 12 = 48 Ω`. وفي التوازي: `12 / 4 = 3.0 Ω`."
               },
               {
                 "question": "A 12.0 V battery connected across a 4.00 Ω resistor delivers 2.80 A. What is the battery's internal resistance r?",
+                "masriQuestion": "بطارية `12.0 V` متوصلة بمقاومة `4.00 Ω` وبتطلّع تيار `2.80 A`. المقاومة الداخلية `r` للبطارية كام؟",
                 "answer": "0.286 Ω",
-                "explanation": "r = (ε / I) − R = (12.0 / 2.80) − 4.00 = 4.286 − 4.00 = 0.286 Ω."
+                "masriAnswer": "`0.286 Ω`",
+                "explanation": "r = (ε / I) − R = (12.0 / 2.80) − 4.00 = 4.286 − 4.00 = 0.286 Ω.",
+                "masriExplanation": "من `I = ε / (R + r)` نحسب `r = (ε / I) − R = (12.0 / 2.80) − 4.00 = 4.286 − 4.00 = 0.286 Ω`."
               },
               {
                 "question": "What is 1 Ohm equivalent to in fundamental electrical units?",
+                "masriQuestion": "وحدة `1 Ohm` (`Ω`) بتكافئ إيه بالوحدات الكهربائية الأساسية؟",
                 "answer": "1 volt / ampere (V/A)",
-                "explanation": "Directly from R = ΔV / I."
+                "masriAnswer": "`1 volt / ampere` (`V/A`)",
+                "explanation": "Directly from R = ΔV / I.",
+                "masriExplanation": "مباشرةً من قانون أوم `R = ΔV / I`."
               }
             ]
           }
@@ -1117,20 +1341,34 @@
     "updatedAt": "2026-12-28",
     "estimatedMinutes": 14,
     "relatedDeck": "Deck 4 · Assignments 6–9",
+    "masriTitle": "المحاضرة ٧ · قوانين كيرشوف والدوائر متعددة المسارات",
+    "masriSummary": "قانون كيرشوف للوصلات (حفظ الشحنة)، قانون المسارات المغلقة (حفظ الطاقة)، قواعد الإشارات للمقاومات والبطاريات، المكثف في الحالة المستقرة، وحل الدوائر متعددة اللوبات.",
+    "examTraps": [
+      "إشارة البطارية بتعتمد بس على اتجاه مشيتك أنت عليها (من `−` إلى `+` دايمًا `+ε`) — ملهاش أي علاقة باتجاه التيار!",
+      "أوعى تتخض لو طلعلك تيار بالسالب (زي `I₂ = −3 A`) — سيب الإشارة السالبة زي ما هي وأنت بتعوّض في باقي المعادلات!",
+      "في حالة **DC Steady-State**، أي فرع فيه مكثف بيتصرف كـ **Open Circuit** يعني تياره بيساوي صفر (`I = 0`).",
+      "حفظ القانونين نظريًا بيجي في الـ MCQ: **Junction Rule** مبني على حفظ الشحنة (**Conservation of Charge**)، و **Loop Rule** مبني على حفظ الطاقة (**Conservation of Energy**)."
+    ],
     "sections": [
       {
         "id": "phy211-7-1",
         "number": "7.1",
         "title": "Physical Intuition: Traffic Intersections & Round-Trip Elevation",
+        "masriTitle": "الحدس الفيزيائي: تقاطعات المرور ولفة كاملة على طريق جبلي",
         "guidingQuestion": "Why do Kirchhoff's two rules solve EVERY DC circuit—even when resistors are neither in series nor in parallel?",
+        "masriGuidingQuestion": "ليه قانونين كيرشوف يقدروا يحلوا أي دايرة تيار مستمر — حتى لو المقاومات لا توالي ولا توازي؟",
         "content": "When two batteries sit in separate branches, simple series/parallel reduction breaks down. Kirchhoff's two laws reduce ANY circuit to clean linear algebra.",
+        "masriContent": "لما يكون فيه بطاريتين في فرعين مختلفين، اختزال التوالي والتوازي العادي مبيشتغلش. قانونين كيرشوف (**Kirchhoff's Rules**) بيحوّلوا أي دايرة مهما كانت معقّدة لمجموعة معادلات خطية سهلة تتحل بالجبر.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "intuition",
             "title": "Mental Model: Cars at a Fork & Hiking a Closed Loop",
+            "masriTitle": "النموذج الذهني: عربيات عند مفرق طرق ومشوار دائري مقفول",
             "body": "Kirchhoff's Junction Rule is pure conservation of charge: cars cannot magically vanish or appear at a road fork, so total current entering any junction MUST equal total current leaving it.\n\nKirchhoff's Loop Rule is pure conservation of energy: if you hike a closed trail and return to your exact starting spot, the sum of all uphill climbs (+ε, +IR) and downhill drops (−ε, −IR) MUST equal zero. And do not worry if you guess a current arrow backward—the algebra simply hands you a negative number (like −3 A), telling you the true current flows the other way with magnitude 3 A!",
-            "keyTakeaway": "Junction rule = charge conservation (ΣI = 0); Loop rule = energy conservation (ΣΔV = 0); a negative current simply means opposite direction."
+            "masriBody": "قانون كيرشوف للوصلات (**Junction Rule**) هو ببساطة **Conservation of Charge**: العربيات عند أي مفرق طرق مستحيل تختفي أو تظهر من العدم، فمجموع التيار اللي داخل أي عقدة لازم يساوي مجموع التيار اللي خارج منها بالظبط.\n\nوقانون المسارات المغلقة (**Kirchhoff's Loop Rule**) هو ببساطة **Conservation of Energy**: لو مشيت في طريق جبلي مقفول ورجعت لنفس النقطة اللي بدأت منها، مجموع كل الطلعات (`+ε`, `+IR`) والنزلات (`−ε`, `−IR`) لازم يساوي صفر. ومتقلقش خالص لو فرضت سهم تيار بالعكس — المعادلات هتطلّعلك رقم سالب (زي `−3 A`) وده بس معناه إن التيار الحقيقي ماشي في الاتجاه العكسي بمقدار `3 A`!",
+            "keyTakeaway": "Junction rule = charge conservation (ΣI = 0); Loop rule = energy conservation (ΣΔV = 0); a negative current simply means opposite direction.",
+            "masriKeyTakeaway": "**Junction Rule** = حفظ الشحنة (`ΣI = 0`)؛ و **Loop Rule** = حفظ الطاقة (`ΣΔV = 0`)؛ والتيار السالب معناه بس إنه ماشي عكس الفرض."
           }
         ]
       },
@@ -1138,29 +1376,43 @@
         "id": "phy211-7-2",
         "number": "7.2",
         "title": "Kirchhoff's Equations & Sign Convention Matrix",
+        "masriTitle": "معادلات كيرشوف وجدول إشارات المسار المغلق",
         "guidingQuestion": "What exact sign (+ or −) do you write as you walk across each resistor or battery?",
+        "masriGuidingQuestion": "تكتب إشارة إيه بالظبط (`+` ولا `−`) وأنت ماشي جوّا اللوب وبتعدّي على مقاومة أو بطارية؟",
         "content": "95% of Kirchhoff mistakes come from a single flipped sign while walking around a loop. Use the decision table below mechanically every time.",
+        "masriContent": "`95%` من غلطات كيرشوف سببها إشارة واحدة مقلوبة وأنت بتلف جوّا اللوب. امشي على الجدول اللي تحت ده بشكل ميكانيكي كل مرة ومش هتغلط أبدًا.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "formula",
             "title": "Kirchhoff's Junction & Loop Rules",
+            "masriTitle": "قانون كيرشوف للوصلات وقانون المسارات المغلقة",
+            "masriNote": "اكتب معادلة **Junction Rule** (`I_in = I_out`) عند العقدة عشان تربط التيارات ببعض، وبعدها اكتب معادلات **Loop Rule** (`ΣΔV = 0`) على مسارات مغلقة مستقلة لحد ما عدد المعادلات يساوي عدد المجاهيل.",
             "latex": "\\sum_{\\text{junction}} I = 0 \\quad (I_{\\text{in}} = I_{\\text{out}}), \\qquad \\sum_{\\text{closed loop}} \\Delta V = 0",
             "symbols": [
-              { "symbol": "I_{\\text{in}}, I_{\\text{out}}", "meaning": "Branch currents entering (+) and leaving (−) a node", "unit": "A" },
-              { "symbol": "\\Delta V", "meaning": "Potential rise (+) or drop (−) across each loop element", "unit": "V" }
+              { "symbol": "I_{\\text{in}}, I_{\\text{out}}", "meaning": "Branch currents entering (+) and leaving (−) a node", "masriMeaning": "تيارات الأفرع اللي داخلة (`+`) واللي خارجة (`−`) من العقدة (**Junction**)", "unit": "A" },
+              { "symbol": "\\Delta V", "meaning": "Potential rise (+) or drop (−) across each loop element", "masriMeaning": "الزيادة (`+`) أو الهبوط (`−`) في الجهد عبر كل عنصر في المسار المغلق", "unit": "V" }
             ]
           },
           {
             "type": "decisionMatrix",
             "title": "Loop Traversal Sign Picker (Lecture 7, pp. 4–5)",
+            "masriTitle": "جدول اختيار الإشارات أثناء اللف في اللوب (محاضرة ٧، ص ٤–٥)",
             "headers": ["As you walk around the loop across...", "Write this ΔV term", "Watch out for"],
+            "masriHeaders": ["وأنت ماشي في اللوب وبتعدّي على...", "اكتب حد `ΔV` ده", "خلي بالك من الفخ ده"],
             "rows": [
               ["Resistor R in the SAME direction as assumed I", "−IR (potential drop)", "Sign depends on your assumed arrow for THAT branch"],
               ["Resistor R OPPOSITE to assumed I", "+IR (potential rise)", "Keep the same assumed I arrows across all loops"],
               ["Battery from (−) short plate to (+) long plate", "+ε (potential rise)", "Independent of current direction!"],
               ["Battery from (+) long plate to (−) short plate", "−ε (potential drop)", "Independent of current direction!"],
               ["Branch containing a steady-state capacitor", "I = 0 (open branch)", "No steady DC current flows through a charged capacitor"]
+            ],
+            "masriRows": [
+              ["مقاومة `R` في نفس اتجاه التيار المفروض `I`", "`−IR` (**Potential Drop**)", "الإشارة بتعتمد على السهم اللي فرضته للفرع ده"],
+              ["مقاومة `R` عكس اتجاه التيار المفروض `I`", "`+IR` (**Potential Rise**)", "ثبّت نفس أسهم التيار المفروضة في كل اللوبات"],
+              ["بطارية من القطب القصير (`−`) للقطب الطويل (`+`)", "`+ε` (**Potential Rise**)", "ملهاش أي علاقة باتجاه التيار!"],
+              ["بطارية من القطب الطويل (`+`) للقطب القصير (`−`)", "`−ε` (**Potential Drop**)", "ملهاش أي علاقة باتجاه التيار!"],
+              ["فرع فيه مكثف في حالة الاستقرار (**Steady-State**)", "`I = 0` (فرع مفتوح **Open Branch**)", "مفيش تيار DC مستقر بيعدّي في مكثف مشحون بالكامل"]
             ]
           }
         ]
@@ -1169,14 +1421,19 @@
         "id": "phy211-7-3",
         "number": "7.3",
         "title": "Zero-Skip Worked Walkthroughs",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بدون أي اختصار)",
         "guidingQuestion": "How do you solve single-loop opposing batteries and a 3-current two-loop circuit?",
+        "masriGuidingQuestion": "إزاي تحل مسألة لوب واحد ببطاريتين متعاكستين ومسألة لوبين بـ `3` تيارات من غير غلطة؟",
         "content": "Trace every sign carefully before expanding the solutions.",
+        "masriContent": "تتبّع كل إشارة بعناية بإيدك الأول قبل ما تفتح خطوات الحل.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "workedExample",
             "title": "Single-Loop Circuit with Opposing Batteries (Lecture 7, Ex. 1)",
+            "masriTitle": "دايرة بمسار واحد وبطاريتين متعاكستين (مثال ١ في المحاضرة ٧)",
             "problem": "A single-loop DC circuit contains two ideal batteries ε₁ = 6.0 V and ε₂ = 12.0 V wired in opposition, plus two series resistors R₁ = 8.0 Ω and R₂ = 10.0 Ω. Find the magnitude and direction of the current I.",
+            "masriProblem": "دايرة DC بمسار مغلق واحد فيها بطاريتين مثاليتين `ε₁ = 6.0 V` و `ε₂ = 12.0 V` متوصلين عكس بعض، مع مقاومتين على التوالي `R₁ = 8.0 Ω` و `R₂ = 10.0 Ω`. احسب مقدار واتجاه التيار `I`.",
             "steps": [
               "Guess clockwise current I around the loop (leaving the + terminal of ε₁ = 6.0 V and entering the + terminal of ε₂ = 12.0 V).",
               "Walk clockwise applying ΣΔV = 0: across ε₁ (− to +) gives +ε₁; across R₁ (with I) gives −IR₁; across ε₂ (+ to −) gives −ε₂; across R₂ (with I) gives −IR₂.",
@@ -1184,12 +1441,22 @@
               "Substitute values: I = (6.0 − 12.0) / (8.0 + 10.0) = −6.0 / 18.0 = −0.33 A.",
               "Interpret sign: the minus sign means the true current is 0.33 A flowing COUNTERCLOCKWISE (driven by the stronger 12 V battery)."
             ],
-            "finalAnswer": "I = −0.33 A (0.33 A opposite to the initially guessed direction)"
+            "masriSteps": [
+              "افرض تيار `I` مع عقارب الساعة (**Clockwise**) في اللوب (طالع من القطب `+` بتاع `ε₁ = 6.0 V` وداخل على القطب `+` بتاع `ε₂ = 12.0 V`).",
+              "لف مع عقارب الساعة وطبّق `ΣΔV = 0`: عبر `ε₁` (من `−` إلى `+`) تدّي `+ε₁`؛ عبر `R₁` (مع `I`) تدّي `−IR₁`؛ عبر `ε₂` (من `+` إلى `−`) تدّي `−ε₂`؛ عبر `R₂` (مع `I`) تدّي `−IR₂`.",
+              "اكتب معادلة اللوب: `ε₁ − IR₁ − ε₂ − IR₂ = 0 ⇒ I(R₁ + R₂) = ε₁ − ε₂`.",
+              "عوّض بالقيم: `I = (6.0 − 12.0) / (8.0 + 10.0) = −6.0 / 18.0 = −0.33 A`.",
+              "فسّر الإشارة: السالب معناه إن التيار الحقيقي قيمته `0.33 A` وماشي عكس عقارب الساعة (**Counterclockwise** — لأن البطارية الأقوى `12 V` هي اللي بتزقّه)."
+            ],
+            "finalAnswer": "I = −0.33 A (0.33 A opposite to the initially guessed direction)",
+            "masriFinalAnswer": "`I = −0.33 A` (يعني `0.33 A` عكس الاتجاه المفروض)"
           },
           {
             "type": "workedExample",
             "title": "Two-Loop Three-Current System (Lecture 7, Ex. 2)",
+            "masriTitle": "نظام لوبين بتلات تيارات (مثال ٢ في المحاضرة ٧)",
             "problem": "In a two-loop circuit (Lecture 7, pp. 7–9), junction c gives I₁ + I₂ = I₃. Loop abcda gives 10 − 6I₁ − 2I₃ = 0, and outer/bottom loop befcb gives −14 + 6I₁ − 4I₂ − 10 = 0. Solve for I₁, I₂, and I₃.",
+            "masriProblem": "في دايرة فيها لوبين (محاضرة ٧، ص ٧–٩)، الوصلة `c` بتدّي `I₁ + I₂ = I₃`. والمسار `abcda` بيدّي `10 − 6I₁ − 2I₃ = 0`، والمسار `befcb` بيدّي `−14 + 6I₁ − 4I₂ − 10 = 0`. حل النظام عشان تجيب `I₁` و `I₂` و `I₃`.",
             "steps": [
               "Simplify Loop 2 (Eq. 3): combine −14 − 10 = −24 to get −24 + 6I₁ − 4I₂ = 0.",
               "Eliminate I₃ from Loop 1 by substituting I₃ = I₁ + I₂: 10 − 6I₁ − 2(I₁ + I₂) = 0 ⇒ 10 − 8I₁ − 2I₂ = 0 (Eq. 4).",
@@ -1198,7 +1465,16 @@
               "Substitute I₂ = −3 A into Eq. 3: −24 + 6I₁ − 4(−3) = 0 ⇒ −24 + 6I₁ + 12 = 0 ⇒ 6I₁ = 12 ⇒ I₁ = +2 A.",
               "Use junction rule I₃ = I₁ + I₂ = 2 + (−3) = −1 A."
             ],
-            "finalAnswer": "I₁ = 2 A, I₂ = −3 A, I₃ = −1 A"
+            "masriSteps": [
+              "بسّط معادلة اللوب التاني (`Eq. 3`): اجمع `−14 − 10 = −24` فتبقى `−24 + 6I₁ − 4I₂ = 0`.",
+              "اتخلص من `I₃` في اللوب الأول بالتعويض `I₃ = I₁ + I₂`: تبقى `10 − 6I₁ − 2(I₁ + I₂) = 0 ⇒ 10 − 8I₁ − 2I₂ = 0` (`Eq. 4`).",
+              "وحّد معاملات `I₁` عشان تبقى `+24` و `−24`: اضرب `Eq. 3` في `4` تبقى `−96 + 24I₁ − 16I₂ = 0`؛ واضرب `Eq. 4` في `3` تبقى `30 − 24I₁ − 6I₂ = 0`.",
+              "اجمع المعادلتين عشان تحذف `I₁`: تطلع `(−96 + 30) + (−16 − 6)I₂ = 0 ⇒ −66 − 22I₂ = 0 ⇒ I₂ = −3 A`.",
+              "عوّض بـ `I₂ = −3 A` (بإشارتها السالبة!) في `Eq. 3`: تبقى `−24 + 6I₁ − 4(−3) = 0 ⇒ −24 + 6I₁ + 12 = 0 ⇒ 6I₁ = 12 ⇒ I₁ = +2 A`.",
+              "استخدم **Junction Rule** عشان تجيب `I₃`: `I₃ = I₁ + I₂ = 2 + (−3) = −1 A`."
+            ],
+            "finalAnswer": "I₁ = 2 A, I₂ = −3 A, I₃ = −1 A",
+            "masriFinalAnswer": "`I₁ = 2 A`، `I₂ = −3 A`، `I₃ = −1 A`"
           }
         ]
       },
@@ -1206,37 +1482,56 @@
         "id": "phy211-7-4",
         "number": "7.4",
         "title": "Exam Traps & Quick Recall",
+        "masriTitle": "فخاخ الامتحان ومراجعة سريعة",
         "guidingQuestion": "What subtle Kirchhoff rules are tested conceptually?",
+        "masriGuidingQuestion": "إيه القواعد النظرية الدقيقة في كيرشوف اللي بتتختبر في الامتحان؟",
         "content": "Check these three essentials before moving into magnetism.",
+        "masriContent": "راجع التلات أساسيات دول كويس قبل ما تنقل على المغناطيسية.",
         "isExamFocused": true,
         "blocks": [
           {
             "type": "traps",
             "title": "Lecture 7 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٧",
             "items": [
               "Battery sign depends ONLY on which way YOU walk across the battery (− to + is ALWAYS +ε), NOT on which way current flows.",
               "Never panic over a negative current answer—keep that negative sign when substituting into the remaining equations!",
               "Under DC steady-state conditions, any branch containing a capacitor acts as an OPEN circuit (current = 0)."
+            ],
+            "masriItems": [
+              "إشارة البطارية بتعتمد بس على الاتجاه اللي أنت ماشي بيه عليها (من `−` إلى `+` دايمًا `+ε`)، مش على اتجاه التيار.",
+              "أوعى تتوتر لو طلعلك تيار سالب — حافظ على الإشارة السالبة دي وأنت بتعوّض في باقي المعادلات!",
+              "في حالة **DC Steady-State**، أي فرع فيه مكثف بيتصرف كدايرة مفتوحة (**Open Circuit**) وتياره يساوي `0`."
             ]
           },
           {
             "type": "selfCheck",
             "title": "Lecture 7 Quick Recall",
+            "masriTitle": "اختبار استرجاع سريع — المحاضرة ٧",
             "items": [
               {
                 "question": "Which fundamental conservation laws underlie Kirchhoff's Junction Rule and Loop Rule?",
+                "masriQuestion": "إيه قوانين الحفظ الأساسية اللي مبني عليها **Kirchhoff's Junction Rule** و **Loop Rule**؟",
                 "answer": "Junction Rule = conservation of electric charge; Loop Rule = conservation of energy.",
-                "explanation": "Charge cannot accumulate at a node, and net potential change around a closed path must be zero."
+                "masriAnswer": "**Junction Rule** = حفظ الشحنة الكهربائية؛ **Loop Rule** = حفظ الطاقة.",
+                "explanation": "Charge cannot accumulate at a node, and net potential change around a closed path must be zero.",
+                "masriExplanation": "الشحنة مينفعش تتراكم عند عقدة، وصافي التغيّر في الجهد حول أي مسار مغلق لازم يساوي صفر."
               },
               {
                 "question": "If you traverse a resistor R OPPOSITE to the assumed current direction I, what is ΔV?",
+                "masriQuestion": "لو عدّيت على مقاومة `R` عكس اتجاه التيار المفروض `I`، تكتب `ΔV` بكام؟",
                 "answer": "+IR (a potential rise)",
-                "explanation": "Current flows from high potential to low potential through a resistor, so walking against I goes uphill (+IR)."
+                "masriAnswer": "`+IR` (ارتفاع في الجهد — **Potential Rise**)",
+                "explanation": "Current flows from high potential to low potential through a resistor, so walking against I goes uphill (+IR).",
+                "masriExplanation": "التيار بيمشي جوّا المقاومة من الجهد العالي للجهد الواطي، فلو مشيت عكس `I` يبقى أنت طالع لفوق (`+IR`)."
               },
               {
                 "question": "A 6.0 Ω and 3.0 Ω resistor are connected in parallel across a 1.5 V ideal battery. What is the current in the 3.0 Ω branch?",
+                "masriQuestion": "مقاومتين `6.0 Ω` و `3.0 Ω` متوصلين على التوازي مع بطارية مثالية `1.5 V`. التيار في فرع الـ `3.0 Ω` كام؟",
                 "answer": "0.50 A",
-                "explanation": "By the loop rule around the battery and 3.0 Ω branch: 1.5 − 3.0 I = 0 ⇒ I = 1.5 / 3.0 = 0.50 A."
+                "masriAnswer": "`0.50 A`",
+                "explanation": "By the loop rule around the battery and 3.0 Ω branch: 1.5 − 3.0 I = 0 ⇒ I = 1.5 / 3.0 = 0.50 A.",
+                "masriExplanation": "بتطبيق **Loop Rule** على البطارية وفرع `3.0 Ω`: `1.5 − 3.0 I = 0 ⇒ I = 1.5 / 3.0 = 0.50 A`."
               }
             ]
           }
