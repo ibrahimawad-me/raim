@@ -241,7 +241,12 @@ sealed class WarmRoslynEngine
     {
         var sw = Stopwatch.StartNew();
 
-        var syntaxTree = CSharpSyntaxTree.ParseText(code, ParseOptions, path: "Program.cs");
+        var syntaxTree = CSharpSyntaxTree.ParseText(
+            code,
+            ParseOptions,
+            path: "Program.cs",
+            encoding: Encoding.UTF8
+        );
 
         // 1. AST Safety Guard (blocks file/process/network/reflection abuse while allowing unsafe pointers)
         var safetyViolations = InspectSafety(syntaxTree);

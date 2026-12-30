@@ -97,7 +97,7 @@ function writeCompileCache(
   stdin: string,
   result: CompilerExecutionResult
 ): void {
-  if (result.provider !== "live") return;
+  if (result.provider !== "live" || result.status !== "ok") return;
   const key = makeCacheKey(language, code, stdin);
   if (COMPILE_LRU_CACHE.has(key)) {
     COMPILE_LRU_CACHE.delete(key);

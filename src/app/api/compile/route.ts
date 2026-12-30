@@ -58,7 +58,13 @@ function readEdgeCache(key: string): CompileApiResponse | null {
 }
 
 function writeEdgeCache(key: string, outcome: ProviderExecutionOutcome): void {
-  if (!outcome.cacheable || outcome.response.provider !== "live") return;
+  if (
+    !outcome.cacheable ||
+    !outcome.response.ok ||
+    outcome.response.provider !== "live"
+  ) {
+    return;
+  }
 
   const now = Date.now();
   if (EDGE_COMPILE_CACHE.has(key)) {
@@ -318,7 +324,7 @@ async function runViaRoslynRunner(
         provider: "live",
         engineLabel: "Roslyn Warm .NET",
       },
-      cacheable: !timedOut,
+      cacheable: ok && !timedOut,
     };
   } catch (err) {
     if (!signal?.aborted) {
@@ -418,7 +424,7 @@ async function runViaGodbolt(
           provider: "live",
           engineLabel,
         },
-        cacheable: !anyTimeout,
+        cacheable: false,
       };
     }
 
@@ -436,7 +442,7 @@ async function runViaGodbolt(
         provider: "live",
         engineLabel,
       },
-      cacheable: !anyTimeout,
+      cacheable: ok && !anyTimeout,
     };
   } catch (err) {
     if (!signal?.aborted) {
@@ -543,7 +549,7 @@ async function runViaWandbox(
         provider: "live",
         engineLabel,
       },
-      cacheable: !timedOutBySignal,
+      cacheable: ok && !timedOutBySignal,
     };
   } catch (err) {
     if (!signal?.aborted) {
@@ -643,7 +649,7 @@ async function runViaCustomJudge0(
         provider: "live",
         engineLabel: "Live Judge0",
       },
-      cacheable: statusId !== 5,
+      cacheable: ok,
     };
   } catch (err) {
     if (!signal?.aborted) {
