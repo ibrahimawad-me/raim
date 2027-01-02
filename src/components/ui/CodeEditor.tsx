@@ -25,7 +25,7 @@ export function HighlightedCode({ code, className = "" }: HighlightedCodeProps) 
   const tokens = useMemo(() => tokenizeCode(code), [code]);
 
   return (
-    <code className={className}>
+    <code translate="no" className={className}>
       {tokens.map((tok, idx) => (
         <span
           key={idx}
@@ -229,6 +229,7 @@ export function CodeEditor({
     <div
       dir="ltr"
       lang="en"
+      translate="no"
       className={`grid grid-cols-[48px_1fr] grid-rows-[minmax(0,1fr)] overflow-hidden text-left ${
         borderless
           ? "bg-[var(--surface-recessed,transparent)]"

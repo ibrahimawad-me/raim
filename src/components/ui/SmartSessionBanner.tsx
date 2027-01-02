@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { ArrowRight, Calendar, Zap } from "lucide-react";
 import type { Question, Subject } from "@/types/curriculum";
-import { getDaysUntilExam } from "@/content/registry";
+import { getDaysUntilExam, getSubjectExamDate } from "@/content/registry";
 import { buildSmartSession, type SmartSessionBreakdown } from "@/lib/mastery";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { useRaim } from "@/lib/providers";
@@ -43,7 +43,8 @@ export function SmartSessionBanner({
   onStart,
   compact = false,
 }: SmartSessionBannerProps) {
-  const { copy, uiLang, getSubjectMasteryState } = useRaim();
+  const { copy, uiLang, selectedTrack, now, getSubjectMasteryState } =
+    useRaim();
   const masteryState = getSubjectMasteryState(subject.id);
 
   const plan = useMemo(
@@ -51,10 +52,10 @@ export function SmartSessionBanner({
     [subject.id, questions, masteryState]
   );
 
-  const daysToExam = useMemo(
-    () => getDaysUntilExam(subject.examDate),
-    [subject.examDate]
-  );
+  const daysToExam = useMemo(() => {
+    if (!now) return null;
+    return getDaysUntilExam(getSubjectExamDate(subject, selectedTrack), now);
+  }, [subject, selectedTrack, now]);
 
   if (plan.breakdown.total === 0) return null;
 

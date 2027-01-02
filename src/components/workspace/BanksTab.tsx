@@ -13,6 +13,7 @@ import {
   Play,
   RotateCcw,
   Search,
+  ShieldCheck,
   Table2,
   X,
   Zap,
@@ -47,7 +48,7 @@ import {
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
 import { sound } from "@/lib/sound";
-import { hasArabic } from "@/lib/text";
+import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
 import { normalizeSearchText } from "@/lib/search";
 
 type PracticeTopView = "bank" | "studio";
@@ -89,7 +90,6 @@ export function BanksTab({
   const router = useRouter();
   const searchParams = useSearchParams();
   const {
-    uiLang,
     copy,
     getSubjectMasteryState,
     toggleBookmark,
@@ -613,6 +613,8 @@ export function BanksTab({
           q.question,
           q.code ?? "",
           q.explanation,
+          q.explanationAr ?? "",
+          q.explanationEn ?? "",
           q.hintAr ?? "",
           ...q.options,
         ].join(" ")
@@ -754,6 +756,14 @@ export function BanksTab({
             <Zap className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
             <span>{copy.workspace.banks.rapidFireBtn}</span>
           </button>
+
+          <span className="inline-flex h-[34px] items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/80 px-3 text-[11.5px] font-medium text-[var(--text-secondary)]">
+            <ShieldCheck
+              className="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]"
+              strokeWidth={1.6}
+            />
+            <span>{copy.workspace.banks.browser.verifiedSourcesBadge}</span>
+          </span>
 
           {showFormulaTool && (
             <button
@@ -1352,20 +1362,26 @@ export function BanksTab({
                   className="mx-1 hidden sm:inline-block h-4 w-px bg-[var(--border-hairline)]"
                 />
 
-                {(["all", "doctor", "past-exam", "ai-practice"] as const).map(
-                  (src) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setBrowserSource(src)}
-                      className={pillClass(browserSource === src)}
-                    >
-                      {src === "all"
-                        ? copy.workspace.banks.browser.allSources
-                        : copy.workspace.banks.badges[src]}
-                    </button>
-                  )
-                )}
+                {(
+                  [
+                    "all",
+                    "doctor",
+                    "past-exam",
+                    "lab-assignment",
+                    "lecture",
+                  ] as const
+                ).map((src) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setBrowserSource(src)}
+                    className={pillClass(browserSource === src)}
+                  >
+                    {src === "all"
+                      ? copy.workspace.banks.browser.allSources
+                      : copy.workspace.banks.badges[src]}
+                  </button>
+                ))}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -1582,28 +1598,16 @@ export function BanksTab({
                         })}
                       </ul>
 
-                      {showExplanations && (() => {
-                        const explIsAr = hasArabic(q.explanation);
-                        return (
-                          <div
-                            dir={explIsAr ? "rtl" : contentDir}
-                            lang={explIsAr ? "ar" : subject.lang}
-                            className={`w-full rounded-xl bg-[var(--surface-subtle)]/65 p-3.5 text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
-                              explIsAr
-                                ? "text-right tracking-normal"
-                                : "text-start max-w-[68ch]"
-                            }`}
-                          >
-                            <span
-                              dir={uiLang === "ar" ? "rtl" : "ltr"}
-                              className="font-semibold text-[var(--text-primary)] me-1.5"
-                            >
-                              {copy.workspace.banks.browser.explanationLabel}:
-                            </span>
-                            <RichText text={q.explanation} />
-                          </div>
-                        );
-                      })()}
+                      {showExplanations && (
+                        <div className="w-full rounded-xl bg-[var(--surface-subtle)]/65 p-3.5">
+                          <QuestionExplanation
+                            question={q}
+                            fallbackDir={contentDir}
+                            fallbackLang={subject.lang}
+                            showLabel
+                          />
+                        </div>
+                      )}
                     </div>
                   </SpecularCard>
                 );

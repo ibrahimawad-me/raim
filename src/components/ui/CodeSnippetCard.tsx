@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Copy, Terminal } from "lucide-react";
+import { getSubjectById } from "@/content/registry";
 import {
   prepareCSharpSnippetForLab,
   setCompilerHandoff,
@@ -39,10 +40,11 @@ export function CodeSnippetCard({
   const [copied, setCopied] = useState(false);
 
   const isCse014 = subjectId.toLowerCase() === "cse014";
+  const subjectRecord = getSubjectById(subjectId);
   const normalizedLang = (language ?? (isCse014 ? "csharp" : "cpp")).toLowerCase();
   const isCSharp =
     normalizedLang === "csharp" || normalizedLang === "cs" || normalizedLang === "c#";
-  const showRunInLab = isCse014 || isCSharp;
+  const showRunInLab = Boolean(subjectRecord?.hasCompiler);
   const displayFilename =
     filename ?? (isCSharp ? "Program.cs" : "main.cpp");
 
@@ -83,6 +85,7 @@ export function CodeSnippetCard({
     <div
       dir="ltr"
       lang="en"
+      translate="no"
       className={`max-w-full overflow-hidden rounded-[14px] recessed-well text-left ${className}`}
     >
       {(showRunInLab || showCopy || filename) && (
@@ -138,6 +141,7 @@ export function CodeSnippetCard({
       )}
 
       <pre
+        translate="no"
         className={`max-w-full overflow-x-auto font-mono text-[var(--text-primary)] ${
           compact
             ? "p-3.5 text-[12.5px] leading-[1.6]"

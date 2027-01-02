@@ -3,6 +3,7 @@ import { RAW_BUNDLES } from "@/content/subjects/raw-loader";
 import type {
   AcademicLevel,
   AcademicSemester,
+  AcademicTrack,
   Subject,
   SubjectStatus,
   UpdateDropItem,
@@ -10,10 +11,16 @@ import type {
 
 export { LEGACY_SUBJECT_ID_MAP, resolveSubjectId };
 
+export const ACADEMIC_TRACKS: readonly AcademicTrack[] = [
+  "CS",
+  "AI",
+  "CSE",
+  "AIE",
+] as const;
 export const ACADEMIC_LEVELS: readonly AcademicLevel[] = [1, 2, 3, 4] as const;
 export const ACADEMIC_SEMESTERS: readonly AcademicSemester[] = [1, 2] as const;
 
-export const DEFAULT_SUBJECT_ID = "phy211";
+export const DEFAULT_SUBJECT_ID = "cse014";
 
 type SubjectSeed = Omit<
   Subject,
@@ -48,13 +55,63 @@ function hydrateSubjectCounts(seed: SubjectSeed): Subject {
 }
 
 /**
- * Official NMU Fall 2026–2027 Level 1 · Semester 1 Curriculum Registry.
- * Ordered for maximum exam-week utility:
- *  1–3: Upcoming active exams (PSC101, PHY211, CSE014)
- *  4–5: Completed exam archives open for revision (LAN011, MGT101)
- *  6:   Coming soon (MAT114)
+ * Official NMU Fall 2026–2027 Level 1 · Semester 1 Multi-Track Curriculum Registry.
+ * Tracks: CS, AI, CSE, AIE.
+ * Every `examDates[track]` entry is the exact exam end datetime in EET (+02:00).
  */
 const SUBJECT_SEEDS: SubjectSeed[] = [
+  {
+    id: "mgt101",
+    code: "MGT101",
+    title: "Introduction to Management",
+    titleAr: "مقدمة في الإدارة",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2026-12-26",
+    verificationBadge: "Doctor test bank verified",
+    verificationBadgeAr: "مُراجع من بنك أسئلة المادة",
+    status: "completed",
+    tracks: ["CS", "AI", "CSE", "AIE"],
+    examDates: {
+      CS: "2026-12-26T12:00:00+02:00",
+      AI: "2026-12-26T12:00:00+02:00",
+      CSE: "2026-12-26T12:00:00+02:00",
+      AIE: "2026-12-26T12:00:00+02:00",
+    },
+    examDate: "2026-12-26T12:00:00+02:00",
+    hasCompiler: false,
+    description:
+      "Stakeholders, decision-making, control process, negotiation, power, and emotions.",
+    descriptionAr:
+      "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
+  },
+  {
+    id: "lan011",
+    code: "LAN011",
+    title: "Arabic Language",
+    titleAr: "اللغة العربية",
+    level: 1,
+    semester: 1,
+    lang: "ar",
+    updatedAt: "2026-12-27",
+    verificationBadge: "Verified against lectures",
+    verificationBadgeAr: "مُراجع على المحاضرات",
+    status: "completed",
+    tracks: ["CS", "AI", "CSE", "AIE"],
+    examDates: {
+      CS: "2026-12-27T15:00:00+02:00",
+      AI: "2026-12-27T15:00:00+02:00",
+      CSE: "2026-12-27T15:00:00+02:00",
+      AIE: "2026-12-27T15:00:00+02:00",
+    },
+    examDate: "2026-12-27T15:00:00+02:00",
+    hasCompiler: false,
+    description:
+      "Grammar, syntax, linguistic communication, punctuation, and Arabic lexicons.",
+    descriptionAr:
+      "الكلمة والكلام والإعراب والبناء والتواصل اللغوي والترقيم والمعاجم.",
+  },
   {
     id: "psc101",
     code: "PSC101",
@@ -67,7 +124,13 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     verificationBadge: "Doctor bank & lectures verified",
     verificationBadgeAr: "بنك المادة والمحاضرات مراجَعة",
     status: "active",
-    examDate: "2026-12-30T13:00:00+02:00",
+    tracks: ["CS", "AI"],
+    examDates: {
+      CS: "2026-12-30T15:00:00+02:00",
+      AI: "2026-12-30T15:00:00+02:00",
+    },
+    examDate: "2026-12-30T15:00:00+02:00",
+    hasCompiler: false,
     description:
       "Concept & sources of law in Egypt, public/private branches, legal personality, UDHR, and human rights treaties.",
     descriptionAr:
@@ -82,10 +145,16 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     semester: 1,
     lang: "en",
     updatedAt: "2026-12-28",
-    verificationBadge: "10 lectures & 5 banks verified",
-    verificationBadgeAr: "10 محاضرات و 5 بنوك مراجَعة",
+    verificationBadge: "10 lectures & verified banks",
+    verificationBadgeAr: "10 محاضرات وبنوك مراجَعة",
     status: "active",
-    examDate: "2027-01-02T13:00:00+02:00",
+    tracks: ["CS", "AI"],
+    examDates: {
+      CS: "2027-01-02T15:00:00+02:00",
+      AI: "2027-01-02T15:00:00+02:00",
+    },
+    examDate: "2027-01-02T15:00:00+02:00",
+    hasCompiler: false,
     description:
       "Electrostatics, Gauss's law, electric potential, capacitance, DC/AC circuits, magnetism, and geometric optics.",
     descriptionAr:
@@ -94,57 +163,53 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
   {
     id: "cse014",
     code: "CSE014",
-    title: "Structured Programming (C#)",
+    title: "Structured Programming",
     titleAr: "البرمجة الهيكلية (C#)",
     level: 1,
     semester: 1,
     lang: "en",
     updatedAt: "2026-12-28",
-    verificationBadge: "Full 10-chapter C# book & labs verified",
-    verificationBadgeAr: "كتاب C# الكامل (10 فصول) والمعامل مراجَعة",
+    verificationBadge: "Full 10-chapter C# book & verified banks",
+    verificationBadgeAr: "كتاب C# الكامل (10 فصول) والبنوك المراجَعة",
     status: "active",
-    examDate: "2027-01-04T13:00:00+02:00",
+    tracks: ["CS", "AI", "CSE", "AIE"],
+    examDates: {
+      CS: "2027-01-04T15:00:00+02:00",
+      AI: "2027-01-04T15:00:00+02:00",
+      CSE: "2027-01-04T15:00:00+02:00",
+      AIE: "2027-01-04T15:00:00+02:00",
+    },
+    examDate: "2027-01-04T15:00:00+02:00",
+    hasCompiler: true,
+    hasPracticalLab: false,
     description:
       "Pure C# (.NET): syntax, types & casting, operators, branching, loops, 1D/2D arrays, methods/ref, unsafe pointers, and gradebook case study.",
     descriptionAr:
       "البرمجة بلغة C# (.NET): الأساسيات والتحويل والعوامل والشروط والحلقات والمصفوفات والدوال والمؤشرات (unsafe) ودراسة الحالة.",
-    hasPracticalLab: false,
   },
   {
-    id: "lan011",
-    code: "LAN011",
-    title: "Arabic Language",
-    titleAr: "اللغة العربية",
-    level: 1,
-    semester: 1,
-    lang: "ar",
-    updatedAt: "2026-12-27",
-    verificationBadge: "Verified against lectures",
-    verificationBadgeAr: "مُراجع على المحاضرات",
-    status: "completed",
-    examDate: "2026-12-27T13:00:00+02:00",
-    description:
-      "Grammar, syntax, linguistic communication, punctuation, and Arabic lexicons.",
-    descriptionAr:
-      "الكلمة والكلام والإعراب والبناء والتواصل اللغوي والترقيم والمعاجم.",
-  },
-  {
-    id: "mgt101",
-    code: "MGT101",
-    title: "Introduction to Management",
-    titleAr: "مقدمة في الإدارة",
+    id: "mat111",
+    code: "MAT111",
+    title: "Mathematics I",
+    titleAr: "الرياضيات ١",
     level: 1,
     semester: 1,
     lang: "en",
-    updatedAt: "2026-12-26",
-    verificationBadge: "Doctor test bank verified",
-    verificationBadgeAr: "مُراجع من بنك أسئلة المادة",
-    status: "completed",
-    examDate: "2026-12-26T10:00:00+02:00",
+    updatedAt: "2027-01-02",
+    verificationBadge: "In preparation",
+    verificationBadgeAr: "قيد الإعداد",
+    status: "active",
+    tracks: ["CSE", "AIE"],
+    examDates: {
+      CSE: "2027-01-11T12:00:00+02:00",
+      AIE: "2027-01-11T12:00:00+02:00",
+    },
+    examDate: "2027-01-11T12:00:00+02:00",
+    hasCompiler: false,
     description:
-      "Stakeholders, decision-making, control process, negotiation, power, and emotions.",
+      "Engineering calculus I: functions, limits, differentiation rules, transcendental functions, and integration foundations.",
     descriptionAr:
-      "أصحاب المصلحة واتخاذ القرارات وعملية الرقابة والتفاوض والقوة والمشاعر.",
+      "التفاضل والتكامل للهندسة ١: الدوال والنهايات وقواعد الاشتقاق والدوال المتسامية وأساسيات التكامل.",
   },
   {
     id: "mat114",
@@ -154,15 +219,70 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     level: 1,
     semester: 1,
     lang: "en",
-    updatedAt: "2026-12-28",
+    updatedAt: "2027-01-02",
     verificationBadge: "In preparation",
     verificationBadgeAr: "قيد الإعداد",
-    status: "coming_soon",
-    examDate: "2027-01-12T13:00:00+02:00",
+    status: "active",
+    tracks: ["CS", "AI"],
+    examDates: {
+      CS: "2027-01-12T15:00:00+02:00",
+      AI: "2027-01-12T15:00:00+02:00",
+    },
+    examDate: "2027-01-12T15:00:00+02:00",
+    hasCompiler: false,
     description:
       "Conic sections, limits, continuity, derivatives, optimization, and definite integrals.",
     descriptionAr:
       "القطوع المخروطية والنهايات والاتصال والاشتقاق وتطبيقات التكامل المحدد.",
+  },
+  {
+    id: "phy212",
+    code: "PHY212",
+    title: "Introduction to Engineering Physics",
+    titleAr: "مقدمة في الفيزياء الهندسية",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2027-01-02",
+    verificationBadge: "In preparation",
+    verificationBadgeAr: "قيد الإعداد",
+    status: "active",
+    tracks: ["CSE", "AIE"],
+    examDates: {
+      CSE: "2027-01-14T12:00:00+02:00",
+      AIE: "2027-01-14T12:00:00+02:00",
+    },
+    examDate: "2027-01-14T12:00:00+02:00",
+    hasCompiler: false,
+    description:
+      "Units, vectors, elasticity, fluid mechanics, thermal physics, waves, and engineering electromagnetism fundamentals.",
+    descriptionAr:
+      "الوحدات والمتجهات والمرونة وميكانيكا الموائع والفيزياء الحرارية والموجات وأساسيات الكهرومغناطيسية الهندسية.",
+  },
+  {
+    id: "mat123",
+    code: "MAT123",
+    title: "Mechanics",
+    titleAr: "الميكانيكا",
+    level: 1,
+    semester: 1,
+    lang: "en",
+    updatedAt: "2027-01-02",
+    verificationBadge: "Coming soon",
+    verificationBadgeAr: "قريبًا",
+    status: "coming_soon",
+    tracks: ["CSE", "AIE"],
+    examDates: {
+      CSE: "2027-01-16T12:00:00+02:00",
+      AIE: "2027-01-16T12:00:00+02:00",
+    },
+    examDate: "2027-01-16T12:00:00+02:00",
+    hasCompiler: false,
+    comingSoon: true,
+    description:
+      "Statics, particle equilibrium, moments & couples, kinematics, and Newton's laws of rigid-body motion.",
+    descriptionAr:
+      "الاستاتيكا واتزان الجسيمات والعزوم والازدواجات والكينماتيكا وقوانين نيوتن لحركة الأجسام.",
   },
 ];
 
@@ -175,6 +295,53 @@ export const TOTAL_VERIFIED_QUESTIONS: number = SUBJECTS.reduce(
 
 export function isSubjectOpen(status: SubjectStatus): boolean {
   return status === "active" || status === "completed";
+}
+
+export function getSubjectExamDate(
+  subject: Pick<Subject, "examDates" | "examDate">,
+  track?: AcademicTrack
+): string | undefined {
+  if (track && subject.examDates?.[track]) {
+    return subject.examDates[track];
+  }
+  if (subject.examDate) {
+    return subject.examDate;
+  }
+  if (subject.examDates) {
+    const first = Object.values(subject.examDates).find(
+      (val): val is string => typeof val === "string" && val.length > 0
+    );
+    if (first) return first;
+  }
+  return undefined;
+}
+
+export function isExamFinished(
+  subject: Pick<Subject, "examDates" | "examDate" | "status">,
+  track?: AcademicTrack,
+  now: Date = new Date()
+): boolean {
+  const examIso = getSubjectExamDate(subject, track);
+  if (examIso) {
+    const ts = Date.parse(examIso);
+    if (!Number.isNaN(ts)) {
+      return ts <= now.getTime();
+    }
+  }
+  return subject.status === "completed";
+}
+
+export function getSubjectsForTrack(
+  track: AcademicTrack,
+  level?: AcademicLevel,
+  semester?: AcademicSemester
+): Subject[] {
+  return SUBJECTS.filter((subject) => {
+    if (!subject.tracks.includes(track)) return false;
+    if (level !== undefined && subject.level !== level) return false;
+    if (semester !== undefined && subject.semester !== semester) return false;
+    return true;
+  });
 }
 
 export const LATEST_DROPS: UpdateDropItem[] = [
@@ -198,8 +365,8 @@ export const LATEST_DROPS: UpdateDropItem[] = [
     courseCode: "PHY211",
     title: `${RAW_BUNDLES.phy211.questions.length} verified MCQs, ${RAW_BUNDLES.phy211.lectures.length} formula modules & ${RAW_BUNDLES.phy211.pdfs.length} PDFs`,
     titleAr: `${RAW_BUNDLES.phy211.questions.length} سؤالًا مراجَعًا و ${RAW_BUNDLES.phy211.lectures.length} وحدات قوانين و ${RAW_BUNDLES.phy211.pdfs.length} ملف PDF`,
-    detail: "All 5 assignments solved verbatim, Lecture 10 Optics MCQs, and 5-mark Essay Blueprint PDF",
-    detailAr: "حل جميع الشيتات الخمسة نصًا وبنك البصريات ومخطط سؤال الـ 5 درجات المضمون لليلة الامتحان",
+    detail: "All official assignments solved verbatim, past exam questions, and 5-mark Essay Blueprint PDF",
+    detailAr: "حل جميع الشيتات الرسمية نصًا وأسئلة الامتحانات السابقة ومخطط سؤال الـ 5 درجات المضمون لليلة الامتحان",
     date: "Dec 28",
     dateAr: "28 ديسمبر",
     isNew: true,
@@ -220,15 +387,37 @@ export const LATEST_DROPS: UpdateDropItem[] = [
 
 export const DROPPING_NEXT: UpdateDropItem[] = [
   {
+    id: "next-mat111-wave4",
+    subjectId: "mat111",
+    courseCode: "MAT111",
+    title: "Mathematics I — Engineering Calculus Vault",
+    titleAr: "الرياضيات ١ — خزنة التفاضل والتكامل الهندسي",
+    detail: "CSE & AIE · Exam Jan 11 · 12:00 PM — Limits, derivatives, and integration drills",
+    detailAr: "هندسة الحاسب والذكاء الاصطناعي · امتحان 11 يناير · 12:00 م",
+    date: "Jan 11",
+    dateAr: "11 يناير",
+  },
+  {
     id: "next-mat114-wave4",
     subjectId: "mat114",
     courseCode: "MAT114",
     title: "Analytical Geometry & Calculus I — Formula Vault",
     titleAr: "الهندسة التحليلية والتفاضل والتكامل ١ — خزنة القوانين",
-    detail: "Exam Jan 12 · 1:00 PM — Limits, derivatives, and integration drills",
-    detailAr: "امتحان 12 يناير · 1:00 م — النهايات والاشتقاق وتدريبات التكامل",
+    detail: "CS & AI · Exam Jan 12 · 3:00 PM — Limits, derivatives, and integration drills",
+    detailAr: "علوم الحاسب والذكاء الاصطناعي · امتحان 12 يناير · 3:00 م",
     date: "Jan 12",
     dateAr: "12 يناير",
+  },
+  {
+    id: "next-phy212-wave4",
+    subjectId: "phy212",
+    courseCode: "PHY212",
+    title: "Introduction to Engineering Physics — Study Pack",
+    titleAr: "مقدمة في الفيزياء الهندسية — حزمة المراجعة",
+    detail: "CSE & AIE · Exam Jan 14 · 12:00 PM — Verified lectures and official sheets",
+    detailAr: "هندسة الحاسب والذكاء الاصطناعي · امتحان 14 يناير · 12:00 م",
+    date: "Jan 14",
+    dateAr: "14 يناير",
   },
 ];
 
@@ -314,14 +503,14 @@ export function getExamScheduleState(
   const trimmed = examDate.trim();
   const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
   const target = dateOnlyMatch
-    ? new Date(`${trimmed}T13:00:00+02:00`)
+    ? new Date(`${trimmed}T15:00:00+02:00`)
     : new Date(trimmed);
 
   if (Number.isNaN(target.getTime())) {
     return { kind: "none" };
   }
 
-  if (target.getTime() < now.getTime()) {
+  if (target.getTime() <= now.getTime()) {
     return { kind: "completed" };
   }
 

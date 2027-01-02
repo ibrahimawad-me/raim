@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { resolveSubjectId } from "@/content/aliases";
+import { safeStorage } from "@/lib/safe-storage";
 import {
   DEFAULT_STATE,
   SENTINEL_DEFAULT_UPDATED_AT,
@@ -48,7 +49,7 @@ import {
   setSoundEnabledState,
   sound,
 } from "@/lib/sound";
-import type { Question, WorkspaceTab } from "@/types/curriculum";
+import type { AcademicTrack, Question, WorkspaceTab } from "@/types/curriculum";
 
 export type QuickPracticeMode = "warmup" | "rapid" | "smart" | "mistakes";
 
@@ -60,11 +61,14 @@ export interface QuickPracticeModalState {
 
 interface RaimContextValue {
   hydrated: boolean;
+  now: Date | null;
   hasGenuineHistory: boolean;
   totalAnsweredQuestions: number;
   theme: ThemeMode;
   uiLang: UiLanguage;
   soundEnabled: boolean;
+  selectedTrack: AcademicTrack;
+  manualCompletedSubjectIds: string[];
   dir: "ltr" | "rtl";
   copy: UiCopy;
   lastVisited: LastVisitedState;
@@ -84,6 +88,9 @@ interface RaimContextValue {
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setUiLang: (lang: UiLanguage) => void;
+  setSelectedTrack: (track: AcademicTrack) => void;
+  toggleManualCourseDone: (subjectId: string) => boolean;
+  isCourseManuallyDone: (subjectId: string) => boolean;
   toggleSound: () => void;
   setFocusMode: (active: boolean) => void;
   toggleFocusMode: () => void;
@@ -176,6 +183,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   const masteryRef = useRef<RaimMasteryStore>(DEFAULT_MASTERY_STORE);
   const stateRef = useRef<RaimStoredState>(DEFAULT_STATE);
   const [hydrated, setHydrated] = useState(false);
+  const [nowTs, setNowTs] = useState<number | null>(null);
   const [backupModalOpen, setBackupModalOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
@@ -198,7 +206,12 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     masteryRef.current = storedMastery;
     setMasteryStore(storedMastery);
     applyDocumentAttributes(stored.theme, stored.uiLang);
+    setNowTs(Date.now());
     setHydrated(true);
+
+    const tickId = window.setInterval(() => {
+      setNowTs(Date.now());
+    }, 60_000);
 
     // Ensure dev mode NEVER serves stale cached Service Worker assets
     if (
@@ -216,7 +229,11 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
         .catch(() => {});
     }
 
-    return installAudioUnlockListeners();
+    const cleanupAudio = installAudioUnlockListeners();
+    return () => {
+      window.clearInterval(tickId);
+      cleanupAudio();
+    };
   }, []);
 
   useEffect(() => {
@@ -349,6 +366,45 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       updateState((prev) => ({ ...prev, uiLang }));
     },
     [updateState]
+  );
+
+  const setSelectedTrack = useCallback(
+    (selectedTrack: AcademicTrack) => {
+      if (selectedTrack !== stateRef.current.selectedTrack) {
+        sound.tick();
+      }
+      updateState((prev) => ({ ...prev, selectedTrack }));
+    },
+    [updateState]
+  );
+
+  const toggleManualCourseDone = useCallback(
+    (rawSubjectId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
+      let nowDone = false;
+      updateState((prev) => {
+        const exists = prev.manualCompletedSubjectIds.includes(subjectId);
+        nowDone = !exists;
+        const nextIds = exists
+          ? prev.manualCompletedSubjectIds.filter((id) => id !== subjectId)
+          : [...prev.manualCompletedSubjectIds, subjectId];
+        return {
+          ...prev,
+          manualCompletedSubjectIds: nextIds,
+        };
+      });
+      sound.toggle(nowDone);
+      return nowDone;
+    },
+    [updateState]
+  );
+
+  const isCourseManuallyDone = useCallback(
+    (rawSubjectId: string): boolean => {
+      const subjectId = resolveSubjectId(rawSubjectId);
+      return state.manualCompletedSubjectIds.includes(subjectId);
+    },
+    [state.manualCompletedSubjectIds]
   );
 
   const toggleSound = useCallback(() => {
@@ -674,19 +730,16 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
   const resetAllData = useCallback(() => {
     const keepTheme = state.theme;
     const keepLang = state.uiLang;
+    const keepTrack = state.selectedTrack;
     const freshState: RaimStoredState = {
       ...DEFAULT_STATE,
       theme: keepTheme,
       uiLang: keepLang,
+      selectedTrack: keepTrack,
     };
     const freshMastery: RaimMasteryStore = DEFAULT_MASTERY_STORE;
 
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem(MASTERY_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors.
-    }
+    safeStorage.clearKeys([STORAGE_KEY, MASTERY_STORAGE_KEY]);
 
     writeStoredState(freshState);
     stateRef.current = freshState;
@@ -697,7 +750,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     masteryRef.current = freshMastery;
     writeMasteryStore(freshMastery);
     setMasteryStore(freshMastery);
-  }, [state.theme, state.uiLang]);
+  }, [state.theme, state.uiLang, state.selectedTrack]);
 
   const saveQuizProgress = useCallback(
     (subjectId: string, progress: SavedQuizProgress) => {
@@ -891,14 +944,19 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     return Math.max(pulseSum, trackedQuestions);
   }, [hydrated, masteryStore.dailyActivity, masteryStore.subjects]);
 
+  const now = useMemo(() => (nowTs !== null ? new Date(nowTs) : null), [nowTs]);
+
   const value = useMemo<RaimContextValue>(
     () => ({
       hydrated,
+      now,
       hasGenuineHistory,
       totalAnsweredQuestions,
       theme: state.theme,
       uiLang: state.uiLang,
       soundEnabled: state.soundEnabled,
+      selectedTrack: state.selectedTrack,
+      manualCompletedSubjectIds: state.manualCompletedSubjectIds,
       dir: state.uiLang === "ar" ? "rtl" : "ltr",
       copy: UI_COPY[state.uiLang],
       lastVisited: state.lastVisited,
@@ -918,6 +976,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       setTheme,
       toggleTheme,
       setUiLang,
+      setSelectedTrack,
+      toggleManualCourseDone,
+      isCourseManuallyDone,
       toggleSound,
       setFocusMode,
       toggleFocusMode,
@@ -962,6 +1023,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       hydrated,
+      now,
       hasGenuineHistory,
       totalAnsweredQuestions,
       state,
@@ -979,6 +1041,9 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       setTheme,
       toggleTheme,
       setUiLang,
+      setSelectedTrack,
+      toggleManualCourseDone,
+      isCourseManuallyDone,
       toggleSound,
       setFocusMode,
       toggleFocusMode,

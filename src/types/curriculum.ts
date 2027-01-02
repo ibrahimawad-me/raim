@@ -1,3 +1,4 @@
+export type AcademicTrack = "CS" | "AI" | "CSE" | "AIE";
 export type AcademicLevel = 1 | 2 | 3 | 4;
 export type AcademicSemester = 1 | 2;
 export type ContentLanguage = "ar" | "en";
@@ -34,8 +35,13 @@ export interface Subject {
   mcqCount: number;
   tfCount: number;
   lectureCount: number;
+  tracks: AcademicTrack[];
+  /** ISO datetime strings in EET (+02:00) representing exam end times per track */
+  examDates: Partial<Record<AcademicTrack, string>>;
+  hasCompiler?: boolean;
+  comingSoon?: boolean;
   hasPracticalLab?: boolean;
-  /** ISO datetime string with Cairo offset (e.g. "2026-12-30T13:00:00+02:00") */
+  /** Primary ISO datetime string in EET (+02:00) for backward compatibility */
   examDate?: string;
 }
 
@@ -259,7 +265,11 @@ export interface ExamNightSheet {
 }
 
 export type QuestionType = "mcq" | "tf";
-export type QuestionSourceBadge = "doctor" | "past-exam" | "ai-practice";
+export type QuestionSourceBadge =
+  | "doctor"
+  | "past-exam"
+  | "lab-assignment"
+  | "lecture";
 
 export interface Question {
   id: string;
@@ -275,6 +285,10 @@ export interface Question {
   correctIndex?: number;
   hintAr?: string;
   explanation: string;
+  /** Masri Arabic explanation (default when present) */
+  explanationAr?: string;
+  /** English explanation (secondary toggle or fallback) */
+  explanationEn?: string;
   conflictNote?: string;
 }
 

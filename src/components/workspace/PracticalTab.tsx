@@ -255,6 +255,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
               <pre
                 dir="ltr"
                 lang="en"
+                translate="no"
                 className="font-mono text-[12.5px] leading-[1.65] text-[var(--text-primary)] whitespace-pre-wrap text-left"
               >
                 {activeProblem.ioContract}
@@ -290,6 +291,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                 </div>
                 <pre
                   dir="ltr"
+                  translate="no"
                   className="font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] text-left overflow-x-auto"
                 >
                   {activeProblem.sampleInput}
@@ -323,6 +325,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                 </div>
                 <pre
                   dir="ltr"
+                  translate="no"
                   className="font-mono text-[12.5px] leading-[1.6] text-[var(--status-correct)] text-left overflow-x-auto"
                 >
                   {activeProblem.sampleOutput}
@@ -516,6 +519,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                     </div>
                     <pre
                       dir="ltr"
+                      translate="no"
                       className="overflow-x-auto rounded-lg bg-[var(--bg-canvas)]/80 p-3 font-mono text-[12px] text-[var(--status-wrong)] text-left whitespace-pre-wrap"
                     >
                       {evaluation.compileError}
@@ -558,6 +562,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                               </div>
                               <pre
                                 dir="ltr"
+                                translate="no"
                                 className="font-mono text-[11.5px] text-[var(--status-correct)] text-left whitespace-pre-wrap"
                               >
                                 {tc.expected || "(empty)"}
@@ -569,6 +574,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                               </div>
                               <pre
                                 dir="ltr"
+                                translate="no"
                                 className="font-mono text-[11.5px] text-[var(--status-wrong)] text-left whitespace-pre-wrap"
                               >
                                 {tc.actual || "(empty)"}
@@ -582,6 +588,7 @@ export function PracticalTab({ bundle }: PracticalTabProps) {
                 ) : (
                   <pre
                     dir="ltr"
+                    translate="no"
                     className="overflow-x-auto rounded-lg bg-[var(--bg-canvas)]/70 p-3 font-mono text-[12px] text-[var(--text-primary)] text-left whitespace-pre-wrap"
                   >
                     {evaluation.output}

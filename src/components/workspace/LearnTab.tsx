@@ -549,6 +549,7 @@ export function LearnTab({
         key={params.keyId}
         dir="ltr"
         lang="en"
+        translate="no"
         className={`${
           params.compact ? "mt-3.5" : "mt-6"
         } max-w-full overflow-hidden rounded-[14px] recessed-well text-left learn-block-card`}
@@ -580,32 +581,37 @@ export function LearnTab({
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                handleOpenInCompiler(
-                  params.code,
-                  params.language,
-                  params.filename
-                )
-              }
-              dir={uiLang === "ar" ? "rtl" : "ltr"}
-              lang={uiLang}
-              className={`inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
-                uiLang === "ar" ? "tracking-normal" : ""
-              }`}
-            >
-              <Terminal className="h-3 w-3 shrink-0" strokeWidth={1.6} />
-              <span>{copy.workspace.learn.runInLab}</span>
-              <ArrowRight
-                className="h-3 w-3 shrink-0 rtl:rotate-180"
-                strokeWidth={1.6}
-              />
-            </button>
+            {subject.hasCompiler && (
+              <button
+                type="button"
+                onClick={() =>
+                  handleOpenInCompiler(
+                    params.code,
+                    params.language,
+                    params.filename
+                  )
+                }
+                dir={uiLang === "ar" ? "rtl" : "ltr"}
+                lang={uiLang}
+                className={`inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-2.5 text-[11.5px] font-medium transition-colors duration-200 active:scale-[0.985] cursor-pointer ${
+                  uiLang === "ar" ? "tracking-normal" : ""
+                }`}
+              >
+                <Terminal className="h-3 w-3 shrink-0" strokeWidth={1.6} />
+                <span>{copy.workspace.learn.runInLab}</span>
+                <ArrowRight
+                  className="h-3 w-3 shrink-0 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </button>
+            )}
           </div>
         </div>
 
-        <pre className="max-w-full overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)]">
+        <pre
+          translate="no"
+          className="max-w-full overflow-x-auto p-4 font-mono text-[13px] leading-[1.65] text-[var(--text-primary)]"
+        >
           <HighlightedCode code={params.code} />
         </pre>
 

@@ -213,7 +213,7 @@ function buildSearchIndex(): SearchItem[] {
     for (const q of questions) {
       const cleanQ = q.question.replace(/`/g, "");
       const primary = `${q.id} ${cleanQ}`;
-      const corpus = `${primary} ${q.options.join(" ")} ${q.explanation} ${q.hintAr ?? ""} ${q.code ?? ""} ${subject.code}`;
+      const corpus = `${primary} ${q.options.join(" ")} ${q.explanation} ${q.explanationAr ?? ""} ${q.explanationEn ?? ""} ${q.hintAr ?? ""} ${q.code ?? ""} ${subject.code}`;
       items.push({
         id: `q:${subject.id}:${q.id}`,
         category: "questions",

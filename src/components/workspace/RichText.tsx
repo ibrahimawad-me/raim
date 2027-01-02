@@ -36,6 +36,7 @@ export function RichText({ text, className = "" }: RichTextProps) {
             <code
               key={index}
               dir="ltr"
+              translate="no"
               className="mx-0.5 inline-block rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-[var(--text-primary)] align-baseline"
             >
               {code}

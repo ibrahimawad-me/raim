@@ -1,5 +1,56 @@
 import type { UiLanguage } from "@/lib/storage";
-import type { PdfCategory, WorkspaceTab } from "@/types/curriculum";
+import type { PdfCategory, Question, WorkspaceTab } from "@/types/curriculum";
+
+export interface ResolvedQuestionExplanation {
+  text: string;
+  lang: "ar" | "en";
+  hasBoth: boolean;
+  ar?: string;
+  en?: string;
+}
+
+/**
+ * Resolves a question's bilingual explanation with Masri (`explanationAr`) as default
+ * when present, falling back safely to `explanationEn` or legacy `explanation`.
+ */
+export function resolveQuestionExplanation(
+  question: Pick<Question, "explanation" | "explanationAr" | "explanationEn">,
+  preferredLang: "ar" | "en" = "ar"
+): ResolvedQuestionExplanation {
+  const ar = question.explanationAr?.trim() || undefined;
+  const en = question.explanationEn?.trim() || undefined;
+  const legacy = question.explanation?.trim() || "";
+  const hasBoth = Boolean(ar && en);
+
+  let text = "";
+  let lang: "ar" | "en" = "en";
+
+  if (preferredLang === "en") {
+    if (en) {
+      text = en;
+      lang = "en";
+    } else if (ar) {
+      text = ar;
+      lang = "ar";
+    } else {
+      text = legacy;
+      lang = /[\u0600-\u06FF]/.test(legacy) ? "ar" : "en";
+    }
+  } else {
+    if (ar) {
+      text = ar;
+      lang = "ar";
+    } else if (en) {
+      text = en;
+      lang = "en";
+    } else {
+      text = legacy;
+      lang = /[\u0600-\u06FF]/.test(legacy) ? "ar" : "en";
+    }
+  }
+
+  return { text, lang, hasBoth, ar, en };
+}
 
 export interface UiCopy {
   nav: {
@@ -111,6 +162,7 @@ export interface UiCopy {
     sectionSubtitle: string;
     levelLabel: string;
     semesterLabel: string;
+    trackLabel: string;
     levelShort: (level: number) => string;
     semesterShort: (semester: number) => string;
     questionsUnit: string;
@@ -118,8 +170,17 @@ export interface UiCopy {
     masteryLabel: string;
     openSubject: string;
     comingSoon: string;
+    inPreparation: string;
     readyForDrop: string;
     completedArchive: string;
+    completedDrawerTitle: string;
+    completedDrawerCount: (count: number) => string;
+    markDone: string;
+    restoreCourse: string;
+    markedDoneBadge: string;
+    examFinishedBadge: string;
+    allActiveDoneTitle: string;
+    allActiveDoneBody: string;
     examDaysRemaining: (days: number) => string;
     examTomorrow: (time: string) => string;
     examToday: (time?: string) => string;
@@ -559,13 +620,17 @@ export interface UiCopy {
         noResults: string;
         correctAnswerLabel: string;
         explanationLabel: string;
+        verifiedSourcesBadge: string;
+        explanationMasriLabel: string;
+        explanationEnLabel: string;
       };
       badges: {
         mcq: string;
         tf: string;
         doctor: string;
         "past-exam": string;
-        "ai-practice": string;
+        "lab-assignment": string;
+        lecture: string;
         difficult: string;
         conflictTitle: string;
       };
@@ -800,7 +865,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       skip: "Skip",
     },
     hero: {
-      eyebrow: "Computer Science · Level 1 – 4",
+      eyebrow: "Computing & Engineering · Level 1 – 4",
       title: "Every lecture, bank, and lab. One quiet home.",
       subtitle:
         "Pick a course below for structured notes, verified exam banks, or a quick warmup.",
@@ -881,6 +946,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       sectionSubtitle: "Filter subjects by academic level and semester.",
       levelLabel: "Academic level",
       semesterLabel: "Academic semester",
+      trackLabel: "Academic track",
       levelShort: (level) => `L${level}`,
       semesterShort: (semester) => `Sem ${semester}`,
       questionsUnit: "questions",
@@ -888,8 +954,19 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       masteryLabel: "Mastery",
       openSubject: "Open workspace",
       comingSoon: "Coming soon",
+      inPreparation: "In preparation",
       readyForDrop: "Workspace ready · Content dropping soon",
       completedArchive: "Completed · Archive",
+      completedDrawerTitle: "Completed Courses",
+      completedDrawerCount: (count) =>
+        count === 1 ? "1 course" : `${count} courses`,
+      markDone: "Mark Done",
+      restoreCourse: "Restore",
+      markedDoneBadge: "Marked done",
+      examFinishedBadge: "Exam finished",
+      allActiveDoneTitle: "All active exams completed for this track.",
+      allActiveDoneBody:
+        "Expand Completed Courses below to revise past banks and notes.",
       examDaysRemaining: (days) =>
         days === 1 ? "1 day to exam" : `${days} days to exam`,
       examTomorrow: (time) => `Tomorrow · ${time}`,
@@ -1371,13 +1448,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           noResults: "No questions match your current search and filters.",
           correctAnswerLabel: "Verified Answer",
           explanationLabel: "Explanation",
+          verifiedSourcesBadge: "100% Verified Course Sources",
+          explanationMasriLabel: "مصري",
+          explanationEnLabel: "EN",
         },
         badges: {
           mcq: "MCQ",
           tf: "True / False",
           doctor: "Doctor's Bank",
           "past-exam": "Past Exam",
-          "ai-practice": "AI Practice",
+          "lab-assignment": "Lab / Assignment",
+          lecture: "Lecture",
           difficult: "Difficult",
           conflictTitle: "Conflict Warning",
         },
@@ -1616,7 +1697,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       skip: "تخطي",
     },
     hero: {
-      eyebrow: "علوم الحاسب · الفرق 1 – 4",
+      eyebrow: "الحاسبات والهندسة · الفرق 1 – 4",
       title: "كل محاضرة وبنك ومعمل. في مكان واحد هادئ.",
       subtitle:
         "اختر مقررًا بالأسفل للشرح المنظّم أو بنوك الأسئلة الموثّقة أو جلسة إحماء سريعة.",
@@ -1702,6 +1783,7 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       sectionSubtitle: "صفّي المواد حسب الفرقة والفصل الدراسي.",
       levelLabel: "الفرقة الدراسية",
       semesterLabel: "الفصل الدراسي",
+      trackLabel: "التخصص الأكاديمي",
       levelShort: (level) => `ف${level}`,
       semesterShort: (semester) => `الفصل ${semester}`,
       questionsUnit: "سؤال",
@@ -1709,8 +1791,25 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
       masteryLabel: "نسبة الإتقان",
       openSubject: "فتح المادة",
       comingSoon: "قريبًا",
+      inPreparation: "قيد الإعداد",
       readyForDrop: "المساحة جاهزة · يُرفع المحتوى قريبًا",
       completedArchive: "مكتمل · أرشيف",
+      completedDrawerTitle: "المقررات المنتهية",
+      completedDrawerCount: (count) =>
+        count === 1
+          ? "مقرر واحد"
+          : count === 2
+            ? "مقرران"
+            : count >= 3 && count <= 10
+              ? `${count} مقررات`
+              : `${count} مقررًا`,
+      markDone: "تم الانتهاء",
+      restoreCourse: "استعادة",
+      markedDoneBadge: "مكتمل يدويًا",
+      examFinishedBadge: "انتهى الامتحان",
+      allActiveDoneTitle: "اكتملت جميع الامتحانات النشطة لهذا التخصص.",
+      allActiveDoneBody:
+        "افتح قسم المقررات المنتهية بالأسفل لمراجعة البنوك والملخصات السابقة.",
       examDaysRemaining: (days) =>
         days === 1
           ? "متبقي يوم واحد على الامتحان"
@@ -2203,13 +2302,17 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           noResults: "لا توجد أسئلة تطابق البحث والفلاتر الحالية.",
           correctAnswerLabel: "الإجابة الصحيحة",
           explanationLabel: "الشرح",
+          verifiedSourcesBadge: "مصادر المقرر الموثّقة 100%",
+          explanationMasriLabel: "مصري",
+          explanationEnLabel: "EN",
         },
         badges: {
           mcq: "اختيار من متعدد",
           tf: "صح / خطأ",
           doctor: "بنك الدكتور",
           "past-exam": "امتحان سابق",
-          "ai-practice": "تدريب إضافي",
+          "lab-assignment": "معمل / شيت",
+          lecture: "محاضرة",
           difficult: "سؤال صعب",
           conflictTitle: "تنبيه خلاف / دقة",
         },

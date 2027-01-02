@@ -6,7 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Archive, ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import {
   getExamScheduleState,
-  getLiveSubjects,
+  getSubjectExamDate,
+  getSubjectsForTrack,
+  isExamFinished,
   isSubjectOpen,
 } from "@/content/registry";
 import { getSubjectContent } from "@/content/subjects";
@@ -82,6 +84,8 @@ export function SubjectWorkspaceClient({
   const {
     uiLang,
     copy,
+    now,
+    selectedTrack,
     focusMode,
     setFocusMode,
     lastVisited,
@@ -96,7 +100,13 @@ export function SubjectWorkspaceClient({
   }, [setFocusMode]);
 
   const bundle = useMemo(() => getSubjectContent(subjectId), [subjectId]);
-  const liveSubjects = useMemo(() => getLiveSubjects(), []);
+  const liveSubjects = useMemo(
+    () =>
+      getSubjectsForTrack(selectedTrack).filter(
+        (s) => isSubjectOpen(s.status) && !s.comingSoon
+      ),
+    [selectedTrack]
+  );
 
   const availableTabs = useMemo<WorkspaceTab[]>(() => {
     if (!bundle) return [];
@@ -337,7 +347,19 @@ export function SubjectWorkspaceClient({
   const verification = isArUi
     ? subject.verificationBadgeAr
     : subject.verificationBadge;
-  const schedule = getExamScheduleState(subject.examDate, subject.status);
+  const resolvedExamDate = getSubjectExamDate(subject, selectedTrack);
+  const finishedByTime = now
+    ? isExamFinished(subject, selectedTrack, now)
+    : subject.status === "completed";
+  const schedule = now
+    ? getExamScheduleState(
+        resolvedExamDate,
+        finishedByTime ? "completed" : subject.status,
+        now
+      )
+    : finishedByTime
+      ? ({ kind: "completed" } as const)
+      : ({ kind: "none" } as const);
 
   const readLessonCount = getReadLessonCount(
     subject.id,

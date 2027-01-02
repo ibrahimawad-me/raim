@@ -1,4 +1,5 @@
 import { resolveSubjectId } from "@/content/aliases";
+import { safeStorage } from "@/lib/safe-storage";
 import type { Lecture, Question } from "@/types/curriculum";
 
 export type QuestionMasteryLevel = "needs_practice" | "improving" | "mastered";
@@ -144,12 +145,6 @@ export function computeStudyDayStreak(
     }
   }
   return streak;
-}
-
-function isBrowser(): boolean {
-  return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
-  );
 }
 
 /**
@@ -391,10 +386,10 @@ export function sanitizeMasteryStore(raw: unknown): RaimMasteryStore {
 }
 
 export function readMasteryStore(): RaimMasteryStore {
-  if (!isBrowser()) return DEFAULT_MASTERY_STORE;
+  if (!safeStorage.isAvailable()) return DEFAULT_MASTERY_STORE;
+  const raw = safeStorage.getItem(MASTERY_STORAGE_KEY);
+  if (!raw) return DEFAULT_MASTERY_STORE;
   try {
-    const raw = window.localStorage.getItem(MASTERY_STORAGE_KEY);
-    if (!raw) return DEFAULT_MASTERY_STORE;
     const parsed = JSON.parse(raw) as unknown;
     const sanitized = sanitizeMasteryStore(parsed);
     if (JSON.stringify(parsed) !== JSON.stringify(sanitized)) {
@@ -470,12 +465,7 @@ export function setPracticalSolvedState(
 }
 
 export function writeMasteryStore(store: RaimMasteryStore): void {
-  if (!isBrowser()) return;
-  try {
-    window.localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(store));
-  } catch {
-    // Ignore private browsing or storage quota errors gracefully.
-  }
+  safeStorage.setJson(MASTERY_STORAGE_KEY, store);
 }
 
 /**

@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Calendar, Check, X } from "lucide-react";
 import {
   getExamScheduleState,
-  getLiveSubjects,
+  getSubjectExamDate,
+  getSubjectsForTrack,
+  isExamFinished,
+  isSubjectOpen,
   type ExamScheduleState,
 } from "@/content/registry";
 import type { Subject } from "@/types/curriculum";
@@ -45,6 +48,8 @@ export function QuickPracticeModal() {
     closeQuickPracticeModal,
     hasGenuineHistory,
     lastVisited,
+    selectedTrack,
+    now,
     uiLang,
     copy,
     getSubjectMasteryState,
@@ -55,10 +60,19 @@ export function QuickPracticeModal() {
   const isArUi = uiLang === "ar";
 
   const subjectSummaries = useMemo<SubjectOptionSummary[]>(() => {
-    const live = getLiveSubjects().filter((s) => s.questionCount > 0);
+    const live = getSubjectsForTrack(selectedTrack).filter(
+      (s) => isSubjectOpen(s.status) && !s.comingSoon && s.questionCount > 0
+    );
+    const refNow = now ?? new Date();
     return live
       .map((subject) => {
-        const schedule = getExamScheduleState(subject.examDate, subject.status);
+        const examDate = getSubjectExamDate(subject, selectedTrack);
+        const finished = isExamFinished(subject, selectedTrack, refNow);
+        const schedule = getExamScheduleState(
+          examDate,
+          finished ? "completed" : subject.status,
+          refNow
+        );
         const masteryState = getSubjectMasteryState(subject.id);
         const attemptedCount = Object.keys(masteryState.questions).length;
         const unseenCount = Math.max(0, subject.questionCount - attemptedCount);
@@ -70,11 +84,11 @@ export function QuickPracticeModal() {
           schedule,
           unseenCount,
           activeMistakesCount,
-          sortWeight: getScheduleSortWeight(schedule, subject.examDate),
+          sortWeight: getScheduleSortWeight(schedule, examDate),
         };
       })
       .sort((a, b) => a.sortWeight - b.sortWeight);
-  }, [getSubjectMasteryState]);
+  }, [getSubjectMasteryState, selectedTrack, now]);
 
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("");
   const [selectedMode, setSelectedMode] =

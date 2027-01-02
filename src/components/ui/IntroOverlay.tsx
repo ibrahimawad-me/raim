@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { INTRO_SESSION_KEY } from "@/lib/storage";
+import { safeStorage } from "@/lib/safe-storage";
 import { useRaim } from "@/lib/providers";
 
 const INTRO_CAPTION_EN = "4-Year Computer Science Curriculum";
@@ -25,8 +26,8 @@ export function IntroOverlay() {
   const dismiss = useCallback(() => {
     clearTimers();
     setExiting(true);
+    safeStorage.setItem(INTRO_SESSION_KEY, "1");
     try {
-      window.localStorage.setItem(INTRO_SESSION_KEY, "1");
       window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
     } catch {
       // Ignore restricted storage environments.
@@ -60,7 +61,7 @@ export function IntroOverlay() {
     if (typeof window === "undefined") return;
     try {
       const seen =
-        window.localStorage.getItem(INTRO_SESSION_KEY) === "1" ||
+        safeStorage.getItem(INTRO_SESSION_KEY) === "1" ||
         window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
       if (seen) return;
 

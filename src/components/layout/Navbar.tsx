@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import {
   DEFAULT_SUBJECT_ID,
-  SUBJECTS,
+  getSubjectsForTrack,
+  isExamFinished,
   isSubjectOpen,
   resolveSubjectId,
 } from "@/content/registry";
@@ -45,6 +46,9 @@ export function Navbar() {
   const {
     theme,
     uiLang,
+    now,
+    selectedTrack,
+    manualCompletedSubjectIds,
     soundEnabled,
     focusMode,
     copy,
@@ -221,26 +225,36 @@ export function Navbar() {
                   <div className="px-3 py-2 text-[11px] font-medium text-[var(--text-tertiary)] flex items-center justify-between">
                     <span>{copy.nav.allSubjects}</span>
                     <span
+                      dir="ltr"
                       className={`tabular-nums ${
                         uiLang === "ar" ? "" : "font-mono"
                       }`}
                     >
-                      {copy.nav.termTag}
+                      {copy.nav.termTag} · {selectedTrack}
                     </span>
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    {SUBJECTS.map((subject) => {
-                      const isOpen = isSubjectOpen(subject.status);
+                    {getSubjectsForTrack(selectedTrack).map((subject) => {
+                      const isComingSoon =
+                        Boolean(subject.comingSoon) ||
+                        subject.status === "coming_soon";
+                      const isOpen =
+                        !isComingSoon && isSubjectOpen(subject.status);
+                      const isArchived =
+                        (now
+                          ? isExamFinished(subject, selectedTrack, now)
+                          : subject.status === "completed") ||
+                        manualCompletedSubjectIds.includes(subject.id);
+                      const isLiveActive = isOpen && !isArchived;
                       const isArUi = uiLang === "ar";
                       const displayTitle = isArUi
                         ? subject.titleAr
                         : subject.title;
-                      const badgeText =
-                        subject.status === "active"
-                          ? copy.nav.live
-                          : subject.status === "completed"
-                            ? copy.nav.archived
-                            : copy.nav.soon;
+                      const badgeText = isComingSoon
+                        ? copy.nav.soon
+                        : isArchived
+                          ? copy.nav.archived
+                          : copy.nav.live;
                       return (
                         <button
                           key={subject.id}
@@ -261,7 +275,7 @@ export function Navbar() {
                               dir="ltr"
                               className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-tertiary)] tabular-nums"
                             >
-                              {subject.status === "active" && (
+                              {isLiveActive && (
                                 <span
                                   aria-hidden="true"
                                   className="telemetry-dot"
@@ -286,7 +300,7 @@ export function Navbar() {
                           </div>
                           <span
                             className={`shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
-                              subject.status === "active"
+                              isLiveActive
                                 ? "border-[var(--status-correct-border)] bg-[var(--status-correct-bg)] text-[var(--status-correct)]"
                                 : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
                             }`}

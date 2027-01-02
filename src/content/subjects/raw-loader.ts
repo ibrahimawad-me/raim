@@ -33,9 +33,21 @@ import mgt101Questions from "@/content/subjects/mgt101/questions.json";
 import mgt101Learn from "@/content/subjects/mgt101/learn.json";
 import mgt101ExamNight from "@/content/subjects/mgt101/exam-night.json";
 
+import mat111Questions from "@/content/subjects/mat111/questions.json";
+import mat111Learn from "@/content/subjects/mat111/learn.json";
+import mat111ExamNight from "@/content/subjects/mat111/exam-night.json";
+
 import mat114Questions from "@/content/subjects/mat114/questions.json";
 import mat114Learn from "@/content/subjects/mat114/learn.json";
 import mat114ExamNight from "@/content/subjects/mat114/exam-night.json";
+
+import phy212Questions from "@/content/subjects/phy212/questions.json";
+import phy212Learn from "@/content/subjects/phy212/learn.json";
+import phy212ExamNight from "@/content/subjects/phy212/exam-night.json";
+
+import mat123Questions from "@/content/subjects/mat123/questions.json";
+import mat123Learn from "@/content/subjects/mat123/learn.json";
+import mat123ExamNight from "@/content/subjects/mat123/exam-night.json";
 
 export type RawSubjectPayload = Omit<SubjectContentBundle, "subject">;
 
@@ -53,7 +65,23 @@ interface RawJsonQuestion {
   correctIndex?: number;
   hintAr?: string;
   explanation?: string;
+  explanationAr?: string;
+  explanationEn?: string;
   conflictNote?: string;
+}
+
+const VALID_SOURCE_BADGES: ReadonlySet<QuestionSourceBadge> = new Set([
+  "doctor",
+  "past-exam",
+  "lab-assignment",
+  "lecture",
+]);
+
+function normalizeSourceBadge(badge?: string): QuestionSourceBadge {
+  if (badge && VALID_SOURCE_BADGES.has(badge as QuestionSourceBadge)) {
+    return badge as QuestionSourceBadge;
+  }
+  return "doctor";
 }
 
 const generatedPdfs = (generatedPdfsRaw as PdfResource[]).map((item) => ({
@@ -98,7 +126,7 @@ function normalizeQuestion(
     subjectId,
     lectureId: raw.lectureId || `${subjectId}-lec-1`,
     type: inferQuestionType(options, raw.type),
-    sourceBadge: raw.sourceBadge ?? "doctor",
+    sourceBadge: normalizeSourceBadge(raw.sourceBadge),
     question: raw.question ?? raw.prompt ?? "",
     ...(raw.code ? { code: raw.code } : {}),
     options,
@@ -107,7 +135,9 @@ function normalizeQuestion(
       ? { correctIndex: raw.correctIndex }
       : {}),
     ...(raw.hintAr ? { hintAr: raw.hintAr } : {}),
-    explanation: raw.explanation ?? "",
+    explanation: raw.explanation ?? raw.explanationAr ?? raw.explanationEn ?? "",
+    ...(raw.explanationAr ? { explanationAr: raw.explanationAr } : {}),
+    ...(raw.explanationEn ? { explanationEn: raw.explanationEn } : {}),
     ...(raw.conflictNote ? { conflictNote: raw.conflictNote } : {}),
   };
 }
@@ -240,9 +270,24 @@ export const RAW_BUNDLES: Record<string, RawSubjectPayload> = {
     jsonLearn: mgt101Learn,
     jsonExamNight: mgt101ExamNight,
   }),
+  mat111: buildPayload("mat111", {
+    jsonQuestions: mat111Questions,
+    jsonLearn: mat111Learn,
+    jsonExamNight: mat111ExamNight,
+  }),
   mat114: buildPayload("mat114", {
     jsonQuestions: mat114Questions,
     jsonLearn: mat114Learn,
     jsonExamNight: mat114ExamNight,
+  }),
+  phy212: buildPayload("phy212", {
+    jsonQuestions: phy212Questions,
+    jsonLearn: phy212Learn,
+    jsonExamNight: phy212ExamNight,
+  }),
+  mat123: buildPayload("mat123", {
+    jsonQuestions: mat123Questions,
+    jsonLearn: mat123Learn,
+    jsonExamNight: mat123ExamNight,
   }),
 };

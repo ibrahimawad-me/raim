@@ -28,6 +28,12 @@ const VALID_PDF_CATEGORIES = new Set([
   "resource",
 ]);
 const VALID_CODE_LANGUAGES = new Set(["csharp", "cpp", "cs"]);
+const VALID_SOURCE_BADGES = new Set([
+  "doctor",
+  "past-exam",
+  "lab-assignment",
+  "lecture",
+]);
 
 const errors = [];
 const warnings = [];
@@ -255,7 +261,21 @@ function validateQuestionList(questions, sourceLabel, globalSeenIds) {
       }
     }
 
-    if (!isNonEmptyString(q.explanation)) {
+    if (q.sourceBadge !== undefined && !VALID_SOURCE_BADGES.has(q.sourceBadge)) {
+      addError(
+        qRef,
+        `Invalid \`sourceBadge\` "${String(q.sourceBadge)}". Allowed values: doctor | past-exam | lab-assignment | lecture.`
+      );
+    }
+
+    validateOptionalString(q.explanationAr, qRef, "explanationAr");
+    validateOptionalString(q.explanationEn, qRef, "explanationEn");
+
+    if (
+      !isNonEmptyString(q.explanation) &&
+      !isNonEmptyString(q.explanationAr) &&
+      !isNonEmptyString(q.explanationEn)
+    ) {
       addWarning(qRef, "Question `explanation` is empty.");
     }
 

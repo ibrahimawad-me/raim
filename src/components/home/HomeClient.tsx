@@ -2,16 +2,31 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookMarked, Terminal } from "lucide-react";
+import {
+  Archive,
+  ArrowRight,
+  BookMarked,
+  CheckCircle2,
+  ChevronDown,
+  Terminal,
+} from "lucide-react";
 import {
   ACADEMIC_LEVELS,
   ACADEMIC_SEMESTERS,
+  ACADEMIC_TRACKS,
   TOTAL_VERIFIED_QUESTIONS,
   getSubjectById,
-  getSubjectsByTerm,
+  getSubjectExamDate,
+  getSubjectsForTrack,
+  isExamFinished,
   isSubjectOpen,
 } from "@/content/registry";
-import type { AcademicLevel, AcademicSemester } from "@/types/curriculum";
+import type {
+  AcademicLevel,
+  AcademicSemester,
+  AcademicTrack,
+  Subject,
+} from "@/types/curriculum";
 import { useRaim } from "@/lib/providers";
 import { sound } from "@/lib/sound";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -19,10 +34,21 @@ import { StudyPulse } from "@/components/ui/StudyPulse";
 import { SubjectCard } from "@/components/home/SubjectCard";
 import { FounderColophon } from "@/components/home/FounderColophon";
 
+function getExamTimestamp(subject: Subject, track: AcademicTrack): number {
+  const iso = getSubjectExamDate(subject, track);
+  if (!iso) return Number.POSITIVE_INFINITY;
+  const ts = Date.parse(iso);
+  return Number.isNaN(ts) ? Number.POSITIVE_INFINITY : ts;
+}
+
 export function HomeClient() {
   const {
     uiLang,
     copy,
+    now,
+    selectedTrack,
+    setSelectedTrack,
+    manualCompletedSubjectIds,
     hasGenuineHistory,
     totalAnsweredQuestions,
     lastVisited,
@@ -33,12 +59,15 @@ export function HomeClient() {
   const [selectedLevel, setSelectedLevel] = useState<AcademicLevel>(1);
   const [selectedSemester, setSelectedSemester] =
     useState<AcademicSemester>(1);
+  const [completedDrawerOpen, setCompletedDrawerOpen] = useState(false);
 
-  // Returning user subject ONLY when genuine history exists in localStorage (never hardcoded PHY211)
+  // Returning user subject ONLY when genuine history exists in localStorage
   const resumeSubject = useMemo(() => {
     if (!hasGenuineHistory) return null;
     const candidate = getSubjectById(lastVisited.subjectId);
-    if (candidate && isSubjectOpen(candidate.status)) return candidate;
+    if (candidate && isSubjectOpen(candidate.status) && !candidate.comingSoon) {
+      return candidate;
+    }
     return null;
   }, [hasGenuineHistory, lastVisited.subjectId]);
 
@@ -56,6 +85,15 @@ export function HomeClient() {
       ? `/subjects/${resumeSubject.id}?${qs}`
       : `/subjects/${resumeSubject.id}`;
   }, [lastVisited.tab, lastVisited.lessonId, resumeSubject]);
+
+  const trackOptions = useMemo(
+    () =>
+      ACADEMIC_TRACKS.map((track) => ({
+        value: track,
+        label: track,
+      })),
+    []
+  );
 
   const levelOptions = useMemo(
     () =>
@@ -75,14 +113,47 @@ export function HomeClient() {
     [copy]
   );
 
-  const filteredSubjects = useMemo(
-    () => getSubjectsByTerm(selectedLevel, selectedSemester),
-    [selectedLevel, selectedSemester]
+  const trackSubjects = useMemo(
+    () => getSubjectsForTrack(selectedTrack, selectedLevel, selectedSemester),
+    [selectedTrack, selectedLevel, selectedSemester]
   );
+
+  const { activeSubjects, completedSubjects } = useMemo(() => {
+    const manualSet = new Set(manualCompletedSubjectIds);
+    const active: Subject[] = [];
+    const completed: Subject[] = [];
+
+    for (const subject of trackSubjects) {
+      const finishedByTime = now
+        ? isExamFinished(subject, selectedTrack, now)
+        : subject.status === "completed";
+      const manuallyDone = manualSet.has(subject.id);
+
+      if (finishedByTime || manuallyDone) {
+        completed.push(subject);
+      } else {
+        active.push(subject);
+      }
+    }
+
+    // Active courses sorted by soonest exam end time first
+    active.sort(
+      (a, b) =>
+        getExamTimestamp(a, selectedTrack) - getExamTimestamp(b, selectedTrack)
+    );
+
+    // Completed courses sorted by most recent exam first
+    completed.sort(
+      (a, b) =>
+        getExamTimestamp(b, selectedTrack) - getExamTimestamp(a, selectedTrack)
+    );
+
+    return { activeSubjects: active, completedSubjects: completed };
+  }, [trackSubjects, selectedTrack, manualCompletedSubjectIds, now]);
 
   return (
     <div className="w-full">
-      {/* 1. Poised Editorial Masthead (Compact rhythm so Subject Cards anchor above the fold) */}
+      {/* 1. Poised Editorial Masthead */}
       <section className="relative hero-studio-sheen anodized-grain overflow-hidden border-b border-[var(--border-hairline)] pt-5 pb-5 sm:pt-8 sm:pb-7 px-4 sm:px-6">
         <div className="relative z-10 mx-auto max-w-[900px] text-center flex flex-col items-center">
           <div
@@ -112,7 +183,6 @@ export function HomeClient() {
 
           {/* Single Poised Action Row */}
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            {/* Primary CTA: Quick Practice Launcher */}
             <button
               type="button"
               onClick={() => openQuickPracticeModal()}
@@ -125,7 +195,6 @@ export function HomeClient() {
               />
             </button>
 
-            {/* Secondary CTA: Resume [CODE] for genuine returning users; Open Compiler for brand-new visitors */}
             {resumeSubject ? (
               <Link
                 href={resumeHref}
@@ -172,7 +241,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 2. Active Subject Grid (Hero Centerpiece — Immediately Above the Fold) */}
+      {/* 2. Multi-Track Active Subject Grid + Collapsible Completed Courses Drawer */}
       <section
         id="curriculum"
         className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-5 pb-10 sm:pt-7 sm:pb-12 scroll-mt-16"
@@ -186,11 +255,20 @@ export function HomeClient() {
               dir="ltr"
               className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.2 font-mono text-[11px] font-medium text-[var(--text-secondary)] tabular-nums"
             >
-              {filteredSubjects.length}
+              {activeSubjects.length}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <div dir="ltr">
+              <SegmentedControl<AcademicTrack>
+                options={trackOptions}
+                value={selectedTrack}
+                onChange={setSelectedTrack}
+                ariaLabel={copy.curriculum.trackLabel}
+                size="sm"
+              />
+            </div>
             <SegmentedControl<AcademicLevel>
               options={levelOptions}
               value={selectedLevel}
@@ -208,13 +286,7 @@ export function HomeClient() {
           </div>
         </div>
 
-        {filteredSubjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 items-stretch">
-            {filteredSubjects.map((subject) => (
-              <SubjectCard key={subject.id} subject={subject} />
-            ))}
-          </div>
-        ) : (
+        {trackSubjects.length === 0 ? (
           <div className="rounded-[20px] surface-card p-10 text-center">
             <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
               <BookMarked className="h-5 w-5" strokeWidth={1.6} />
@@ -226,15 +298,85 @@ export function HomeClient() {
               {copy.curriculum.emptyTermBody}
             </p>
           </div>
+        ) : (
+          <div className="space-y-5">
+            {activeSubjects.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 items-stretch">
+                {activeSubjects.map((subject) => (
+                  <SubjectCard key={subject.id} subject={subject} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-[20px] surface-card p-8 text-center">
+                <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-subtle)] text-[var(--text-secondary)]">
+                  <CheckCircle2 className="h-5 w-5" strokeWidth={1.6} />
+                </div>
+                <h3 className="mt-3 text-[15px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.015em] rtl:tracking-normal">
+                  {copy.curriculum.allActiveDoneTitle}
+                </h3>
+                <p className="mx-auto mt-1.5 max-w-[52ch] text-[13.5px] text-[var(--text-secondary)]">
+                  {copy.curriculum.allActiveDoneBody}
+                </p>
+              </div>
+            )}
+
+            {/* Collapsible Completed Courses Drawer */}
+            {completedSubjects.length > 0 && (
+              <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/45 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    setCompletedDrawerOpen((prev) => !prev);
+                  }}
+                  aria-expanded={completedDrawerOpen}
+                  className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-start hover:bg-[var(--surface-subtle)]/50 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]">
+                      <Archive className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    </span>
+                    <span className="text-[13.5px] sm:text-[14px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.015em] rtl:tracking-normal">
+                      {copy.curriculum.completedDrawerTitle}
+                    </span>
+                    <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
+                      {copy.curriculum.completedDrawerCount(
+                        completedSubjects.length
+                      )}
+                    </span>
+                  </div>
+
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-200 ${
+                      completedDrawerOpen ? "rotate-180" : ""
+                    }`}
+                    strokeWidth={1.6}
+                  />
+                </button>
+
+                {completedDrawerOpen && (
+                  <div className="border-t border-[var(--border-hairline)] p-4 sm:p-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 items-stretch">
+                      {completedSubjects.map((subject) => (
+                        <SubjectCard
+                          key={subject.id}
+                          subject={subject}
+                          isArchivedCard
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         )}
       </section>
 
       {/* 3. Calm Progress & Editorial Trust Strip (Strictly BELOW Subjects) */}
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-12 space-y-4">
-        {/* 14-Day Study Pulse renders ONLY once >= 1 question has been answered */}
         {totalAnsweredQuestions >= 1 && <StudyPulse className="w-full" />}
 
-        {/* Low-Profile Monochrome Editorial Trust Strip */}
         <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/70 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-[12.5px] text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1.5">
             <span

@@ -2,8 +2,20 @@
 
 import React from "react";
 import Link from "next/link";
-import { Archive, ArrowRight, Calendar, Clock } from "lucide-react";
-import { getExamScheduleState, isSubjectOpen } from "@/content/registry";
+import {
+  Archive,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  RotateCcw,
+} from "lucide-react";
+import {
+  getExamScheduleState,
+  getSubjectExamDate,
+  isExamFinished,
+  isSubjectOpen,
+} from "@/content/registry";
 import { getBiteSizedMilestone } from "@/lib/mastery";
 import type { Subject } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
@@ -13,26 +25,52 @@ import { sound } from "@/lib/sound";
 
 interface SubjectCardProps {
   subject: Subject;
+  isArchivedCard?: boolean;
 }
 
-export function SubjectCard({ subject }: SubjectCardProps) {
+export function SubjectCard({
+  subject,
+  isArchivedCard = false,
+}: SubjectCardProps) {
   const {
     uiLang,
     copy,
+    now,
+    selectedTrack,
     getSubjectMastery,
     getSubjectMasteryState,
     getReadLessonCount,
     getMasteredLectureCount,
+    isCourseManuallyDone,
+    toggleManualCourseDone,
     recordVisit,
   } = useRaim();
 
-  const isOpen = isSubjectOpen(subject.status);
+  const isComingSoon =
+    Boolean(subject.comingSoon) || subject.status === "coming_soon";
+  const isOpen = !isComingSoon && isSubjectOpen(subject.status);
+  const hasContent = subject.questionCount > 0 || subject.lectureCount > 0;
   const isArUi = uiLang === "ar";
   const displayTitle = isArUi ? subject.titleAr : subject.title;
   const textDir = isArUi ? "rtl" : "ltr";
   const textLang = isArUi ? "ar" : "en";
 
-  const schedule = getExamScheduleState(subject.examDate, subject.status);
+  const resolvedExamDate = getSubjectExamDate(subject, selectedTrack);
+  const finishedByTime = now
+    ? isExamFinished(subject, selectedTrack, now)
+    : subject.status === "completed";
+  const manuallyDone = isCourseManuallyDone(subject.id);
+  const isCompletedState = isArchivedCard || finishedByTime || manuallyDone;
+
+  const schedule = now
+    ? getExamScheduleState(
+        resolvedExamDate,
+        finishedByTime ? "completed" : subject.status,
+        now
+      )
+    : finishedByTime
+      ? ({ kind: "completed" } as const)
+      : ({ kind: "none" } as const);
 
   const masteryState = getSubjectMasteryState(subject.id);
   const answeredCount = isOpen ? Object.keys(masteryState.questions).length : 0;
@@ -71,7 +109,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
     : 0;
 
   const renderTopStatusPill = () => {
-    if (subject.status === "coming_soon") {
+    if (isComingSoon) {
       return (
         <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-tertiary)]">
           <Clock className="h-3 w-3 shrink-0" strokeWidth={1.6} />
@@ -80,7 +118,16 @@ export function SubjectCard({ subject }: SubjectCardProps) {
       );
     }
 
-    if (schedule.kind === "completed") {
+    if (manuallyDone && !finishedByTime) {
+      return (
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]">
+          <CheckCircle2 className="h-3 w-3 shrink-0" strokeWidth={1.6} />
+          <span>{copy.curriculum.markedDoneBadge}</span>
+        </span>
+      );
+    }
+
+    if (finishedByTime || schedule.kind === "completed") {
       return (
         <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]">
           <Archive className="h-3 w-3 shrink-0" strokeWidth={1.6} />
@@ -122,7 +169,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
   };
 
   const renderQuietMetadata = () => {
-    if (!isOpen) {
+    if (isComingSoon) {
       const badge = isArUi
         ? subject.verificationBadgeAr
         : subject.verificationBadge;
@@ -136,8 +183,8 @@ export function SubjectCard({ subject }: SubjectCardProps) {
       return <span>{badge}</span>;
     }
 
-    if (subject.questionCount === 0 && subject.lectureCount === 0) {
-      return <span>{copy.curriculum.readyForDrop}</span>;
+    if (!hasContent) {
+      return <span>{copy.curriculum.inPreparation}</span>;
     }
 
     return (
@@ -151,13 +198,15 @@ export function SubjectCard({ subject }: SubjectCardProps) {
     );
   };
 
+  const canToggleManualDone = !isComingSoon && !finishedByTime;
+
   return (
     <SpecularCard
       as="article"
       className={`group relative overflow-hidden anodized-grain flex h-full flex-col justify-between gap-4 rounded-[20px] p-5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isOpen
           ? "hover:border-[var(--border-strong)]"
-          : "opacity-60"
+          : "opacity-65"
       }`}
     >
       {/* Top & Title Section */}
@@ -167,7 +216,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
             dir="ltr"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] tabular-nums"
           >
-            {subject.status === "active" && (
+            {isOpen && !isCompletedState && (
               <span aria-hidden="true" className="telemetry-dot" />
             )}
             <span>{subject.code}</span>
@@ -226,7 +275,7 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           />
         </div>
 
-        {/* Conditional Razor-Thin Monochrome Progress Bar (Kinder bite-sized milestones early on) */}
+        {/* Conditional Razor-Thin Monochrome Progress Bar */}
         {hasStarted && subject.questionCount > 0 && (
           <div className="relative z-10 mt-3.5 space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-tertiary)] tabular-nums">
@@ -274,8 +323,8 @@ export function SubjectCard({ subject }: SubjectCardProps) {
         )}
       </div>
 
-      {/* Direct Action Row (Unmistakable Zero-Guesswork Entry Points) */}
-      {isOpen && (subject.questionCount > 0 || subject.lectureCount > 0) ? (
+      {/* Direct Action Row */}
+      {isOpen && hasContent ? (
         <div className="relative z-10 pt-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-1.5">
           <div className="flex items-center gap-1.5">
             <Link
@@ -301,26 +350,78 @@ export function SubjectCard({ subject }: SubjectCardProps) {
             </Link>
           </div>
 
-          {subject.questionCount > 0 && (
-            <Link
-              href={`/subjects/${subject.id}?tab=banks&quick=warmup`}
-              onClick={() => {
-                sound.thock();
-                recordVisit(subject.id, "banks");
-              }}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-3 text-[12px] font-medium transition-colors active:scale-[0.985]"
-            >
-              <span>{copy.curriculum.actionWarmup}</span>
-              <ArrowRight
-                className="h-3 w-3 rtl:rotate-180"
-                strokeWidth={1.6}
-              />
-            </Link>
-          )}
+          <div className="flex items-center gap-1.5">
+            {canToggleManualDone && (
+              <button
+                type="button"
+                onClick={() => toggleManualCourseDone(subject.id)}
+                title={
+                  manuallyDone
+                    ? copy.curriculum.restoreCourse
+                    : copy.curriculum.markDone
+                }
+                aria-label={
+                  manuallyDone
+                    ? copy.curriculum.restoreCourse
+                    : copy.curriculum.markDone
+                }
+                className="inline-flex h-8 items-center gap-1 rounded-[9px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--surface-subtle)] px-2 text-[11.5px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {manuallyDone ? (
+                  <>
+                    <RotateCcw className="h-3 w-3" strokeWidth={1.6} />
+                    <span>{copy.curriculum.restoreCourse}</span>
+                  </>
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                )}
+              </button>
+            )}
+
+            {subject.questionCount > 0 && (
+              <Link
+                href={`/subjects/${subject.id}?tab=banks&quick=warmup`}
+                onClick={() => {
+                  sound.thock();
+                  recordVisit(subject.id, "banks");
+                }}
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--btn-primary-bg)] text-[var(--text-primary)] hover:text-[var(--btn-primary-fg)] px-3 text-[12px] font-medium transition-colors active:scale-[0.985]"
+              >
+                <span>{copy.curriculum.actionWarmup}</span>
+                <ArrowRight
+                  className="h-3 w-3 rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+              </Link>
+            )}
+          </div>
         </div>
       ) : (
-        <div className="relative z-10 pt-3 border-t border-[var(--border-hairline)] text-[11.5px] text-[var(--text-tertiary)]">
-          {copy.curriculum.comingSoon}
+        <div className="relative z-10 pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between gap-2 text-[11.5px] text-[var(--text-tertiary)]">
+          <span>
+            {isComingSoon
+              ? copy.curriculum.comingSoon
+              : copy.curriculum.readyForDrop}
+          </span>
+          {canToggleManualDone && (
+            <button
+              type="button"
+              onClick={() => toggleManualCourseDone(subject.id)}
+              className="inline-flex h-7 items-center gap-1 rounded-[8px] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-2 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              {manuallyDone ? (
+                <>
+                  <RotateCcw className="h-3 w-3" strokeWidth={1.6} />
+                  <span>{copy.curriculum.restoreCourse}</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="h-3 w-3" strokeWidth={1.6} />
+                  <span>{copy.curriculum.markDone}</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       )}
     </SpecularCard>

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { Lecture, Question, Subject } from "@/types/curriculum";
 import { gradeAnswer } from "@/lib/mastery";
-import { hasArabic } from "@/lib/text";
+import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
 import { sound } from "@/lib/sound";
 import { useRaim } from "@/lib/providers";
 import { ModalPortal } from "@/components/ui/ModalPortal";
@@ -70,7 +70,6 @@ export function SharedQuestionModal({
   const showFeedback = selectedOption !== null || revealed;
   const isCorrect =
     selectedOption !== null && gradeAnswer(selectedOption, question);
-  const explIsAr = hasArabic(question.explanation);
 
   const handleSelect = (opt: string) => {
     if (selectedOption !== null) return;
@@ -324,13 +323,7 @@ export function SharedQuestionModal({
 
             {/* Verified Feedback & Explanation */}
             {showFeedback ? (
-              <div
-                dir={explIsAr ? "rtl" : contentDir}
-                lang={explIsAr ? "ar" : subject.lang}
-                className={`rounded-[14px] recessed-well p-4 space-y-2 ${
-                  explIsAr ? "text-right tracking-normal" : "text-start"
-                }`}
-              >
+              <div className="rounded-[14px] recessed-well p-4 space-y-2">
                 {selectedOption !== null && (
                   <div
                     dir={uiLang === "ar" ? "rtl" : "ltr"}
@@ -345,15 +338,13 @@ export function SharedQuestionModal({
                       : copy.workspace.banks.runner.correctAnswerIs}
                   </div>
                 )}
-                <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
-                  <span
-                    dir={uiLang === "ar" ? "rtl" : "ltr"}
-                    className="font-semibold text-[var(--text-primary)] me-1.5"
-                  >
-                    {copy.workspace.banks.browser.explanationLabel}:
-                  </span>
-                  <RichText text={question.explanation} />
-                </p>
+                <QuestionExplanation
+                  question={question}
+                  fallbackDir={contentDir}
+                  fallbackLang={subject.lang}
+                  showLabel
+                  constrainWidth={false}
+                />
               </div>
             ) : (
               <button

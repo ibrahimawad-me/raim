@@ -174,6 +174,76 @@ export function CourseMotif({ subjectId, className = "" }: CourseMotifProps) {
     );
   }
 
+  // PHY212: engineering physics vector-truss & harmonic field lattice
+  if (subjectId === "phy212") {
+    return (
+      <svg
+        width="96"
+        height="48"
+        viewBox="0 0 96 48"
+        fill="none"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        <line x1="8" y1="38" x2="88" y2="38" stroke="currentColor" strokeWidth="1" />
+        <polygon points="16,38 36,12 56,38" stroke="currentColor" strokeWidth="1" />
+        <polygon points="36,12 56,38 76,12" stroke="currentColor" strokeWidth="1" />
+        <line x1="76" y1="12" x2="86" y2="38" stroke="currentColor" strokeWidth="1" />
+        <circle cx="36" cy="12" r="2" stroke="currentColor" strokeWidth="1" />
+        <circle cx="76" cy="12" r="2" stroke="currentColor" strokeWidth="1" />
+        <circle cx="56" cy="38" r="2" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
+
+  // MAT123: mechanics fulcrum, moment lever & equilibrium force triangle
+  if (subjectId === "mat123") {
+    return (
+      <svg
+        width="96"
+        height="48"
+        viewBox="0 0 96 48"
+        fill="none"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        <line x1="10" y1="42" x2="86" y2="42" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
+        <polygon points="48,26 40,42 56,42" stroke="currentColor" strokeWidth="1" />
+        <line x1="14" y1="22" x2="82" y2="29" stroke="currentColor" strokeWidth="1" />
+        <line x1="22" y1="8" x2="22" y2="21" stroke="currentColor" strokeWidth="1" />
+        <path d="M19 18L22 21.5L25 18" stroke="currentColor" strokeWidth="1" />
+        <line x1="74" y1="12" x2="74" y2="27" stroke="currentColor" strokeWidth="1" />
+        <path d="M71 24L74 27.5L77 24" stroke="currentColor" strokeWidth="1" />
+        <circle cx="48" cy="25.5" r="2" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
+
+  // MAT111: engineering calculus asymptotic limit curve & secant grid
+  if (subjectId === "mat111") {
+    return (
+      <svg
+        width="96"
+        height="48"
+        viewBox="0 0 96 48"
+        fill="none"
+        aria-hidden="true"
+        className={baseClass}
+      >
+        <line x1="10" y1="39" x2="90" y2="39" stroke="currentColor" strokeWidth="1" />
+        <line x1="18" y1="6" x2="18" y2="44" stroke="currentColor" strokeWidth="1" />
+        <line x1="10" y1="14" x2="90" y2="14" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
+        <path
+          d="M20 38C28 36 34 22 46 18C58 14 72 14.5 88 14.5"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <line x1="26" y1="36" x2="64" y2="8" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        <circle cx="42" cy="20.5" r="2.2" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
+
   // MAT114 / Calculus & Analytic Geometry: Cartesian axes, smooth curve & tangent/integral lattice
   return (
     <svg

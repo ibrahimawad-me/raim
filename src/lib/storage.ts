@@ -1,5 +1,6 @@
 import { resolveSubjectId } from "@/content/aliases";
-import type { WorkspaceTab } from "@/types/curriculum";
+import { safeStorage } from "@/lib/safe-storage";
+import type { AcademicTrack, WorkspaceTab } from "@/types/curriculum";
 
 export type ThemeMode = "light" | "dark";
 export type UiLanguage = "en" | "ar";
@@ -30,6 +31,8 @@ export interface RaimStoredState {
   theme: ThemeMode;
   uiLang: UiLanguage;
   soundEnabled: boolean;
+  selectedTrack: AcademicTrack;
+  manualCompletedSubjectIds: string[];
   displayName?: string;
   lastVisited: LastVisitedState;
   progress: Record<string, SubjectProgress>;
@@ -38,7 +41,7 @@ export interface RaimStoredState {
 
 export const STORAGE_KEY = "raim:state:v1";
 export const INTRO_SESSION_KEY = "raim:intro:seen:v1";
-export const FALLBACK_DEFAULT_SUBJECT_ID = "phy211";
+export const FALLBACK_DEFAULT_SUBJECT_ID = "cse014";
 export const SENTINEL_DEFAULT_UPDATED_AT = "2026-12-27T00:00:00.000Z";
 
 export const DEFAULT_STATE: RaimStoredState = {
@@ -46,6 +49,8 @@ export const DEFAULT_STATE: RaimStoredState = {
   theme: "dark",
   uiLang: "ar",
   soundEnabled: true,
+  selectedTrack: "CS",
+  manualCompletedSubjectIds: [],
   lastVisited: {
     subjectId: FALLBACK_DEFAULT_SUBJECT_ID,
     tab: "overview",
@@ -54,6 +59,8 @@ export const DEFAULT_STATE: RaimStoredState = {
   progress: {},
   reports: [],
 };
+
+const VALID_TRACKS: ReadonlySet<string> = new Set(["CS", "AI", "CSE", "AIE"]);
 
 const VALID_TABS: ReadonlySet<string> = new Set([
   "overview",
@@ -66,10 +73,8 @@ const VALID_TABS: ReadonlySet<string> = new Set([
   "practical",
 ]);
 
-function isBrowser(): boolean {
-  return (
-    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
-  );
+function isValidTrack(value: unknown): value is AcademicTrack {
+  return typeof value === "string" && VALID_TRACKS.has(value);
 }
 
 function isValidTheme(value: unknown): value is ThemeMode {
@@ -193,6 +198,16 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
       typeof parsed.soundEnabled === "boolean"
         ? parsed.soundEnabled
         : DEFAULT_STATE.soundEnabled,
+    selectedTrack: isValidTrack(parsed.selectedTrack)
+      ? parsed.selectedTrack
+      : DEFAULT_STATE.selectedTrack,
+    manualCompletedSubjectIds: Array.from(
+      new Set(
+        sanitizeStringArray(parsed.manualCompletedSubjectIds).map((id) =>
+          resolveSubjectId(id)
+        )
+      )
+    ),
     displayName:
       typeof parsed.displayName === "string" && parsed.displayName.trim()
         ? parsed.displayName.trim().slice(0, 40)
@@ -204,17 +219,17 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
 }
 
 export function readStoredState(): RaimStoredState {
-  if (!isBrowser()) return DEFAULT_STATE;
+  if (!safeStorage.isAvailable()) return DEFAULT_STATE;
+
+  const raw = safeStorage.getItem(STORAGE_KEY);
+  if (!raw) {
+    return DEFAULT_STATE;
+  }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return DEFAULT_STATE;
-    }
-
     const parsed = JSON.parse(raw) as unknown;
     const sanitized = sanitizeStoredState(parsed);
-    // Persist migrated state idempotently if legacy subject IDs were upgraded
+    // Persist migrated state idempotently if legacy subject IDs or new defaults were upgraded
     if (JSON.stringify(parsed) !== JSON.stringify(sanitized)) {
       writeStoredState(sanitized);
     }
@@ -225,12 +240,7 @@ export function readStoredState(): RaimStoredState {
 }
 
 export function writeStoredState(state: RaimStoredState): void {
-  if (!isBrowser()) return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Ignore quota or private browsing write errors gracefully.
-  }
+  safeStorage.setJson(STORAGE_KEY, state);
 }
 
 export function getMasteryPercent(

@@ -206,6 +206,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
                 <pre
                   dir="ltr"
                   lang="en"
+                  translate="no"
                   className="mt-3 overflow-x-auto rounded-xl bg-[var(--surface-subtle)] p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] text-left"
                 >
                   <code>{item.expression}</code>

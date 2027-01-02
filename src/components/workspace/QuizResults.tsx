@@ -24,7 +24,7 @@ import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
-import { hasArabic } from "@/lib/text";
+import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
 
 type ReviewFilter = "all" | "wrong" | "correct" | "bookmarked";
 
@@ -590,22 +590,11 @@ export function QuizResults({
                       </div>
                     </div>
 
-                    {(() => {
-                      const explIsAr = hasArabic(question.explanation);
-                      return (
-                        <p
-                          dir={explIsAr ? "rtl" : contentDir}
-                          lang={explIsAr ? "ar" : subject.lang}
-                          className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
-                            explIsAr
-                              ? "text-right tracking-normal"
-                              : "text-start max-w-[68ch]"
-                          }`}
-                        >
-                          <RichText text={question.explanation} />
-                        </p>
-                      );
-                    })()}
+                    <QuestionExplanation
+                      question={question}
+                      fallbackDir={contentDir}
+                      fallbackLang={subject.lang}
+                    />
                   </div>
                 </article>
               );

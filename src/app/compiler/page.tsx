@@ -28,6 +28,7 @@ import {
 import { sound } from "@/lib/sound";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { CodeEditor } from "@/components/ui/CodeEditor";
+import { safeStorage } from "@/lib/safe-storage";
 import { useRaim } from "@/lib/providers";
 
 const LANG_OPTIONS = [
@@ -146,42 +147,40 @@ export default function CompilerPage() {
       return;
     }
 
-    try {
-      const rawDraft = window.localStorage.getItem(COMPILER_DRAFT_KEY);
-      if (rawDraft) {
-        const parsed = JSON.parse(rawDraft) as Partial<StoredCompilerDraft>;
-        const draftLang: CompilerLanguage =
-          parsed.language === "cpp" ? "cpp" : "cs";
-        const validPresets = COMPILER_PRESETS[draftLang];
-        const draftPreset =
-          validPresets.find((p) => p.id === parsed.presetId) ?? validPresets[0];
+    const parsed = safeStorage.getJson<Partial<StoredCompilerDraft> | null>(
+      COMPILER_DRAFT_KEY,
+      null
+    );
+    if (parsed) {
+      const draftLang: CompilerLanguage =
+        parsed.language === "cpp" ? "cpp" : "cs";
+      const validPresets = COMPILER_PRESETS[draftLang];
+      const draftPreset =
+        validPresets.find((p) => p.id === parsed.presetId) ?? validPresets[0];
 
-        setLanguage(draftLang);
-        setPresetId(draftPreset.id);
-        if (typeof parsed.code === "string" && parsed.code.length > 0) {
-          setCode(parsed.code);
-        } else {
-          setCode(draftPreset.code);
-        }
-        if (typeof parsed.stdin === "string") {
-          setStdin(parsed.stdin);
-        } else {
-          setStdin(draftPreset.stdin);
-        }
-        setHandoffFilename(
-          typeof parsed.handoffFilename === "string"
-            ? parsed.handoffFilename
-            : null
-        );
-        if (typeof parsed.editorSplitPct === "number") {
-          setEditorSplitPct(clamp(parsed.editorSplitPct, 32, 74));
-        }
-        if (typeof parsed.stdinSplitPct === "number") {
-          setStdinSplitPct(clamp(parsed.stdinSplitPct, 18, 72));
-        }
+      setLanguage(draftLang);
+      setPresetId(draftPreset.id);
+      if (typeof parsed.code === "string" && parsed.code.length > 0) {
+        setCode(parsed.code);
+      } else {
+        setCode(draftPreset.code);
       }
-    } catch {
-      // Ignore storage access errors
+      if (typeof parsed.stdin === "string") {
+        setStdin(parsed.stdin);
+      } else {
+        setStdin(draftPreset.stdin);
+      }
+      setHandoffFilename(
+        typeof parsed.handoffFilename === "string"
+          ? parsed.handoffFilename
+          : null
+      );
+      if (typeof parsed.editorSplitPct === "number") {
+        setEditorSplitPct(clamp(parsed.editorSplitPct, 32, 74));
+      }
+      if (typeof parsed.stdinSplitPct === "number") {
+        setStdinSplitPct(clamp(parsed.stdinSplitPct, 18, 72));
+      }
     }
 
     hydratedRef.current = true;
@@ -197,20 +196,16 @@ export default function CompilerPage() {
     ) {
       return;
     }
-    try {
-      const payload: StoredCompilerDraft = {
-        language,
-        presetId,
-        code,
-        stdin,
-        handoffFilename,
-        editorSplitPct,
-        stdinSplitPct,
-      };
-      window.localStorage.setItem(COMPILER_DRAFT_KEY, JSON.stringify(payload));
-    } catch {
-      // Ignore quota / private-browsing errors
-    }
+    const payload: StoredCompilerDraft = {
+      language,
+      presetId,
+      code,
+      stdin,
+      handoffFilename,
+      editorSplitPct,
+      stdinSplitPct,
+    };
+    safeStorage.setJson(COMPILER_DRAFT_KEY, payload);
   }, [
     language,
     presetId,
@@ -694,6 +689,7 @@ export default function CompilerPage() {
           {renderPostRunEmptyStdinBanner()}
           <pre
             dir="ltr"
+            translate="no"
             className={`flex-1 min-h-0 overflow-auto px-4 py-3.5 font-mono text-[12.5px] leading-[1.65] text-left whitespace-pre-wrap break-words ${
               running ? "opacity-60 transition-opacity" : ""
             } ${

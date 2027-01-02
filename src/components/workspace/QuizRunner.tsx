@@ -34,7 +34,7 @@ import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
-import { hasArabic } from "@/lib/text";
+import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
 import { sound } from "@/lib/sound";
 import { useSwipe } from "@/lib/useSwipe";
 
@@ -592,7 +592,6 @@ export function QuizRunner({
     const progressPct = Math.round(
       ((currentIndex + (isAnswered ? 1 : 0)) / session.questions.length) * 100
     );
-    const explIsAr = hasArabic(currentQuestion.explanation);
 
     return (
       <div className="mx-auto max-w-[640px] min-h-[calc(100dvh-148px)] flex flex-col justify-between gap-4">
@@ -708,14 +707,14 @@ export function QuizRunner({
           )}
 
           {isPracticeReveal && rapidShowExpl && (
-            <div
-              dir={explIsAr ? "rtl" : contentDir}
-              lang={explIsAr ? "ar" : subject.lang}
-              className={`rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-3.5 text-[13.5px] leading-[1.68] text-[var(--text-secondary)] ${
-                explIsAr ? "text-right tracking-normal" : "text-start"
-              }`}
-            >
-              <RichText text={currentQuestion.explanation} />
+            <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-3.5">
+              <QuestionExplanation
+                question={currentQuestion}
+                fallbackDir={contentDir}
+                fallbackLang={subject.lang}
+                constrainWidth={false}
+                className="text-[13.5px] leading-[1.68] text-[var(--text-secondary)]"
+              />
             </div>
           )}
         </div>
@@ -1502,22 +1501,12 @@ export function QuizRunner({
                     )}
                   </div>
                 </div>
-                {(() => {
-                  const explIsAr = hasArabic(currentQuestion.explanation);
-                  return (
-                    <p
-                      dir={explIsAr ? "rtl" : contentDir}
-                      lang={explIsAr ? "ar" : subject.lang}
-                      className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-primary)] ${
-                        explIsAr
-                          ? "text-right tracking-normal"
-                          : "text-start max-w-[68ch]"
-                      }`}
-                    >
-                      <RichText text={currentQuestion.explanation} />
-                    </p>
-                  );
-                })()}
+                <QuestionExplanation
+                  question={currentQuestion}
+                  fallbackDir={contentDir}
+                  fallbackLang={subject.lang}
+                  className="text-[13.5px] leading-[1.7] text-[var(--text-primary)]"
+                />
               </div>
             )}
           </div>

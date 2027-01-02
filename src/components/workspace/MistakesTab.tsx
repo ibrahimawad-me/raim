@@ -36,7 +36,7 @@ import {
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { useRaim } from "@/lib/providers";
-import { hasArabic } from "@/lib/text";
+import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
 import { sound } from "@/lib/sound";
 import { useSwipe } from "@/lib/useSwipe";
 
@@ -957,22 +957,11 @@ export function MistakesTab({
                           </div>
                         </div>
 
-                        {(() => {
-                          const explIsAr = hasArabic(q.explanation);
-                          return (
-                            <p
-                              dir={explIsAr ? "rtl" : contentDir}
-                              lang={explIsAr ? "ar" : subject.lang}
-                              className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
-                                explIsAr
-                                  ? "text-right tracking-normal"
-                                  : "text-start max-w-[68ch]"
-                              }`}
-                            >
-                              <RichText text={q.explanation} />
-                            </p>
-                          );
-                        })()}
+                        <QuestionExplanation
+                          question={q}
+                          fallbackDir={contentDir}
+                          fallbackLang={subject.lang}
+                        />
                       </div>
                     </SpecularCard>
                   );
@@ -1167,22 +1156,12 @@ export function MistakesTab({
                       <p className="text-[18px] font-semibold leading-snug text-[var(--status-correct)]">
                         <RichText text={activeCard.correctAnswerText} />
                       </p>
-                      {(() => {
-                        const explIsAr = hasArabic(activeCard.explanation);
-                        return (
-                          <p
-                            dir={explIsAr ? "rtl" : contentDir}
-                            lang={explIsAr ? "ar" : subject.lang}
-                            className={`w-full text-[13.5px] leading-[1.7] text-[var(--text-secondary)] ${
-                              explIsAr
-                                ? "text-right tracking-normal"
-                                : "text-start"
-                            }`}
-                          >
-                            <RichText text={activeCard.explanation} />
-                          </p>
-                        );
-                      })()}
+                      <QuestionExplanation
+                        question={activeCard}
+                        fallbackDir={contentDir}
+                        fallbackLang={subject.lang}
+                        constrainWidth={false}
+                      />
                     </div>
 
                     <p
@@ -1356,22 +1335,12 @@ export function MistakesTab({
                     <p className="text-[13px] font-medium text-[var(--status-correct)]">
                       <RichText text={q.correctAnswerText} />
                     </p>
-                    {(() => {
-                      const explIsAr = hasArabic(q.explanation);
-                      return (
-                        <p
-                          dir={explIsAr ? "rtl" : contentDir}
-                          lang={explIsAr ? "ar" : subject.lang}
-                          className={`w-full text-[13px] leading-[1.65] text-[var(--text-secondary)] ${
-                            explIsAr
-                              ? "text-right tracking-normal"
-                              : "text-start max-w-[68ch]"
-                          }`}
-                        >
-                          <RichText text={q.explanation} />
-                        </p>
-                      );
-                    })()}
+                    <QuestionExplanation
+                      question={q}
+                      fallbackDir={contentDir}
+                      fallbackLang={subject.lang}
+                      className="text-[13px] leading-[1.65] text-[var(--text-secondary)]"
+                    />
                   </div>
                 </SpecularCard>
               ))}
