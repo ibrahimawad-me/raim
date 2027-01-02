@@ -220,8 +220,8 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     semester: 1,
     lang: "en",
     updatedAt: "2027-01-02",
-    verificationBadge: "In preparation",
-    verificationBadgeAr: "قيد الإعداد",
+    verificationBadge: "10 lectures, 3 TestBanks & 22 PDFs",
+    verificationBadgeAr: "10 محاضرات و 3 بنوك أسئلة و 22 ملف PDF",
     status: "active",
     tracks: ["CS", "AI"],
     examDates: {
@@ -231,9 +231,9 @@ const SUBJECT_SEEDS: SubjectSeed[] = [
     examDate: "2027-01-12T15:00:00+02:00",
     hasCompiler: false,
     description:
-      "Conic sections, limits, continuity, derivatives, optimization, and definite integrals.",
+      "Inequalities, lines, functions, inverses, trig, exp/log, limits, continuity, asymptotes, derivatives & curve analysis.",
     descriptionAr:
-      "القطوع المخروطية والنهايات والاتصال والاشتقاق وتطبيقات التكامل المحدد.",
+      "المتباينات والخطوط والدوال والعكسية والمثلثية والأسية واللوغاريتمية والنهايات والاتصال وخطوط التقارب والاشتقاق وتطبيقاته.",
   },
   {
     id: "phy212",
@@ -346,6 +346,19 @@ export function getSubjectsForTrack(
 
 export const LATEST_DROPS: UpdateDropItem[] = [
   {
+    id: "drop-mat114-wave3b",
+    subjectId: "mat114",
+    tab: "banks",
+    courseCode: "MAT114",
+    title: `${RAW_BUNDLES.mat114.questions.length} verified calculus MCQs, ${RAW_BUNDLES.mat114.lectures.length} bilingual modules & ${RAW_BUNDLES.mat114.pdfs.length} PDFs`,
+    titleAr: `${RAW_BUNDLES.mat114.questions.length} سؤال تفاضل موثّق و ${RAW_BUNDLES.mat114.lectures.length} محاضرات شرح و ${RAW_BUNDLES.mat114.pdfs.length} ملف PDF`,
+    detail: "All 3 Practice TestBanks, Lectures 1–10 & Tutorials 1–10 with EN/Masri explanations and Exam Night formula sheet",
+    detailAr: "بنوك التدريب الـ 3 والمحاضرات 1–10 والتوتوريال 1–10 مع شرح مصري/إنجليزي وورقة ليلة الامتحان",
+    date: "Jan 2",
+    dateAr: "2 يناير",
+    isNew: true,
+  },
+  {
     id: "drop-cse014-wave3",
     subjectId: "cse014",
     tab: "banks",
@@ -396,17 +409,6 @@ export const DROPPING_NEXT: UpdateDropItem[] = [
     detailAr: "هندسة الحاسب والذكاء الاصطناعي · امتحان 11 يناير · 12:00 م",
     date: "Jan 11",
     dateAr: "11 يناير",
-  },
-  {
-    id: "next-mat114-wave4",
-    subjectId: "mat114",
-    courseCode: "MAT114",
-    title: "Analytical Geometry & Calculus I — Formula Vault",
-    titleAr: "الهندسة التحليلية والتفاضل والتكامل ١ — خزنة القوانين",
-    detail: "CS & AI · Exam Jan 12 · 3:00 PM — Limits, derivatives, and integration drills",
-    detailAr: "علوم الحاسب والذكاء الاصطناعي · امتحان 12 يناير · 3:00 م",
-    date: "Jan 12",
-    dateAr: "12 يناير",
   },
   {
     id: "next-phy212-wave4",

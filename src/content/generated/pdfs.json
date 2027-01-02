@@ -140,6 +140,226 @@
     "isExternal": false
   },
   {
+    "id": "mat114-pdf-lec-01-real-numbers-inequalities",
+    "subjectId": "mat114",
+    "title": "Lecture 01 — real numbers inequalities",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-01-real-numbers-inequalities.pdf",
+    "fileName": "lec-01-real-numbers-inequalities.pdf",
+    "sizeLabel": "1.1 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-02-lines-and-slopes",
+    "subjectId": "mat114",
+    "title": "Lecture 02 — lines and slopes",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-02-lines-and-slopes.pdf",
+    "fileName": "lec-02-lines-and-slopes.pdf",
+    "sizeLabel": "1.1 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-03-functions-polynomials-rationals",
+    "subjectId": "mat114",
+    "title": "Lecture 03 — functions polynomials rationals",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-03-functions-polynomials-rationals.pdf",
+    "fileName": "lec-03-functions-polynomials-rationals.pdf",
+    "sizeLabel": "2.0 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-04-inverse-functions",
+    "subjectId": "mat114",
+    "title": "Lecture 04 — inverse functions",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-04-inverse-functions.pdf",
+    "fileName": "lec-04-inverse-functions.pdf",
+    "sizeLabel": "1.9 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-05-trig-and-inverse-trig",
+    "subjectId": "mat114",
+    "title": "Lecture 05 — trig and inverse trig",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-05-trig-and-inverse-trig.pdf",
+    "fileName": "lec-05-trig-and-inverse-trig.pdf",
+    "sizeLabel": "2.4 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-06-exp-log-transformations",
+    "subjectId": "mat114",
+    "title": "Lecture 06 — exp log transformations",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-06-exp-log-transformations.pdf",
+    "fileName": "lec-06-exp-log-transformations.pdf",
+    "sizeLabel": "2.7 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-07-and-tut-07-midterm-review",
+    "subjectId": "mat114",
+    "title": "Lecture 07 — and tut 07 midterm review",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-07-and-tut-07-midterm-review.pdf",
+    "fileName": "lec-07-and-tut-07-midterm-review.pdf",
+    "sizeLabel": "1.3 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-08-limits-computation",
+    "subjectId": "mat114",
+    "title": "Lecture 08 — limits computation",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-08-limits-computation.pdf",
+    "fileName": "lec-08-limits-computation.pdf",
+    "sizeLabel": "2.3 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-09-continuity-asymptotes",
+    "subjectId": "mat114",
+    "title": "Lecture 09 — continuity asymptotes",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-09-continuity-asymptotes.pdf",
+    "fileName": "lec-09-continuity-asymptotes.pdf",
+    "sizeLabel": "2.0 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-10-part1-differentiation-rules",
+    "subjectId": "mat114",
+    "title": "Lecture 10 — part1 differentiation rules",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-10-part1-differentiation-rules.pdf",
+    "fileName": "lec-10-part1-differentiation-rules.pdf",
+    "sizeLabel": "1.3 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-lec-10-part2-exp-log-invtrig-derivatives",
+    "subjectId": "mat114",
+    "title": "Lecture 10 — part2 exp log invtrig derivatives",
+    "category": "lecture",
+    "url": "/pdfs/mat114/lec-10-part2-exp-log-invtrig-derivatives.pdf",
+    "fileName": "lec-10-part2-exp-log-invtrig-derivatives.pdf",
+    "sizeLabel": "892 KB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-bank-01-lectures-1-3-practice",
+    "subjectId": "mat114",
+    "title": "Test Bank 01 — lectures 1 3 practice",
+    "category": "bank",
+    "url": "/pdfs/mat114/bank-01-lectures-1-3-practice.pdf",
+    "fileName": "bank-01-lectures-1-3-practice.pdf",
+    "sizeLabel": "971 KB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-bank-02-lectures-4-6-practice",
+    "subjectId": "mat114",
+    "title": "Test Bank 02 — lectures 4 6 practice",
+    "category": "bank",
+    "url": "/pdfs/mat114/bank-02-lectures-4-6-practice.pdf",
+    "fileName": "bank-02-lectures-4-6-practice.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-bank-03-lectures-8-11-practice",
+    "subjectId": "mat114",
+    "title": "Test Bank 03 — lectures 8 11 practice",
+    "category": "bank",
+    "url": "/pdfs/mat114/bank-03-lectures-8-11-practice.pdf",
+    "fileName": "bank-03-lectures-8-11-practice.pdf",
+    "sizeLabel": "1.5 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-01-tut-01-02",
+    "subjectId": "mat114",
+    "title": "Sheet 01 — tut 01 02",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-01-tut-01-02.pdf",
+    "fileName": "sheet-01-tut-01-02.pdf",
+    "sizeLabel": "1.0 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-02-tut-03",
+    "subjectId": "mat114",
+    "title": "Sheet 02 — tut 03",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-02-tut-03.pdf",
+    "fileName": "sheet-02-tut-03.pdf",
+    "sizeLabel": "966 KB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-03-tut-04",
+    "subjectId": "mat114",
+    "title": "Sheet 03 — tut 04",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-03-tut-04.pdf",
+    "fileName": "sheet-03-tut-04.pdf",
+    "sizeLabel": "806 KB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-04-tut-05",
+    "subjectId": "mat114",
+    "title": "Sheet 04 — tut 05",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-04-tut-05.pdf",
+    "fileName": "sheet-04-tut-05.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-05-tut-06",
+    "subjectId": "mat114",
+    "title": "Sheet 05 — tut 06",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-05-tut-06.pdf",
+    "fileName": "sheet-05-tut-06.pdf",
+    "sizeLabel": "1.3 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-06-tut-08",
+    "subjectId": "mat114",
+    "title": "Sheet 06 — tut 08",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-06-tut-08.pdf",
+    "fileName": "sheet-06-tut-08.pdf",
+    "sizeLabel": "1.2 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-07-tut-09",
+    "subjectId": "mat114",
+    "title": "Sheet 07 — tut 09",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-07-tut-09.pdf",
+    "fileName": "sheet-07-tut-09.pdf",
+    "sizeLabel": "1.6 MB",
+    "isExternal": false
+  },
+  {
+    "id": "mat114-pdf-sheet-08-tut-10",
+    "subjectId": "mat114",
+    "title": "Sheet 08 — tut 10",
+    "category": "sheet",
+    "url": "/pdfs/mat114/sheet-08-tut-10.pdf",
+    "fileName": "sheet-08-tut-10.pdf",
+    "sizeLabel": "1.0 MB",
+    "isExternal": false
+  },
+  {
     "id": "phy211-pdf-lec-01",
     "subjectId": "phy211",
     "title": "Lecture 01",

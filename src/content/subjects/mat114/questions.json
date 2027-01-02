@@ -1,1 +1,2980 @@
-[]
+[
+  {
+    "id": "mat114-tb1-q01",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Identify the degree of the polynomial and list its coefficients: 6x - 5",
+    "options": [
+      "degree: 1; coefficients: 6, 5",
+      "degree: 6; coefficients: 6, 5",
+      "degree: 0; coefficients: 6, -5",
+      "degree: 1; coefficients: 6, -5"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "degree: 1; coefficients: 6, -5",
+    "explanation": "[Source: TestBank 1 · Q1] The highest power of x in 6x¹ - 5 is 1, so the degree is 1. Keeping the signs of each term, the coefficients are 6 and -5.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 1] أعلى أس لـ `x` في `6x¹ - 5` هو `1`، إذن **Degree** = `1`. ومتنساش الإشارات عند كتابة **Coefficients**: تبقى `6` و `-5`.",
+    "explanationEn": "[Source: TestBank 1 · Q1] The highest power of x in 6x¹ - 5 is 1, so the degree is 1. Keeping the signs of each term, the coefficients are 6 and -5."
+  },
+  {
+    "id": "mat114-tb1-q02",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Identify the degree of the polynomial and list its coefficients: 3x² - 2x + 4",
+    "options": [
+      "degree: 3; coefficients: 3, -2, 4",
+      "degree: 2; coefficients: 3, -2, 4",
+      "degree: 3; coefficients: -2, 4",
+      "degree: 2; coefficients: 3, 2, 4"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "degree: 2; coefficients: 3, -2, 4",
+    "explanation": "[Source: TestBank 1 · Q2] The highest exponent of x is 2 (quadratic polynomial), and the coefficients in descending order with signs are 3, -2, 4.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 2] أعلى أس لـ `x` هو `2`، فـ **Degree** = `2`، والمعاملات بإشاراتها (**Coefficients**) هي `3, -2, 4`.",
+    "explanationEn": "[Source: TestBank 1 · Q2] The highest exponent of x is 2 (quadratic polynomial), and the coefficients in descending order with signs are 3, -2, 4."
+  },
+  {
+    "id": "mat114-tb1-q03",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Identify the degree of the polynomial and list its coefficients: -5x³ - 4x² + 7x + 2",
+    "options": [
+      "degree: 5; coefficients: 5, -4, 7, 2",
+      "degree: -5; coefficients: 3, 2, 1, 0",
+      "degree: 3; coefficients: 5, 4, 7, 2",
+      "degree: 3; coefficients: -5, -4, 7, 2"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "degree: 3; coefficients: -5, -4, 7, 2",
+    "explanation": "[Source: TestBank 1 · Q3] The leading term is -5x³, giving degree 3 and coefficients -5, -4, 7, 2.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 3] الحد الرئيسي هو `-5x³`، يعني **Degree** = `3`، والمعاملات بإشاراتها بالترتيب هي `-5, -4, 7, 2`.",
+    "explanationEn": "[Source: TestBank 1 · Q3] The leading term is -5x³, giving degree 3 and coefficients -5, -4, 7, 2."
+  },
+  {
+    "id": "mat114-tb1-q07",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope of the line, if it is defined: Through (2, -3) and (-3, 7)",
+    "options": [
+      "10",
+      "-2",
+      "5",
+      "2"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-2",
+    "explanation": "[Source: TestBank 1 · Q7] Using m = (y₂ - y₁)/(x₂ - x₁) = (7 - (-3))/(-3 - 2) = 10 / (-5) = -2.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 7] بقانون الميل **Slope**: `m = (7 - (-3)) / (-3 - 2) = 10 / (-5) = -2`.",
+    "explanationEn": "[Source: TestBank 1 · Q7] Using m = (y₂ - y₁)/(x₂ - x₁) = (7 - (-3))/(-3 - 2) = 10 / (-5) = -2."
+  },
+  {
+    "id": "mat114-tb1-q08",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope of the line, if it is defined: Through (-2, -7) and (-4, 3)",
+    "options": [
+      "-2",
+      "Undefined",
+      "10",
+      "-5"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-5",
+    "explanation": "[Source: TestBank 1 · Q8] m = (3 - (-7))/(-4 - (-2)) = 10 / (-2) = -5.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 8] نحسب الميل: `m = (3 - (-7)) / (-4 - (-2)) = 10 / (-2) = -5`.",
+    "explanationEn": "[Source: TestBank 1 · Q8] m = (3 - (-7))/(-4 - (-2)) = 10 / (-2) = -5."
+  },
+  {
+    "id": "mat114-tb1-q09",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope of the line, if it is defined: Through (-5, -6) and (-5, 6)",
+    "options": [
+      "2",
+      "12",
+      "Undefined",
+      "6"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Undefined",
+    "explanation": "[Source: TestBank 1 · Q9] Since x₁ = x₂ = -5, Δx = -5 - (-5) = 0. The line is vertical (x = -5), so its slope is undefined.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 9] هنا `x₁ = x₂ = -5` فالمقام `Δx = 0` — ده خط رأسي (**Vertical Line**) ميله **Undefined**.",
+    "explanationEn": "[Source: TestBank 1 · Q9] Since x₁ = x₂ = -5, Δx = -5 - (-5) = 0. The line is vertical (x = -5), so its slope is undefined."
+  },
+  {
+    "id": "mat114-tb1-q10",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope of the line, if it is defined: Through (1, 5) and (5, 5)",
+    "options": [
+      "7",
+      "1",
+      "0",
+      "3"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "0",
+    "explanation": "[Source: TestBank 1 · Q10] m = (5 - 5)/(5 - 1) = 0/4 = 0. Both points share y = 5, forming a horizontal line.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 10] البسط `Δy = 5 - 5 = 0` والمقام `4`، يبقى `m = 0` لأن ده خط أفقي (**Horizontal Line**) معادلته `y = 5`.",
+    "explanationEn": "[Source: TestBank 1 · Q10] m = (5 - 5)/(5 - 1) = 0/4 = 0. Both points share y = 5, forming a horizontal line."
+  },
+  {
+    "id": "mat114-tb1-q11",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Write an equation in slope-intercept form of a line satisfying the given conditions: m = -3/4; b = 5",
+    "options": [
+      "y = -(3/4)x + 5",
+      "y = -(3/4)x - 5",
+      "y = (3/4)x + 5",
+      "y = (3/4)x - 5"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "y = -(3/4)x + 5",
+    "explanation": "[Source: TestBank 1 · Q11] Substitute m = -3/4 and b = 5 into slope-intercept form y = mx + b to get y = -(3/4)x + 5.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 11] صيغة **Slope-Intercept Form** هي `y = mx + b`. نعوّض بـ `m = -3/4` و `b = 5` تطلع `y = -(3/4)x + 5`.",
+    "explanationEn": "[Source: TestBank 1 · Q11] Substitute m = -3/4 and b = 5 into slope-intercept form y = mx + b to get y = -(3/4)x + 5."
+  },
+  {
+    "id": "mat114-tb1-q12",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Write an equation in slope-intercept form of a line satisfying the given conditions: m = 1/3; b = 4",
+    "options": [
+      "y = (1/3)x - 4",
+      "y = -(1/3)x + 4",
+      "y = (1/3)x + 4",
+      "y = -(1/3)x - 4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y = (1/3)x + 4",
+    "explanation": "[Source: TestBank 1 · Q12] Substitute m = 1/3 and b = 4 into y = mx + b to obtain y = (1/3)x + 4.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 12] بالتعويض المباشر في `y = mx + b` بـ `m = 1/3` و `b = 4` نحصل على `y = (1/3)x + 4`.",
+    "explanationEn": "[Source: TestBank 1 · Q12] Substitute m = 1/3 and b = 4 into y = mx + b to obtain y = (1/3)x + 4."
+  },
+  {
+    "id": "mat114-tb1-q13",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope and the y-intercept of the line: 4x + 5y = 18",
+    "options": [
+      "m = 5/4; b = 18/5",
+      "m = 4/5; b = 18",
+      "m = -4/5; b = 18/5",
+      "m = -5/4; b = 5"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "m = -4/5; b = 18/5",
+    "explanation": "[Source: TestBank 1 · Q13] Solve for y: 5y = -4x + 18 ⇒ y = -(4/5)x + 18/5. Thus m = -4/5 and b = 18/5.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 13] نخلي `y` لوحدها: `5y = -4x + 18` ← نقسم على `5` ← `y = -(4/5)x + 18/5`. إذن `m = -4/5` و **y-intercept** `b = 18/5`.",
+    "explanationEn": "[Source: TestBank 1 · Q13] Solve for y: 5y = -4x + 18 ⇒ y = -(4/5)x + 18/5. Thus m = -4/5 and b = 18/5."
+  },
+  {
+    "id": "mat114-tb1-q14",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope and the y-intercept of the line: y = (9/5)x",
+    "options": [
+      "m = 1; b = 0",
+      "m = 0; b = 9/5",
+      "m = 5/9; b = 9/5",
+      "m = 9/5; b = 0"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "m = 9/5; b = 0",
+    "explanation": "[Source: TestBank 1 · Q14] Comparing y = (9/5)x + 0 with y = mx + b gives m = 9/5 and b = 0.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 14] بمقارنة `y = (9/5)x + 0` مع `y = mx + b` نلاقي مباشرة `m = 9/5` و `b = 0`.",
+    "explanationEn": "[Source: TestBank 1 · Q14] Comparing y = (9/5)x + 0 with y = mx + b gives m = 9/5 and b = 0."
+  },
+  {
+    "id": "mat114-tb1-q15",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the slope and the y-intercept of the line: x + 3y = -3",
+    "options": [
+      "m = 3; b = -9",
+      "m = 1/3; b = -9",
+      "m = -3; b = 0",
+      "m = -1/3; b = -1"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "m = -1/3; b = -1",
+    "explanation": "[Source: TestBank 1 · Q15] Solve for y: 3y = -x - 3 ⇒ y = -(1/3)x - 1, so m = -1/3 and b = -1.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 15] ننقل `x`: `3y = -x - 3` ← نقسم على `3` ← `y = -(1/3)x - 1`، إذن `m = -1/3` و `b = -1`.",
+    "explanationEn": "[Source: TestBank 1 · Q15] Solve for y: 3y = -x - 3 ⇒ y = -(1/3)x - 1, so m = -1/3 and b = -1."
+  },
+  {
+    "id": "mat114-tb1-q22",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decide whether the pair of lines is parallel, perpendicular, or neither:\n3x - 4y = 12\n8x + 6y = 16",
+    "options": [
+      "Neither",
+      "Parallel",
+      "Perpendicular"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Perpendicular",
+    "explanation": "[Source: TestBank 1 · Q22] Line 1: y = (3/4)x - 3 ⇒ m₁ = 3/4. Line 2: y = -(4/3)x + 8/3 ⇒ m₂ = -4/3. Since m₁·m₂ = (3/4)(-4/3) = -1, the lines are perpendicular.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 22] الخط الأول ميله `m₁ = 3/4` والخط التاني ميله `m₂ = -8/6 = -4/3`. حاصل ضربهم `m₁ · m₂ = -1`، إذن الخطين متعامدين (**Perpendicular**).",
+    "explanationEn": "[Source: TestBank 1 · Q22] Line 1: y = (3/4)x - 3 ⇒ m₁ = 3/4. Line 2: y = -(4/3)x + 8/3 ⇒ m₂ = -4/3. Since m₁·m₂ = (3/4)(-4/3) = -1, the lines are perpendicular."
+  },
+  {
+    "id": "mat114-tb1-q23",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decide whether the pair of lines is parallel, perpendicular, or neither:\n3x - 6y = -4\n18x + 9y = -10",
+    "options": [
+      "Perpendicular",
+      "Neither",
+      "Parallel"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Perpendicular",
+    "explanation": "[Source: TestBank 1 · Q23] Line 1 has m₁ = 3/6 = 1/2. Line 2 has m₂ = -18/9 = -2. Since m₁·m₂ = (1/2)(-2) = -1, they are perpendicular.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 23] ميل الأول `m₁ = 3/6 = 1/2` وميل التاني `m₂ = -18/9 = -2`. بما إن `(1/2)(-2) = -1` يبقى الخطين **Perpendicular**.",
+    "explanationEn": "[Source: TestBank 1 · Q23] Line 1 has m₁ = 3/6 = 1/2. Line 2 has m₂ = -18/9 = -2. Since m₁·m₂ = (1/2)(-2) = -1, they are perpendicular."
+  },
+  {
+    "id": "mat114-tb1-q24",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decide whether the pair of lines is parallel, perpendicular, or neither:\n6x + 2y = 8\n18x + 6y = 26",
+    "options": [
+      "Parallel",
+      "Neither",
+      "Perpendicular"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Parallel",
+    "explanation": "[Source: TestBank 1 · Q24] Line 1: y = -3x + 4 (m₁ = -3). Line 2: y = -3x + 13/3 (m₂ = -3). Equal slopes with distinct y-intercepts mean the lines are parallel.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 24] ميل الأول `m₁ = -6/2 = -3` وميل التاني `m₂ = -18/6 = -3` مع اختلاف المقطع الصادي، إذن الخطين متوازيين (**Parallel**).",
+    "explanationEn": "[Source: TestBank 1 · Q24] Line 1: y = -3x + 4 (m₁ = -3). Line 2: y = -3x + 13/3 (m₂ = -3). Equal slopes with distinct y-intercepts mean the lines are parallel."
+  },
+  {
+    "id": "mat114-tb1-q25",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decide whether the pair of lines is parallel, perpendicular, or neither: The line through (3, -5) and (-1, 7) and the line through (6, -13) and (-2, 11)",
+    "options": [
+      "Perpendicular",
+      "Parallel",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Parallel",
+    "explanation": "[Source: TestBank 1 · Q25] m₁ = (7 - (-5))/(-1 - 3) = 12/(-4) = -3. m₂ = (11 - (-13))/(-2 - 6) = 24/(-8) = -3. Since m₁ = m₂ = -3, the lines are parallel.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 25] `m₁ = (7 - (-5))/(-1 - 3) = 12/(-4) = -3`، و`m₂ = (11 - (-13))/(-2 - 6) = 24/(-8) = -3`. نفس الميل إذن **Parallel**.",
+    "explanationEn": "[Source: TestBank 1 · Q25] m₁ = (7 - (-5))/(-1 - 3) = 12/(-4) = -3. m₂ = (11 - (-13))/(-2 - 6) = 24/(-8) = -3. Since m₁ = m₂ = -3, the lines are parallel."
+  },
+  {
+    "id": "mat114-tb1-q26",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Decide whether the pair of lines is parallel, perpendicular, or neither: The line through (-20, 5) and (-4, 7) and the line through (-5, 5) and (7, 4)",
+    "options": [
+      "Perpendicular",
+      "Parallel",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: TestBank 1 · Q26] m₁ = (7 - 5)/(-4 - (-20)) = 2/16 = 1/8. m₂ = (4 - 5)/(7 - (-5)) = -1/12. Since m₁ ≠ m₂ and m₁·m₂ = -1/96 ≠ -1, they are neither.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 26] `m₁ = (7 - 5)/(-4 + 20) = 2/16 = 1/8`، و`m₂ = (4 - 5)/(7 + 5) = -1/12`. لا متساويين ولا حاصل ضربهم `-1` ← إذن **Neither**.",
+    "explanationEn": "[Source: TestBank 1 · Q26] m₁ = (7 - 5)/(-4 - (-20)) = 2/16 = 1/8. m₂ = (4 - 5)/(7 - (-5)) = -1/12. Since m₁ ≠ m₂ and m₁·m₂ = -1/96 ≠ -1, they are neither."
+  },
+  {
+    "id": "mat114-tb1-q27",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve the inequality: -4x - 8 ≤ -5x - 4",
+    "options": [
+      "(-4, ∞)",
+      "[4, ∞)",
+      "(-∞, 4]",
+      "(-∞, -4)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "(-∞, 4]",
+    "explanation": "[Source: TestBank 1 · Q27] Add 5x to both sides: x - 8 ≤ -4. Add 8: x ≤ 4, which in interval notation is (-∞, 4].",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 27] نضيف `5x` للطرفين: `x - 8 ≤ -4` ← نضيف `8` ← `x ≤ 4`. وبصيغة الفترات (**Interval Notation**) تبقى `(-∞, 4]` (قوس مقفول عند `4` عشان فيه يساوي).",
+    "explanationEn": "[Source: TestBank 1 · Q27] Add 5x to both sides: x - 8 ≤ -4. Add 8: x ≤ 4, which in interval notation is (-∞, 4]."
+  },
+  {
+    "id": "mat114-tb1-q28",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve the inequality: -12x + 10 ≥ -11x + 2",
+    "options": [
+      "[-8, ∞)",
+      "(-∞, 8]",
+      "(-∞, -12]",
+      "(-12, ∞)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "(-∞, 8]",
+    "explanation": "[Source: TestBank 1 · Q28] Add 11x: -x + 10 ≥ 2 ⇒ -x ≥ -8. Divide by -1 (flipping the inequality sign!): x ≤ 8, i.e., (-∞, 8].",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 28] ننقل `-11x`: `-x + 10 ≥ 2` ← `-x ≥ -8`. نقسم على `-1` **ونقلب علامة المتباينة**: `x ≤ 8`، يعني `(-∞, 8]`.",
+    "explanationEn": "[Source: TestBank 1 · Q28] Add 11x: -x + 10 ≥ 2 ⇒ -x ≥ -8. Divide by -1 (flipping the inequality sign!): x ≤ 8, i.e., (-∞, 8]."
+  },
+  {
+    "id": "mat114-tb1-q31",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve the inequality: (x - 8)(x + 5) > 0",
+    "options": [
+      "(-∞, -8) or (5, ∞)",
+      "(-5, 8)",
+      "(-∞, -5) or (8, ∞)",
+      "(-5, ∞)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "(-∞, -5) or (8, ∞)",
+    "explanation": "[Source: TestBank 1 · Q31] Critical points are x = -5 and x = 8. Testing signs: (+ on (-∞, -5), - on (-5, 8), + on (8, ∞)). Strict > 0 gives (-∞, -5) or (8, ∞).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 31] أصفار الأقواس هي `x = -5` و `x = 8`. ببحث الإشارة (**Sign Chart**): موجب برّة الجذرين وسالب بينهم، ومع `> 0` تبقى `(-∞, -5) or (8, ∞)`.",
+    "explanationEn": "[Source: TestBank 1 · Q31] Critical points are x = -5 and x = 8. Testing signs: (+ on (-∞, -5), - on (-5, 8), + on (8, ∞)). Strict > 0 gives (-∞, -5) or (8, ∞)."
+  },
+  {
+    "id": "mat114-tb1-q32",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve the inequality: x² - 4x ≤ -3",
+    "options": [
+      "[-3, -1]",
+      "(-3, -1)",
+      "(-∞, -3] or [-1, ∞)",
+      "[1, 3]"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "[1, 3]",
+    "explanation": "[Source: TestBank 1 · Q32] Rewrite as x² - 4x + 3 ≤ 0 ⇒ (x - 1)(x - 3) ≤ 0. The upward parabola is ≤ 0 between its roots, giving [1, 3].",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 32] نصفر الطرف اليمين: `x² - 4x + 3 ≤ 0` ← نحلل `(x - 1)(x - 3) ≤ 0`. الإشارة سالبة أو صفر بين الجذرين `1` و `3`، إذن `[1, 3]`.",
+    "explanationEn": "[Source: TestBank 1 · Q32] Rewrite as x² - 4x + 3 ≤ 0 ⇒ (x - 1)(x - 3) ≤ 0. The upward parabola is ≤ 0 between its roots, giving [1, 3]."
+  },
+  {
+    "id": "mat114-tb1-q33",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain and range of the function: f(x) = -7 - x²",
+    "options": [
+      "D: (-∞, -7], R: (-∞, ∞)",
+      "D: (-∞, ∞), R: (-∞, ∞)",
+      "D: (-∞, ∞), R: (-∞, -7]",
+      "D: (-∞, ∞), R: [-7, ∞)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "D: (-∞, ∞), R: (-∞, -7]",
+    "explanation": "[Source: TestBank 1 · Q33] Polynomials are defined for all real numbers: D = (-∞, ∞). Since x² ≥ 0, -x² ≤ 0, so -7 - x² ≤ -7 ⇒ R = (-∞, -7].",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 33] دي كثيرة حدود (**Polynomial**) فـ **Domain** هو `(-∞, ∞)`. وبما إن `x² ≥ 0` يبقى `-x² ≤ 0` وبالتالي `-7 - x² ≤ -7`، إذن **Range** هو `(-∞, -7]`.",
+    "explanationEn": "[Source: TestBank 1 · Q33] Polynomials are defined for all real numbers: D = (-∞, ∞). Since x² ≥ 0, -x² ≤ 0, so -7 - x² ≤ -7 ⇒ R = (-∞, -7]."
+  },
+  {
+    "id": "mat114-tb1-q34",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain and range of the function: F(t) = t² - 5",
+    "options": [
+      "D: [-25, ∞), R: [-5, ∞)",
+      "D: (-∞, ∞), R: [-5, ∞)",
+      "D: (-∞, ∞), R: (-∞, ∞)",
+      "D: [0, ∞), R: (-∞, -5]"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "D: (-∞, ∞), R: [-5, ∞)",
+    "explanation": "[Source: TestBank 1 · Q34] Any real t is valid so D = (-∞, ∞). Because t² ≥ 0, t² - 5 ≥ -5, giving R = [-5, ∞).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 34] الدالة كثيرة حدود إذن `D = (-∞, ∞)`. وبما إن `t² ≥ 0` يبقى `t² - 5 ≥ -5`، يعني `R = [-5, ∞)`.",
+    "explanationEn": "[Source: TestBank 1 · Q34] Any real t is valid so D = (-∞, ∞). Because t² ≥ 0, t² - 5 ≥ -5, giving R = [-5, ∞)."
+  },
+  {
+    "id": "mat114-tb1-q35",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain and range of the function: g(z) = √(16 - z²)",
+    "options": [
+      "D: [-4, 4], R: [0, 4]",
+      "D: [0, ∞), R: (-∞, ∞)",
+      "D: (-4, 4), R: (-4, 4)",
+      "D: (-∞, ∞), R: (0, 4)"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "D: [-4, 4], R: [0, 4]",
+    "explanation": "[Source: TestBank 1 · Q35] Under the square root: 16 - z² ≥ 0 ⇒ z² ≤ 16 ⇒ D = [-4, 4]. As z varies in [-4, 4], 16 - z² goes from 0 to 16, so √(16 - z²) ∈ [0, 4].",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 35] شرط الجذر التربيعي: `16 - z² ≥ 0` ← `z ∈ [-4, 4]` ده الـ **Domain**. وقيمة `16 - z²` بتتراوح بين `0` و `16`، فالجذر يتراوح بين `0` و `4` ← `R = [0, 4]`.",
+    "explanationEn": "[Source: TestBank 1 · Q35] Under the square root: 16 - z² ≥ 0 ⇒ z² ≤ 16 ⇒ D = [-4, 4]. As z varies in [-4, 4], 16 - z² goes from 0 to 16, so √(16 - z²) ∈ [0, 4]."
+  },
+  {
+    "id": "mat114-tb1-q36",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain and range of the function: f(x) = -5 + √x",
+    "options": [
+      "D: [0, ∞), R: (-∞, ∞)",
+      "D: (-∞, ∞), R: [-5, ∞)",
+      "D: [0, ∞), R: [-5, ∞)",
+      "D: (-∞, 0], R: (-∞, -5]"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "D: [0, ∞), R: [-5, ∞)",
+    "explanation": "[Source: TestBank 1 · Q36] √x requires x ≥ 0 ⇒ D = [0, ∞). Since √x ≥ 0, adding -5 shifts the range to [-5, ∞).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 36] تحت الجذر لازم `x ≥ 0` إذن `D = [0, ∞)`. وبما إن `√x ≥ 0` فبطرح `5` يبدأ الـ **Range** من `-5` لما لا نهاية: `[-5, ∞)`.",
+    "explanationEn": "[Source: TestBank 1 · Q36] √x requires x ≥ 0 ⇒ D = [0, ∞). Since √x ≥ 0, adding -5 shifts the range to [-5, ∞)."
+  },
+  {
+    "id": "mat114-tb1-q47",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = 4",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Even",
+    "explanation": "[Source: TestBank 1 · Q47] f(-x) = 4 = f(x) for all x, so any constant function (like 4 = 4x⁰) is even.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 47] نعوّض بـ `-x`: `f(-x) = 4 = f(x)`، إذن أي دالة ثابتة (**Constant Function**) هي دالة زوجية (**Even**).",
+    "explanationEn": "[Source: TestBank 1 · Q47] f(-x) = 4 = f(x) for all x, so any constant function (like 4 = 4x⁰) is even."
+  },
+  {
+    "id": "mat114-tb1-q48",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = 3x² - 2",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Even",
+    "explanation": "[Source: TestBank 1 · Q48] f(-x) = 3(-x)² - 2 = 3x² - 2 = f(x), so f is even.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 48] `f(-x) = 3(-x)² - 2 = 3x² - 2 = f(x)` — كل الأسس زوجية (`x²` وثابت `x⁰`) إذن **Even**.",
+    "explanationEn": "[Source: TestBank 1 · Q48] f(-x) = 3(-x)² - 2 = 3x² - 2 = f(x), so f is even."
+  },
+  {
+    "id": "mat114-tb1-q49",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = 7x⁴ + 6x + 5",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: TestBank 1 · Q49] f(-x) = 7x⁴ - 6x + 5, which equals neither f(x) nor -f(x) because it mixes even (x⁴, 5) and odd (6x) powers.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 49] `f(-x) = 7x⁴ - 6x + 5` لا تساوي `f(x)` ولا `-f(x)` لأنها مخلّطة أسس زوجية مع أس فردي (`6x`)، إذن **Neither**.",
+    "explanationEn": "[Source: TestBank 1 · Q49] f(-x) = 7x⁴ - 6x + 5, which equals neither f(x) nor -f(x) because it mixes even (x⁴, 5) and odd (6x) powers."
+  },
+  {
+    "id": "mat114-tb1-q50",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = -4x⁵ + 9x³",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Odd",
+    "explanation": "[Source: TestBank 1 · Q50] f(-x) = -4(-x)⁵ + 9(-x)³ = 4x⁵ - 9x³ = -(-4x⁵ + 9x³) = -f(x), so f is odd.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 50] `f(-x) = 4x⁵ - 9x³ = -f(x)` — كل الأسس فردية (`5, 3`) ومفيش حد ثابت، إذن **Odd**.",
+    "explanationEn": "[Source: TestBank 1 · Q50] f(-x) = -4(-x)⁵ + 9(-x)³ = 4x⁵ - 9x³ = -(-4x⁵ + 9x³) = -f(x), so f is odd."
+  },
+  {
+    "id": "mat114-tb1-q51",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = (x - 2)(x - 1)",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: TestBank 1 · Q51] Expanding gives f(x) = x² - 3x + 2. Then f(-x) = x² + 3x + 2, which is neither f(x) nor -f(x).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 51] نفك الأقواس: `f(x) = x² - 3x + 2`. نعوض بـ `-x` تطلع `x² + 3x + 2` — لا تساوي `f(x)` ولا `-f(x)` إذن **Neither**.",
+    "explanationEn": "[Source: TestBank 1 · Q51] Expanding gives f(x) = x² - 3x + 2. Then f(-x) = x² + 3x + 2, which is neither f(x) nor -f(x)."
+  },
+  {
+    "id": "mat114-tb1-q52",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = 3 / (x² + 8)",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Even",
+    "explanation": "[Source: TestBank 1 · Q52] f(-x) = 3 / ((-x)² + 8) = 3 / (x² + 8) = f(x), so f is even.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 52] `f(-x) = 3 / ((-x)² + 8) = 3 / (x² + 8) = f(x)` (قسمة دالة زوجية على دالة زوجية = زوجية)، إذن **Even**.",
+    "explanationEn": "[Source: TestBank 1 · Q52] f(-x) = 3 / ((-x)² + 8) = 3 / (x² + 8) = f(x), so f is even."
+  },
+  {
+    "id": "mat114-tb1-q53",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: f(x) = -1 / (x + 6)",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: TestBank 1 · Q53] f(-x) = -1 / (-x + 6) = 1 / (x - 6), which equals neither f(x) nor -f(x) = 1 / (x + 6).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 53] `f(-x) = -1 / (-x + 6)` ودي لا تساوي `f(x)` ولا `-f(x)` (مثلاً `f(1) = -1/7` و`f(-1) = -1/5`)، إذن **Neither**.",
+    "explanationEn": "[Source: TestBank 1 · Q53] f(-x) = -1 / (-x + 6) = 1 / (x - 6), which equals neither f(x) nor -f(x) = 1 / (x + 6)."
+  },
+  {
+    "id": "mat114-tb1-q54",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: g(x) = 6x / (x² + 1)",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Odd",
+    "explanation": "[Source: TestBank 1 · Q54] g(-x) = 6(-x) / ((-x)² + 1) = -6x / (x² + 1) = -g(x), so g is odd (odd ÷ even = odd).",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 54] `g(-x) = -6x / (x² + 1) = -g(x)` (فردية على زوجية = فردية)، إذن **Odd**.",
+    "explanationEn": "[Source: TestBank 1 · Q54] g(-x) = 6(-x) / ((-x)² + 1) = -6x / (x² + 1) = -g(x), so g is odd (odd ÷ even = odd)."
+  },
+  {
+    "id": "mat114-tb1-q55",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine if the function is even, odd, or neither: h(t) = √(t² + 3)",
+    "options": [
+      "Even",
+      "Odd",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Even",
+    "explanation": "[Source: TestBank 1 · Q55] h(-t) = √((-t)² + 3) = √(t² + 3) = h(t), so h is even.",
+    "explanationAr": "[المصدر: TestBank 1 · سؤال 55] `h(-t) = √((-t)² + 3) = √(t² + 3) = h(t)`، إذن الدالة **Even**.",
+    "explanationEn": "[Source: TestBank 1 · Q55] h(-t) = √((-t)² + 3) = √(t² + 3) = h(t), so h is even."
+  },
+  {
+    "id": "mat114-tb2-q08",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the inverse of the function: f(x) = 8x - 4",
+    "options": [
+      "f⁻¹(x) = x/8 + 4",
+      "Not a one-to-one function",
+      "f⁻¹(x) = (x + 4) / 8",
+      "f⁻¹(x) = (x - 4) / 8"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "f⁻¹(x) = (x + 4) / 8",
+    "explanation": "[Source: TestBank 2 · Q8] Set y = 8x - 4 ⇒ 8x = y + 4 ⇒ x = (y + 4)/8. Swapping x and y gives f⁻¹(x) = (x + 4)/8.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 8] نحط `y = 8x - 4` ← نجيب `x` لوحدها: `8x = y + 4` ← `x = (y + 4)/8`. نبدّل `x` و `y` تطلع `f⁻¹(x) = (x + 4)/8`.",
+    "explanationEn": "[Source: TestBank 2 · Q8] Set y = 8x - 4 ⇒ 8x = y + 4 ⇒ x = (y + 4)/8. Swapping x and y gives f⁻¹(x) = (x + 4)/8."
+  },
+  {
+    "id": "mat114-tb2-q09",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the inverse of the function: f(x) = x³ + 6",
+    "options": [
+      "f⁻¹(x) = ∛(x + 6)",
+      "Not a one-to-one function",
+      "f⁻¹(x) = ∛x - 6",
+      "f⁻¹(x) = ∛(x - 6)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "f⁻¹(x) = ∛(x - 6)",
+    "explanation": "[Source: TestBank 2 · Q9] Set y = x³ + 6 ⇒ x³ = y - 6 ⇒ x = ∛(y - 6). Swapping x and y yields f⁻¹(x) = ∛(x - 6).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 9] `y = x³ + 6` ← `x³ = y - 6` ← ناخد الجذر التكعيبي `x = ∛(y - 6)` ← نبدّل المتغيرين تطلع `f⁻¹(x) = ∛(x - 6)` (خلي بالك الـ `-6` جوه الجذر!).",
+    "explanationEn": "[Source: TestBank 2 · Q9] Set y = x³ + 6 ⇒ x³ = y - 6 ⇒ x = ∛(y - 6). Swapping x and y yields f⁻¹(x) = ∛(x - 6)."
+  },
+  {
+    "id": "mat114-tb2-q10",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the inverse of the function: f(x) = √x - 3, x ≥ 0",
+    "options": [
+      "f⁻¹(x) = (x - 3)²",
+      "f⁻¹(x) = (x + 3)², x ≥ 3",
+      "f⁻¹(x) = -(x + 3)², x ≥ 3",
+      "f⁻¹(x) = x + 3, x ≥ 3"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "f⁻¹(x) = (x + 3)², x ≥ 3",
+    "explanation": "[Source: TestBank 2 · Q10] From y = √x - 3 (range y ≥ -3), we get √x = y + 3 ⇒ x = (y + 3)², so f⁻¹(x) = (x + 3)² with true domain x ≥ -3. Option B is the official key.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 10] من `y = √x - 3` (مدى الدالة `y ≥ -3`): `√x = y + 3` ← نربّع الطرفين `x = (y + 3)²`، إذن `f⁻¹(x) = (x + 3)²` ومجالها الحقيقي `x ≥ -3`. الاختيار B هو الوحيد بالصيغة الصح حسب مفتاح البنك.",
+    "explanationEn": "[Source: TestBank 2 · Q10] From y = √x - 3 (range y ≥ -3), we get √x = y + 3 ⇒ x = (y + 3)², so f⁻¹(x) = (x + 3)² with true domain x ≥ -3. Option B is the official key.",
+    "conflictNote": "Printed TestBank 2 option B has a sign typo (`x ≥ 3` instead of `x ≥ -3`). Dr. Ahmed Salah explicitly corrected this to `f⁻¹(x) = (x + 3)², x ≥ -3` on Slide 4 & 9 of Lecture + Tutorial 7."
+  },
+  {
+    "id": "mat114-tb2-q11",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the inverse of the function: f(x) = 5 / (x - 3)",
+    "options": [
+      "f⁻¹(x) = (3x + 5) / x",
+      "Not a one-to-one function",
+      "f⁻¹(x) = x / (-3 + 5x)",
+      "f⁻¹(x) = (-3 + 5x) / x"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "f⁻¹(x) = (3x + 5) / x",
+    "explanation": "[Source: TestBank 2 · Q11] y = 5/(x - 3) ⇒ x - 3 = 5/y ⇒ x = 5/y + 3 = (3y + 5)/y. Swapping variables gives f⁻¹(x) = (3x + 5)/x.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 11] `y = 5/(x - 3)` ← `x - 3 = 5/y` ← `x = 5/y + 3 = (5 + 3y)/y`. نبدل `x, y` تطلع `f⁻¹(x) = (3x + 5)/x` (نفس حل الدكتور في محاضرة 7 شريحة 6).",
+    "explanationEn": "[Source: TestBank 2 · Q11] y = 5/(x - 3) ⇒ x - 3 = 5/y ⇒ x = 5/y + 3 = (3y + 5)/y. Swapping variables gives f⁻¹(x) = (3x + 5)/x."
+  },
+  {
+    "id": "mat114-tb2-q12",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact value of the trigonometric function without a calculator: cot(π/6)",
+    "options": [
+      "1",
+      "√3",
+      "√3 / 2",
+      "√3 / 3"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "√3",
+    "explanation": "[Source: TestBank 2 · Q12] cot(π/6) = cos(π/6) / sin(π/6) = (√3/2) / (1/2) = √3.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 12] `cot(π/6) = cos(30°)/sin(30°) = (√3/2)/(1/2) = √3`.",
+    "explanationEn": "[Source: TestBank 2 · Q12] cot(π/6) = cos(π/6) / sin(π/6) = (√3/2) / (1/2) = √3."
+  },
+  {
+    "id": "mat114-tb2-q13",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact value of the trigonometric function without a calculator: sec(π/3)",
+    "options": [
+      "√3 / 2",
+      "√2",
+      "2",
+      "2√3 / 3"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "2",
+    "explanation": "[Source: TestBank 2 · Q13] sec(π/3) = 1 / cos(π/3) = 1 / (1/2) = 2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 13] `sec(π/3) = 1 / cos(60°) = 1 / (1/2) = 2`.",
+    "explanationEn": "[Source: TestBank 2 · Q13] sec(π/3) = 1 / cos(π/3) = 1 / (1/2) = 2."
+  },
+  {
+    "id": "mat114-tb2-q14",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact value of the trigonometric function without a calculator: cos(7π/6)",
+    "options": [
+      "2√3 / 3",
+      "-√3 / 2",
+      "-1/2",
+      "√3 / 2"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-√3 / 2",
+    "explanation": "[Source: TestBank 2 · Q14] 7π/6 = π + π/6 lies in Quadrant III where cosine is negative, so cos(7π/6) = -cos(π/6) = -√3/2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 14] الزاوية `7π/6 = π + π/6` في الربع الثالث (**Quadrant III**) حيث الـ `cos` سالبة، إذن `cos(7π/6) = -cos(π/6) = -√3/2`.",
+    "explanationEn": "[Source: TestBank 2 · Q14] 7π/6 = π + π/6 lies in Quadrant III where cosine is negative, so cos(7π/6) = -cos(π/6) = -√3/2."
+  },
+  {
+    "id": "mat114-tb2-q15",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact value of the trigonometric function without a calculator: csc(2π)",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "Undefined"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Undefined",
+    "explanation": "[Source: TestBank 2 · Q15] csc(2π) = 1 / sin(2π) = 1 / 0, which is undefined.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 15] `csc(2π) = 1 / sin(2π) = 1 / 0` — القسمة على صفر غير معرّفة (**Undefined**).",
+    "explanationEn": "[Source: TestBank 2 · Q15] csc(2π) = 1 / sin(2π) = 1 / 0, which is undefined."
+  },
+  {
+    "id": "mat114-tb2-q16",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Given sin x = 3/5 and x ∈ [π/2, π], find cos x and tan x.",
+    "options": [
+      "cos x = 4/5, tan x = 3/4",
+      "cos x = 4/5, tan x = -4/3",
+      "cos x = -4/5, tan x = -3/4",
+      "cos x = -4/5, tan x = -4/3"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "cos x = -4/5, tan x = -3/4",
+    "explanation": "[Source: TestBank 2 · Q16] In Quadrant II ([π/2, π]), sin x > 0 while cos x < 0 and tan x < 0. From a 3-4-5 triangle: cos x = -4/5 and tan x = (3/5)/(-4/5) = -3/4.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 16] في الربع الثاني `[π/2, π]`، الـ `sin` موجبة بس `cos` و `tan` سالبين. بمثلث `3-4-5`: `cos x = -4/5` و `tan x = -3/4`.",
+    "explanationEn": "[Source: TestBank 2 · Q16] In Quadrant II ([π/2, π]), sin x > 0 while cos x < 0 and tan x < 0. From a 3-4-5 triangle: cos x = -4/5 and tan x = (3/5)/(-4/5) = -3/4."
+  },
+  {
+    "id": "mat114-tb2-q17",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Given cos x = 5/13 and x ∈ [-π/2, 0], find sin x and tan x.",
+    "options": [
+      "sin x = 12/13, tan x = -5/12",
+      "sin x = 12/13, tan x = 12/5",
+      "sin x = -12/13, tan x = -5/12",
+      "sin x = -12/13, tan x = -12/5"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "sin x = -12/13, tan x = -12/5",
+    "explanation": "[Source: TestBank 2 · Q17] In Quadrant IV ([-π/2, 0]), cos x > 0 while sin x < 0 and tan x < 0. Using √(13² - 5²) = 12: sin x = -12/13 and tan x = -12/5.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 17] في الربع الرابع `[-π/2, 0]` الـ `cos` موجبة و`sin, tan` سالبين. بمثلث `5-12-13`: `sin x = -12/13` و `tan x = -12/5`.",
+    "explanationEn": "[Source: TestBank 2 · Q17] In Quadrant IV ([-π/2, 0]), cos x > 0 while sin x < 0 and tan x < 0. Using √(13² - 5²) = 12: sin x = -12/13 and tan x = -12/5."
+  },
+  {
+    "id": "mat114-tb2-q18",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Given tan x = 3/4 and x ∈ [π, 3π/2], find sin x and cos x.",
+    "options": [
+      "sin x = 4/5, cos x = 3/5",
+      "sin x = -3/5, cos x = -4/5",
+      "sin x = 3/5, cos x = 4/5",
+      "sin x = -4/5, cos x = -3/5"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "sin x = -3/5, cos x = -4/5",
+    "explanation": "[Source: TestBank 2 · Q18] In Quadrant III ([π, 3π/2]), both sin x and cos x are negative. From opposite = 3, adjacent = 4, hypotenuse = 5: sin x = -3/5 and cos x = -4/5.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 18] في الربع الثالث `[π, 3π/2]` كل من `sin` و `cos` سالبين. من مثلث `3-4-5`: `sin x = -3/5` و `cos x = -4/5`.",
+    "explanationEn": "[Source: TestBank 2 · Q18] In Quadrant III ([π, 3π/2]), both sin x and cos x are negative. From opposite = 3, adjacent = 4, hypotenuse = 5: sin x = -3/5 and cos x = -4/5."
+  },
+  {
+    "id": "mat114-tb2-q20",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for the angle θ, where 0 ≤ θ ≤ 2π: sin²θ = 1/4",
+    "options": [
+      "θ = 0, π, 2π",
+      "θ = π/3, 2π/3, 4π/3, 5π/3",
+      "θ = π/4, 3π/4, 5π/4, 7π/4",
+      "θ = π/6, 5π/6, 7π/6, 11π/6"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "θ = π/6, 5π/6, 7π/6, 11π/6",
+    "explanation": "[Source: TestBank 2 · Q20] sin²θ = 1/4 ⇒ sin θ = ±1/2. The reference angle is π/6 across all four quadrants: θ = π/6, 5π/6, 7π/6, 11π/6.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 20] ناخد الجذر التربيعي للطرفين (متنساش `±`!): `sin θ = ±1/2`. زاوية الإسناد `π/6` في الأرباع الأربعة ← `π/6, 5π/6, 7π/6, 11π/6`.",
+    "explanationEn": "[Source: TestBank 2 · Q20] sin²θ = 1/4 ⇒ sin θ = ±1/2. The reference angle is π/6 across all four quadrants: θ = π/6, 5π/6, 7π/6, 11π/6."
+  },
+  {
+    "id": "mat114-tb2-q21",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for the angle θ, where 0 ≤ θ ≤ 2π: cos²θ = 1/4",
+    "options": [
+      "θ = 0, π, 2π",
+      "θ = π/6, 5π/6, 7π/6, 11π/6",
+      "θ = π/3, 2π/3, 4π/3, 5π/3",
+      "θ = π/4, 3π/4, 5π/4, 7π/4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "θ = π/3, 2π/3, 4π/3, 5π/3",
+    "explanation": "[Source: TestBank 2 · Q21] cos²θ = 1/4 ⇒ cos θ = ±1/2. The reference angle is π/3 across all four quadrants: θ = π/3, 2π/3, 4π/3, 5π/3.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 21] `cos θ = ±1/2` ← زاوية الإسناد `π/3` في الأرباع الأربعة ← `π/3, 2π/3, 4π/3, 5π/3`.",
+    "explanationEn": "[Source: TestBank 2 · Q21] cos²θ = 1/4 ⇒ cos θ = ±1/2. The reference angle is π/3 across all four quadrants: θ = π/3, 2π/3, 4π/3, 5π/3."
+  },
+  {
+    "id": "mat114-tb2-q22",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for the angle θ, where 0 ≤ θ ≤ 2π: sin 2θ - cos θ = 0",
+    "options": [
+      "θ = π/2, 3π/2, π/6, 5π/6",
+      "θ = 3π/4, 5π/4, 7π/6, 11π/6",
+      "θ = π/6, 5π/6, 7π/6, 11π/6",
+      "θ = 0, π/2, π, 3π/2, 2π"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "θ = π/2, 3π/2, π/6, 5π/6",
+    "explanation": "[Source: TestBank 2 · Q22] Use sin 2θ = 2 sin θ cos θ: cos θ (2 sin θ - 1) = 0. Thus cos θ = 0 (θ = π/2, 3π/2) or sin θ = 1/2 (θ = π/6, 5π/6).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 22] نفك `sin 2θ = 2 sin θ cos θ` وناخد `cos θ` عامل مشترك: `cos θ (2 sin θ - 1) = 0`. إما `cos θ = 0` (`π/2, 3π/2`) أو `sin θ = 1/2` (`π/6, 5π/6`). أوعى تقسم على `cos θ` وتضيّع جذورها!",
+    "explanationEn": "[Source: TestBank 2 · Q22] Use sin 2θ = 2 sin θ cos θ: cos θ (2 sin θ - 1) = 0. Thus cos θ = 0 (θ = π/2, 3π/2) or sin θ = 1/2 (θ = π/6, 5π/6)."
+  },
+  {
+    "id": "mat114-tb2-q23",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact function value: sin⁻¹(0)",
+    "options": [
+      "0",
+      "π",
+      "-π/2",
+      "π/2"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "0",
+    "explanation": "[Source: TestBank 2 · Q23] sin⁻¹(0) is the unique angle θ ∈ [-π/2, π/2] with sin θ = 0, which is θ = 0.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 23] مدى `sin⁻¹` هو `[-π/2, π/2]`. الزاوية الوحيدة في الفترة دي اللي `sin θ = 0` هي `0` (أوعى تختار `π` لأنها برّة المدى!).",
+    "explanationEn": "[Source: TestBank 2 · Q23] sin⁻¹(0) is the unique angle θ ∈ [-π/2, π/2] with sin θ = 0, which is θ = 0."
+  },
+  {
+    "id": "mat114-tb2-q24",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact function value: tan⁻¹(0)",
+    "options": [
+      "-π/4",
+      "1",
+      "-1",
+      "0"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "0",
+    "explanation": "[Source: TestBank 2 · Q24] tan⁻¹(0) is the angle θ ∈ (-π/2, π/2) with tan θ = 0, which is θ = 0.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 24] الزاوية في `(-π/2, π/2)` اللي عندها `tan θ = 0` هي `0`.",
+    "explanationEn": "[Source: TestBank 2 · Q24] tan⁻¹(0) is the angle θ ∈ (-π/2, π/2) with tan θ = 0, which is θ = 0."
+  },
+  {
+    "id": "mat114-tb2-q25",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact function value: tan⁻¹(1)",
+    "options": [
+      "1",
+      "π/4",
+      "0",
+      "3π/4"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "π/4",
+    "explanation": "[Source: TestBank 2 · Q25] Since tan(π/4) = 1 and π/4 ∈ (-π/2, π/2), tan⁻¹(1) = π/4.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 25] لأن `tan(π/4) = 1` و `π/4 ∈ (-π/2, π/2)`، إذن `tan⁻¹(1) = π/4`.",
+    "explanationEn": "[Source: TestBank 2 · Q25] Since tan(π/4) = 1 and π/4 ∈ (-π/2, π/2), tan⁻¹(1) = π/4."
+  },
+  {
+    "id": "mat114-tb2-q26",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact function value: sec⁻¹(√2)",
+    "options": [
+      "7π/4",
+      "π/4 ± 2πn, 7π/4 ± 2πn",
+      "3π/4",
+      "π/4"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "π/4",
+    "explanation": "[Source: TestBank 2 · Q26] sec θ = √2 ⇔ cos θ = 1/√2 = √2/2. In the principal range [0, π] (θ ≠ π/2), θ = π/4.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 26] `sec θ = √2` معناها `cos θ = 1/√2`. الزاوية في الربع الأول (ضمن مدى `sec⁻¹`) هي `π/4`.",
+    "explanationEn": "[Source: TestBank 2 · Q26] sec θ = √2 ⇔ cos θ = 1/√2 = √2/2. In the principal range [0, π] (θ ≠ π/2), θ = π/4."
+  },
+  {
+    "id": "mat114-tb2-q27",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the exact function value: cot⁻¹(-1)",
+    "options": [
+      "3π/4",
+      "-3π/4",
+      "-π/4",
+      "π/4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "-π/4",
+    "explanation": "[Source: TestBank 2 · Q27] Following Dr. Ahmed Salah's Lecture + Tutorial 7 derivation (Slide 7): z = cot⁻¹(-1) ⇒ cot z = -1 ⇒ tan z = -1 ⇒ z = -π/4 (Option C in the official TestBank key).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 27] حسب طريقة د. أحمد صلاح في محاضرة 7 (شريحة 7) ومفتاح البنك الرسمي: `z = cot⁻¹(-1)` ← `cot z = -1` ← `tan z = -1` ← `z = -π/4`.",
+    "explanationEn": "[Source: TestBank 2 · Q27] Following Dr. Ahmed Salah's Lecture + Tutorial 7 derivation (Slide 7): z = cot⁻¹(-1) ⇒ cot z = -1 ⇒ tan z = -1 ⇒ z = -π/4 (Option C in the official TestBank key).",
+    "conflictNote": "Official TestBank 2 key is C (-π/4), matching Dr. Ahmed Salah's handwritten derivation in Lecture+Tutorial 7 (Slide 7) using (-π/2, π/2). Note that some textbooks define cot⁻¹ on (0, π), which would yield 3π/4."
+  },
+  {
+    "id": "mat114-tb2-q28",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain for the indicated function: f(x) = √(x + 3), g(x) = √(x - 3); find the domain of f - g",
+    "options": [
+      "D: x ≥ -3",
+      "D: x ≤ 3",
+      "D: x ≤ -3",
+      "D: x ≥ 3"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "D: x ≥ 3",
+    "explanation": "[Source: TestBank 2 · Q28] D(f - g) = D(f) ∩ D(g) = [-3, ∞) ∩ [3, ∞) = [3, ∞), i.e., x ≥ 3.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 28] مجال الفرق `f - g` هو تقاطع المجالين (**Intersection**): `x ≥ -3` تقاطع `x ≥ 3` يدينا `x ≥ 3`.",
+    "explanationEn": "[Source: TestBank 2 · Q28] D(f - g) = D(f) ∩ D(g) = [-3, ∞) ∩ [3, ∞) = [3, ∞), i.e., x ≥ 3."
+  },
+  {
+    "id": "mat114-tb2-q29",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain for the indicated function: f(x) = √(x + 5), g(x) = √(x - 5); find the domain of g - f",
+    "options": [
+      "D: x ≤ -5",
+      "D: x ≥ -5",
+      "D: x ≥ 5",
+      "D: x ≤ 5"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "D: x ≥ 5",
+    "explanation": "[Source: TestBank 2 · Q29] D(g - f) = D(g) ∩ D(f) = [5, ∞) ∩ [-5, ∞) = [5, ∞), i.e., x ≥ 5.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 29] تقاطع `x ≥ 5` مع `x ≥ -5` هو `x ≥ 5`.",
+    "explanationEn": "[Source: TestBank 2 · Q29] D(g - f) = D(g) ∩ D(f) = [5, ∞) ∩ [-5, ∞) = [5, ∞), i.e., x ≥ 5."
+  },
+  {
+    "id": "mat114-tb2-q30",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the domain for the indicated function: f(x) = 4, g(x) = 4 + √x; find the domain of f/g",
+    "options": [
+      "D: x ≤ 0",
+      "D: x ≥ 0",
+      "D: x ≥ -4",
+      "D: x > 0"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "D: x ≥ 0",
+    "explanation": "[Source: TestBank 2 · Q30] For (f/g)(x) = 4/(4 + √x): √x requires x ≥ 0, and 4 + √x ≥ 4 > 0 so the denominator is never 0. Thus D: x ≥ 0.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 30] في `4 / (4 + √x)`: الجذر محتاج `x ≥ 0`، والمقام `4 + √x` دايمًا `≥ 4` يعني عمره ما هيساوي صفر! إذن المجال `x ≥ 0`.",
+    "explanationEn": "[Source: TestBank 2 · Q30] For (f/g)(x) = 4/(4 + √x): √x requires x ≥ 0, and 4 + √x ≥ 4 > 0 so the denominator is never 0. Thus D: x ≥ 0."
+  },
+  {
+    "id": "mat114-tb2-q40",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Use the laws of exponents to simplify (do not use negative exponents): 7⁴ · 7²",
+    "options": [
+      "49⁸",
+      "14⁶",
+      "7⁶",
+      "7⁸"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "7⁶",
+    "explanation": "[Source: TestBank 2 · Q40] When multiplying same bases, add exponents: 7⁴ · 7² = 7⁴⁺² = 7⁶.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 40] في ضرب نفس الأساس بنجمع الأسس (**Laws of Exponents**): `7⁴ · 7² = 7⁶` (الأساس `7` مش بيتضرب في نفسه!).",
+    "explanationEn": "[Source: TestBank 2 · Q40] When multiplying same bases, add exponents: 7⁴ · 7² = 7⁴⁺² = 7⁶."
+  },
+  {
+    "id": "mat114-tb2-q41",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Use the laws of exponents to simplify (do not use negative exponents): 6⁻⁶ · 6⁹",
+    "options": [
+      "36⁵⁴",
+      "36³",
+      "6³",
+      "6⁻⁵⁴"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "6³",
+    "explanation": "[Source: TestBank 2 · Q41] Add exponents with common base 6: 6⁻⁶⁺⁹ = 6³.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 41] نجمع الأسس مع تثبيت الأساس `6`: `6^(-6 + 9) = 6³`.",
+    "explanationEn": "[Source: TestBank 2 · Q41] Add exponents with common base 6: 6⁻⁶⁺⁹ = 6³."
+  },
+  {
+    "id": "mat114-tb2-q42",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Use the laws of exponents to simplify (do not use negative exponents): 32² / 8²",
+    "options": [
+      "4⁴",
+      "4²",
+      "1 / 4²",
+      "4"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "4²",
+    "explanation": "[Source: TestBank 2 · Q42] Using aⁿ / bⁿ = (a/b)ⁿ: 32² / 8² = (32/8)² = 4².",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 42] نفس الأس في البسط والمقام: `32² / 8² = (32/8)² = 4²`.",
+    "explanationEn": "[Source: TestBank 2 · Q42] Using aⁿ / bⁿ = (a/b)ⁿ: 32² / 8² = (32/8)² = 4²."
+  },
+  {
+    "id": "mat114-tb2-q43",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Use the laws of exponents to simplify (do not use negative exponents): (4⁻⁶)⁻⁴",
+    "options": [
+      "4¹⁰",
+      "4²⁴",
+      "1 / 4²⁴",
+      "1 / 4¹⁰"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "4²⁴",
+    "explanation": "[Source: TestBank 2 · Q43] Power of a power multiplies exponents: (4⁻⁶)⁻⁴ = 4⁽⁻⁶⁾⁽⁻⁴⁾ = 4²⁴.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 43] أس الأس بنضربهم: `(-6) × (-4) = +24`، إذن الناتج `4²⁴`.",
+    "explanationEn": "[Source: TestBank 2 · Q43] Power of a power multiplies exponents: (4⁻⁶)⁻⁴ = 4⁽⁻⁶⁾⁽⁻⁴⁾ = 4²⁴."
+  },
+  {
+    "id": "mat114-tb2-q44",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "State the domain and range of the function: f(x) = 3ˣ - 2",
+    "options": [
+      "domain: (-∞, 0) ∪ (0, ∞); range: (-2, ∞)",
+      "domain: (-∞, ∞); range: (-2, ∞)",
+      "domain: (-∞, ∞); range: (-∞, ∞)",
+      "domain: (-∞, ∞); range: [-2, ∞)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "domain: (-∞, ∞); range: (-2, ∞)",
+    "explanation": "[Source: TestBank 2 · Q44] 3ˣ has domain (-∞, ∞) and range (0, ∞) (strictly > 0). Shifting down by 2 gives range (-2, ∞) with an open parenthesis at -2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 44] `3ˣ` مجالها `(-∞, ∞)` ومداها `(0, ∞)` (أكبر تمامًا من صفر). طرح `2` ينزّل المدى لـ `(-2, ∞)` بقوس مفتوح!",
+    "explanationEn": "[Source: TestBank 2 · Q44] 3ˣ has domain (-∞, ∞) and range (0, ∞) (strictly > 0). Shifting down by 2 gives range (-2, ∞) with an open parenthesis at -2."
+  },
+  {
+    "id": "mat114-tb2-q45",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "State the domain and range of the function: f(x) = eˣ + 1",
+    "options": [
+      "domain: (-∞, ∞); range: [1, ∞)",
+      "domain: (-∞, ∞); range: (1, ∞)",
+      "domain: (-∞, 0) ∪ (0, ∞); range: (1, ∞)",
+      "domain: (-∞, ∞); range: (-∞, ∞)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "domain: (-∞, ∞); range: (1, ∞)",
+    "explanation": "[Source: TestBank 2 · Q45] Since eˣ > 0 for all real x, eˣ + 1 > 1. Domain is (-∞, ∞) and range is (1, ∞).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 45] `eˣ > 0` دايمًا، يبقى `eˣ + 1 > 1`؛ إذن `D = (-∞, ∞)` و `R = (1, ∞)` (قوس مفتوح عند `1`).",
+    "explanationEn": "[Source: TestBank 2 · Q45] Since eˣ > 0 for all real x, eˣ + 1 > 1. Domain is (-∞, ∞) and range is (1, ∞)."
+  },
+  {
+    "id": "mat114-tb2-q46",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "State the domain and range of the function: f(x) = e⁻ˣ - 1",
+    "options": [
+      "domain: (-∞, ∞); range: (-∞, -1)",
+      "domain: (-∞, ∞); range: (-∞, ∞)",
+      "domain: (-∞, ∞); range: (-∞, 1]",
+      "domain: (-∞, ∞); range: (-1, ∞)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "domain: (-∞, ∞); range: (-1, ∞)",
+    "explanation": "[Source: TestBank 2 · Q46] Reflecting across the y-axis keeps e⁻ˣ > 0 for all real x. Subtracting 1 shifts the range to (-1, ∞), with domain (-∞, ∞).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 46] حتى مع الأس السالب، `e⁻ˣ > 0` دايمًا لكل `x ∈ ℝ`! بطرح `1` يصبح المدى `(-1, ∞)` والمجال `(-∞, ∞)`.",
+    "explanationEn": "[Source: TestBank 2 · Q46] Reflecting across the y-axis keeps e⁻ˣ > 0 for all real x. Subtracting 1 shifts the range to (-1, ∞), with domain (-∞, ∞)."
+  },
+  {
+    "id": "mat114-tb2-q47",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express the logarithm as specified: ln 4.5 in terms of ln 2 and ln 3",
+    "options": [
+      "ln 3 + 2 ln 2",
+      "2 ln 3 - ln 2",
+      "2 ln 3 + ln 2",
+      "2 ln 3 - 2 ln 2"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "2 ln 3 - ln 2",
+    "explanation": "[Source: TestBank 2 · Q47] Write 4.5 = 9/2 = 3²/2. Then ln(3²/2) = ln(3²) - ln 2 = 2 ln 3 - ln 2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 47] نكتب `4.5 = 9/2 = 3² / 2`. بقوانين اللوغاريتمات: `ln(3²/2) = 2 ln 3 - ln 2`.",
+    "explanationEn": "[Source: TestBank 2 · Q47] Write 4.5 = 9/2 = 3²/2. Then ln(3²/2) = ln(3²) - ln 2 = 2 ln 3 - ln 2."
+  },
+  {
+    "id": "mat114-tb2-q48",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express the logarithm as specified: ln √8 in terms of ln 2",
+    "options": [
+      "(1/2) ln 8",
+      "6 ln 2",
+      "(3/2) ln 2",
+      "(2/3) ln 2"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "(3/2) ln 2",
+    "explanation": "[Source: TestBank 2 · Q48] √8 = (2³)^(1/2) = 2^(3/2), so ln √8 = (3/2) ln 2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 48] `√8 = (2³)^(1/2) = 2^(3/2)`، ننزل الأس برّة `ln` تطلع `(3/2) ln 2`.",
+    "explanationEn": "[Source: TestBank 2 · Q48] √8 = (2³)^(1/2) = 2^(3/2), so ln √8 = (3/2) ln 2."
+  },
+  {
+    "id": "mat114-tb2-q49",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express the logarithm as specified: ln(1/16) in terms of ln 2",
+    "options": [
+      "(1/4) ln 2",
+      "-4 ln 2",
+      "4 ln 16",
+      "-(1/4) ln 2"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-4 ln 2",
+    "explanation": "[Source: TestBank 2 · Q49] 1/16 = 2⁻⁴, so ln(2⁻⁴) = -4 ln 2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 49] `1/16 = 1/2⁴ = 2⁻⁴`، إذن `ln(2⁻⁴) = -4 ln 2`.",
+    "explanationEn": "[Source: TestBank 2 · Q49] 1/16 = 2⁻⁴, so ln(2⁻⁴) = -4 ln 2."
+  },
+  {
+    "id": "mat114-tb2-q50",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express as a single logarithm and, if possible, simplify: ln(x² - 4) - ln(x + 2)",
+    "options": [
+      "ln(x - 2)",
+      "ln(x + 2)",
+      "ln(x² - 2)",
+      "ln(x - 4)"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "ln(x - 2)",
+    "explanation": "[Source: TestBank 2 · Q50] ln(x² - 4) - ln(x + 2) = ln((x² - 4)/(x + 2)) = ln((x - 2)(x + 2)/(x + 2)) = ln(x - 2).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 50] طرح لوغاريتمين يتحول لقسمة: `ln((x² - 4)/(x + 2))`. نحلل البسط فرق بين مربعين `(x - 2)(x + 2)` ونختصر `(x + 2)` تطلع `ln(x - 2)`.",
+    "explanationEn": "[Source: TestBank 2 · Q50] ln(x² - 4) - ln(x + 2) = ln((x² - 4)/(x + 2)) = ln((x - 2)(x + 2)/(x + 2)) = ln(x - 2)."
+  },
+  {
+    "id": "mat114-tb2-q51",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express as a single logarithm and, if possible, simplify: ln(cos θ) - ln((cos θ)/6)",
+    "options": [
+      "ln((cos²θ)/6)",
+      "ln(cos θ)",
+      "ln(1/6)",
+      "ln 6"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "ln 6",
+    "explanation": "[Source: TestBank 2 · Q51] ln(cos θ) - ln(cos θ / 6) = ln(cos θ ÷ (cos θ / 6)) = ln(cos θ · 6 / cos θ) = ln 6.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 51] الطرح يبقى قسمة: `ln(cos θ / (cos θ / 6)) = ln(6)` بعد اختصار `cos θ`.",
+    "explanationEn": "[Source: TestBank 2 · Q51] ln(cos θ) - ln(cos θ / 6) = ln(cos θ ÷ (cos θ / 6)) = ln(cos θ · 6 / cos θ) = ln 6."
+  },
+  {
+    "id": "mat114-tb2-q52",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Express as a single logarithm and, if possible, simplify: ln(18x + 9) - 2 ln 3",
+    "options": [
+      "ln(81(2x + 1))",
+      "ln(3x + 2)",
+      "ln(2x + 1)",
+      "ln(18x)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "ln(2x + 1)",
+    "explanation": "[Source: TestBank 2 · Q52] 2 ln 3 = ln(3²) = ln 9. Thus ln(18x + 9) - ln 9 = ln((18x + 9)/9) = ln(2x + 1).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 52] نرفع `2` أس للـ `3`: `2 ln 3 = ln 9`. بعدين القسمة: `ln((18x + 9)/9) = ln(2x + 1)`.",
+    "explanationEn": "[Source: TestBank 2 · Q52] 2 ln 3 = ln(3²) = ln 9. Thus ln(18x + 9) - ln 9 = ln((18x + 9)/9) = ln(2x + 1)."
+  },
+  {
+    "id": "mat114-tb2-q53",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: e^(-ln x⁶)",
+    "options": [
+      "x⁶",
+      "1 / x⁶",
+      "1 / e^(x⁶)",
+      "6"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "1 / x⁶",
+    "explanation": "[Source: TestBank 2 · Q53] Move the minus sign inside the log: e^(-ln x⁶) = e^(ln(x⁻⁶)) = x⁻⁶ = 1/x⁶.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 53] ندخّل السالب كأس جوه الـ `ln`: `e^(ln(x⁻⁶)) = x⁻⁶ = 1/x⁶` (أوعى تكنسل `e` مع `ln` وفيه إشارة سالب فاصلة بينهم!).",
+    "explanationEn": "[Source: TestBank 2 · Q53] Move the minus sign inside the log: e^(-ln x⁶) = e^(ln(x⁻⁶)) = x⁻⁶ = 1/x⁶."
+  },
+  {
+    "id": "mat114-tb2-q54",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: e^(ln x + ln y)",
+    "options": [
+      "xy",
+      "eˣ eʸ",
+      "ln x + ln y",
+      "x + y"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "xy",
+    "explanation": "[Source: TestBank 2 · Q54] e^(ln x + ln y) = e^(ln(xy)) = xy (or e^(ln x)·e^(ln y) = x·y).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 54] `e^(ln x + ln y) = e^(ln(xy)) = xy` (مش `x + y`!).",
+    "explanationEn": "[Source: TestBank 2 · Q54] e^(ln x + ln y) = e^(ln(xy)) = xy (or e^(ln x)·e^(ln y) = x·y)."
+  },
+  {
+    "id": "mat114-tb2-q55",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: e^(ln 2x - ln 3)",
+    "options": [
+      "2x / 3",
+      "3x / 2",
+      "ln(2x / 3)",
+      "6x"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "2x / 3",
+    "explanation": "[Source: TestBank 2 · Q55] e^(ln(2x) - ln 3) = e^(ln(2x/3)) = 2x/3.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 55] ندمج اللوغاريتمين الأول: `e^(ln(2x/3)) = 2x/3`.",
+    "explanationEn": "[Source: TestBank 2 · Q55] e^(ln(2x) - ln 3) = e^(ln(2x/3)) = 2x/3."
+  },
+  {
+    "id": "mat114-tb2-q56",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: ln(e^(5x))",
+    "options": [
+      "e⁵",
+      "5x",
+      "1/5",
+      "5"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "5x",
+    "explanation": "[Source: TestBank 2 · Q56] Since ln and exp are inverses, ln(e^(5x)) = 5x.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 56] لأن `ln` و `e` دوال عكسية (**Inverse Functions**) بيلغوا بعض مباشرة: `ln(e^(5x)) = 5x`.",
+    "explanationEn": "[Source: TestBank 2 · Q56] Since ln and exp are inverses, ln(e^(5x)) = 5x."
+  },
+  {
+    "id": "mat114-tb2-q57",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for y: ln y = 6x + 2",
+    "options": [
+      "e^(6x + 2)",
+      "8",
+      "ln(6x + 2)",
+      "6x"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "e^(6x + 2)",
+    "explanation": "[Source: TestBank 2 · Q57] Exponentiate both sides with base e: e^(ln y) = e^(6x + 2) ⇒ y = e^(6x + 2).",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 57] ناخد `e` للطرفين عشان نشيل `ln`: يطلع `y = e^(6x + 2)`.",
+    "explanationEn": "[Source: TestBank 2 · Q57] Exponentiate both sides with base e: e^(ln y) = e^(6x + 2) ⇒ y = e^(6x + 2)."
+  },
+  {
+    "id": "mat114-tb2-q58",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for y: ln(y - 31) = 2x",
+    "options": [
+      "(2x + 31) / e",
+      "2x + 31",
+      "ln(2x) + 31",
+      "e^(2x) + 31"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "e^(2x) + 31",
+    "explanation": "[Source: TestBank 2 · Q58] Exponentiate both sides: y - 31 = e^(2x) ⇒ y = e^(2x) + 31.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 58] نرفع الطرفين للأساس `e`: `y - 31 = e^(2x)` ← ننقل `31` ← `y = e^(2x) + 31`.",
+    "explanationEn": "[Source: TestBank 2 · Q58] Exponentiate both sides: y - 31 = e^(2x) ⇒ y = e^(2x) + 31."
+  },
+  {
+    "id": "mat114-tb2-q59",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for y: ln(3 - 2y) = x",
+    "options": [
+      "(eˣ - 3) / 2",
+      "(3 - ln x) / 2",
+      "(3 - eˣ) / 2",
+      "eˣ - 1"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "(3 - eˣ) / 2",
+    "explanation": "[Source: TestBank 2 · Q59] Exponentiate: 3 - 2y = eˣ ⇒ 2y = 3 - eˣ ⇒ y = (3 - eˣ)/2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 59] `3 - 2y = eˣ` ← `2y = 3 - eˣ` ← `y = (3 - eˣ)/2`.",
+    "explanationEn": "[Source: TestBank 2 · Q59] Exponentiate: 3 - 2y = eˣ ⇒ 2y = 3 - eˣ ⇒ y = (3 - eˣ)/2."
+  },
+  {
+    "id": "mat114-tb2-q60",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for y: ln(y - 3) - ln 9 = x + ln x",
+    "options": [
+      "9xeˣ + 3",
+      "eˣ + 9x + 3",
+      "(x + 9)eˣ + 3",
+      "2x + 12"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "9xeˣ + 3",
+    "explanation": "[Source: TestBank 2 · Q60] Move ln x left: ln(y - 3) - ln 9 - ln x = x ⇒ ln((y - 3)/(9x)) = x ⇒ (y - 3)/(9x) = eˣ ⇒ y = 9xeˣ + 3.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 60] نجمع كل اللوغاريتمات في طرف: `ln((y - 3)/(9x)) = x` ← ناخد `e` للطرفين ← `(y - 3)/(9x) = eˣ` ← `y = 9xeˣ + 3` (محلولة نصًا في محاضرة 7 شريحة 4).",
+    "explanationEn": "[Source: TestBank 2 · Q60] Move ln x left: ln(y - 3) - ln 9 - ln x = x ⇒ ln((y - 3)/(9x)) = x ⇒ (y - 3)/(9x) = eˣ ⇒ y = 9xeˣ + 3."
+  },
+  {
+    "id": "mat114-tb2-q61",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Solve for t: e^(2t) = 49",
+    "options": [
+      "ln(49/2)",
+      "e⁴⁹ / 2",
+      "ln 7",
+      "ln 49"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "ln 7",
+    "explanation": "[Source: TestBank 2 · Q61] Take ln of both sides: 2t = ln 49 = ln(7²) = 2 ln 7 ⇒ t = ln 7.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 61] ناخد `ln` للطرفين: `2t = ln 49 = ln(7²) = 2 ln 7` ← نقسم على `2` ← `t = ln 7` (أوعى تتلخبط وتختار `ln(49/2)`!).",
+    "explanationEn": "[Source: TestBank 2 · Q61] Take ln of both sides: 2t = ln 49 = ln(7²) = 2 ln 7 ⇒ t = ln 7."
+  },
+  {
+    "id": "mat114-tb2-q62",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: log₃(1/3)",
+    "options": [
+      "3",
+      "0",
+      "1",
+      "-1"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-1",
+    "explanation": "[Source: TestBank 2 · Q62] Since 3⁻¹ = 1/3, log₃(1/3) = -1.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 62] `3` أس كام يدينا `1/3`؟ `3⁻¹ = 1/3`، إذن الناتج `-1`.",
+    "explanationEn": "[Source: TestBank 2 · Q62] Since 3⁻¹ = 1/3, log₃(1/3) = -1."
+  },
+  {
+    "id": "mat114-tb2-q63",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: log₉(1/81)",
+    "options": [
+      "-2",
+      "9",
+      "-9",
+      "2"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "-2",
+    "explanation": "[Source: TestBank 2 · Q63] Since 1/81 = 9⁻², log₉(1/81) = -2.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 63] لأن `1/81 = 1/9² = 9⁻²`، إذن `log₉(1/81) = -2`.",
+    "explanationEn": "[Source: TestBank 2 · Q63] Since 1/81 = 9⁻², log₉(1/81) = -2."
+  },
+  {
+    "id": "mat114-tb2-q64",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Simplify the expression: log₁₀(10)",
+    "options": [
+      "0",
+      "-1",
+      "10",
+      "1"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "1",
+    "explanation": "[Source: TestBank 2 · Q64] For any valid base b > 0, b ≠ 1, log_b(b) = 1. Hence log₁₀(10) = 1.",
+    "explanationAr": "[المصدر: TestBank 2 · سؤال 64] دايمًا `log_b(b) = 1` لأن `10¹ = 10`، إذن الناتج `1`.",
+    "explanationEn": "[Source: TestBank 2 · Q64] For any valid base b > 0, b ≠ 1, log_b(b) = 1. Hence log₁₀(10) = 1."
+  },
+  {
+    "id": "mat114-tb3-q03",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→0) (x³ - 6x + 8) / (x - 2)",
+    "options": [
+      "4",
+      "-4",
+      "0",
+      "Does not exist"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-4",
+    "explanation": "[Source: TestBank 3 · Q3] Direct substitution works immediately because the denominator is -2 ≠ 0: (0 - 0 + 8) / (0 - 2) = 8 / (-2) = -4.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 3] التعويض المباشر (**Direct Substitution**) شغال فورًا لأن المقام مش صفر: `(0 - 0 + 8) / (0 - 2) = 8 / (-2) = -4`.",
+    "explanationEn": "[Source: TestBank 3 · Q3] Direct substitution works immediately because the denominator is -2 ≠ 0: (0 - 0 + 8) / (0 - 2) = 8 / (-2) = -4."
+  },
+  {
+    "id": "mat114-tb3-q04",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→6) (x + 6) / (x - 6)²",
+    "options": [
+      "0",
+      "-6",
+      "6",
+      "Does not exist"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Does not exist",
+    "explanation": "[Source: TestBank 3 · Q4] As x → 6, numerator → 12 and denominator (x - 6)² → 0⁺, so the ratio grows without bound (+∞). Since no finite limit exists (and ∞ is not listed), the limit does not exist.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 4] عند `x → 6` البسط يروح لـ `12` والمقام `(x - 6)² → 0⁺`، يعني النهاية بتروح لـ `+∞` (غير منتهية، ومفيش `+∞` في الاختيارات) إذن **Does not exist**.",
+    "explanationEn": "[Source: TestBank 3 · Q4] As x → 6, numerator → 12 and denominator (x - 6)² → 0⁺, so the ratio grows without bound (+∞). Since no finite limit exists (and ∞ is not listed), the limit does not exist."
+  },
+  {
+    "id": "mat114-tb3-q05",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→-10) (x² + 16x + 60) / (x + 10)",
+    "options": [
+      "320",
+      "16",
+      "-4",
+      "Does not exist"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "-4",
+    "explanation": "[Source: TestBank 3 · Q5] Direct substitution gives 0/0. Factor the numerator: (x + 10)(x + 6)/(x + 10) = x + 6. Plug in x = -10: -10 + 6 = -4.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 5] التعويض بيدي `0/0` (**Indeterminate Form**). نحلل البسط `(x + 10)(x + 6)` ونختصر `(x + 10)`، يتبقى `x + 6` ← نعوض بـ `-10` تطلع `-4`.",
+    "explanationEn": "[Source: TestBank 3 · Q5] Direct substitution gives 0/0. Factor the numerator: (x + 10)(x + 6)/(x + 10) = x + 6. Plug in x = -10: -10 + 6 = -4."
+  },
+  {
+    "id": "mat114-tb3-q06",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→1⁻) √((x + 6) / (x + 7))",
+    "options": [
+      "√(5/6)",
+      "7/8",
+      "√(7/8)",
+      "Does not exist"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "√(7/8)",
+    "explanation": "[Source: TestBank 3 · Q6] The expression is continuous at x = 1 (inside the root is 7/8 > 0), so direct substitution yields √((1 + 6)/(1 + 7)) = √(7/8).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 6] الدالة متصلة عند `x = 1` واللي تحت الجذر موجب، فنعوض مباشر: `√((1 + 6)/(1 + 7)) = √(7/8)`.",
+    "explanationEn": "[Source: TestBank 3 · Q6] The expression is continuous at x = 1 (inside the root is 7/8 > 0), so direct substitution yields √((1 + 6)/(1 + 7)) = √(7/8)."
+  },
+  {
+    "id": "mat114-tb3-q07",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→5⁺) (√(3x) · (x - 5)) / |x - 5|",
+    "options": [
+      "0",
+      "√15",
+      "-√15",
+      "Does not exist"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "√15",
+    "explanation": "[Source: TestBank 3 · Q7] Since x → 5⁺, x > 5, so |x - 5| = x - 5. Canceling (x - 5) leaves lim(x→5⁺) √(3x) = √15.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 7] عشان `x → 5⁺` يعني `x > 5` فالقيمة المطلقة `|x - 5| = +(x - 5)`. نختصر `(x - 5)` يتبقى `√(3 × 5) = √15`.",
+    "explanationEn": "[Source: TestBank 3 · Q7] Since x → 5⁺, x > 5, so |x - 5| = x - 5. Canceling (x - 5) leaves lim(x→5⁺) √(3x) = √15."
+  },
+  {
+    "id": "mat114-tb3-q08",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→-1⁻) 4 / (x² - 1)",
+    "options": [
+      "0",
+      "-1",
+      "-∞",
+      "∞"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "∞",
+    "explanation": "[Source: TestBank 3 · Q8] As x → -1⁻ (e.g., x = -1.01), x² > 1, so x² - 1 → 0⁺. Therefore 4 / (0⁺) = +∞.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 8] لما `x → -1⁻` (يعني مثلاً `-1.01`)، تربيعها `x² ≈ 1.02 > 1`، يبقى المقام `x² - 1 → 0⁺`. إذن `4 / 0⁺ = +∞`.",
+    "explanationEn": "[Source: TestBank 3 · Q8] As x → -1⁻ (e.g., x = -1.01), x² > 1, so x² - 1 → 0⁺. Therefore 4 / (0⁺) = +∞."
+  },
+  {
+    "id": "mat114-tb3-q09",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→1) (x⁴ - 1) / (x - 1)",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "Does not exist"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "4",
+    "explanation": "[Source: TestBank 3 · Q9] Factor x⁴ - 1 = (x² - 1)(x² + 1) = (x - 1)(x + 1)(x² + 1). Cancel (x - 1) and substitute x = 1: (2)(2) = 4.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 9] نحلل `x⁴ - 1 = (x - 1)(x + 1)(x² + 1)` ونختصر `(x - 1)` ونعوّض بـ `1`: `(1+1)(1+1) = 4` (أو بقانون القوى `4/1 · 1³ = 4`).",
+    "explanationEn": "[Source: TestBank 3 · Q9] Factor x⁴ - 1 = (x² - 1)(x² + 1) = (x - 1)(x + 1)(x² + 1). Cancel (x - 1) and substitute x = 1: (2)(2) = 4."
+  },
+  {
+    "id": "mat114-tb3-q10",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→3) (x² + 7x - 30) / (x² - 9)",
+    "options": [
+      "13/6",
+      "-7/6",
+      "0",
+      "Does not exist"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "13/6",
+    "explanation": "[Source: TestBank 3 · Q10] 0/0 form. Factor: (x - 3)(x + 10) / ((x - 3)(x + 3)) = (x + 10)/(x + 3). At x = 3: 13/6.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 10] شكل `0/0`. نحلل البسط والمقام: `(x - 3)(x + 10) / ((x - 3)(x + 3))` ← نختصر `(x - 3)` ونعوّض بـ `3`: `13/6`.",
+    "explanationEn": "[Source: TestBank 3 · Q10] 0/0 form. Factor: (x - 3)(x + 10) / ((x - 3)(x + 3)) = (x + 10)/(x + 3). At x = 3: 13/6."
+  },
+  {
+    "id": "mat114-tb3-q11",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit, if it exists: lim(x→7) |7 - x| / (7 - x)",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "Does not exist"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Does not exist",
+    "explanation": "[Source: TestBank 3 · Q11] Left limit (x < 7 ⇒ 7 - x > 0) is +1; right limit (x > 7 ⇒ 7 - x < 0) is -1. Since LHL ≠ RHL, the two-sided limit does not exist.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 11] النهاية من الشمال (`x < 7`) تدي `+1`، والنهاية من اليمين (`x > 7`) تدي `-1`. بما إن `LHL ≠ RHL` إذن النهاية غير موجودة (**Does not exist**).",
+    "explanationEn": "[Source: TestBank 3 · Q11] Left limit (x < 7 ⇒ 7 - x > 0) is +1; right limit (x > 7 ⇒ 7 - x < 0) is -1. Since LHL ≠ RHL, the two-sided limit does not exist."
+  },
+  {
+    "id": "mat114-tb3-q12",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→0) (4 sin x - 1)",
+    "options": [
+      "-1",
+      "0",
+      "4",
+      "4 - 1"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "-1",
+    "explanation": "[Source: TestBank 3 · Q12] Direct substitution: 4 sin(0) - 1 = 4(0) - 1 = -1.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 12] تعويض مباشر لأن `sin x` متصلة: `4 sin(0) - 1 = 4(0) - 1 = -1`.",
+    "explanationEn": "[Source: TestBank 3 · Q12] Direct substitution: 4 sin(0) - 1 = 4(0) - 1 = -1.",
+    "conflictNote": "The printed Answer Key on p. 14 of TestBank 3 mistakenly lists `12) B` (0). Mathematically, `lim(x→0) (4 sin x - 1) = 4(0) - 1 = -1` (Option A)."
+  },
+  {
+    "id": "mat114-tb3-q13",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→∞) (4/x - 7)",
+    "options": [
+      "-11",
+      "7",
+      "-3",
+      "-7"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-7",
+    "explanation": "[Source: TestBank 3 · Q13] As x → ∞, 4/x → 0, leaving 0 - 7 = -7.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 13] لما `x → ∞` الكسر `4/x → 0`، فيتبقى `0 - 7 = -7`.",
+    "explanationEn": "[Source: TestBank 3 · Q13] As x → ∞, 4/x → 0, leaving 0 - 7 = -7."
+  },
+  {
+    "id": "mat114-tb3-q14",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→-∞) (-7 + 6/x) / (3 - 1/x²)",
+    "options": [
+      "-∞",
+      "7/3",
+      "∞",
+      "-7/3"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-7/3",
+    "explanation": "[Source: TestBank 3 · Q14] As x → -∞, both 6/x → 0 and 1/x² → 0, yielding (-7 + 0)/(3 - 0) = -7/3.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 14] عند `x → -∞` كل من `6/x` و `1/x²` يروحوا لصفر، يتبقى `-7/3`.",
+    "explanationEn": "[Source: TestBank 3 · Q14] As x → -∞, both 6/x → 0 and 1/x² → 0, yielding (-7 + 0)/(3 - 0) = -7/3."
+  },
+  {
+    "id": "mat114-tb3-q15",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the limit: lim(x→-2) 1 / (x + 2)",
+    "options": [
+      "∞",
+      "1/2",
+      "-∞",
+      "Does not exist"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Does not exist",
+    "explanation": "[Source: TestBank 3 · Q15] As x → -2⁺, 1/(x + 2) → +∞; as x → -2⁻, 1/(x + 2) → -∞. Opposite infinities mean the two-sided limit does not exist.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 15] من اليمين تروح لـ `+∞` ومن الشمال لـ `-∞` — إذن النهاية الكلية **Does not exist**.",
+    "explanationEn": "[Source: TestBank 3 · Q15] As x → -2⁺, 1/(x + 2) → +∞; as x → -2⁻, 1/(x + 2) → -∞. Opposite infinities mean the two-sided limit does not exist."
+  },
+  {
+    "id": "mat114-tb3-q16",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find k so that f is continuous at every point:\nf(x) = { 10x + 8, if x < -1;  kx + 5, if x ≥ -1 }",
+    "options": [
+      "k = 5",
+      "k = -5",
+      "k = 13",
+      "k = 7"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "k = 7",
+    "explanation": "[Source: TestBank 3 · Q16] Set LHL = RHL at x = -1: 10(-1) + 8 = k(-1) + 5 ⇒ -2 = -k + 5 ⇒ k = 7.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 16] لكي تكون الدالة متصلة (**Continuous**) عند `x = -1` لازم `LHL = RHL`: `10(-1) + 8 = k(-1) + 5` ← `-2 = -k + 5` ← `k = 7`.",
+    "explanationEn": "[Source: TestBank 3 · Q16] Set LHL = RHL at x = -1: 10(-1) + 8 = k(-1) + 5 ⇒ -2 = -k + 5 ⇒ k = 7."
+  },
+  {
+    "id": "mat114-tb3-q17",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find k so that f is continuous at every point:\nf(x) = { x², if x ≤ 5;  x + k, if x > 5 }",
+    "options": [
+      "k = 20",
+      "k = 30",
+      "k = -5",
+      "Impossible"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "k = 20",
+    "explanation": "[Source: TestBank 3 · Q17] Match left and right limits at x = 5: 5² = 5 + k ⇒ 25 = 5 + k ⇒ k = 20.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 17] نساوي الفرعين عند `x = 5`: `5² = 5 + k` ← `25 = 5 + k` ← `k = 20`.",
+    "explanationEn": "[Source: TestBank 3 · Q17] Match left and right limits at x = 5: 5² = 5 + k ⇒ 25 = 5 + k ⇒ k = 20."
+  },
+  {
+    "id": "mat114-tb3-q18",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-9",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find k so that f is continuous at every point:\nf(x) = { x², if x ≤ 6;  kx, if x > 6 }",
+    "options": [
+      "k = 36",
+      "k = 1/6",
+      "k = 6",
+      "Impossible"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "k = 6",
+    "explanation": "[Source: TestBank 3 · Q18] Match left and right limits at x = 6: 6² = 6k ⇒ 36 = 6k ⇒ k = 6.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 18] نساوي الفرعين عند `x = 6`: `6² = 6k` ← `36 = 6k` ← `k = 6`.",
+    "explanationEn": "[Source: TestBank 3 · Q18] Match left and right limits at x = 6: 6² = 6k ⇒ 36 = 6k ⇒ k = 6."
+  },
+  {
+    "id": "mat114-tb3-q19",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = 7x⁻² + 12x³ + 16x",
+    "options": [
+      "-14x⁻³ + 36x²",
+      "-14x⁻³ + 36x² + 16",
+      "-14x⁻¹ + 36x²",
+      "-14x⁻¹ + 36x² + 16"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-14x⁻³ + 36x² + 16",
+    "explanation": "[Source: TestBank 3 · Q19] Apply the Power Rule term by term: y' = 7(-2)x⁻³ + 12(3)x² + 16 = -14x⁻³ + 36x² + 16.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 19] بقاعدة القوى (**Power Rule**): `-2 - 1 = -3` (مش `-1`!)، ومشتقة `16x` هي `16`. إذن `y' = -14x⁻³ + 36x² + 16`.",
+    "explanationEn": "[Source: TestBank 3 · Q19] Apply the Power Rule term by term: y' = 7(-2)x⁻³ + 12(3)x² + 16 = -14x⁻³ + 36x² + 16."
+  },
+  {
+    "id": "mat114-tb3-q20",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: w = z⁻⁴ - 1/z",
+    "options": [
+      "4z⁻⁵ - 1/z²",
+      "-4z⁻⁵ + 1/z²",
+      "z⁻⁵ + 1/z²",
+      "-4z⁻⁵ - 1/z²"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-4z⁻⁵ + 1/z²",
+    "explanation": "[Source: TestBank 3 · Q20] Rewrite w = z⁻⁴ - z⁻¹. Differentiate: w' = -4z⁻⁵ - (-1)z⁻² = -4z⁻⁵ + 1/z².",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 20] نكتبها `w = z⁻⁴ - z⁻¹`. بالاشتقاق: `-4z⁻⁵ - (-1)z⁻² = -4z⁻⁵ + 1/z²` (انتبه لإشارة `- (-1) = +1`).",
+    "explanationEn": "[Source: TestBank 3 · Q20] Rewrite w = z⁻⁴ - z⁻¹. Differentiate: w' = -4z⁻⁵ - (-1)z⁻² = -4z⁻⁵ + 1/z²."
+  },
+  {
+    "id": "mat114-tb3-q21",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = 1/(13x²) + 1/(7x)",
+    "options": [
+      "-2/(13x) - 1/(7x²)",
+      "-1/(13x³) + 1/(7x²)",
+      "2/(13x³) + 1/(7x²)",
+      "-2/(13x³) - 1/(7x²)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-2/(13x³) - 1/(7x²)",
+    "explanation": "[Source: TestBank 3 · Q21] Write y = (1/13)x⁻² + (1/7)x⁻¹. Then y' = (-2/13)x⁻³ - (1/7)x⁻² = -2/(13x³) - 1/(7x²).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 21] نرفع `x` بأس سالب: `(1/13)x⁻² + (1/7)x⁻¹` ← بالاشتقاق تطلع `-2/(13x³) - 1/(7x²)`.",
+    "explanationEn": "[Source: TestBank 3 · Q21] Write y = (1/13)x⁻² + (1/7)x⁻¹. Then y' = (-2/13)x⁻³ - (1/7)x⁻² = -2/(13x³) - 1/(7x²)."
+  },
+  {
+    "id": "mat114-tb3-q22",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the second derivative: y = 9x² + 6x - 3",
+    "options": [
+      "9",
+      "18",
+      "0",
+      "18x + 6"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "18",
+    "explanation": "[Source: TestBank 3 · Q22] First derivative: y' = 18x + 6. Second derivative: y'' = 18.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 22] المشتقة الأولى `y' = 18x + 6`، والمشتقة التانية (**Second Derivative**) `y'' = 18`.",
+    "explanationEn": "[Source: TestBank 3 · Q22] First derivative: y' = 18x + 6. Second derivative: y'' = 18."
+  },
+  {
+    "id": "mat114-tb3-q23",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the second derivative: y = 6x³ - 5x² + 4",
+    "options": [
+      "10x - 24",
+      "36x - 10",
+      "24x - 10",
+      "10x - 36"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "36x - 10",
+    "explanation": "[Source: TestBank 3 · Q23] y' = 18x² - 10x ⇒ y'' = 36x - 10.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 23] المشتقة الأولى `y' = 18x² - 10x` ← المشتقة التانية `y'' = 36x - 10`.",
+    "explanationEn": "[Source: TestBank 3 · Q23] y' = 18x² - 10x ⇒ y'' = 36x - 10."
+  },
+  {
+    "id": "mat114-tb3-q24",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find y': y = (2x - 6)(4x + 1)",
+    "options": [
+      "8x - 22",
+      "16x - 11",
+      "16x - 26",
+      "16x - 22"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "16x - 22",
+    "explanation": "[Source: TestBank 3 · Q24] Expand: y = 8x² - 22x - 6, so y' = 16x - 22 (or by Product Rule: 2(4x + 1) + (2x - 6)(4) = 16x - 22).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 24] الأسرع نفك الأقواس: `y = 8x² - 22x - 6` ← إذن `y' = 16x - 22`.",
+    "explanationEn": "[Source: TestBank 3 · Q24] Expand: y = 8x² - 22x - 6, so y' = 16x - 22 (or by Product Rule: 2(4x + 1) + (2x - 6)(4) = 16x - 22)."
+  },
+  {
+    "id": "mat114-tb3-q25",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find y': y = (x + 1/x)(x - 1/x)",
+    "options": [
+      "2x - 1/x²",
+      "2x + 2/x³",
+      "2x + 1/x³",
+      "2x + 1/x²"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "2x + 2/x³",
+    "explanation": "[Source: TestBank 3 · Q25] Difference of squares simplifies y = x² - 1/x² = x² - x⁻². Then y' = 2x - (-2)x⁻³ = 2x + 2/x³.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 25] فرق بين مربعين: `y = x² - x⁻²` ← بالاشتقاق `y' = 2x + 2x⁻³ = 2x + 2/x³`.",
+    "explanationEn": "[Source: TestBank 3 · Q25] Difference of squares simplifies y = x² - 1/x² = x² - x⁻². Then y' = 2x - (-2)x⁻³ = 2x + 2/x³."
+  },
+  {
+    "id": "mat114-tb3-q26",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: y = x³ / (x - 1)",
+    "options": [
+      "y' = (2x³ + 3x²) / (x - 1)²",
+      "y' = (-2x³ - 3x²) / (x - 1)²",
+      "y' = (2x³ - 3x²) / (x - 1)²",
+      "y' = (-2x³ + 3x²) / (x - 1)²"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y' = (2x³ - 3x²) / (x - 1)²",
+    "explanation": "[Source: TestBank 3 · Q26] Quotient Rule: y' = [3x²(x - 1) - x³(1)] / (x - 1)² = (3x³ - 3x² - x³) / (x - 1)² = (2x³ - 3x²) / (x - 1)².",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 26] بقاعدة القسمة (**Quotient Rule**): `[3x²(x - 1) - x³(1)] / (x - 1)² = (2x³ - 3x²) / (x - 1)²`.",
+    "explanationEn": "[Source: TestBank 3 · Q26] Quotient Rule: y' = [3x²(x - 1) - x³(1)] / (x - 1)² = (3x³ - 3x² - x³) / (x - 1)² = (2x³ - 3x²) / (x - 1)²."
+  },
+  {
+    "id": "mat114-tb3-q27",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: y = (3 - 2x³ + x⁶) / x⁹",
+    "options": [
+      "dy/dx = -27x¹⁰ + 12x⁷ - 3x⁴",
+      "dy/dx = -27/x⁸ + 12/x⁵ - 3/x²",
+      "dy/dx = 27/x¹⁰ - 12/x⁷ + 3/x⁷",
+      "dy/dx = -27/x¹⁰ + 12/x⁷ - 3/x⁴"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "dy/dx = -27/x¹⁰ + 12/x⁷ - 3/x⁴",
+    "explanation": "[Source: TestBank 3 · Q27] Split the fraction first: y = 3x⁻⁹ - 2x⁻⁶ + x⁻³. Differentiate term by term: dy/dx = -27x⁻¹⁰ + 12x⁻⁷ - 3x⁻⁴ = -27/x¹⁰ + 12/x⁷ - 3/x⁴.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 27] وزّع المقام الأول (أسهل بكتير من Quotient Rule): `y = 3x⁻⁹ - 2x⁻⁶ + x⁻³` ← اشتق كل حد لوحده تطلع `-27/x¹⁰ + 12/x⁷ - 3/x⁴`.",
+    "explanationEn": "[Source: TestBank 3 · Q27] Split the fraction first: y = 3x⁻⁹ - 2x⁻⁶ + x⁻³. Differentiate term by term: dy/dx = -27x⁻¹⁰ + 12x⁻⁷ - 3x⁻⁴ = -27/x¹⁰ + 12/x⁷ - 3/x⁴."
+  },
+  {
+    "id": "mat114-tb3-q28",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: z = 2x² eˣ",
+    "options": [
+      "dz/dx = 2xeˣ + 4x²eˣ",
+      "dz/dx = 4xeˣ - 2x²eˣ",
+      "dz/dx = 2xeˣ + 2x²eˣ",
+      "dz/dx = 4xeˣ + 2x²eˣ"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "dz/dx = 4xeˣ + 2x²eˣ",
+    "explanation": "[Source: TestBank 3 · Q28] Product Rule: dz/dx = (4x)eˣ + (2x²)eˣ = 4xeˣ + 2x²eˣ.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 28] بقاعدة الضرب (**Product Rule**): مشتقة الأولى في التانية + الأولى في مشتقة التانية = `4xeˣ + 2x²eˣ`.",
+    "explanationEn": "[Source: TestBank 3 · Q28] Product Rule: dz/dx = (4x)eˣ + (2x²)eˣ = 4xeˣ + 2x²eˣ."
+  },
+  {
+    "id": "mat114-tb3-q29",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = x^(1/4)",
+    "options": [
+      "-(1/4)x^(-5/4)",
+      "(5/4)x^(5/4)",
+      "(1/4)x^(-1/4)",
+      "(1/4)x^(-3/4)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "(1/4)x^(-3/4)",
+    "explanation": "[Source: TestBank 3 · Q29] Power Rule: y' = (1/4)x^(1/4 - 1) = (1/4)x^(-3/4).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 29] ننزّل الأس `1/4` ونطرح منه `1`: `1/4 - 1 = -3/4`، إذن `(1/4)x^(-3/4)`.",
+    "explanationEn": "[Source: TestBank 3 · Q29] Power Rule: y' = (1/4)x^(1/4 - 1) = (1/4)x^(-3/4)."
+  },
+  {
+    "id": "mat114-tb3-q30",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = 3x² e⁻ˣ",
+    "options": [
+      "3xeˣ(2 - x)",
+      "6xe⁻ˣ(1 - x)",
+      "3xe⁻ˣ(2 - x)",
+      "3xe⁻ˣ(x + 2)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "3xe⁻ˣ(2 - x)",
+    "explanation": "[Source: TestBank 3 · Q30] Product + Chain Rule: y' = 6xe⁻ˣ + 3x²(-e⁻ˣ) = 3xe⁻ˣ(2 - x).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 30] ضرب + سلسلة: `6xe⁻ˣ - 3x²e⁻ˣ` ← ناخد `3xe⁻ˣ` عامل مشترك تطلع `3xe⁻ˣ(2 - x)`.",
+    "explanationEn": "[Source: TestBank 3 · Q30] Product + Chain Rule: y' = 6xe⁻ˣ + 3x²(-e⁻ˣ) = 3xe⁻ˣ(2 - x)."
+  },
+  {
+    "id": "mat114-tb3-q31",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: q = √(17r - r⁵)",
+    "options": [
+      "1 / (2√(17r - r⁵))",
+      "1 / (2√(17 - 5r⁴))",
+      "-5r⁴ / √(17r - r⁵)",
+      "(17 - 5r⁴) / (2√(17r - r⁵))"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "(17 - 5r⁴) / (2√(17r - r⁵))",
+    "explanation": "[Source: TestBank 3 · Q31] Chain Rule on √u gives u' / (2√u) = (17 - 5r⁴) / (2√(17r - r⁵)).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 31] قاعدة الجذر التربيعي (**Chain Rule**): مشتقة ما تحت الجذر على ضعف الجذر = `(17 - 5r⁴) / (2√(17r - r⁵))`.",
+    "explanationEn": "[Source: TestBank 3 · Q31] Chain Rule on √u gives u' / (2√u) = (17 - 5r⁴) / (2√(17r - r⁵))."
+  },
+  {
+    "id": "mat114-tb3-q32",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: h(x) = (cos x / (1 + sin x))³",
+    "options": [
+      "(-4 sin x / cos x)(cos x / (1 + sin x))²",
+      "-3 cos²x / (1 + sin x)³",
+      "-3(sin x / cos x)²",
+      "3(cos x / (1 + sin x))²"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "-3 cos²x / (1 + sin x)³",
+    "explanation": "[Source: TestBank 3 · Q32] Let u = cos x / (1 + sin x). Then u' = [-sin x(1 + sin x) - cos²x]/(1 + sin x)² = -(1 + sin x)/(1 + sin x)² = -1/(1 + sin x). Thus h'(x) = 3u²u' = -3 cos²x / (1 + sin x)³.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 32] نشتق اللي جوه القوس `u = cos x / (1 + sin x)` بقاعدة القسمة: البسط يطلع `-sin x - (sin²x + cos²x) = -(1 + sin x)`، نختصرها مع المقام تدي `-1/(1 + sin x)`. نضرب في `3u²` يطلع `-3 cos²x / (1 + sin x)³`.",
+    "explanationEn": "[Source: TestBank 3 · Q32] Let u = cos x / (1 + sin x). Then u' = [-sin x(1 + sin x) - cos²x]/(1 + sin x)² = -(1 + sin x)/(1 + sin x)² = -1/(1 + sin x). Thus h'(x) = 3u²u' = -3 cos²x / (1 + sin x)³."
+  },
+  {
+    "id": "mat114-tb3-q33",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of the function: y = (1 + 8x)e⁻⁸ˣ",
+    "options": [
+      "8xe⁻⁸ˣ",
+      "-64e⁻⁸ˣ",
+      "-8(1 + 8x)e⁻⁸ˣ",
+      "-64xe⁻⁸ˣ"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-64xe⁻⁸ˣ",
+    "explanation": "[Source: TestBank 3 · Q33] Product Rule: y' = 8e⁻⁸ˣ + (1 + 8x)(-8e⁻⁸ˣ) = e⁻⁸ˣ(8 - 8 - 64x) = -64xe⁻⁸ˣ.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 33] بقاعدة الضرب: `8e⁻⁸ˣ - 8(1 + 8x)e⁻⁸ˣ = e⁻⁸ˣ(8 - 8 - 64x) = -64xe⁻⁸ˣ`.",
+    "explanationEn": "[Source: TestBank 3 · Q33] Product Rule: y' = 8e⁻⁸ˣ + (1 + 8x)(-8e⁻⁸ˣ) = e⁻⁸ˣ(8 - 8 - 64x) = -64xe⁻⁸ˣ."
+  },
+  {
+    "id": "mat114-tb3-q34",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to x: y = tan⁻¹(4x/5)",
+    "options": [
+      "4 / √(25 - 16x²)",
+      "25 / (16x² + 25)",
+      "20 / (16x² + 25)",
+      "-20 / (16x² + 25)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "20 / (16x² + 25)",
+    "explanation": "[Source: TestBank 3 · Q34] d/dx [tan⁻¹(u)] = u' / (1 + u²) = (4/5) / (1 + 16x²/25). Multiply numerator and denominator by 25: 20 / (16x² + 25).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 34] مشتقة `tan⁻¹(u)` هي `u' / (1 + u²)`. نعوّض بـ `u = 4x/5` ← `(4/5) / (1 + 16x²/25)` ← نضرب بسط ومقام في `25` تطلع `20 / (16x² + 25)`.",
+    "explanationEn": "[Source: TestBank 3 · Q34] d/dx [tan⁻¹(u)] = u' / (1 + u²) = (4/5) / (1 + 16x²/25). Multiply numerator and denominator by 25: 20 / (16x² + 25)."
+  },
+  {
+    "id": "mat114-tb3-q35",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to x: y = -cos⁻¹(1/x⁵)",
+    "options": [
+      "-5 / (1 + x¹⁰)",
+      "-5x⁵ / √(1 - x¹⁰)",
+      "-5 / (x√(1 - x¹⁰))",
+      "-5 / (x√(x¹⁰ - 1))"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "-5 / (x√(x¹⁰ - 1))",
+    "explanation": "[Source: TestBank 3 · Q35] d/dx[-cos⁻¹(u)] = +u'/√(1 - u²). With u = x⁻⁵ and u' = -5x⁻⁶: (-5/x⁶) / (√(x¹⁰ - 1)/x⁵) = -5 / (x√(x¹⁰ - 1)).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 35] مشتقة `-cos⁻¹(u)` هي `+u' / √(1 - u²)` (السالبين لغوا بعض). ومع `u = x⁻⁵` و `u' = -5/x⁶`: نوحد المقام تحت الجذر ونختصر `x⁵` تطلع `-5 / (x√(x¹⁰ - 1))`.",
+    "explanationEn": "[Source: TestBank 3 · Q35] d/dx[-cos⁻¹(u)] = +u'/√(1 - u²). With u = x⁻⁵ and u' = -5x⁻⁶: (-5/x⁶) / (√(x¹⁰ - 1)/x⁵) = -5 / (x√(x¹⁰ - 1))."
+  },
+  {
+    "id": "mat114-tb3-q36",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to x: y = 4x³ sin⁻¹ x",
+    "options": [
+      "4x³ / (1 + x²) + 12x² sin⁻¹ x",
+      "4x³ / √(1 - x²)",
+      "4x³ / √(1 - x²) + 12x² sin⁻¹ x",
+      "1 / √(1 - x²) + 12x²"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "4x³ / √(1 - x²) + 12x² sin⁻¹ x",
+    "explanation": "[Source: TestBank 3 · Q36] Product Rule: y' = 4x³ · (1/√(1 - x²)) + 12x² sin⁻¹ x.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 36] بقاعدة الضرب (**Product Rule**): `4x³ · (1/√(1 - x²)) + 12x² sin⁻¹ x`.",
+    "explanationEn": "[Source: TestBank 3 · Q36] Product Rule: y' = 4x³ · (1/√(1 - x²)) + 12x² sin⁻¹ x."
+  },
+  {
+    "id": "mat114-tb3-q37",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to x: y = tan⁻¹(ln 5x)",
+    "options": [
+      "1 / (x√(1 + (ln 5x)²))",
+      "5 / (x(1 + (ln 5x)²))",
+      "1 / (1 + (ln 5x)²)",
+      "1 / (x(1 + (ln 5x)²))"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "1 / (x(1 + (ln 5x)²))",
+    "explanation": "[Source: TestBank 3 · Q37] Chain Rule: d/dx[ln(5x)] = 5/(5x) = 1/x (the 5 cancels!). Therefore y' = (1/x) / (1 + (ln 5x)²) = 1 / (x(1 + (ln 5x)²)).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 37] فخ ممتاز! مشتقة `ln(5x)` هي `5/(5x) = 1/x` (الـ `5` بتختصر!). إذن الناتج `1 / (x(1 + (ln 5x)²))`.",
+    "explanationEn": "[Source: TestBank 3 · Q37] Chain Rule: d/dx[ln(5x)] = 5/(5x) = 1/x (the 5 cancels!). Therefore y' = (1/x) / (1 + (ln 5x)²) = 1 / (x(1 + (ln 5x)²))."
+  },
+  {
+    "id": "mat114-tb3-q38",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = 4/x + 2 sec x",
+    "options": [
+      "y' = -4/x² + 2 sec x tan x",
+      "y' = 4/x² - 2 sec x tan x",
+      "y' = -4/x² - 2 csc x",
+      "y' = -4/x² + 2 tan²x"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "y' = -4/x² + 2 sec x tan x",
+    "explanation": "[Source: TestBank 3 · Q38] d/dx(4x⁻¹) = -4/x² and d/dx(2 sec x) = 2 sec x tan x.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 38] مشتقة `4x⁻¹` هي `-4/x²` ومشتقة `sec x` هي `sec x tan x`، إذن `y' = -4/x² + 2 sec x tan x`.",
+    "explanationEn": "[Source: TestBank 3 · Q38] d/dx(4x⁻¹) = -4/x² and d/dx(2 sec x) = 2 sec x tan x."
+  },
+  {
+    "id": "mat114-tb3-q39",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: y = 4 / sin x + 1 / cot x",
+    "options": [
+      "y' = -4 csc x cot x + sec²x",
+      "y' = 4 cos x - csc²x",
+      "y' = 4 csc x cot x - csc²x",
+      "y' = 4 csc x cot x - sec²x"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "y' = -4 csc x cot x + sec²x",
+    "explanation": "[Source: TestBank 3 · Q39] Rewrite using reciprocals: y = 4 csc x + tan x. Then y' = -4 csc x cot x + sec²x.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 39] حوّل المقلوبات الأول: `y = 4 csc x + tan x`. اشتق مباشر: `-4 csc x cot x + sec²x`.",
+    "explanationEn": "[Source: TestBank 3 · Q39] Rewrite using reciprocals: y = 4 csc x + tan x. Then y' = -4 csc x cot x + sec²x."
+  },
+  {
+    "id": "mat114-tb3-q40",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: s = t³ - csc t + 12",
+    "options": [
+      "ds/dt = 3t² + cot²t",
+      "ds/dt = 3t² + csc t cot t",
+      "ds/dt = t² - cot²t + 12",
+      "ds/dt = 3t² - csc t cot t"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "ds/dt = 3t² + csc t cot t",
+    "explanation": "[Source: TestBank 3 · Q40] Since d/dt(csc t) = -csc t cot t, subtracting it gives + csc t cot t: ds/dt = 3t² + csc t cot t.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 40] مشتقة `csc t` هي `-csc t cot t` ومع السالب اللي قبلها تتحول لموجب: `ds/dt = 3t² + csc t cot t` (ومشتقة الثابت `12` بصفر).",
+    "explanationEn": "[Source: TestBank 3 · Q40] Since d/dt(csc t) = -csc t cot t, subtracting it gives + csc t cot t: ds/dt = 3t² + csc t cot t."
+  },
+  {
+    "id": "mat114-tb3-q41",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: s = sin t - e⁻ᵗ",
+    "options": [
+      "ds/dt = -cos t - e⁻ᵗ",
+      "ds/dt = -cos t + e⁻ᵗ",
+      "ds/dt = cos t + e⁻ᵗ",
+      "ds/dt = cos t - e⁻ᵗ"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "ds/dt = cos t + e⁻ᵗ",
+    "explanation": "[Source: TestBank 3 · Q41] d/dt(sin t) = cos t and d/dt(-e⁻ᵗ) = -(-e⁻ᵗ) = +e⁻ᵗ, so ds/dt = cos t + e⁻ᵗ.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 41] مشتقة `sin t` هي `cos t` ومشتقة `-e⁻ᵗ` هي `+e⁻ᵗ` (سالب في سالب بموجب)، إذن `cos t + e⁻ᵗ`.",
+    "explanationEn": "[Source: TestBank 3 · Q41] d/dt(sin t) = cos t and d/dt(-e⁻ᵗ) = -(-e⁻ᵗ) = +e⁻ᵗ, so ds/dt = cos t + e⁻ᵗ."
+  },
+  {
+    "id": "mat114-tb3-q42",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative: s = t² - cos t + 5eᵗ",
+    "options": [
+      "ds/dt = t + sin t + 5eᵗ",
+      "ds/dt = 2t + sin t - 5eᵗ",
+      "ds/dt = 2t - sin t + 5eᵗ",
+      "ds/dt = 2t + sin t + 5eᵗ"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "ds/dt = 2t + sin t + 5eᵗ",
+    "explanation": "[Source: TestBank 3 · Q42] d/dt(t²) = 2t, d/dt(-cos t) = +sin t, and d/dt(5eᵗ) = 5eᵗ.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 42] مشتقة `-cos t` هي `+sin t`، فيكون الناتج `2t + sin t + 5eᵗ`.",
+    "explanationEn": "[Source: TestBank 3 · Q42] d/dt(t²) = 2t, d/dt(-cos t) = +sin t, and d/dt(5eᵗ) = 5eᵗ."
+  },
+  {
+    "id": "mat114-tb3-q43",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to the independent variable: y = 8ˣ",
+    "options": [
+      "8ˣ ln x",
+      "8ˣ ln 8",
+      "8ˣ",
+      "x ln 8"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "8ˣ ln 8",
+    "explanation": "[Source: TestBank 3 · Q43] By d/dx(aˣ) = aˣ ln a, d/dx(8ˣ) = 8ˣ ln 8.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 43] قاعدة الدالة الأسية العامة: `d/dx(aˣ) = aˣ ln a` ← إذن `8ˣ ln 8`.",
+    "explanationEn": "[Source: TestBank 3 · Q43] By d/dx(aˣ) = aˣ ln a, d/dx(8ˣ) = 8ˣ ln 8."
+  },
+  {
+    "id": "mat114-tb3-q44",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to the independent variable: y = 5^(ln 6t)",
+    "options": [
+      "(ln 5 / t) · 5^(ln 6t)",
+      "(6 ln 5 / t) · 5^(ln 6t)",
+      "6 ln 5 / t",
+      "5^(ln 6t)"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "(ln 5 / t) · 5^(ln 6t)",
+    "explanation": "[Source: TestBank 3 · Q44] Chain Rule: d/dt[5^u] = 5^u · (ln 5) · u'. Here u = ln(6t) ⇒ u' = 6/(6t) = 1/t. Thus y' = (ln 5 / t) · 5^(ln 6t).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 44] مشتقة `5^u` هي `5^u · ln 5 · u'`. ولأن `u = ln(6t)` فـ `u' = 6/(6t) = 1/t` (الـ `6` بتطير!). إذن `(ln 5 / t) · 5^(ln 6t)`.",
+    "explanationEn": "[Source: TestBank 3 · Q44] Chain Rule: d/dt[5^u] = 5^u · (ln 5) · u'. Here u = ln(6t) ⇒ u' = 6/(6t) = 1/t. Thus y' = (ln 5 / t) · 5^(ln 6t)."
+  },
+  {
+    "id": "mat114-tb3-q45",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the derivative of y with respect to the independent variable: y = 7^(√t)",
+    "options": [
+      "(ln 7^(√t)) / (2√t)",
+      "(ln 7 / (2√t)) · 7^(√t)",
+      "(1 / (2√t)) · 7^(√t)",
+      "7^(√t) ln 7"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "(ln 7 / (2√t)) · 7^(√t)",
+    "explanation": "[Source: TestBank 3 · Q45] Chain Rule: d/dt[7^(√t)] = 7^(√t) · (ln 7) · d/dt(√t) = (ln 7 / (2√t)) · 7^(√t).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 45] مشتقة `7^(√t)` = نفسها × `ln 7` × مشتقة الأس `1/(2√t)` = `(ln 7 / (2√t)) · 7^(√t)`.",
+    "explanationEn": "[Source: TestBank 3 · Q45] Chain Rule: d/dt[7^(√t)] = 7^(√t) · (ln 7) · d/dt(√t) = (ln 7 / (2√t)) · 7^(√t)."
+  },
+  {
+    "id": "mat114-tb3-q46",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find an equation for the tangent to the curve at the given point: y = x² - 3, (3, 6)",
+    "options": [
+      "y = 3x - 12",
+      "y = 6x - 24",
+      "y = 6x - 12",
+      "y = 6x - 21"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y = 6x - 12",
+    "explanation": "[Source: TestBank 3 · Q46] y' = 2x ⇒ slope at x = 3 is m = 6. Tangent line: y - 6 = 6(x - 3) ⇒ y = 6x - 12.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 46] ميل المماس (**Tangent Slope**): `y' = 2x` ← عند `x = 3` يبقى `m = 6`. المعادلة: `y - 6 = 6(x - 3)` ← `y = 6x - 12`.",
+    "explanationEn": "[Source: TestBank 3 · Q46] y' = 2x ⇒ slope at x = 3 is m = 6. Tangent line: y - 6 = 6(x - 3) ⇒ y = 6x - 12."
+  },
+  {
+    "id": "mat114-tb3-q47",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find an equation for the tangent to the curve at the given point: y = x² + 3, (-4, 19)",
+    "options": [
+      "y = -8x - 26",
+      "y = -8x - 29",
+      "y = -4x - 13",
+      "y = -8x - 13"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "y = -8x - 13",
+    "explanation": "[Source: TestBank 3 · Q47] y' = 2x ⇒ m = 2(-4) = -8. Tangent line: y - 19 = -8(x + 4) = -8x - 32 ⇒ y = -8x - 13.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 47] `y' = 2x` ← عند `x = -4` يبقى `m = -8`. المعادلة: `y = -8(x + 4) + 19 = -8x - 13`.",
+    "explanationEn": "[Source: TestBank 3 · Q47] y' = 2x ⇒ m = 2(-4) = -8. Tangent line: y - 19 = -8(x + 4) = -8x - 32 ⇒ y = -8x - 13."
+  },
+  {
+    "id": "mat114-tb3-q48",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find an equation for the tangent to the curve at the given point: y = x² - x, (4, 12)",
+    "options": [
+      "y = 7x + 16",
+      "y = 7x + 20",
+      "y = 7x - 16",
+      "y = 7x - 20"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y = 7x - 16",
+    "explanation": "[Source: TestBank 3 · Q48] y' = 2x - 1 ⇒ m = 2(4) - 1 = 7. Tangent line: y - 12 = 7(x - 4) = 7x - 28 ⇒ y = 7x - 16.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 48] `y' = 2x - 1` ← عند `x = 4` يبقى `m = 7`. المعادلة: `y = 7(x - 4) + 12 = 7x - 16`.",
+    "explanationEn": "[Source: TestBank 3 · Q48] y' = 2x - 1 ⇒ m = 2(4) - 1 = 7. Tangent line: y - 12 = 7(x - 4) = 7x - 28 ⇒ y = 7x - 16."
+  },
+  {
+    "id": "mat114-tb3-q49",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The position of a body is s = 6t² + 3t + 10 (meters), 0 ≤ t ≤ 2 (seconds). Find the body's speed and acceleration at the end of the time interval.",
+    "options": [
+      "15 m/sec, 2 m/sec²",
+      "27 m/sec, 24 m/sec²",
+      "37 m/sec, 12 m/sec²",
+      "27 m/sec, 12 m/sec²"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "27 m/sec, 12 m/sec²",
+    "explanation": "[Source: TestBank 3 · Q49] v(t) = s'(t) = 12t + 3, a(t) = v'(t) = 12. At t = 2: speed = |v(2)| = 27 m/sec, acceleration = 12 m/sec².",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 49] السرعة `v(t) = s'(t) = 12t + 3` والعجلة `a(t) = 12`. عند نهاية الفترة `t = 2`: `|v(2)| = 27 m/sec` و `a(2) = 12 m/sec²`.",
+    "explanationEn": "[Source: TestBank 3 · Q49] v(t) = s'(t) = 12t + 3, a(t) = v'(t) = 12. At t = 2: speed = |v(2)| = 27 m/sec, acceleration = 12 m/sec²."
+  },
+  {
+    "id": "mat114-tb3-q50",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The position of a body is s = 5t - t² (meters), 0 ≤ t ≤ 5 (seconds). Find the body's speed and acceleration at the end of the time interval.",
+    "options": [
+      "15 m/sec, -10 m/sec²",
+      "-5 m/sec, -2 m/sec²",
+      "5 m/sec, -10 m/sec²",
+      "5 m/sec, -2 m/sec²"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "5 m/sec, -2 m/sec²",
+    "explanation": "[Source: TestBank 3 · Q50] v(t) = 5 - 2t ⇒ v(5) = -5 m/sec, so speed = |v(5)| = 5 m/sec (always non-negative!). Acceleration a(t) = -2 m/sec².",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 50] فخ امتحان مشهور! `v(5) = 5 - 2(5) = -5`، بس السؤال طالب **Speed** = `|v(5)| = 5 m/sec` (دايمًا موجبة!)، أما **Acceleration** `a(t) = -2 m/sec²` فبتفضل بإشارتها السالبة.",
+    "explanationEn": "[Source: TestBank 3 · Q50] v(t) = 5 - 2t ⇒ v(5) = -5 m/sec, so speed = |v(5)| = 5 m/sec (always non-negative!). Acceleration a(t) = -2 m/sec²."
+  },
+  {
+    "id": "mat114-tb3-q51",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "The position of a body is s = -t³ + 2t² - 2t (meters), 0 ≤ t ≤ 2 (seconds). Find the body's speed and acceleration at the end of the time interval.",
+    "options": [
+      "6 m/sec, -2 m/sec²",
+      "-6 m/sec, -8 m/sec²",
+      "2 m/sec, 0 m/sec²",
+      "6 m/sec, -8 m/sec²"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "6 m/sec, -8 m/sec²",
+    "explanation": "[Source: TestBank 3 · Q51] v(t) = -3t² + 4t - 2 ⇒ v(2) = -12 + 8 - 2 = -6, so speed = |v(2)| = 6 m/sec. a(t) = -6t + 4 ⇒ a(2) = -8 m/sec².",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 51] `v(t) = -3t² + 4t - 2` ← عند `t = 2`: `v(2) = -6` ← إذن **Speed** = `|-6| = 6 m/sec`. والعجلة `a(t) = -6t + 4` ← `a(2) = -8 m/sec²`.",
+    "explanationEn": "[Source: TestBank 3 · Q51] v(t) = -3t² + 4t - 2 ⇒ v(2) = -12 + 8 - 2 = -6, so speed = |v(2)| = 6 m/sec. a(t) = -6t + 4 ⇒ a(2) = -8 m/sec²."
+  },
+  {
+    "id": "mat114-tb3-q52",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the extreme values of the function and where they occur: y = x² + 2x - 3",
+    "options": [
+      "The minimum is 1 at x = -4.",
+      "The minimum is 1 at x = 4.",
+      "The minimum is -4 at x = -1.",
+      "The minimum is -1 at x = 4."
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "The minimum is -4 at x = -1.",
+    "explanation": "[Source: TestBank 3 · Q52] y' = 2x + 2 = 0 ⇒ x = -1. Since y'' = 2 > 0, x = -1 gives an absolute minimum y(-1) = 1 - 2 - 3 = -4.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 52] نساوي المشتقة بصفر: `y' = 2x + 2 = 0` ← `x = -1`. ولأن `y'' = 2 > 0` فهي قيمة صغرى (**Minimum**) قيمتها `y(-1) = -4`.",
+    "explanationEn": "[Source: TestBank 3 · Q52] y' = 2x + 2 = 0 ⇒ x = -1. Since y'' = 2 > 0, x = -1 gives an absolute minimum y(-1) = 1 - 2 - 3 = -4."
+  },
+  {
+    "id": "mat114-tb3-q53",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the extreme values of the function and where they occur: y = x³ - 12x + 2",
+    "options": [
+      "Local maximum at (0, 0).",
+      "None",
+      "Local maximum at (2, -14), local minimum at (-2, 18).",
+      "Local maximum at (-2, 18), local minimum at (2, -14)."
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Local maximum at (-2, 18), local minimum at (2, -14).",
+    "explanation": "[Source: TestBank 3 · Q53] y' = 3x² - 12 = 0 ⇒ x = ±2; y'' = 6x. At x = -2: y'' = -12 < 0 (local max, y = 18). At x = 2: y'' = 12 > 0 (local min, y = -14).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 53] `y' = 3x² - 12 = 0` ← `x = ±2`، و`y'' = 6x`. عند `x = -2` المشتقة التانية سالبة ← **Local Maximum** `(-2, 18)`؛ وعند `x = 2` موجبة ← **Local Minimum** `(2, -14)`.",
+    "explanationEn": "[Source: TestBank 3 · Q53] y' = 3x² - 12 = 0 ⇒ x = ±2; y'' = 6x. At x = -2: y'' = -12 < 0 (local max, y = 18). At x = 2: y'' = 12 > 0 (local min, y = -14)."
+  },
+  {
+    "id": "mat114-tb3-q54",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Using the derivative of f(x) given below, determine the critical points of f(x): f'(x) = (x + 1)(x + 10)",
+    "options": [
+      "1, 10",
+      "-11",
+      "-10, -1",
+      "0, -10, -1"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "-10, -1",
+    "explanation": "[Source: TestBank 3 · Q54] Critical points occur where f'(x) = 0 (or DNE): (x + 1)(x + 10) = 0 ⇒ x = -10, -1.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 54] النقط الحرجة (**Critical Points**) هي أصفار `f'(x)`: `(x + 1)(x + 10) = 0` ← `x = -10, -1`.",
+    "explanationEn": "[Source: TestBank 3 · Q54] Critical points occur where f'(x) = 0 (or DNE): (x + 1)(x + 10) = 0 ⇒ x = -10, -1."
+  },
+  {
+    "id": "mat114-tb3-q55",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Using the derivative of f(x) given below, determine the critical points of f(x): f'(x) = (x - 7)e⁻ˣ",
+    "options": [
+      "7",
+      "-8",
+      "-7",
+      "8"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "7",
+    "explanation": "[Source: TestBank 3 · Q55] Since e⁻ˣ > 0 is never zero, f'(x) = 0 only when x - 7 = 0 ⇒ x = 7.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 55] لأن `e⁻ˣ > 0` دايمًا عمرها ما بتساوي صفر، الحل الوحيد لـ `f'(x) = 0` هو `x = 7`.",
+    "explanationEn": "[Source: TestBank 3 · Q55] Since e⁻ˣ > 0 is never zero, f'(x) = 0 only when x - 7 = 0 ⇒ x = 7."
+  },
+  {
+    "id": "mat114-tb3-q56",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Identify the function's local and absolute extreme values, if any, saying where they occur: f(x) = x³ + 12x² + 48x - 2",
+    "options": [
+      "local maximum at x = -4",
+      "local minimum at x = -4",
+      "no local extrema",
+      "local maximum at x = -4; local minimum at x = 4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "no local extrema",
+    "explanation": "[Source: TestBank 3 · Q56] f'(x) = 3x² + 24x + 48 = 3(x + 4)² ≥ 0 everywhere. Because f'(x) does not change sign across x = -4, f is strictly increasing with no local extrema.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 56] `f'(x) = 3(x + 4)² ≥ 0` دايمًا! إشارة المشتقة مش بتتغير حول `x = -4` (موجب قبلها وموجب بعدها)، إذن مفيش أي قيم قصوى (**No local extrema**).",
+    "explanationEn": "[Source: TestBank 3 · Q56] f'(x) = 3x² + 24x + 48 = 3(x + 4)² ≥ 0 everywhere. Because f'(x) does not change sign across x = -4, f is strictly increasing with no local extrema."
+  },
+  {
+    "id": "mat114-tb3-q57",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Identify the function's local and absolute extreme values, if any, saying where they occur: f(x) = √(x² + 2x + 2)",
+    "options": [
+      "absolute minimum: 1 at x = -1",
+      "no local extrema",
+      "relative minimum: 1 at x = -1; relative maximum: -1 at x = 1",
+      "absolute maximum: 1 at x = -1"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "absolute minimum: 1 at x = -1",
+    "explanation": "[Source: TestBank 3 · Q57] Complete the square: f(x) = √((x + 1)² + 1) ≥ √1 = 1, attained uniquely at x = -1 (also f'(x) = (x + 1)/√(x² + 2x + 2) changes from - to + at x = -1).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 57] نكمل المربع تحت الجذر: `√((x + 1)² + 1)`، وأقل قيمة ممكنة لما `(x + 1)² = 0` يعني `x = -1` وتكون القيمة `√1 = 1` (**Absolute Minimum**).",
+    "explanationEn": "[Source: TestBank 3 · Q57] Complete the square: f(x) = √((x + 1)² + 1) ≥ √1 = 1, attained uniquely at x = -1 (also f'(x) = (x + 1)/√(x² + 2x + 2) changes from - to + at x = -1)."
+  },
+  {
+    "id": "mat114-tb3-q58",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the largest open interval where the function is increasing: f(x) = (1/4)x² - (1/2)x",
+    "options": [
+      "(1, ∞)",
+      "(-1, 1)",
+      "(-∞, -1)",
+      "(-∞, ∞)"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "(1, ∞)",
+    "explanation": "[Source: TestBank 3 · Q58] f'(x) = (1/2)x - 1/2 > 0 ⇔ x > 1, so f is increasing on (1, ∞).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 58] الدالة متزايدة (**Increasing**) لما `f'(x) > 0`: `(1/2)x - 1/2 > 0` ← `x > 1`، يعني `(1, ∞)`.",
+    "explanationEn": "[Source: TestBank 3 · Q58] f'(x) = (1/2)x - 1/2 > 0 ⇔ x > 1, so f is increasing on (1, ∞)."
+  },
+  {
+    "id": "mat114-tb3-q59",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the largest open interval where the function is decreasing: f(x) = √(4 - x)",
+    "options": [
+      "(-4, ∞)",
+      "(-∞, 4)",
+      "(4, ∞)",
+      "(-∞, -4)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "(-∞, 4)",
+    "explanation": "[Source: TestBank 3 · Q59] Domain is (-∞, 4]. f'(x) = -1 / (2√(4 - x)) < 0 for all x < 4, so f is decreasing on (-∞, 4).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 59] مجال الجذر `4 - x ≥ 0` يعني `x ≤ 4`. والمشتقة `f'(x) = -1/(2√(4 - x)) < 0` دايمًا على `(-∞, 4)`، إذن الدالة متناقصة (**Decreasing**) على `(-∞, 4)`.",
+    "explanationEn": "[Source: TestBank 3 · Q59] Domain is (-∞, 4]. f'(x) = -1 / (2√(4 - x)) < 0 for all x < 4, so f is decreasing on (-∞, 4)."
+  },
+  {
+    "id": "mat114-tb3-q60",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Determine the intervals on which the function is increasing or decreasing: f(x) = x³ - 15x² + 27x - 1",
+    "options": [
+      "Decreasing on (-∞, 1) ∪ (9, ∞); increasing on (1, 9)",
+      "Decreasing on (-∞, -1) ∪ (-9, ∞); increasing on (-1, -9)",
+      "Decreasing on (-∞, 1); increasing on (9, ∞)",
+      "Decreasing on (1, 9); increasing on (-∞, 1) ∪ (9, ∞)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Decreasing on (1, 9); increasing on (-∞, 1) ∪ (9, ∞)",
+    "explanation": "[Source: TestBank 3 · Q60] f'(x) = 3x² - 30x + 27 = 3(x - 1)(x - 9). Sign chart: + on (-∞, 1), - on (1, 9), + on (9, ∞). Decreasing on (1, 9); increasing on (-∞, 1) ∪ (9, ∞).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 60] `f'(x) = 3(x - 1)(x - 9)`. الإشارة سالبة بين الجذرين `(1, 9)` (**Decreasing**) وموجبة برّاهم `(-∞, 1) ∪ (9, ∞)` (**Increasing**).",
+    "explanationEn": "[Source: TestBank 3 · Q60] f'(x) = 3x² - 30x + 27 = 3(x - 1)(x - 9). Sign chart: + on (-∞, 1), - on (1, 9), + on (9, ∞). Decreasing on (1, 9); increasing on (-∞, 1) ∪ (9, ∞)."
+  },
+  {
+    "id": "mat114-tb3-q61",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Using the derivative of f(x) given below, determine the intervals on which f(x) is increasing or decreasing: f'(x) = (3 - x)(7 - x)",
+    "options": [
+      "Decreasing on (-∞, -3) ∪ (-7, ∞); increasing on (-3, -7)",
+      "Decreasing on (-∞, 3); increasing on (7, ∞)",
+      "Decreasing on (3, 7); increasing on (-∞, 3) ∪ (7, ∞)",
+      "Decreasing on (-∞, 3) ∪ (7, ∞); increasing on (3, 7)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Decreasing on (3, 7); increasing on (-∞, 3) ∪ (7, ∞)",
+    "explanation": "[Source: TestBank 3 · Q61] Note (3 - x)(7 - x) = (x - 3)(x - 7) (two negatives cancel!). Roots are 3 and 7: negative on (3, 7) (decreasing) and positive on (-∞, 3) ∪ (7, ∞) (increasing).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 61] خد بالك `(3 - x)(7 - x) = (x - 3)(x - 7)` لأن السالبين بيضربوا في بعض ويدّوا موجب! إذن سالبة (متناقصة) على `(3, 7)` وموجبة (متزايدة) على `(-∞, 3) ∪ (7, ∞)`.",
+    "explanationEn": "[Source: TestBank 3 · Q61] Note (3 - x)(7 - x) = (x - 3)(x - 7) (two negatives cancel!). Roots are 3 and 7: negative on (3, 7) (decreasing) and positive on (-∞, 3) ∪ (7, ∞) (increasing)."
+  },
+  {
+    "id": "mat114-tb3-q62",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Using the derivative of f(x) given below, determine the intervals on which f(x) is increasing or decreasing: f'(x) = (x - 3)e⁻ˣ",
+    "options": [
+      "Increasing on (-∞, -3); decreasing on (-3, ∞)",
+      "Decreasing on (-∞, 3); increasing on (3, ∞)",
+      "Increasing on (-∞, 3); decreasing on (3, ∞)",
+      "Decreasing on (-∞, -3); increasing on (-3, ∞)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Decreasing on (-∞, 3); increasing on (3, ∞)",
+    "explanation": "[Source: TestBank 3 · Q62] Since e⁻ˣ > 0 everywhere, the sign of f'(x) matches (x - 3): negative on (-∞, 3) (decreasing) and positive on (3, ∞) (increasing).",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 62] لأن `e⁻ˣ > 0` دايمًا، إشارة `f'(x)` هي نفسها إشارة `(x - 3)`: سالبة على `(-∞, 3)` (**Decreasing**) وموجبة على `(3, ∞)` (**Increasing**).",
+    "explanationEn": "[Source: TestBank 3 · Q62] Since e⁻ˣ > 0 everywhere, the sign of f'(x) matches (x - 3): negative on (-∞, 3) (decreasing) and positive on (3, ∞) (increasing)."
+  },
+  {
+    "id": "mat114-tb3-q66",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the coordinates of any local/absolute extreme points and inflection points for: y = 5x² + 20x",
+    "options": [
+      "absolute minimum: (4, -20); no inflection points",
+      "absolute minimum: (-2, -20); no inflection points",
+      "absolute minimum: (2, -20); no inflection points",
+      "absolute minimum: (-4, -20); no inflection points"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "absolute minimum: (-2, -20); no inflection points",
+    "explanation": "[Source: TestBank 3 · Q66] y' = 10x + 20 = 0 ⇒ x = -2, y(-2) = 20 - 40 = -20. Since y'' = 10 > 0 everywhere, (-2, -20) is an absolute minimum and there are no inflection points.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 66] `y' = 10x + 20 = 0` ← `x = -2` و `y(-2) = -20`. ولأن `y'' = 10 > 0` دايمًا تبقى `(-2, -20)` **Absolute Minimum** ومفيش **Inflection Points**.",
+    "explanationEn": "[Source: TestBank 3 · Q66] y' = 10x + 20 = 0 ⇒ x = -2, y(-2) = 20 - 40 = -20. Since y'' = 10 > 0 everywhere, (-2, -20) is an absolute minimum and there are no inflection points."
+  },
+  {
+    "id": "mat114-tb3-q67",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the coordinates of any local/absolute extreme points and inflection points for: y = 18x / (x² + 9)",
+    "options": [
+      "local minimum: (-3, -3/2); local maximum: (3, 3/2); inflection point: (0, 0)",
+      "absolute maximum: (0, 2); no inflection point",
+      "local minimum: (3, -3); local maximum: (-3, 3); inflection point: (0, 0)",
+      "local minimum: (-3, -3); local maximum: (3, 3); inflection points: (0, 0), (-3√3, -(9/2)√3), (3√3, (9/2)√3)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "local minimum: (-3, -3); local maximum: (3, 3); inflection points: (0, 0), (-3√3, -(9/2)√3), (3√3, (9/2)√3)",
+    "explanation": "[Source: TestBank 3 · Q67] y' = 18(9 - x²)/(x² + 9)² = 0 ⇒ x = ±3, giving local min (-3, -3) and local max (3, 3). y'' = 36x(x² - 27)/(x² + 9)³ = 0 ⇒ inflection points at x = 0 and x = ±3√3. Option D is the official key.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 67] `y' = 18(9 - x²)/(x² + 9)² = 0` ← `x = ±3` تدينا صغرى `(-3, -3)` وعظمى `(3, 3)`. و`y'' = 0` عند `x = 0, ±3√3` (**Inflection Points**). الاختيار D هو مفتاح البنك.",
+    "explanationEn": "[Source: TestBank 3 · Q67] y' = 18(9 - x²)/(x² + 9)² = 0 ⇒ x = ±3, giving local min (-3, -3) and local max (3, 3). y'' = 36x(x² - 27)/(x² + 9)³ = 0 ⇒ inflection points at x = 0 and x = ±3√3. Option D is the official key.",
+    "conflictNote": "Printed TestBank 3 option D prints the inflection y-values at x = ±3√3 as ±(9/2)√3 instead of the exact value 18(±3√3)/(27 + 9) = ±(3/2)√3. Option D remains the only option with the exact extrema (-3, -3), (3, 3) and inflection x-coordinates 0, ±3√3."
+  },
+  {
+    "id": "mat114-tb3-q68",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "Find the coordinates of any local/absolute extreme points and inflection points for: y = 2x³ - 9x² + 12x",
+    "options": [
+      "no extrema; inflection point: (0, 0)",
+      "local minimum: (2, 4); local maximum: (1, 5); inflection point: (3/2, 9/2)",
+      "local minimum: (1, 10); no inflection point",
+      "local minimum: (0, 0); local maximum: (0, 0); inflection point: (0, 0)"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "local minimum: (2, 4); local maximum: (1, 5); inflection point: (3/2, 9/2)",
+    "explanation": "[Source: TestBank 3 · Q68] y' = 6x² - 18x + 12 = 6(x - 1)(x - 2) = 0 ⇒ x = 1 (y = 5, local max since y''(1) = -6 < 0) and x = 2 (y = 4, local min since y''(2) = 6 > 0). y'' = 12x - 18 = 0 ⇒ inflection at x = 3/2, y = 9/2.",
+    "explanationAr": "[المصدر: TestBank 3 · سؤال 68] `y' = 6(x - 1)(x - 2) = 0` ← عند `x = 1` عظمى محلية `(1, 5)` وعند `x = 2` صغرى محلية `(2, 4)`. و`y'' = 12x - 18 = 0` ← نقطة الانقلاب (**Inflection Point**) عند `(3/2, 9/2)`.",
+    "explanationEn": "[Source: TestBank 3 · Q68] y' = 6x² - 18x + 12 = 6(x - 1)(x - 2) = 0 ⇒ x = 1 (y = 5, local max since y''(1) = -6 < 0) and x = 2 (y = 4, local min since y''(2) = 6 > 0). y'' = 12x - 18 = 0 ⇒ inflection at x = 3/2, y = 9/2."
+  },
+  {
+    "id": "mat114-tut12-q11",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the points are collinear: (2, 1), (0, 2), (4, 0)",
+    "options": [
+      "Collinear",
+      "Not collinear"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Collinear",
+    "explanation": "[Source: Tutorial 1–2 · Q11, Slide 13] m(P₁P₂) = (2 - 1)/(0 - 2) = -1/2 and m(P₂P₃) = (0 - 2)/(4 - 0) = -2/4 = -1/2. Equal slopes through a shared point confirm the three points are collinear.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 11، شريحة 13] ميل `P₁P₂` يساوي `(2 - 1)/(0 - 2) = -1/2` وميل `P₂P₃` يساوي `(0 - 2)/(4 - 0) = -1/2`. نفس الميل ونقطة مشتركة إذن على استقامة واحدة (**Collinear**).",
+    "explanationEn": "[Source: Tutorial 1–2 · Q11, Slide 13] m(P₁P₂) = (2 - 1)/(0 - 2) = -1/2 and m(P₂P₃) = (0 - 2)/(4 - 0) = -2/4 = -1/2. Equal slopes through a shared point confirm the three points are collinear."
+  },
+  {
+    "id": "mat114-tut12-q12",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the points are collinear: (3, 1), (4, 4), (5, 8)",
+    "options": [
+      "Collinear",
+      "Not collinear"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Not collinear",
+    "explanation": "[Source: Tutorial 1–2 · Q12, Slide 13] m(P₁P₂) = (4 - 1)/(4 - 3) = 3, whereas m(P₂P₃) = (8 - 4)/(5 - 4) = 4. Since 3 ≠ 4, the points are not collinear.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 12، شريحة 13] `m₁ = (4 - 1)/(4 - 3) = 3` بينما `m₂ = (8 - 4)/(5 - 4) = 4`. الميلين مختلفين إذن **Not collinear**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q12, Slide 13] m(P₁P₂) = (4 - 1)/(4 - 3) = 3, whereas m(P₂P₃) = (8 - 4)/(5 - 4) = 4. Since 3 ≠ 4, the points are not collinear."
+  },
+  {
+    "id": "mat114-tut12-q13",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the points are collinear: (4, 1), (3, 2), (1, 3)",
+    "options": [
+      "Collinear",
+      "Not collinear"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Not collinear",
+    "explanation": "[Source: Tutorial 1–2 · Q13, Slide 13] m(P₁P₂) = (2 - 1)/(3 - 4) = -1, while m(P₂P₃) = (3 - 2)/(1 - 3) = -1/2. Since -1 ≠ -1/2, the points are not collinear.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 13، شريحة 13] `m₁ = (2 - 1)/(3 - 4) = -1` و`m₂ = (3 - 2)/(1 - 3) = -1/2` — غير متساويين إذن **Not collinear**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q13, Slide 13] m(P₁P₂) = (2 - 1)/(3 - 4) = -1, while m(P₂P₃) = (3 - 2)/(1 - 3) = -1/2. Since -1 ≠ -1/2, the points are not collinear."
+  },
+  {
+    "id": "mat114-tut12-q14",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the points are collinear: (1, 2), (2, 5), (4, 8)",
+    "options": [
+      "Collinear",
+      "Not collinear"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Not collinear",
+    "explanation": "[Source: Tutorial 1–2 · Q14, Slide 13] m(P₁P₂) = (5 - 2)/(2 - 1) = 3, while m(P₂P₃) = (8 - 5)/(4 - 2) = 3/2. Since 3 ≠ 3/2, they are not collinear.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 14، شريحة 13] `m₁ = 3/1 = 3` بينما `m₂ = 3/2` — مختلفين إذن **Not collinear**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q14, Slide 13] m(P₁P₂) = (5 - 2)/(2 - 1) = 3, while m(P₂P₃) = (8 - 5)/(4 - 2) = 3/2. Since 3 ≠ 3/2, they are not collinear."
+  },
+  {
+    "id": "mat114-tut12-q23",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: y = 3(x - 1) + 2 and y = 3(x + 4) - 1",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Parallel",
+    "explanation": "[Source: Tutorial 1–2 · Q23, Slide 17] Both lines are in point-slope form with m₁ = 3 and m₂ = 3 (distinct intercepts -1 and 11), so L₁ ∥ L₂.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 23، شريحة 17] `m₁ = 3` و `m₂ = 3` (نفس الميل مع اختلاف المقطع)، إذن **Parallel**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q23, Slide 17] Both lines are in point-slope form with m₁ = 3 and m₂ = 3 (distinct intercepts -1 and 11), so L₁ ∥ L₂."
+  },
+  {
+    "id": "mat114-tut12-q24",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: y = 2(x - 3) + 1 and y = 4(x - 3) + 1",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: Tutorial 1–2 · Q24, Slide 17] m₁ = 2 and m₂ = 4. Neither equal nor negative reciprocals (m₁·m₂ = 8 ≠ -1), so neither.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 24، شريحة 17] `m₁ = 2` و `m₂ = 4` — لا متساويين ولا حاصل ضربهم `-1`، إذن **Neither**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q24, Slide 17] m₁ = 2 and m₂ = 4. Neither equal nor negative reciprocals (m₁·m₂ = 8 ≠ -1), so neither."
+  },
+  {
+    "id": "mat114-tut12-q25",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: y = -2(x + 1) - 1 and y = (1/2)(x - 2) + 3",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Perpendicular",
+    "explanation": "[Source: Tutorial 1–2 · Q25, Slide 17] m₁ = -2 and m₂ = 1/2. Since m₁·m₂ = (-2)(1/2) = -1, L₁ ⊥ L₂.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 25، شريحة 17] `m₁ = -2` و `m₂ = 1/2` ← حاصل ضربهم `-1` إذن **Perpendicular**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q25, Slide 17] m₁ = -2 and m₂ = 1/2. Since m₁·m₂ = (-2)(1/2) = -1, L₁ ⊥ L₂."
+  },
+  {
+    "id": "mat114-tut12-q26",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: y = 2x - 1 and y = -2x + 2",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: Tutorial 1–2 · Q26, Slide 17] m₁ = 2 and m₂ = -2. Watch out: m₁·m₂ = -4 ≠ -1 (opposite signs alone are NOT perpendicular!), so neither.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 26، شريحة 17] فخ! `m₁ = 2` و `m₂ = -2` حاصل ضربهم `-4` مش `-1` (تغيير الإشارة لوحده مش تعامد!)، إذن **Neither**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q26, Slide 17] m₁ = 2 and m₂ = -2. Watch out: m₁·m₂ = -4 ≠ -1 (opposite signs alone are NOT perpendicular!), so neither."
+  },
+  {
+    "id": "mat114-tut12-q27",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: y = 3x + 1 and y = -(1/3)x + 2",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Perpendicular",
+    "explanation": "[Source: Tutorial 1–2 · Q27, Slide 17] m₁ = 3 and m₂ = -1/3. Since m₁·m₂ = -1, the lines are perpendicular.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 27، شريحة 17] `m₁ = 3` و `m₂ = -1/3` ← حاصل ضربهم `-1` إذن **Perpendicular**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q27, Slide 17] m₁ = 3 and m₂ = -1/3. Since m₁·m₂ = -1, the lines are perpendicular."
+  },
+  {
+    "id": "mat114-tut12-q28",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Determine if the lines are parallel, perpendicular, or neither: x + 2y = 1 and 2x + 4y = 3",
+    "options": [
+      "Parallel",
+      "Perpendicular",
+      "Neither"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Parallel",
+    "explanation": "[Source: Tutorial 1–2 · Q28, Slide 17] Both lines simplify to slope m₁ = m₂ = -1/2 with different y-intercepts (1/2 vs 3/4), so they are parallel.",
+    "explanationAr": "[المصدر: Tutorial 1–2 · سؤال 28، شريحة 17] ميل الأول `-1/2` وميل التاني `-2/4 = -1/2` مع اختلاف الحد المطلق، إذن **Parallel**.",
+    "explanationEn": "[Source: Tutorial 1–2 · Q28, Slide 17] Both lines simplify to slope m₁ = m₂ = -1/2 with different y-intercepts (1/2 vs 3/4), so they are parallel."
+  },
+  {
+    "id": "mat114-tut3-q01",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Identify the given function as polynomial, rational, both, or neither: f(x) = x³ - 4x + 1",
+    "options": [
+      "Polynomial",
+      "Rational",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Both",
+    "explanation": "[Source: Tutorial 3 · Slide 2] f(x) = x³ - 4x + 1 is a polynomial, and EVERY polynomial is also a rational function (written as p(x)/1). Hence Both.",
+    "explanationAr": "[المصدر: Tutorial 3 · شريحة 2] خد بالك من فخ الدكتور! `x³ - 4x + 1` هي **Polynomial**، وكل **Polynomial** تُعتبر كمان **Rational Function** مقامها `1` — إذن الإجابة **Both**.",
+    "explanationEn": "[Source: Tutorial 3 · Slide 2] f(x) = x³ - 4x + 1 is a polynomial, and EVERY polynomial is also a rational function (written as p(x)/1). Hence Both."
+  },
+  {
+    "id": "mat114-tut3-q02",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Identify the given function as polynomial, rational, both, or neither: f(x) = (x³ + 4x - 1) / (x⁴ - 1)",
+    "options": [
+      "Polynomial",
+      "Rational",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Rational",
+    "explanation": "[Source: Tutorial 3 · Slide 2] It is a ratio of two polynomials with non-constant denominator x⁴ - 1, so it is a rational function (not a polynomial).",
+    "explanationAr": "[المصدر: Tutorial 3 · شريحة 2] قسمة كثيرتي حدود مع وجود متغير في المقام (`x⁴ - 1`) ← إذن **Rational** فقط.",
+    "explanationEn": "[Source: Tutorial 3 · Slide 2] It is a ratio of two polynomials with non-constant denominator x⁴ - 1, so it is a rational function (not a polynomial)."
+  },
+  {
+    "id": "mat114-tut3-q03",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Identify the given function as polynomial, rational, both, or neither: f(x) = (x² + 2x - 1) / (x + 1)",
+    "options": [
+      "Polynomial",
+      "Rational",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Rational",
+    "explanation": "[Source: Tutorial 3 · Slide 2] Ratio of two polynomials where (x + 1) does not divide the numerator evenly, so it is strictly rational.",
+    "explanationAr": "[المصدر: Tutorial 3 · شريحة 2] نسبة بين كثيرتي حدود والمقام `(x + 1)` لا يُختصر ← إذن **Rational** فقط.",
+    "explanationEn": "[Source: Tutorial 3 · Slide 2] Ratio of two polynomials where (x + 1) does not divide the numerator evenly, so it is strictly rational."
+  },
+  {
+    "id": "mat114-tut3-q04",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "lab-assignment",
+    "question": "Identify the given function as polynomial, rational, both, or neither: f(x) = √(x² + 1)",
+    "options": [
+      "Polynomial",
+      "Rational",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Neither",
+    "explanation": "[Source: Tutorial 3 · Slide 2] Because of the square root (fractional exponent 1/2), f(x) is an algebraic function that is neither a polynomial nor a rational function.",
+    "explanationAr": "[المصدر: Tutorial 3 · شريحة 2] وجود الجذر التربيعي (أس كسري `1/2`) يخلّيها دالة جبرية (**Algebraic**) وليست كثيرة حدود ولا نسبية ← إذن **Neither**.",
+    "explanationEn": "[Source: Tutorial 3 · Slide 2] Because of the square root (fractional exponent 1/2), f(x) is an algebraic function that is neither a polynomial nor a rational function."
+  }
+]

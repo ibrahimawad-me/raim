@@ -1,1 +1,1961 @@
-[]
+[
+  {
+    "id": "mat114-lec-1",
+    "subjectId": "mat114",
+    "number": 1,
+    "title": "Lecture 1 · Real Numbers, Inequalities, Absolute Value & Distance",
+    "summary": "Real number classification, interval notation, linear/quadratic/rational inequalities, absolute value distance interpretation, and the Cartesian distance formula.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 14,
+    "relatedDeck": "Doctor's Bank · TestBank 1",
+    "masriTitle": "المحاضرة ١ · الأعداد الحقيقية والمتباينات والقيمة المطلقة والمسافة",
+    "masriSummary": "تصنيف الأعداد الحقيقية، الفترات، حل المتباينات الخطية والتربيعية والكسرية بجدول الإشارة، القيمة المطلقة كمسافة، وقانون المسافة بين نقطتين.",
+    "examTraps": [
+      "القسمة أو الضرب في عدد سالب بتقلب علامة المتباينة فورًا (`<` تبقى `>` و `≤` تبقى `≥`) — نسيان القلب بيضيع السؤال في ثانية.",
+      "في المتباينة الكسرية زي `(x + 2)/(x - 4) ≥ 0` **ممنوع** تضرب الطرفين في `(x - 4)` لأننا مش عارفين إشارته! لازم جدول إشارة (**Sign Chart**)، وأصفار المقام دايمًا قوسها مفتوح `)`.",
+      "أقواس `∞` و `-∞` دايمًا مفتوحة `(` أو `)` — عمرها ما بتبقى مقفولة `[`.",
+      "المتباينة `|x - a| < r` بتتفك فترة محصورة `-r < x - a < r`، أما `|x - a| > r` فتتفك اتحاد فترتين برّة."
+    ],
+    "sections": [
+      {
+        "id": "mat114-1-1",
+        "number": "1.1",
+        "title": "Real Numbers, Intervals & Inequalities",
+        "masriTitle": "الأعداد الحقيقية والفترات والمتباينات",
+        "guidingQuestion": "How do rational vs. irrational numbers, open/closed intervals, and sign charts work?",
+        "masriGuidingQuestion": "إيه الفرق بين العدد النسبي وغير النسبي، وإزاي تحل أي متباينة بجدول الإشارة من غير غلطة؟",
+        "content": "Rational numbers have the form p/q (q ≠ 0) with terminating or repeating decimals; irrational numbers never terminate or repeat. Intervals describe solution sets of inequalities: closed [a, b] includes endpoints, while open (a, b) excludes them.",
+        "masriContent": "**Rational Numbers** هي أي عدد يتكتب `p/q` (`q ≠ 0`) وكسره العشري منتهي أو دوري؛ أما **Irrational Numbers** فكسرها لا ينتهي ولا يتكرر. والفترات (**Intervals**) هي طريقة كتابة حل المتباينة: `[a, b]` مقفولة (تضم الأطراف) و `(a, b)` مفتوحة (لا تضم الأطراف).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Absolute Value as Distance on the Number Line",
+            "masriTitle": "النموذج الذهني: القيمة المطلقة = مسافة على خط الأعداد",
+            "body": "Think of |x - a| simply as the distance between x and a on the real line. Saying |x - 2| < 5 literally means 'all points x within distance 5 of 2', which immediately lands you in (-3, 7) without memorizing blind rules.\n\nFor polynomial or rational inequalities like (x - 8)(x + 5) > 0 or (x + 2)/(x - 4) ≥ 0, move everything to one side so the other side is 0, locate all zeros of numerator and denominator, and test the sign on each sub-interval.",
+            "masriBody": "تخيّل `|x - a|` ببساطة على إنها **المسافة** بين `x` و `a` على خط الأعداد. لما أقولك `|x - 2| < 5` معناها كل النقط اللي تبعد عن `2` أقل من `5` وحدات — يعني من `2 - 5 = -3` لحد `2 + 5 = 7` فورًا!\n\nأما في المتباينات التربيعية أو الكسرية زي `(x + 2)/(x - 4) ≥ 0`، صفّر الطرف اليمين، هات أصفار البسط والمقام، واعمل **Sign Chart** (جدول إشارة) مع استبعاد أصفار المقام دايمًا.",
+            "keyTakeaway": "Never multiply an inequality by a variable expression of unknown sign; compare against 0 and use a sign chart.",
+            "masriKeyTakeaway": "أوعى تضرب متباينة في مقدار فيه `x` مش عارف إشارته — صفّر طرف واستخدم **Sign Chart** دايمًا."
+          },
+          {
+            "type": "formula",
+            "title": "Absolute Value, Triangle Inequality & Distance Formula",
+            "masriTitle": "القيمة المطلقة ومتباينة المثلث وقانون المسافة",
+            "masriNote": "استخدم `|a - b|` للمسافة في بُعد واحد، وقانون المسافة الجذري للمسافة في المستوى الديكارتي (**Cartesian Plane**).",
+            "latex": "|x - a| < r \\iff a - r < x < a + r, \\qquad d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+            "symbols": [
+              {
+                "symbol": "|a + b| \\le |a| + |b|",
+                "meaning": "Triangle inequality for all real a, b",
+                "masriMeaning": "متباينة المثلث (**Triangle Inequality**) لأي عددين حقيقيين"
+              },
+              {
+                "symbol": "d",
+                "meaning": "Euclidean distance between (x₁, y₁) and (x₂, y₂)",
+                "masriMeaning": "المسافة بين نقطتين `(x₁, y₁)` و `(x₂, y₂)` في المستوى"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Inequality Solver Picker",
+            "masriTitle": "دليل اختيار طريقة حل المتباينة",
+            "headers": [
+              "Inequality Type",
+              "Method",
+              "Watch Out For"
+            ],
+            "masriHeaders": [
+              "نوع المتباينة",
+              "طريقة الحل",
+              "خلي بالك من الفخ ده"
+            ],
+            "rows": [
+              [
+                "Linear (e.g., -12x + 10 ≥ -11x + 2)",
+                "Isolate x directly",
+                "Flip the inequality sign when dividing by a negative"
+              ],
+              [
+                "Two-sided (1 ≤ 2 - 3x < 6)",
+                "Apply every operation to all 3 parts",
+                "Dividing by -3 flips BOTH inequality symbols"
+              ],
+              [
+                "Quadratic / Rational (≥ 0 or < 0)",
+                "Move to 0, factor, build sign chart",
+                "Denominator zeros are ALWAYS open parentheses"
+              ],
+              [
+                "Absolute value |x + 5| < 2",
+                "Rewrite as -2 < x + 5 < 2",
+                "If > instead of <, split into two outer rays"
+              ]
+            ],
+            "masriRows": [
+              [
+                "خطية (`-12x + 10 ≥ -11x + 2`)",
+                "افصل `x` في طرف",
+                "اقلب العلامة فورًا لما تقسم على سالب"
+              ],
+              [
+                "ذات طرفين (`1 ≤ 2 - 3x < 6`)",
+                "نفّذ نفس العملية على الـ 3 أطراف",
+                "القسمة على `-3` بتقلب العلامتين سوا"
+              ],
+              [
+                "تربيعية أو كسرية",
+                "صفّر طرف، حلل، واعمل **Sign Chart**",
+                "أصفار المقام دايمًا قوسها مفتوح `)` حتى مع `≥`"
+              ],
+              [
+                "قيمة مطلقة `|x + 5| < 2`",
+                "فكها `-2 < x + 5 < 2`",
+                "لو كانت `>` بتبقى اتحاد فترتين برّة"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-1-2",
+        "number": "1.2",
+        "title": "Worked Walkthroughs (Lecture 1 & Tutorial 1–2)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (محاضرة ١ وتوتوريال ١–٢)",
+        "content": "Solve each problem cold before revealing the solution.",
+        "masriContent": "حاول تحل كل مسألة بإيدك الأول قبل ما تفتح الخطوات.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Rational Inequality with Sign Chart (Tutorial 1–2, Q5)",
+            "masriTitle": "متباينة كسرية بجدول الإشارة (توتوريال ١–٢، سؤال 5)",
+            "problem": "Solve the inequality (x + 2) / (x - 4) ≥ 0 and write the solution in interval notation.",
+            "masriProblem": "حل المتباينة `(x + 2) / (x - 4) ≥ 0` واكتب الحل بصيغة الفترات (**Interval Notation**).",
+            "steps": [
+              "Do NOT multiply by (x - 4). Right-hand side is already 0.",
+              "Find critical points: numerator zero x = -2 (included because of ≥), denominator zero x = 4 (EXCLUDED because division by 0 is undefined).",
+              "Test sign on (-∞, -2): (-)/(-) = (+). Test on (-2, 4): (+)/(-) = (-). Test on (4, ∞): (+)/(+) = (+).",
+              "Pick the ≥ 0 intervals, keeping -2 closed and 4 open: (-∞, -2] ∪ (4, ∞)."
+            ],
+            "masriSteps": [
+              "ممنوع نضرب في `(x - 4)`. الطرف اليمين صفر جاهز.",
+              "نجيب النقط الحرجة: صفر البسط `x = -2` (مقفول عشان `≥`)، وصفر المقام `x = 4` (مفتوح دايمًا عشان المقام ممنوع يبقى صفر).",
+              "نختبر الإشارة: على `(-∞, -2)` الناتج `(-)/(-) = (+)`؛ على `(-2, 4)` الناتج `(+)/(-) = (-)`؛ على `(4, ∞)` الناتج `(+)/(+) = (+)`.",
+              "ناخد الفترات الموجبة مع قوس مقفول عند `-2` ومفتوح عند `4`: `(-∞, -2] ∪ (4, ∞)`."
+            ],
+            "finalAnswer": "x ∈ (-∞, -2] ∪ (4, ∞)",
+            "masriFinalAnswer": "`x ∈ (-∞, -2] ∪ (4, ∞)`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Two-Sided Inequality with Negative Coefficient (Tutorial 1–2, Q3)",
+            "masriTitle": "متباينة مزدوجة بمعامل سالب (توتوريال ١–٢، سؤال 3)",
+            "problem": "Solve 1 ≤ 2 - 3x < 6.",
+            "masriProblem": "حل المتباينة `1 ≤ 2 - 3x < 6`.",
+            "steps": [
+              "Subtract 2 from all three parts: -1 ≤ -3x < 4.",
+              "Divide all three parts by -3 and FLIP both inequality signs: 1/3 ≥ x > -4/3.",
+              "Rewrite in ascending order: -4/3 < x ≤ 1/3, i.e., (-4/3, 1/3]."
+            ],
+            "masriSteps": [
+              "نطرح `2` من الـ 3 أطراف: `-1 ≤ -3x < 4`.",
+              "نقسم الـ 3 أطراف على `-3` ونقلب العلامتين: `1/3 ≥ x > -4/3`.",
+              "نرتبها من الصغير للكبير: `-4/3 < x ≤ 1/3`، يعني `(-4/3, 1/3]`."
+            ],
+            "finalAnswer": "x ∈ (-4/3, 1/3]",
+            "masriFinalAnswer": "`x ∈ (-4/3, 1/3]`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 1 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ١",
+            "items": [
+              "Writing [-4, ∞) or (-∞, 4] when dividing by -1 without reversing ≤ to ≥.",
+              "Closing the bracket at a denominator zero in rational inequalities.",
+              "Confusing |x - 2| < 5 with x - 2 < 5 (forgetting the lower bound -5 < x - 2)."
+            ],
+            "masriItems": [
+              "نسيان قلب علامة المتباينة عند القسمة على عدد سالب.",
+              "قفل القوس `[` عند صفر المقام في المتباينات الكسرية (صفر المقام دايمًا مفتوح!).",
+              "نسيان الطرف السالب عند فك `|x - 2| < 5` (لازم `-5 < x - 2 < 5`)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 1",
+            "masriTitle": "اختبار سريع · المحاضرة ١",
+            "items": [
+              {
+                "question": "Solve |x + 5| < 2 in interval notation.",
+                "masriQuestion": "حل المتباينة `|x + 5| < 2` بصيغة الفترات.",
+                "answer": "(-7, -3)",
+                "masriAnswer": "`(-7, -3)`",
+                "explanation": "-2 < x + 5 < 2 ⇒ subtract 5 from all parts ⇒ -7 < x < -3.",
+                "masriExplanation": "نفكها `-2 < x + 5 < 2` ← نطرح `5` ← `-7 < x < -3`."
+              },
+              {
+                "question": "Find the distance between (1, 2) and (3, 4).",
+                "masriQuestion": "احسب المسافة بين النقطتين `(1, 2)` و `(3, 4)`.",
+                "answer": "2√2 (or √8)",
+                "masriAnswer": "`2√2` (أو `√8`)",
+                "explanation": "d = √((3 - 1)² + (4 - 2)²) = √(4 + 4) = √8 = 2√2.",
+                "masriExplanation": "`d = √((3 - 1)² + (4 - 2)²) = √(4 + 4) = √8 = 2√2`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-2",
+    "subjectId": "mat114",
+    "number": 2,
+    "title": "Lecture 2 · Slope, Collinearity, Line Equations, Parallel & Perpendicular Lines",
+    "summary": "Slope formula, horizontal vs. vertical lines, testing collinearity, point-slope and slope-intercept equations, and parallel/perpendicular slope criteria.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 12,
+    "relatedDeck": "Doctor's Bank · TestBank 1",
+    "masriTitle": "المحاضرة ٢ · الميل والاستقامة ومعادلات الخط المستقيم والتوازي والتعامد",
+    "masriSummary": "حساب الميل، الفرق بين الخط الأفقي والرأسي، إثبات استقامة 3 نقط، صيغ معادلة الخط المستقيم، وشروط التوازي والتعامد.",
+    "examTraps": [
+      "الخط الأفقي `y = c` ميله **صفر** (`m = 0`)؛ أما الخط الرأسي `x = c` فميله **Undefined** — والخطين دول متعامدين على بعض! (مثلاً العمودي على `y = 1` عند `(0, -1)` هو `x = 0`).",
+      "ميلين عكس الإشارة زي `2` و `-2` مش متعامدين! شرط التعامد **Perpendicular** هو `m₁ · m₂ = -1` (يعني تقلب الكسر وتغيّر الإشارة سوا).",
+      "لما تجيب الميل من معادلة `Ax + By = C` لازم تعزل `y` الأول: `m = -A/B` (أوعى تاخد `A` مباشرةً!)."
+    ],
+    "sections": [
+      {
+        "id": "mat114-2-1",
+        "number": "2.1",
+        "title": "Slope, Line Forms & Parallel/Perpendicular Criteria",
+        "masriTitle": "الميل وصيغ المعادلات وشروط التوازي والتعامد",
+        "content": "Slope measures rise over run. Any nonvertical line is uniquely fixed by its slope and one point (point-slope form) or its slope and y-intercept (slope-intercept form).",
+        "masriContent": "الميل (**Slope**) بيقيس معدل التغيّر الرأسي على الأفقي. أي خط غير رأسي بيتحدد بمعرفة ميله ونقطة عليه (**Point-Slope**) أو ميله والمقطع الصادي (**Slope-Intercept**).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Slope as Direction Fingerprint",
+            "masriTitle": "النموذج الذهني: الميل هو بصمة اتجاه الخط",
+            "body": "Two nonvertical lines travel in the exact same direction (parallel) iff they share the same slope. They meet at 90° (perpendicular) iff one slope is the negative reciprocal of the other (m₁·m₂ = -1). Three points P₁, P₂, P₃ are collinear iff the slope from P₁ to P₂ equals the slope from P₂ to P₃.",
+            "masriBody": "خطين غير رأسيين يبقوا متوازيين (**Parallel**) لو ليهم نفس الميل بالظبط (`m₁ = m₂`). ويبقوا متعامدين (**Perpendicular**) لو حاصل ضرب ميلهم `-1` (يعني واحد مقلوب التاني بعكس الإشارة). وتلات نقط يبقوا على استقامة واحدة (**Collinear**) لو ميل أول نقطتين يساوي ميل تاني نقطتين.",
+            "keyTakeaway": "Always solve Ax + By = C for y first before reading slope m = -A/B and y-intercept b = C/B.",
+            "masriKeyTakeaway": "دايمًا افصل `y` لوحدها من `Ax + By = C` قبل ما تقرأ الميل `m = -A/B` والمقطع `b = C/B`."
+          },
+          {
+            "type": "formula",
+            "title": "Slope, Point-Slope, Slope-Intercept & Perpendicularity",
+            "masriTitle": "قوانين الميل ومعادلة المستقيم والتوازي والتعامد",
+            "masriNote": "في الامتحان: للخط الموازي خد نفس `m`، وللخط العمودي خد `-1/m`، وعوّض في `y = m(x - x₀) + y₀`.",
+            "latex": "m = \\frac{y_2 - y_1}{x_2 - x_1}, \\quad y - y_0 = m(x - x_0), \\quad y = mx + b, \\quad L_1 \\perp L_2 \\iff m_1 m_2 = -1",
+            "symbols": [
+              {
+                "symbol": "m",
+                "meaning": "Slope (0 if horizontal, undefined if vertical)",
+                "masriMeaning": "الميل (`0` للأفقي، `Undefined` للرأسي)"
+              },
+              {
+                "symbol": "b",
+                "meaning": "y-intercept where x = 0",
+                "masriMeaning": "المقطع الصادي (**y-intercept** عند `x = 0`)"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Line Relationship Quick Check",
+            "masriTitle": "اختبار سريع لعلاقة خطين",
+            "headers": [
+              "Slopes m₁, m₂",
+              "Relationship",
+              "Special Case"
+            ],
+            "masriHeaders": [
+              "الميلين `m₁, m₂`",
+              "العلاقة بين الخطين",
+              "حالة خاصة"
+            ],
+            "rows": [
+              [
+                "m₁ = m₂ (and b₁ ≠ b₂)",
+                "Parallel (L₁ ∥ L₂)",
+                "Any two vertical lines x = a, x = b are parallel"
+              ],
+              [
+                "m₁ · m₂ = -1",
+                "Perpendicular (L₁ ⊥ L₂)",
+                "Any horizontal line (y = c) ⊥ any vertical line (x = k)"
+              ],
+              [
+                "Otherwise",
+                "Neither",
+                "e.g., m₁ = 2 and m₂ = -2 ⇒ m₁m₂ = -4 ≠ -1 (Neither!)"
+              ]
+            ],
+            "masriRows": [
+              [
+                "`m₁ = m₂` مع `b₁ ≠ b₂`",
+                "متوازيان (**Parallel**)",
+                "أي خطين رأسيين `x = a, x = b` متوازيان"
+              ],
+              [
+                "`m₁ · m₂ = -1`",
+                "متعامدان (**Perpendicular**)",
+                "أي خط أفقي `y = c` عمودي على أي خط رأسي `x = k`"
+              ],
+              [
+                "غير ذلك",
+                "لا متوازيان ولا متعامدان (**Neither**)",
+                "زي `m₁ = 2` و `m₂ = -2` ← حاصل الضرب `-4` مش `-1`!"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-2-2",
+        "number": "2.2",
+        "title": "Worked Walkthroughs (Lecture 2 & Tutorial 1–2)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (محاضرة ٢ وتوتوريال ١–٢)",
+        "content": "Classic line problems directly from Dr. Ahmed Salah's Lecture 2 and Tutorial 1–2.",
+        "masriContent": "مسائل مباشرة من محاضرة ٢ وتوتوريال ١–٢.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Perpendicular Line Through a Given Point (Lecture 2, Ex. 1.14)",
+            "masriTitle": "معادلة خط عمودي على خط معطى (محاضرة ٢، مثال 1.14)",
+            "problem": "Find an equation of the line perpendicular to y = -2x + 4 passing through (1, 2).",
+            "masriProblem": "أوجد معادلة الخط العمودي على `y = -2x + 4` والمار بالنقطة `(1, 2)`.",
+            "steps": [
+              "Read the given slope: m₁ = -2.",
+              "Compute the perpendicular slope: m₂ = -1 / m₁ = -1 / (-2) = 1/2.",
+              "Apply point-slope form at (1, 2): y - 2 = (1/2)(x - 1) ⇒ y = (1/2)x + 3/2."
+            ],
+            "masriSteps": [
+              "نقرأ ميل الخط المعطى: `m₁ = -2`.",
+              "نجيب ميل العمودي: `m₂ = -1 / (-2) = 1/2`.",
+              "نعوض في صيغة النقطة والميل عند `(1, 2)`: `y - 2 = (1/2)(x - 1)` ← `y = (1/2)x + 3/2`."
+            ],
+            "finalAnswer": "y = (1/2)x + 3/2",
+            "masriFinalAnswer": "`y = (1/2)x + 3/2`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Horizontal Line Special Case (Tutorial 1–2, Q32 & Lecture 7)",
+            "masriTitle": "حالة الخط الأفقي `y = 1` (توتوريال ١–٢ سؤال 32 ومحاضرة 7)",
+            "problem": "Find equations of the lines through (0, -1) that are (a) parallel and (b) perpendicular to y = 1.",
+            "masriProblem": "أوجد معادلة الخط المار بالنقطة `(0, -1)` ويكون (a) موازيًا لـ `y = 1` و(b) عموديًا عليه.",
+            "steps": [
+              "Recognize y = 1 as a horizontal line (slope m = 0).",
+              "(a) Parallel line is also horizontal through (0, -1): y = -1.",
+              "(b) Perpendicular line must be vertical through (0, -1): x = 0 (the y-axis)."
+            ],
+            "masriSteps": [
+              "الخط `y = 1` خط أفقي (**Horizontal Line**) ميله صفر.",
+              "(a) الموازي له يبقى خط أفقي برضه بيمر بـ `(0, -1)` إذن معادلته `y = -1`.",
+              "(b) العمودي عليه يبقى خط رأسي (**Vertical Line**) بيمر بـ `(0, -1)` إذن معادلته `x = 0` (محور `y`)."
+            ],
+            "finalAnswer": "(a) y = -1,  (b) x = 0",
+            "masriFinalAnswer": "(a) `y = -1`، (b) `x = 0`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 2 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٢",
+            "items": [
+              "Confusing m = 0 (horizontal, Δy = 0) with m = Undefined (vertical, Δx = 0).",
+              "Reading the coefficient of x in 4x + 5y = 18 as slope 4 instead of -4/5.",
+              "Assuming opposite-sign slopes like 2 and -2 are perpendicular."
+            ],
+            "masriItems": [
+              "الخلط بين `m = 0` (أفقي `Δy = 0`) و `Undefined` (رأسي `Δx = 0`).",
+              "قراءة معامل `x` في `4x + 5y = 18` كأنه الميل `4` بدل ما تقسم وتجيب `-4/5`.",
+              "الافتراض إن `2` و `-2` متعامدين (لازم مقلوب وعكس إشارة: `m₁m₂ = -1`)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 2",
+            "masriTitle": "اختبار سريع · المحاضرة ٢",
+            "items": [
+              {
+                "question": "Are the points (1, 2), (3, 10), and (4, 14) collinear?",
+                "masriQuestion": "هل النقط `(1, 2)` و `(3, 10)` و `(4, 14)` على استقامة واحدة (**Collinear**)؟",
+                "answer": "Yes (collinear)",
+                "masriAnswer": "نعم (**Collinear**)",
+                "explanation": "m₁ = (10 - 2)/(3 - 1) = 4 and m₂ = (14 - 10)/(4 - 3) = 4. Equal slopes confirm collinearity.",
+                "masriExplanation": "`m₁ = (10 - 2)/(3 - 1) = 4` و `m₂ = (14 - 10)/(4 - 3) = 4` — نفس الميل."
+              },
+              {
+                "question": "What are the slope and y-intercept of x + 3y = -3?",
+                "masriQuestion": "ما هو الميل والمقطع الصادي للخط `x + 3y = -3`؟",
+                "answer": "m = -1/3, b = -1",
+                "masriAnswer": "`m = -1/3` و `b = -1`",
+                "explanation": "3y = -x - 3 ⇒ y = -(1/3)x - 1.",
+                "masriExplanation": "نعزل `y`: `3y = -x - 3` ← `y = -(1/3)x - 1`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-3",
+    "subjectId": "mat114",
+    "number": 3,
+    "title": "Lecture 3 · Functions, Domain & Range, Polynomials, Rationals & Zeros",
+    "summary": "Function definition, Vertical Line Test, domain restrictions (denominators and even roots), polynomials vs. rational functions, intercepts, quadratic formula, and Factor Theorem.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 15,
+    "relatedDeck": "Doctor's Bank · TestBank 1",
+    "masriTitle": "المحاضرة ٣ · الدوال والمجال والمدى وكثيرات الحدود والدوال النسبية والأصفار",
+    "masriSummary": "تعريف الدالة، اختبار الخط الرأسي، قواعد إيجاد المجال (المقامات والجذور الزوجية)، كثيرات الحدود والدوال النسبية، التقاطعات مع المحاور، ونظرية العوامل.",
+    "examTraps": [
+      "كل كثيرة حدود (**Polynomial**) زي `x³ - 4x + 1` هي في نفس الوقت دالة نسبية (**Rational**) مقامها `1` — في سؤال التصنيف الإجابة **Both**!",
+      "الجذر التربيعي دايمًا بيرجع قيمة غير سالبة فقط: `√9 = 3` (مش `±3`!) و `√(x²) = |x|`.",
+      "لو الجذر التربيعي في المقام زي `1/√(9 - x²)` الشرط يبقى `9 - x² > 0` (أكبر **تمامًا** من صفر من غير يساوي!).",
+      "الجذر التكعيبي (أو أي جذر فردي) مجاله كل الأعداد الحقيقية `ℝ` — بيقبل السالب عادي."
+    ],
+    "sections": [
+      {
+        "id": "mat114-3-1",
+        "number": "3.1",
+        "title": "Functions, Vertical Line Test & Domain Rules",
+        "masriTitle": "الدوال واختبار الخط الرأسي وقواعد المجال",
+        "content": "A function assigns exactly one output y to each input x (Vertical Line Test). Natural domain excludes values that make denominators zero or even-root radicands negative.",
+        "masriContent": "الدالة (**Function**) بتربط كل قيمة لـ `x` بقيمة واحدة بس لـ `y` (**Vertical Line Test**). والـ **Domain** الطبيعي هو كل الأعداد الحقيقية ما عدا القيم اللي تصفّر المقام أو تخلي تحت الجذر الزوجي سالب.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Two Golden Domain Guards",
+            "masriTitle": "النموذج الذهني: حارسان للمجال في كثيرات الحدود والجذور",
+            "body": "When finding the domain of any algebraic expression, scan for just two danger zones: (1) any denominator must be ≠ 0, and (2) anything inside an even root (√, ⁴√) must be ≥ 0 (or strictly > 0 if that root sits in a denominator). Combine all active guards with intersection (∩).",
+            "masriBody": "لما يطلب منك **Domain** لأي دالة جبرية، دور على حاجتين بس: (1) أي مقام لازم `≠ 0`، و(2) أي حاجة تحت جذر زوجي لازم `≥ 0` (ولو الجذر في المقام يبقى `> 0` بس). وبعدين خد تقاطع (**Intersection**) كل الشروط مع بعض.",
+            "keyTakeaway": "Polynomials have domain (-∞, ∞) and are also rational functions; roots in denominators demand strict > 0.",
+            "masriKeyTakeaway": "كثيرات الحدود مجالها `ℝ` وتُعتبر دوال نسبية كمان؛ وأي جذر زوجي في المقام شرطه `> 0` بدون يساوي."
+          },
+          {
+            "type": "formula",
+            "title": "Quadratic Formula & Factor Theorem",
+            "masriTitle": "القانون العام ونظرية العوامل",
+            "masriNote": "المميز `Δ = b² - 4ac`: لو موجب يبقى جذرين حقيقيين، لو صفر يبقى جذر واحد مكرر، لو سالب مفيش أصفار حقيقية.",
+            "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\qquad f(r) = 0 \\iff (x - r) \\text{ is a factor of } f(x)",
+            "symbols": [
+              {
+                "symbol": "b^2 - 4ac",
+                "meaning": "Discriminant determining number of real zeros",
+                "masriMeaning": "المميز (**Discriminant**) اللي يحدد عدد الجذور الحقيقية"
+              },
+              {
+                "symbol": "r",
+                "meaning": "Real zero / x-intercept of polynomial f",
+                "masriMeaning": "صفر الدالة أو نقطة التقاطع مع محور `x`"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Domain & Classification Reference",
+            "masriTitle": "مرجع سريع للمجال وتصنيف الدوال",
+            "headers": [
+              "Expression Pattern",
+              "Domain Rule",
+              "Classification"
+            ],
+            "masriHeaders": [
+              "شكل الدالة",
+              "قاعدة المجال (**Domain**)",
+              "التصنيف"
+            ],
+            "rows": [
+              [
+                "p(x) = aₙxⁿ + ... + a₀",
+                "(-∞, ∞)",
+                "Both Polynomial AND Rational"
+              ],
+              [
+                "p(x) / q(x) (non-constant q)",
+                "ℝ − {x : q(x) = 0}",
+                "Rational only"
+              ],
+              [
+                "√(g(x)) (even root in numerator)",
+                "g(x) ≥ 0",
+                "Algebraic (Neither)"
+              ],
+              [
+                "1 / √(g(x)) (even root in denominator)",
+                "g(x) > 0",
+                "Algebraic (Neither)"
+              ],
+              [
+                "∛(g(x)) (odd root)",
+                "Same as domain of g(x)",
+                "Algebraic (Neither)"
+              ]
+            ],
+            "masriRows": [
+              [
+                "كثيرة حدود `p(x)`",
+                "`(-∞, ∞)`",
+                "**Both** (Polynomial و Rational)"
+              ],
+              [
+                "`p(x) / q(x)`",
+                "`ℝ − {أصفار المقام}`",
+                "**Rational** فقط"
+              ],
+              [
+                "`√(g(x))` في البسط",
+                "`g(x) ≥ 0`",
+                "**Neither** (دالة جبرية)"
+              ],
+              [
+                "`1 / √(g(x))` في المقام",
+                "`g(x) > 0` (أكبر تمامًا!)",
+                "**Neither** (دالة جبرية)"
+              ],
+              [
+                "جذر فردي `∛(g(x))`",
+                "نفس مجال `g(x)`",
+                "**Neither** (دالة جبرية)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-3-2",
+        "number": "3.2",
+        "title": "Worked Walkthroughs (Tutorial 3)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (توتوريال ٣)",
+        "content": "Combined root-and-denominator domain problems directly from Tutorial 3.",
+        "masriContent": "مسائل المجال المركب مباشرة من توتوريال ٣.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Combined Root & Denominator Domain (Tutorial 3, Slide 5)",
+            "masriTitle": "مجال دالة فيها جذر في البسط ومقام (توتوريال ٣، شريحة 5)",
+            "problem": "Find the domain of f(x) = √(x² - x - 6) / (x - 5).",
+            "masriProblem": "أوجد مجال الدالة `f(x) = √(x² - x - 6) / (x - 5)`.",
+            "steps": [
+              "Numerator square root guard: x² - x - 6 ≥ 0 ⇒ (x - 3)(x + 2) ≥ 0 ⇒ x ∈ (-∞, -2] ∪ [3, ∞).",
+              "Denominator guard: x - 5 ≠ 0 ⇒ x ≠ 5.",
+              "Remove x = 5 from [3, ∞): D = (-∞, -2] ∪ [3, 5) ∪ (5, ∞)."
+            ],
+            "masriSteps": [
+              "شرط الجذر في البسط: `x² - x - 6 ≥ 0` ← `(x - 3)(x + 2) ≥ 0` ← بجدول الإشارة تطلع `(-∞, -2] ∪ [3, ∞)`.",
+              "شرط المقام: `x ≠ 5`.",
+              "نشيل `5` من الفترة `[3, ∞)` فيطلع المجال: `(-∞, -2] ∪ [3, 5) ∪ (5, ∞)`."
+            ],
+            "finalAnswer": "D = (-∞, -2] ∪ [3, 5) ∪ (5, ∞)",
+            "masriFinalAnswer": "`D = (-∞, -2] ∪ [3, 5) ∪ (5, ∞)`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Roots in Both Numerator and Denominator (Tutorial 3, Slide 6)",
+            "masriTitle": "جذرين في البسط والمقام (توتوريال ٣، شريحة 6)",
+            "problem": "Find the domain of f(x) = √(x² - 4) / √(9 - x²).",
+            "masriProblem": "أوجد مجال الدالة `f(x) = √(x² - 4) / √(9 - x²)`.",
+            "steps": [
+              "Numerator root: x² - 4 ≥ 0 ⇒ x ≤ -2 or x ≥ 2.",
+              "Denominator root (strictly > 0): 9 - x² > 0 ⇒ x² < 9 ⇒ -3 < x < 3.",
+              "Intersect both conditions: (-3, -2] ∪ [2, 3)."
+            ],
+            "masriSteps": [
+              "جذر البسط: `x² - 4 ≥ 0` ← `x ≤ -2` أو `x ≥ 2`.",
+              "جذر المقام (أكبر تمامًا من صفر): `9 - x² > 0` ← `-3 < x < 3`.",
+              "تقاطع الشرطين على خط الأعداد يدينا: `(-3, -2] ∪ [2, 3)`."
+            ],
+            "finalAnswer": "D = (-3, -2] ∪ [2, 3)",
+            "masriFinalAnswer": "`D = (-3, -2] ∪ [2, 3)`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 3 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٣",
+            "items": [
+              "Forgetting that x³ - 4x + 1 is BOTH polynomial and rational.",
+              "Writing D = [-3, -2] ∪ [2, 3] instead of (-3, -2] ∪ [2, 3) when √(9 - x²) is in the denominator.",
+              "Missing negative signs when listing polynomial coefficients (e.g., 3x² - 2x + 4 has coefficients 3, -2, 4)."
+            ],
+            "masriItems": [
+              "نسيان إن أي كثيرة حدود تُصنّف **Both** (Polynomial و Rational).",
+              "قفل الأقواس عند `±3` لما يكون `√(9 - x²)` في المقام.",
+              "إهمال الإشارة السالبة في معاملات كثيرة الحدود."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 3",
+            "masriTitle": "اختبار سريع · المحاضرة ٣",
+            "items": [
+              {
+                "question": "Find the domain and range of g(z) = √(16 - z²).",
+                "masriQuestion": "أوجد المجال والمدى للدالة `g(z) = √(16 - z²)`.",
+                "answer": "D: [-4, 4], R: [0, 4]",
+                "masriAnswer": "`D: [-4, 4]`، `R: [0, 4]`",
+                "explanation": "16 - z² ≥ 0 gives [-4, 4]; the semicircle outputs range from 0 up to √16 = 4.",
+                "masriExplanation": "`16 - z² ≥ 0` يدينا `[-4, 4]`، وقيمة الجذر بتتراوح من `0` لـ `4`."
+              },
+              {
+                "question": "Find all real x-intercepts of y = x³ - 8.",
+                "masriQuestion": "أوجد جميع التقاطعات الحقيقية مع محور `x` للدالة `y = x³ - 8`.",
+                "answer": "x = 2 only",
+                "masriAnswer": "`x = 2` فقط",
+                "explanation": "x³ - 8 = (x - 2)(x² + 2x + 4) = 0; the quadratic factor has discriminant 4 - 16 = -12 < 0 (no real roots).",
+                "masriExplanation": "`(x - 2)(x² + 2x + 4) = 0`؛ القوس التربيعي مميزه سالب فملوش جذور حقيقية."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-4",
+    "subjectId": "mat114",
+    "number": 4,
+    "title": "Lecture 4 · Even/Odd Symmetry, One-to-One & Inverse Functions",
+    "summary": "Even/odd symmetry tests, one-to-one functions, Horizontal Line Test, computing algebraic inverses with domain/range swap, and reflection across y = x.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 14,
+    "relatedDeck": "Doctor's Bank · TestBank 2",
+    "masriTitle": "المحاضرة ٤ · الدوال الزوجية والفردية والدوال الأحادية والدالة العكسية",
+    "masriSummary": "اختبار الدالة الزوجية والفردية، الدالة الأحادية (**One-to-One**)، اختبار الخط الأفقي، إيجاد الدالة العكسية وتبديل المجال والمدى، والانعكاس حول `y = x`.",
+    "examTraps": [
+      "خد بالك من الرمز: `f⁻¹(x)` هي **الدالة العكسية** (**Inverse Function**)، ومش معناها المقلوب `1 / f(x)`!",
+      "أي دالة زوجية (**Even**) على `ℝ` (زي `x²` أو `10 - x⁴`) مش أحادية (`f(1) = f(-1)`) فملهاش دالة عكسية إلا لو قيّدنا مجالها.",
+      "مجال الدالة العكسية `D(f⁻¹)` هو بالظبط مدى الدالة الأصلية `R(f)` — زي `f(x) = √x - 3` (`x ≥ 0`) مداها `y ≥ -3` فمجال `f⁻¹(x) = (x + 3)²` هو `x ≥ -3`."
+    ],
+    "sections": [
+      {
+        "id": "mat114-4-1",
+        "number": "4.1",
+        "title": "Symmetry, One-to-One & Finding Inverses",
+        "masriTitle": "التماثل والدالة الأحادية وإيجاد الدالة العكسية",
+        "content": "A function has an inverse iff it is one-to-one (passes the Horizontal Line Test). The graph of f⁻¹ is the reflection of y = f(x) across the line y = x.",
+        "masriContent": "الدالة بيكون ليها دالة عكسية (**Inverse**) لو وفقط لو كانت **One-to-One** (بتنجح في **Horizontal Line Test**). ورسمة `f⁻¹` هي انعكاس لرسمة `f` حول الخط `y = x` (يعني كل نقطة `(a, b)` بتبقى `(b, a)`).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Undo Button & Swapping X and Y",
+            "masriTitle": "النموذج الذهني: الدالة العكسية هي زرار الـ Undo",
+            "body": "If f(x) takes an input x and produces output y, then f⁻¹ is the exact undo button that recovers x from y: f(f⁻¹(x)) = x and f⁻¹(f(x)) = x. That undo button only works if no two distinct inputs produce the same output (one-to-one). Geometrically, swapping input and output turns every point (a, b) into (b, a), reflecting the curve across y = x.",
+            "masriBody": "لو `f` بتاخد `x` وتطلع `y`، فالدالة العكسية `f⁻¹` هي زرار **Undo** اللي يرجعلك `x` من `y`. وعشان الـ Undo ما يحتارش، لازم كل `y` تكون جاية من `x` واحدة بس (**One-to-One**). وهندسيًا تبديل الإحداثيات `(a, b) → (b, a)` بيعمل انعكاس حول `y = x`.",
+            "keyTakeaway": "One-to-one ⇔ passes Horizontal Line Test ⇔ inverse f⁻¹ exists, with D(f⁻¹) = R(f) and R(f⁻¹) = D(f).",
+            "masriKeyTakeaway": "**One-to-One** ⇔ تنجح في **Horizontal Line Test** ⇔ ليها دالة عكسية، ومجال العكسية = مدى الأصلية."
+          },
+          {
+            "type": "formula",
+            "title": "Even/Odd Tests & Inverse Identity",
+            "masriTitle": "اختبارات الزوجية والفردية وشرط الدالة العكسية",
+            "masriNote": "عشان تثبت إن `g` هي عكسية `f` (زي مسائل توتوريال 4)، لازم تحسب التركيبين `f(g(x)) = x` و `g(f(x)) = x`.",
+            "latex": "\\text{Even: } f(-x)=f(x), \\quad \\text{Odd: } f(-x)=-f(x), \\quad f(f^{-1}(x))=x,\\; f^{-1}(f(x))=x",
+            "symbols": [
+              {
+                "symbol": "f^{-1}(x)",
+                "meaning": "Inverse function (NOT 1/f(x))",
+                "masriMeaning": "الدالة العكسية (ليست `1/f(x)`)"
+              },
+              {
+                "symbol": "f(a)=f(b) \\implies a=b",
+                "meaning": "Algebraic definition of one-to-one",
+                "masriMeaning": "التعريف الجبري للدالة الأحادية (**One-to-One**)"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "3-Step Recipe for Finding f⁻¹(x)",
+            "masriTitle": "وصفة الـ 3 خطوات لإيجاد `f⁻¹(x)`",
+            "headers": [
+              "Step",
+              "Action",
+              "Example: f(x) = 5/(x - 3)"
+            ],
+            "masriHeaders": [
+              "الخطوة",
+              "تعمل إيه",
+              "مثال: `f(x) = 5/(x - 3)`"
+            ],
+            "rows": [
+              [
+                "Step 1",
+                "Write y = f(x) and note range of f",
+                "y = 5/(x - 3), y ≠ 0"
+              ],
+              [
+                "Step 2",
+                "Solve algebraically for x in terms of y",
+                "x - 3 = 5/y ⇒ x = 5/y + 3 = (3y + 5)/y"
+              ],
+              [
+                "Step 3",
+                "Swap x and y to write f⁻¹(x)",
+                "f⁻¹(x) = (3x + 5)/x, x ≠ 0"
+              ]
+            ],
+            "masriRows": [
+              [
+                "خطوة 1",
+                "اكتب `y = f(x)` وافتكر مدى `f`",
+                "`y = 5/(x - 3)` و `y ≠ 0`"
+              ],
+              [
+                "خطوة 2",
+                "هات `x` لوحدها بدلالة `y`",
+                "`x - 3 = 5/y` ← `x = (3y + 5)/y`"
+              ],
+              [
+                "خطوة 3",
+                "بدّل `x` و `y` واكتب `f⁻¹(x)`",
+                "`f⁻¹(x) = (3x + 5)/x`، `x ≠ 0`"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-4-2",
+        "number": "4.2",
+        "title": "Worked Walkthroughs (Lecture 4 & Tutorial 4)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (محاضرة ٤ وتوتوريال ٤)",
+        "content": "Verify inverses by composition and compute algebraic inverses cleanly.",
+        "masriContent": "إثبات الدالة العكسية بالتركيب وإيجاد العكسية جبريًا.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Proving Two Functions Are Inverses (Tutorial 4, Q4 & Lecture 7)",
+            "masriTitle": "إثبات إن دالتين عكسيتين لبعض (توتوريال ٤ سؤال 4 ومحاضرة 7)",
+            "problem": "Show that f(x) = 1/(x + 2) and g(x) = (1 - 2x)/x (x ≠ 0, -2) are inverses.",
+            "masriProblem": "أثبت أن `f(x) = 1/(x + 2)` و `g(x) = (1 - 2x)/x` دالتان عكسيتان لبعض.",
+            "steps": [
+              "Compute f(g(x)) = 1 / ((1 - 2x)/x + 2). Multiply top and bottom by x: x / (1 - 2x + 2x) = x / 1 = x.",
+              "Compute g(f(x)) = (1 - 2/(x + 2)) / (1/(x + 2)). Multiply top and bottom by (x + 2): (x + 2 - 2) / 1 = x.",
+              "Since both f(g(x)) = x and g(f(x)) = x hold, g = f⁻¹."
+            ],
+            "masriSteps": [
+              "نحسب `f(g(x)) = 1 / ((1 - 2x)/x + 2)`؛ نضرب بسط ومقام في `x` تطلع `x / (1 - 2x + 2x) = x`.",
+              "نحسب `g(f(x)) = (1 - 2/(x + 2)) / (1/(x + 2))`؛ نضرب بسط ومقام في `(x + 2)` تطلع `(x + 2 - 2)/1 = x`.",
+              "بما إن الاتنين طلعوا `x` إذن `g = f⁻¹`."
+            ],
+            "finalAnswer": "f(g(x)) = x and g(f(x)) = x ⇒ g = f⁻¹",
+            "masriFinalAnswer": "`f(g(x)) = x` و `g(f(x)) = x` ← إذن `g = f⁻¹`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Inverse with Restricted Domain (Lecture 7, Slide 4)",
+            "masriTitle": "دالة عكسية بمجال مقيد (محاضرة ٧، شريحة 4)",
+            "problem": "Find the inverse (including its domain) of f(x) = √x - 3 for x ≥ 0.",
+            "masriProblem": "أوجد الدالة العكسية ومجالها للدالة `f(x) = √x - 3` حيث `x ≥ 0`.",
+            "steps": [
+              "Since √x ≥ 0, the range of f is y ≥ -3 (which becomes the domain of f⁻¹).",
+              "Set y = √x - 3 ⇒ √x = y + 3 ⇒ square both sides: x = (y + 3)².",
+              "Swap x and y: f⁻¹(x) = (x + 3)² for x ≥ -3."
+            ],
+            "masriSteps": [
+              "بما إن `√x ≥ 0` يبقى مدى `f` هو `y ≥ -3` (وده هيبقى مجال `f⁻¹`).",
+              "`y = √x - 3` ← `√x = y + 3` ← نربّع الطرفين: `x = (y + 3)²`.",
+              "نبدّل `x, y`: `f⁻¹(x) = (x + 3)²` بشرط `x ≥ -3`."
+            ],
+            "finalAnswer": "f⁻¹(x) = (x + 3)², x ≥ -3",
+            "masriFinalAnswer": "`f⁻¹(x) = (x + 3)²`، `x ≥ -3`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 4 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٤",
+            "items": [
+              "Treating f⁻¹(x) as 1/f(x) instead of the inverse function.",
+              "Forgetting that even functions like x⁴ + 2 fail the Horizontal Line Test and have no inverse on ℝ.",
+              "Writing ∛x - 6 instead of ∛(x - 6) for the inverse of x³ + 6."
+            ],
+            "masriItems": [
+              "افتراض إن `f⁻¹(x)` معناها `1/f(x)`.",
+              "نسيان إن الدوال الزوجية زي `x⁴ + 2` مش **One-to-One** فملهاش عكسية على `ℝ`.",
+              "إخراج `-6` برّة الجذر في عكسية `x³ + 6` (الصح `∛(x - 6)`)."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 4",
+            "masriTitle": "اختبار سريع · المحاضرة ٤",
+            "items": [
+              {
+                "question": "Is g(x) = 6x / (x² + 1) even, odd, or neither?",
+                "masriQuestion": "هل الدالة `g(x) = 6x / (x² + 1)` زوجية ولا فردية ولا غير ذلك؟",
+                "answer": "Odd",
+                "masriAnswer": "فردية (**Odd**)",
+                "explanation": "g(-x) = -6x / (x² + 1) = -g(x).",
+                "masriExplanation": "`g(-x) = -6x / (x² + 1) = -g(x)`."
+              },
+              {
+                "question": "Does f(x) = x⁴ + 2 have an inverse on (-∞, ∞)?",
+                "masriQuestion": "هل للدالة `f(x) = x⁴ + 2` دالة عكسية على `ℝ`؟",
+                "answer": "No — it is not one-to-one (e.g., f(1) = f(-1) = 3).",
+                "masriAnswer": "لأ — لأنها دالة زوجية ومش **One-to-One** (`f(1) = f(-1) = 3`)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-5",
+    "subjectId": "mat114",
+    "number": 5,
+    "title": "Lecture 5 · Trigonometric & Inverse Trigonometric Functions",
+    "summary": "Radian measure, unit circle & special angles, all 6 trig functions, amplitude & period, core identities, solving trig equations on [0, 2π], and principal ranges of inverse trig functions.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Doctor's Bank · TestBank 2",
+    "masriTitle": "المحاضرة ٥ · الدوال المثلثية والدوال المثلثية العكسية",
+    "masriSummary": "الراديان، دائرة الوحدة والزوايا الخاصة، الدوال المثلثية الـ 6، السعة والدورة، المتطابقات الأساسية، حل المعادلات المثلثية، ومدى الدوال المثلثية العكسية.",
+    "examTraps": [
+      "في التفاضل والتكامل الزوايا دايمًا بالـ **Radians** مش بالدرجات!",
+      "في حل معادلة زي `sin 2θ - cos θ = 0` **أوعى تقسم** على `cos θ` لأنك هتضيع الحلول `π/2` و `3π/2`! لازم تاخد `cos θ` عامل مشترك.",
+      "في `sin²θ = 1/4` أوعى تنسى علامة `±` لما تاخد الجذر! (`sin θ = ±1/2` بتدي 4 حلول مش حلين).",
+      "`sin⁻¹(sin π)` مش بتساوي `π`! لأن `π` برّة مدى `sin⁻¹` (`[-π/2, π/2]`)، فالصح `sin⁻¹(0) = 0`."
+    ],
+    "sections": [
+      {
+        "id": "mat114-5-1",
+        "number": "5.1",
+        "title": "Unit Circle, Periodicity, Identities & Inverse Trig Ranges",
+        "masriTitle": "دائرة الوحدة والدورة والمتطابقات ومدى المثلثية العكسية",
+        "content": "On the unit circle, cos θ is the x-coordinate and sin θ is the y-coordinate. To define inverses for periodic trig functions, we restrict their domains so they become one-to-one.",
+        "masriContent": "على دائرة الوحدة (**Unit Circle**): `cos θ` هي الإحداثي `x` و `sin θ` هي الإحداثي `y`. وعشان الدوال المثلثية دورية (مش أحادية)، بنقيّد مجالها عشان نعرّف الدوال العكسية (**Inverse Trig**).",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: ASTC Quadrant Signs + Restricted Inverse Windows",
+            "masriTitle": "النموذج الذهني: إشارات الأرباع (ASTC) ونوافذ المثلثية العكسية",
+            "body": "Remember 'All Students Take Calculus' (Q1: All +, Q2: Sin +, Q3: Tan +, Q4: Cos +) for signs in any quadrant. For inverse trig, each function only outputs angles inside its official principal window: sin⁻¹ and tan⁻¹ live on the right half [-π/2, π/2] (open for tan⁻¹), while cos⁻¹ lives on the top half [0, π].",
+            "masriBody": "افتكر قاعدة إشارات الأرباع **ASTC**: الربع الأول الكل موجب، التاني `sin`، التالت `tan`، الرابع `cos`. وفي المثلثية العكسية، كل دالة ليها نافذة زوايا محددة: `sin⁻¹` و `tan⁻¹` في النص اليمين `[-π/2, π/2]` (مفتوحة لـ `tan⁻¹`)، و`cos⁻¹` في النص الفوقاني `[0, π]`.",
+            "keyTakeaway": "In calculus every angle is in radians, and inverse trig outputs must stay strictly inside their principal range.",
+            "masriKeyTakeaway": "الزوايا دايمًا بالراديان، وناتج أي دالة مثلثية عكسية لازم يقع داخل مداها الرئيسي فقط."
+          },
+          {
+            "type": "formula",
+            "title": "Core Trig Identities, Amplitude & Period",
+            "masriTitle": "المتطابقات الأساسية والسعة والدورة",
+            "masriNote": "في `A sin(cx)` و `A cos(cx)`: السعة (**Amplitude**) = `|A|` والدورة (**Period**) = `2π/|c|`؛ أما في `tan(cx)` فالدورة `π/|c|`.",
+            "latex": "\\sin^2\\theta + \\cos^2\\theta = 1, \\quad \\sin 2\\theta = 2\\sin\\theta\\cos\\theta, \\quad T_{\\sin/\\cos}(cx) = \\frac{2\\pi}{|c|}, \\quad T_{\\tan}(cx) = \\frac{\\pi}{|c|}",
+            "symbols": [
+              {
+                "symbol": "|A|",
+                "meaning": "Amplitude of A sin(cx) or A cos(cx)",
+                "masriMeaning": "السعة (**Amplitude**) لـ `A sin(cx)` أو `A cos(cx)`"
+              },
+              {
+                "symbol": "T",
+                "meaning": "Fundamental period (smallest T > 0 with f(x + T) = f(x))",
+                "masriMeaning": "الدورة الأساسية (**Fundamental Period**)"
+              }
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "Principal Domains & Ranges of Inverse Trig Functions",
+            "masriTitle": "مجال ومدى الدوال المثلثية العكسية",
+            "headers": [
+              "Function",
+              "Domain",
+              "Principal Range"
+            ],
+            "masriHeaders": [
+              "الدالة",
+              "المجال (**Domain**)",
+              "المدى الرئيسي (**Range**)"
+            ],
+            "rows": [
+              [
+                "sin⁻¹(x)",
+                "[-1, 1]",
+                "[-π/2, π/2]"
+              ],
+              [
+                "cos⁻¹(x)",
+                "[-1, 1]",
+                "[0, π]"
+              ],
+              [
+                "tan⁻¹(x)",
+                "(-∞, ∞)",
+                "(-π/2, π/2)"
+              ],
+              [
+                "sec⁻¹(x)",
+                "|x| ≥ 1",
+                "[0, π], y ≠ π/2"
+              ]
+            ],
+            "masriRows": [
+              [
+                "`sin⁻¹(x)`",
+                "`[-1, 1]`",
+                "`[-π/2, π/2]`"
+              ],
+              [
+                "`cos⁻¹(x)`",
+                "`[-1, 1]`",
+                "`[0, π]`"
+              ],
+              [
+                "`tan⁻¹(x)`",
+                "`(-∞, ∞)`",
+                "`(-π/2, π/2)`"
+              ],
+              [
+                "`sec⁻¹(x)`",
+                "`|x| ≥ 1`",
+                "`[0, π]` ما عدا `π/2`"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-5-2",
+        "number": "5.2",
+        "title": "Worked Walkthroughs (TestBank 2 & Lecture 7)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بنك ٢ ومحاضرة ٧)",
+        "content": "High-frequency trig equation and quadrant ratio walkthroughs from Lecture 7 and TestBank 2.",
+        "masriContent": "أهم مسائل المعادلات المثلثية ونسب الأرباع من محاضرة ٧ وبنك ٢.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Solving a Double-Angle Trig Equation (TestBank 2 Q22 & Lecture 7)",
+            "masriTitle": "حل معادلة مثلثية بضعف الزاوية (بنك ٢ سؤال 22 ومحاضرة ٧)",
+            "problem": "Solve sin 2θ - cos θ = 0 for 0 ≤ θ ≤ 2π.",
+            "masriProblem": "حل المعادلة `sin 2θ - cos θ = 0` في الفترة `0 ≤ θ ≤ 2π`.",
+            "steps": [
+              "Apply double-angle identity sin 2θ = 2 sin θ cos θ: 2 sin θ cos θ - cos θ = 0.",
+              "Factor out cos θ (NEVER divide by cos θ): cos θ (2 sin θ - 1) = 0.",
+              "Case 1: cos θ = 0 ⇒ θ = π/2, 3π/2.",
+              "Case 2: 2 sin θ - 1 = 0 ⇒ sin θ = 1/2 ⇒ θ = π/6, 5π/6."
+            ],
+            "masriSteps": [
+              "نستخدم متطابقة ضعف الزاوية: `2 sin θ cos θ - cos θ = 0`.",
+              "ناخد `cos θ` عامل مشترك (ممنوع نقسم عليها!): `cos θ (2 sin θ - 1) = 0`.",
+              "الحالة الأولى: `cos θ = 0` ← `θ = π/2, 3π/2`.",
+              "الحالة التانية: `sin θ = 1/2` ← `θ = π/6, 5π/6`."
+            ],
+            "finalAnswer": "θ = π/2, 3π/2, π/6, 5π/6",
+            "masriFinalAnswer": "`θ = π/2, 3π/2, π/6, 5π/6`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Quadrant Trig Ratios (TestBank 2 Q16 & Lecture 7)",
+            "masriTitle": "إيجاد باقي النسب المثلثية في ربع معين (بنك ٢ سؤال 16 ومحاضرة ٧)",
+            "problem": "Given sin x = 3/5 and x ∈ [π/2, π], find cos x and tan x.",
+            "masriProblem": "إذا كان `sin x = 3/5` و `x ∈ [π/2, π]`، أوجد `cos x` و `tan x`.",
+            "steps": [
+              "Draw a right triangle with opposite = 3, hypotenuse = 5 ⇒ adjacent = √(25 - 9) = 4.",
+              "Check quadrant [π/2, π] (Quadrant II): only sin is positive; cos and tan are negative.",
+              "Attach signs: cos x = -4/5 and tan x = -3/4."
+            ],
+            "masriSteps": [
+              "نرسم مثلث قائم: المقابل `3` والوتر `5` ← المجاور `√(25 - 9) = 4`.",
+              "نشوف الربع `[π/2, π]` (الربع الثاني): الـ `sin` بس موجبة، يبقى `cos` و `tan` سالبين.",
+              "نحط الإشارات: `cos x = -4/5` و `tan x = -3/4`."
+            ],
+            "finalAnswer": "cos x = -4/5, tan x = -3/4",
+            "masriFinalAnswer": "`cos x = -4/5` و `tan x = -3/4`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 5 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٥",
+            "items": [
+              "Dividing by cos θ in sin 2θ - cos θ = 0 and losing π/2 and 3π/2.",
+              "Forgetting ± when taking square roots in sin²θ = 1/4 or cos²θ = 1/4.",
+              "Forgetting that csc(2π) = 1/sin(2π) = 1/0 is Undefined (not 0)."
+            ],
+            "masriItems": [
+              "القسمة على `cos θ` في المعادلات المثلثية وتضييع جذورها.",
+              "نسيان `±` عند أخذ الجذر التربيعي في `sin²θ = 1/4`.",
+              "الظن إن `csc(2π) = 0` — الصح **Undefined** لأن `sin(2π) = 0` في المقام."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 5",
+            "masriTitle": "اختبار سريع · المحاضرة ٥",
+            "items": [
+              {
+                "question": "What is the exact value of cos(7π/6)?",
+                "masriQuestion": "ما القيمة الدقيقة لـ `cos(7π/6)`؟",
+                "answer": "-√3 / 2",
+                "masriAnswer": "`-√3 / 2`",
+                "explanation": "7π/6 = π + π/6 is in Q3 where cosine is negative: -cos(π/6) = -√3/2.",
+                "masriExplanation": "الزاوية `7π/6` في الربع الثالث حيث `cos` سالبة: `-cos(π/6) = -√3/2`."
+              },
+              {
+                "question": "What is the period of f(x) = cos(8x)?",
+                "masriQuestion": "ما هي دورة الدالة `f(x) = cos(8x)`؟",
+                "answer": "π/4",
+                "masriAnswer": "`π/4`",
+                "explanation": "Period T = 2π / 8 = π/4.",
+                "masriExplanation": "الدورة `T = 2π / 8 = π/4`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-6",
+    "subjectId": "mat114",
+    "number": 6,
+    "title": "Lecture 6 · Exponentials, Logarithms, Combinations & Graph Transformations",
+    "summary": "Laws of exponents, exponential domain/range, natural logarithm ln x and inverse identities, log expansion/condensing, solving exp/log equations, function combinations, and graph shifts/stretches.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Doctor's Bank · TestBank 2",
+    "masriTitle": "المحاضرة ٦ · الدوال الأسية واللوغاريتمية وتركيب الدوال والتحويلات الهندسية",
+    "masriSummary": "قوانين الأسس، مجال ومدى الدوال الأسية واللوغاريتمية، قوانين `ln` و `log`، حل المعادلات الأسية واللوغاريتمية، عمليات الدوال، والإزاحات الأفقية والرأسية.",
+    "examTraps": [
+      "إزاحة المحور الأفقي عكس الإشارة! `f(x - c)` بتحرّك الرسمة **يمين** `c` وحدات، و`f(x + c)` بتحرّكها **شمال**.",
+      "مدى `bˣ` دايمًا `(0, ∞)` بقوس **مفتوح** (عمرها ما بتلمس الصفر)، فمدى `3ˣ - 2` هو `(-2, ∞)` مش `[-2, ∞)`!",
+      "في `e^(-ln x⁶)` ممنوع تلغي `e` مع `ln` قبل ما تدخّل السالب جوه اللوغاريتم كأس: `e^(ln(x⁻⁶)) = 1/x⁶`.",
+      "قانون اللوغاريتم للجمع والطرح: `ln(a) + ln(b) = ln(ab)` مش `ln(a + b)`!"
+    ],
+    "sections": [
+      {
+        "id": "mat114-6-1",
+        "number": "6.1",
+        "title": "Exponentials, Logarithms & Graph Transformations",
+        "masriTitle": "الدوال الأسية واللوغاريتمية والتحويلات الهندسية",
+        "content": "Exponential functions bˣ (b > 0, b ≠ 1) have domain (-∞, ∞) and range (0, ∞). Logarithms log_b(x) are their exact inverses with domain (0, ∞) and range (-∞, ∞).",
+        "masriContent": "الدالة الأسية `bˣ` مجالها `(-∞, ∞)` ومداها `(0, ∞)`. والدالة اللوغاريتمية `log_b(x)` هي دالتها العكسية بالظبط فمجالها `(0, ∞)` ومداها `(-∞, ∞)`.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Logarithm Means 'What Exponent?'",
+            "masriTitle": "النموذج الذهني: اللوغاريتم بيسأل 'أرفع الأساس لأس كام؟'",
+            "body": "Whenever you see log_b(x), ask: 'What power must I raise base b to in order to get x?' So log₉(1/81) = -2 because 9⁻² = 1/81. And because eˣ and ln x undo each other, exponentiating kills ln while taking ln kills eˣ—just make sure there is no stray negative sign or coefficient standing between e and ln first!",
+            "masriBody": "أول ما تشوف `log_b(x)` اسأل نفسك: أرفع الأساس `b` لأس كام عشان يديني `x`؟ يعني `log₉(1/81) = -2` لأن `9⁻² = 1/81`. ولأن `eˣ` و `ln x` بيلغوا بعض، أي معامل أو إشارة سالب قبل `ln` لازم تطلعها كأس جوه `ln` الأول قبل الإلغاء.",
+            "keyTakeaway": "Move coefficients/signs inside ln as exponents before cancelling e and ln, and remember horizontal shifts go opposite the sign inside f(x ± c).",
+            "masriKeyTakeaway": "طلّع أي معامل أو سالب كأس جوه `ln` قبل ما تلغيها مع `e`، والإزاحة الأفقية دايمًا عكس الإشارة جوه القوس."
+          },
+          {
+            "type": "formula",
+            "title": "Laws of Logarithms & Inverse Cancellation",
+            "masriTitle": "قوانين اللوغاريتمات وعلاقة الإلغاء العكسي",
+            "masriNote": "استخدم القوانين دي في دمج اللوغاريتمات وتفكيكها وحل معادلات `e` و `ln`.",
+            "latex": "\\ln(ab) = \\ln a + \\ln b, \\quad \\ln\\!\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b, \\quad \\ln(a^r) = r\\ln a, \\quad e^{\\ln x} = x,\\; \\ln(e^x) = x",
+            "symbols": [
+              {
+                "symbol": "e",
+                "meaning": "Euler's number ≈ 2.71828 = lim (1 + 1/n)ⁿ",
+                "masriMeaning": "العدد النيبيري `e ≈ 2.71828`"
+              },
+              {
+                "symbol": "\\ln x",
+                "meaning": "Natural logarithm log_e(x), domain x > 0",
+                "masriMeaning": "اللوغاريتم الطبيعي `log_e(x)`، مجاله `x > 0`"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Graph Transformations Summary (Lecture 6, Sec. 0.6)",
+            "masriTitle": "ملخص التحويلات الهندسية (محاضرة ٦، قسم 0.6)",
+            "headers": [
+              "Transformation",
+              "Effect on Graph (c > 0)",
+              "Example from y = x²"
+            ],
+            "masriHeaders": [
+              "التحويل",
+              "التأثير على الرسمة (`c > 0`)",
+              "مثال من `y = x²`"
+            ],
+            "rows": [
+              [
+                "y = f(x) + c / - c",
+                "Shift UP / DOWN by c units",
+                "y = x² + 4 shifts up 4"
+              ],
+              [
+                "y = f(x - c) / f(x + c)",
+                "Shift RIGHT / LEFT by c units",
+                "y = (x - 6)² shifts right 6"
+              ],
+              [
+                "y = -f(x) / f(-x)",
+                "Reflect across x-axis / y-axis",
+                "e⁻ˣ reflects eˣ across y-axis"
+              ],
+              [
+                "y = c·f(x) (c > 1)",
+                "Vertical stretch by factor c",
+                "y = 4(x² - 1) stretches vertically"
+              ]
+            ],
+            "masriRows": [
+              [
+                "`y = f(x) ± c`",
+                "إزاحة **لأعلى** (`+`) أو **لأسفل** (`-`)",
+                "`y = x² + 4` تطلع 4 وحدات"
+              ],
+              [
+                "`y = f(x ∓ c)`",
+                "إزاحة **يمين** (`-c`) أو **شمال** (`+c`)",
+                "`y = (x - 6)²` تتحرك يمين 6"
+              ],
+              [
+                "`-f(x)` / `f(-x)`",
+                "انعكاس حول محور `x` / محور `y`",
+                "`e⁻ˣ` انعكاس `eˣ` حول محور `y`"
+              ],
+              [
+                "`c · f(x)` (`c > 1`)",
+                "تمدد رأسي (**Vertical Stretch**)",
+                "`4(x² - 1)` تمدد رأسي 4 مرات"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-6-2",
+        "number": "6.2",
+        "title": "Worked Walkthroughs (TestBank 2 & Lecture 7)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (بنك ٢ ومحاضرة ٧)",
+        "content": "Solve logarithmic and exponential equations cleanly step by step.",
+        "masriContent": "حل معادلات لوغاريتمية وأسية من بنك ٢ ومحاضرة ٧.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Solving a Logarithmic Equation (TestBank 2 Q60 & Lecture 7)",
+            "masriTitle": "حل معادلة لوغاريتمية (بنك ٢ سؤال 60 ومحاضرة ٧)",
+            "problem": "Solve for y: ln(y - 3) - ln 9 = x + ln x.",
+            "masriProblem": "أوجد `y` بدلالة `x` في المعادلة: `ln(y - 3) - ln 9 = x + ln x`.",
+            "steps": [
+              "Collect all ln terms on the left: ln(y - 3) - ln 9 - ln x = x.",
+              "Combine into a single logarithm: ln((y - 3) / (9x)) = x.",
+              "Exponentiate both sides with base e: (y - 3) / (9x) = eˣ.",
+              "Multiply by 9x and add 3: y = 9xeˣ + 3."
+            ],
+            "masriSteps": [
+              "نجمع كل حدود `ln` في طرف واحد: `ln(y - 3) - ln 9 - ln x = x`.",
+              "ندمجهم في لوغاريتم واحد: `ln((y - 3) / (9x)) = x`.",
+              "نرفع الطرفين للأساس `e`: `(y - 3) / (9x) = eˣ`.",
+              "نضرب في `9x` ونضيف `3`: `y = 9xeˣ + 3`."
+            ],
+            "finalAnswer": "y = 9xeˣ + 3",
+            "masriFinalAnswer": "`y = 9xeˣ + 3`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Solving an Exponential Equation (TestBank 2 Q61 & Lecture 7)",
+            "masriTitle": "حل معادلة أسية (بنك ٢ سؤال 61 ومحاضرة ٧)",
+            "problem": "Solve for t: e^(2t) = 49.",
+            "masriProblem": "حل المعادلة `e^(2t) = 49` لإيجاد `t`.",
+            "steps": [
+              "Take ln of both sides: 2t = ln 49.",
+              "Rewrite 49 = 7²: 2t = ln(7²) = 2 ln 7.",
+              "Divide both sides by 2: t = ln 7."
+            ],
+            "masriSteps": [
+              "ناخد `ln` للطرفين: `2t = ln 49`.",
+              "نكتب `49 = 7²` وننزل الأس: `2t = 2 ln 7`.",
+              "نقسم على `2`: `t = ln 7`."
+            ],
+            "finalAnswer": "t = ln 7",
+            "masriFinalAnswer": "`t = ln 7`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 6 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٦",
+            "items": [
+              "Simplifying (ln 49)/2 into ln(49/2) instead of ln(√49) = ln 7.",
+              "Writing range [-2, ∞) instead of (-2, ∞) for f(x) = 3ˣ - 2.",
+              "Moving the graph of (x - 2)² left instead of right."
+            ],
+            "masriItems": [
+              "اختصار `(ln 49)/2` غلط لـ `ln(49/2)` بدل `ln 7`.",
+              "كتابة قوس مقفول `[-2, ∞)` بدل المفتوح `(-2, ∞)` لمدى الدالة الأسية `3ˣ - 2`.",
+              "تحريك `(x - 2)²` شمال بدل يمين."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 6",
+            "masriTitle": "اختبار سريع · المحاضرة ٦",
+            "items": [
+              {
+                "question": "Simplify e^(-ln x⁶).",
+                "masriQuestion": "بسّط المقدار `e^(-ln x⁶)`.",
+                "answer": "1 / x⁶",
+                "masriAnswer": "`1 / x⁶`",
+                "explanation": "e^(-ln x⁶) = e^(ln(x⁻⁶)) = x⁻⁶ = 1/x⁶.",
+                "masriExplanation": "ندخل السالب كأس: `e^(ln(x⁻⁶)) = 1/x⁶`."
+              },
+              {
+                "question": "Find the domain of f/g when f(x) = 4 and g(x) = 4 + √x.",
+                "masriQuestion": "ما مجال `f/g` لما `f(x) = 4` و `g(x) = 4 + √x`؟",
+                "answer": "x ≥ 0",
+                "masriAnswer": "`x ≥ 0`",
+                "explanation": "√x requires x ≥ 0, and 4 + √x ≥ 4 is never 0.",
+                "masriExplanation": "الجذر يحتاج `x ≥ 0`، والمقام `4 + √x ≥ 4` عمره ما بيساوي صفر."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-7",
+    "subjectId": "mat114",
+    "number": 7,
+    "title": "Lecture 7 · Midterm Review: Completing the Square, Piecewise & Exam Drills",
+    "summary": "Dr. Ahmed Salah's consolidated Midterm Review session: completing the square for rational domains, piecewise function evaluation, inverse plotting via point swapping, and rapid trig/log equation drills.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 12,
+    "relatedDeck": "Doctor's Bank · TestBank 1 & 2",
+    "masriTitle": "المحاضرة ٧ · مراجعة الميدتيرم: إكمال المربع والدوال المتفرعة وتدريبات الامتحان",
+    "masriSummary": "جلسة مراجعة د. أحمد صلاح الشاملة (محاضرة + توتوريال 7): إكمال المربع لمجال الدوال النسبية، الدوال المتفرعة (**Piecewise**)، رسم الدالة العكسية بتبديل النقط، وتدريبات اللوغاريتمات والمثلثية.",
+    "examTraps": [
+      "في إكمال المربع لـ `x² + bx + c = 0`: الصيغة هي `(x + b/2)² - b²/4 + c = 0` — أوعى تنسى تطرح `(b/2)²`!",
+      "في الدوال المتفرعة (**Piecewise**) زي `f(x)` عند `x = -2` و `x = 3`: الدائرة المقفولة `●` بتروح للفرع اللي فيه علامة `=` (`≤` أو `≥`) والمفتوحة `○` للفرع اللي بدون يساوي.",
+      "لرسم `f⁻¹(x)` بسرعة من أي رسمة: خد 3–4 نقط واضحة `(x, y)` على المنحنى واعكسهم لـ `(y, x)` ووصّل بينهم."
+    ],
+    "sections": [
+      {
+        "id": "mat114-7-1",
+        "number": "7.1",
+        "title": "Midterm Synthesis & Completing the Square",
+        "masriTitle": "ملخص الميدتيرم وإكمال المربع",
+        "content": "Lecture + Tutorial 7 synthesizes the five highest-yield midterm patterns highlighted by Dr. Ahmed Salah: log/exp equations, inverse graphs, trig equations/ratios, completing the square, and piecewise/line traps.",
+        "masriContent": "محاضرة + توتوريال 7 بتركّز على أهم 5 أفكار امتحانات أكد عليها د. أحمد صلاح: معادلات `log` و `exp`، رسم الدالة العكسية، معادلات ونسب المثلثية، إكمال المربع، والدوال المتفرعة.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Completing the Square When Factoring Fails",
+            "masriTitle": "النموذج الذهني: إكمال المربع لما التحليل المباشر ما ينفعش",
+            "body": "When a quadratic denominator like x² - 2x - 6 = 0 doesn't factor into neat integers, half the middle coefficient (-2/2 = -1), write (x - 1)², subtract (-1)² = 1, and keep -6: (x - 1)² - 7 = 0 ⇒ x = 1 ± √7. Fast, clean, and zero quadratic-formula arithmetic errors.",
+            "masriBody": "لما المقام التربيعي زي `x² - 2x - 6 = 0` ميتحللش لأرقام صحيحة، خد نص معامل `x` (`-1`) واكتب `(x - 1)²` واطرح مربعه (`-1`) ونزّل الثابت (`-6`): تبقى `(x - 1)² - 7 = 0` ← `x = 1 ± √7` في سطرين بس!",
+            "keyTakeaway": "x² + bx + c = (x + b/2)² - b²/4 + c lets you find irrational roots and parabola vertices in seconds.",
+            "masriKeyTakeaway": "صيغة إكمال المربع `(x + b/2)² - b²/4 + c` بتجيب الجذور غير النسبية ورأس القطع المكافئ في ثواني."
+          },
+          {
+            "type": "formula",
+            "title": "Completing the Square Formula (Lecture 7, Slide 5)",
+            "masriTitle": "قانون إكمال المربع (محاضرة ٧، شريحة 5)",
+            "masriNote": "تُستخدم لما معامل `x²` يكون `1` (لو مش `1` اقسم المعادلة عليه الأول).",
+            "latex": "x^2 + bx + c = \\left(x + \\frac{b}{2}\\right)^2 - \\frac{b^2}{4} + c",
+            "symbols": [
+              {
+                "symbol": "b",
+                "meaning": "Linear coefficient of x",
+                "masriMeaning": "معامل `x`"
+              },
+              {
+                "symbol": "c",
+                "meaning": "Constant term",
+                "masriMeaning": "الحد المطلق"
+              }
+            ]
+          },
+          {
+            "type": "workedExample",
+            "title": "Domain of a Rational Function via Completing the Square (Lecture 7, Slide 5)",
+            "masriTitle": "إيجاد مجال دالة نسبية بإكمال المربع (محاضرة ٧، شريحة 5)",
+            "problem": "Find the domain of f(x) = 4x / (x² - 2x - 6).",
+            "masriProblem": "أوجد مجال الدالة `f(x) = 4x / (x² - 2x - 6)`.",
+            "steps": [
+              "Set denominator to zero: x² - 2x - 6 = 0.",
+              "Complete the square: (x - 1)² - 1 - 6 = 0 ⇒ (x - 1)² = 7.",
+              "Solve for x: x - 1 = ±√7 ⇒ x = 1 ± √7.",
+              "Exclude these zeros from ℝ: D = ℝ − {1 - √7, 1 + √7}."
+            ],
+            "masriSteps": [
+              "نساوي المقام بصفر: `x² - 2x - 6 = 0`.",
+              "نكمل المربع: `(x - 1)² - 1 - 6 = 0` ← `(x - 1)² = 7`.",
+              "ناخد الجذر: `x = 1 ± √7`.",
+              "نستبعدهم من `ℝ`: `D = ℝ − {1 ± √7}`."
+            ],
+            "finalAnswer": "D = ℝ − {1 ± √7}",
+            "masriFinalAnswer": "`D = ℝ − {1 ± √7}`"
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 7",
+            "masriTitle": "اختبار سريع · المحاضرة ٧",
+            "items": [
+              {
+                "question": "If (-4, 3) lies on the graph of a one-to-one function f, what point MUST lie on f⁻¹?",
+                "masriQuestion": "لو النقطة `(-4, 3)` تقع على منحنى دالة أحادية `f`، إيه النقطة اللي لازم تقع على `f⁻¹`؟",
+                "answer": "(3, -4)",
+                "masriAnswer": "`(3, -4)`",
+                "explanation": "(x, y) ∈ f ⇔ (y, x) ∈ f⁻¹ (Lecture 7, Slide 11).",
+                "masriExplanation": "الانعكاس حول `y = x` بيبدّل الإحداثيين: `(x, y) → (y, x)`."
+              },
+              {
+                "question": "Evaluate cot⁻¹(-1) using Dr. Ahmed Salah's Lecture 7 method.",
+                "masriQuestion": "احسب `cot⁻¹(-1)` بطريقة د. أحمد صلاح في محاضرة ٧.",
+                "answer": "-π/4",
+                "masriAnswer": "`-π/4`",
+                "explanation": "z = cot⁻¹(-1) ⇒ cot z = -1 ⇒ tan z = -1 ⇒ z = -π/4 (Lecture 7, Slide 7).",
+                "masriExplanation": "`cot z = -1` ← `tan z = -1` ← `z = -π/4`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-8",
+    "subjectId": "mat114",
+    "number": 8,
+    "title": "Lecture 8 · Limits, One-Sided Limits, Limit Laws & Indeterminate 0/0",
+    "summary": "Informal limit concept, LHL vs. RHL existence theorem, direct substitution, resolving 0/0 by factoring, rationalizing conjugates, power-limit shortcut, and fundamental trigonometric limits.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 16,
+    "relatedDeck": "Doctor's Bank · TestBank 3",
+    "masriTitle": "المحاضرة ٨ · النهايات والنهايات الجانبية وقوانين النهايات وشكل 0/0",
+    "masriSummary": "مفهوم النهاية، شرط وجود النهاية (`LHL = RHL`)، التعويض المباشر، إزالة شكل `0/0` بالتحليل والضرب في المرافق، وقانون النهاية المثلثية `sin(ax)/x`.",
+    "examTraps": [
+      "قبل ما تحلّل أو تضرب في مرافق، **جرّب التعويض المباشر الأول**! لو المقام مش صفر، خلاص دي الإجابة على طول.",
+      "لو `f(a)` مختلفة عن النهاية (أو حتى غير معرّفة) ده **مبيأثرش** على وجود `lim(x→a) f(x)` — النهاية بتهتم باللي بيحصل *حوالين* `a` مش *عند* `a`.",
+      "لما تشوف `|x - a| / (x - a)` عند `x → a` فالنهاية الكلية دايمًا **DNE** لأن الشمال `-1` واليمين `+1`.",
+      "تأكد إن الزاوية جوه `sin(u)/u` بتروح لـ `0`! (`lim(x→2) sin(x² - 4)/(x² - 4) = 1` لأن `x² - 4 → 0`)."
+    ],
+    "sections": [
+      {
+        "id": "mat114-8-1",
+        "number": "8.1",
+        "title": "Existence of Limits & Techniques for 0/0",
+        "masriTitle": "وجود النهاية وطرق حل الشكل غير المعيّن 0/0",
+        "content": "A two-sided limit lim(x→a) f(x) = L exists iff both one-sided limits exist and equal L. When direct substitution produces 0/0, cancel the vanishing factor via factoring, conjugate rationalization, or trig limits.",
+        "masriContent": "النهاية `lim(x→a) f(x) = L` بتكون موجودة لو وفقط لو النهاية اليمنى **RHL** تساوي النهاية اليسرى **LHL** وتساوي `L`. ولو التعويض المباشر طلع `0/0` بنشيل العامل الصفري بالتحليل أو المرافق أو النهايات المثلثية.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: '0/0' Means a Hidden Hole You Can Cancel",
+            "masriTitle": "النموذج الذهني: شكل 0/0 معناه فيه ثقب مخفي وعامل مشترك لازم يتشال",
+            "body": "Direct substitution produces three outcomes: (1) finite number c/d (done!), (2) nonzero/0 (vertical asymptote / ±∞ / DNE), or (3) 0/0 (indeterminate: both top and bottom vanish at x = a, meaning a common factor (x - a) is hiding inside both). Factor, rationalize with the conjugate, or invoke sin(u)/u → 1 to cancel the hole and re-substitute.",
+            "masriBody": "التعويض المباشر ليه 3 نتايج بس: (1) رقم عادي `c/d` ← خلصت! (2) `رقم غير صفر / 0` ← نهاية لا نهائية (`±∞` أو `DNE`). (3) `0/0` ← معناها فيه عامل صفري `(x - a)` مستخبي في البسط والمقام؛ نشيله بالتحليل أو الضرب في المرافق (**Conjugate**) أو قاعدة `sin(ax)/x = a` وبعدين نعوّض تاني.",
+            "keyTakeaway": "Always try direct substitution first; only factor/rationalize when you actually get 0/0.",
+            "masriKeyTakeaway": "جرّب التعويض المباشر أول حاجة دايمًا؛ ماتستخدمش تحليل ولا مرافق غير لما يطلع `0/0`."
+          },
+          {
+            "type": "formula",
+            "title": "Existence Criterion, Power Shortcut & Trig Limits (Tutorial 8)",
+            "masriTitle": "شرط وجود النهاية وقانون القوى والنهايات المثلثية (توتوريال ٨)",
+            "masriNote": "قانون القوى `lim(x→a) (x^m - a^m)/(x^n - a^n) = (m/n) a^(m-n)` وقاعدة `sin(ax)/x = a` من أسرع اختصارات د. أحمد صلاح في توتوريال 8.",
+            "latex": "\\lim_{x\\to a} f(x)=L \\iff \\text{LHL}=\\text{RHL}=L, \\qquad \\lim_{x\\to 0}\\frac{\\sin(ax)}{x}=a, \\qquad \\lim_{x\\to 0}\\frac{\\tan(ax)}{x}=a, \\qquad \\lim_{x\\to a}\\frac{x^m-a^m}{x^n-a^n}=\\frac{m}{n}a^{m-n}",
+            "symbols": [
+              {
+                "symbol": "\\text{LHL}, \\text{RHL}",
+                "meaning": "Left-hand (x→a⁻) and right-hand (x→a⁺) limits",
+                "masriMeaning": "النهاية من الشمال (`x→a⁻`) ومن اليمين (`x→a⁺`)"
+              },
+              {
+                "symbol": "a",
+                "meaning": "Real coefficient / approach point",
+                "masriMeaning": "معامل أو نقطة الاقتراب"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Limit Method Picker",
+            "masriTitle": "دليل اختيار طريقة حساب النهاية",
+            "headers": [
+              "What Direct Substitution Gives",
+              "Technique",
+              "Example"
+            ],
+            "masriHeaders": [
+              "ناتج التعويض المباشر",
+              "الطريقة المناسبة",
+              "مثال"
+            ],
+            "rows": [
+              [
+                "Finite number (denominator ≠ 0)",
+                "Stop — that is the answer!",
+                "lim(x→0) (x³ - 6x + 8)/(x - 2) = -4"
+              ],
+              [
+                "0/0 with polynomials",
+                "Factor & cancel (or power shortcut)",
+                "lim(x→1) (x⁴ - 1)/(x - 1) = 4"
+              ],
+              [
+                "0/0 with square roots",
+                "Multiply top & bottom by conjugate",
+                "lim(x→0) (√(x + 4) - 2)/x = 1/4"
+              ],
+              [
+                "0/0 with sin / tan as u → 0",
+                "Use sin(au)/u → a or tan(au)/u → a",
+                "lim(x→0) x/sin(4x) = 1/4"
+              ],
+              [
+                "Piecewise or |x - a|",
+                "Compute LHL and RHL separately",
+                "lim(x→7) |7 - x|/(7 - x) ⇒ DNE"
+              ]
+            ],
+            "masriRows": [
+              [
+                "رقم عادي (المقام ≠ صفر)",
+                "وقف — ده الناتج النهائي!",
+                "`lim(x→0) (x³ - 6x + 8)/(x - 2) = -4`"
+              ],
+              [
+                "`0/0` مع كثيرات حدود",
+                "تحليل واختصار (أو قانون القوى)",
+                "`lim(x→1) (x⁴ - 1)/(x - 1) = 4`"
+              ],
+              [
+                "`0/0` مع جذور تربيعية",
+                "اضرب بسط ومقام في المرافق (**Conjugate**)",
+                "`lim(x→0) (√(x + 4) - 2)/x = 1/4`"
+              ],
+              [
+                "`0/0` مع `sin` أو `tan`",
+                "استخدم `sin(ax)/x = a`",
+                "`lim(x→0) x/sin(4x) = 1/4`"
+              ],
+              [
+                "دالة متفرعة أو قيمة مطلقة",
+                "احسب **LHL** و **RHL** وقارنهم",
+                "`lim(x→7) |7 - x|/(7 - x)` ← **DNE**"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-8-2",
+        "number": "8.2",
+        "title": "Worked Walkthroughs (Tutorial 8)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (توتوريال ٨)",
+        "content": "Rationalizing and trigonometric substitution walkthroughs directly from Tutorial 8.",
+        "masriContent": "مسائل الضرب في المرافق والنهايات المثلثية من توتوريال ٨.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Limit by Conjugate Rationalization (Tutorial 8, Q33)",
+            "masriTitle": "نهاية بالضرب في المرافق (توتوريال ٨، سؤال 33)",
+            "problem": "Evaluate lim(t→0) (1 - √(t² + 1)) / (4t²).",
+            "masriProblem": "احسب النهاية: `lim(t→0) (1 - √(t² + 1)) / (4t²)`.",
+            "steps": [
+              "Direct substitution gives (1 - 1)/0 = 0/0.",
+              "Multiply numerator and denominator by conjugate (1 + √(t² + 1)): numerator becomes 1 - (t² + 1) = -t².",
+              "Cancel t² with 4t² in the denominator: lim(t→0) -1 / (4(1 + √(t² + 1))).",
+              "Substitute t = 0: -1 / (4(1 + 1)) = -1/8."
+            ],
+            "masriSteps": [
+              "التعويض المباشر يدي `0/0`.",
+              "نضرب بسط ومقام في المرافق `(1 + √(t² + 1))`: البسط يتحول لـ `1 - (t² + 1) = -t²`.",
+              "نختصر `t²` من البسط والمقام: `lim(t→0) -1 / (4(1 + √(t² + 1)))`.",
+              "نعوض بـ `t = 0`: `-1 / (4 × 2) = -1/8`."
+            ],
+            "finalAnswer": "-1/8",
+            "masriFinalAnswer": "`-1/8`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Trig Limit with Substitution (Tutorial 8, Q27)",
+            "masriTitle": "نهاية مثلثية بالتعويض (توتوريال ٨، سؤال 27)",
+            "problem": "Evaluate lim(x→2) sin(x² - 4) / (x² - 4).",
+            "masriProblem": "احسب النهاية: `lim(x→2) sin(x² - 4) / (x² - 4)`.",
+            "steps": [
+              "Let y = x² - 4. As x → 2, x² → 4 so y → 0.",
+              "Rewrite the limit in terms of y: lim(y→0) (sin y) / y = 1."
+            ],
+            "masriSteps": [
+              "نفرض `y = x² - 4`. لما `x → 2` فإن `y → 0`.",
+              "تتحول النهاية لـ `lim(y→0) (sin y) / y = 1`."
+            ],
+            "finalAnswer": "1",
+            "masriFinalAnswer": "`1`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 8 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٨",
+            "items": [
+              "Forgetting to distribute the minus sign in 1 - (t² + 1) = -t² when rationalizing.",
+              "Evaluating lim(x→0) (4 sin x - 1) as 0 instead of 4(0) - 1 = -1.",
+              "Claiming lim(x→7) |7 - x|/(7 - x) = 1 without checking both left and right limits."
+            ],
+            "masriItems": [
+              "نسيان توزيع السالب في `1 - (t² + 1) = -t²` عند الضرب في المرافق.",
+              "الاستعجال في `lim(x→0) (4 sin x - 1)` — الناتج `-1` مش `0`!",
+              "إهمال النهاية اليسرى واليمنى مع القيمة المطلقة `|7 - x|/(7 - x)`."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 8",
+            "masriTitle": "اختبار سريع · المحاضرة ٨",
+            "items": [
+              {
+                "question": "Evaluate lim(x→4) (x³ - 64) / (x - 4).",
+                "masriQuestion": "احسب `lim(x→4) (x³ - 64) / (x - 4)`.",
+                "answer": "48",
+                "masriAnswer": "`48`",
+                "explanation": "Power shortcut: (3/1)·4^(3-1) = 3·16 = 48 (or factor (x - 4)(x² + 4x + 16)).",
+                "masriExplanation": "بقانون القوى: `3 · 4² = 48` (أو بتحليل فرق مكعبين)."
+              },
+              {
+                "question": "Evaluate lim(x→0) (sin 2x) / (sin 4x).",
+                "masriQuestion": "احسب `lim(x→0) (sin 2x) / (sin 4x)`.",
+                "answer": "1/2",
+                "masriAnswer": "`1/2`",
+                "explanation": "Divide numerator and denominator by x: (sin 2x / x) / (sin 4x / x) → 2/4 = 1/2.",
+                "masriExplanation": "نقسم بسط ومقام على `x`: تطلع `2 / 4 = 1/2`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-9",
+    "subjectId": "mat114",
+    "number": 9,
+    "title": "Lecture 9 · Continuity, Discontinuities, Infinite Limits & Asymptotes",
+    "summary": "Three-condition continuity test, removable vs. non-removable discontinuities, solving for continuity parameters k/a/b, infinite limits & vertical asymptotes (VA), and limits at ±∞ & horizontal asymptotes (HA).",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 15,
+    "relatedDeck": "Doctor's Bank · TestBank 3",
+    "masriTitle": "المحاضرة ٩ · الاتصال ونقاط عدم الاتصال والنهايات عند اللانهاية وخطوط التقارب",
+    "masriSummary": "شروط الاتصال الثلاثة، عدم الاتصال القابل للإزالة وغير القابل للإزالة، إيجاد الثوابت `k, a, b` للاتصال، وخطوط التقارب الرأسية (**VA**) والأفقية (**HA**).",
+    "examTraps": [
+      "شروط الاتصال عند `x = a` لازم الـ 3 يتحققوا: `f(a)` معرّفة، والنهاية موجودة (`LHL = RHL`)، والنهاية = `f(a)`.",
+      "مش كل صفر للمقام بيبقى خط تقارب رأسي (**VA**)! لو العامل الصفري اختصر مع البسط (حالة `0/0`) يبقى **Removable Discontinuity** (ثقب) مش VA.",
+      "في خطوط التقارب الأفقية (**HA**) للدوال النسبية `P(x)/Q(x)`: لو درجة البسط < المقام فالـ HA هو `y = 0`؛ لو متساويين فـ `y = a_m/b_n`؛ لو البسط > المقام فمفيش HA.",
+      "الدالة `tan x` ليها عدد لا نهائي من خطوط التقارب الرأسية عند `x = (2n + 1)π/2` (`±π/2, ±3π/2, ...`)."
+    ],
+    "sections": [
+      {
+        "id": "mat114-9-1",
+        "number": "9.1",
+        "title": "Continuity & Vertical / Horizontal Asymptotes",
+        "masriTitle": "الاتصال وخطوط التقارب الرأسية والأفقية",
+        "content": "A function f is continuous at a iff f(a) is defined, lim(x→a) f(x) exists, and lim(x→a) f(x) = f(a). Vertical asymptotes occur where limits blow up to ±∞; horizontal asymptotes occur where lim(x→±∞) f(x) = L.",
+        "masriContent": "الدالة متصلة (**Continuous**) عند `a` لما `lim(x→a) f(x) = f(a)`. خط التقارب الرأسي (**VA**) معادلته `x = a` لما النهاية تروح لـ `±∞`؛ والأفقي (**HA**) معادلته `y = L` لما `lim(x→±∞) f(x) = L`.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Continuity = No Lift; VA = Wall; HA = Horizon",
+            "masriTitle": "النموذج الذهني: الاتصال = خط متصل؛ VA = حائط رأسي؛ HA = خط أفق",
+            "body": "Continuity means you can draw through x = a without lifting your pencil: left side, right side, and the dot at a all meet at one height. A Vertical Asymptote (x = a) is an uncrossable wall where the denominator hits 0 without canceling; a Horizontal Asymptote (y = L) is the flat horizon the curve settles toward as x → ±∞.",
+            "masriBody": "الاتصال يعني القلم ميترفعش من الورقة عند `x = a`: الفرع الشمال واليمين والنقطة نفسها متقابلين في نفس الارتفاع. والـ **Vertical Asymptote** (`x = a`) عامل زي حائط المنحنى بيطلع أو ينزل جمبه لـ `±∞`؛ والـ **Horizontal Asymptote** (`y = L`) هو خط الأفق اللي المنحنى بيقرب منه عند `±∞`.",
+            "keyTakeaway": "For rational functions P(x)/Q(x) at ±∞, compare degrees m and n: m < n ⇒ 0; m = n ⇒ a_m/b_n; m > n ⇒ ±∞ (no HA).",
+            "masriKeyTakeaway": "في `lim(x→±∞) P(x)/Q(x)` قارن الدرجتين `m, n`: أصغر ← `0`، متساويين ← نسبة المعاملين، أكبر ← `±∞` (مفيش HA)."
+          },
+          {
+            "type": "formula",
+            "title": "Continuity Definition & Rational Limit-at-Infinity Cases (Lecture 9)",
+            "masriTitle": "تعريف الاتصال وحالات النهاية عند اللانهاية (محاضرة ٩)",
+            "masriNote": "في مسائل إيجاد `k` أو `a, b` عشان الدالة تبقى متصلة، ساوي النهاية اليسرى باليمنى عند كل نقطة تفرّع وحل المعادلات.",
+            "latex": "\\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = f(a), \\qquad \\lim_{x\\to\\pm\\infty}\\frac{a_m x^m+\\cdots}{b_n x^n+\\cdots} = \\begin{cases} 0 & m<n \\\\ a_m/b_n & m=n \\\\ \\pm\\infty & m>n \\end{cases}",
+            "symbols": [
+              {
+                "symbol": "x = a",
+                "meaning": "Vertical asymptote (VA) when limit is ±∞",
+                "masriMeaning": "خط تقارب رأسي (**VA**) لما النهاية `±∞`"
+              },
+              {
+                "symbol": "y = L",
+                "meaning": "Horizontal asymptote (HA) when lim(x→±∞) = L",
+                "masriMeaning": "خط تقارب أفقي (**HA**) لما النهاية عند `±∞` تساوي `L`"
+              }
+            ]
+          },
+          {
+            "type": "decisionMatrix",
+            "title": "Discontinuity & Asymptote Classifier",
+            "masriTitle": "تصنيف عدم الاتصال وخطوط التقارب",
+            "headers": [
+              "Situation at x = a or ±∞",
+              "Classification",
+              "Example"
+            ],
+            "masriHeaders": [
+              "الحالة عند `x = a` أو `±∞`",
+              "التصنيف",
+              "مثال"
+            ],
+            "rows": [
+              [
+                "lim(x→a) exists (finite), but ≠ f(a) or f(a) undefined",
+                "Removable discontinuity (hole)",
+                "(x² - 1)/(x - 1) at x = 1"
+              ],
+              [
+                "LHL ≠ RHL (both finite)",
+                "Non-removable jump discontinuity",
+                "|x|/x at x = 0"
+              ],
+              [
+                "LHL or RHL = ±∞",
+                "Infinite discontinuity → VA at x = a",
+                "3/(x - 1) has VA at x = 1"
+              ],
+              [
+                "lim(x→±∞) f(x) = L (finite)",
+                "Horizontal asymptote y = L",
+                "(3x² + 1)/(x² - 2x - 3) has HA y = 3"
+              ]
+            ],
+            "masriRows": [
+              [
+                "النهاية موجودة ومنتهية لكن ≠ `f(a)`",
+                "عدم اتصال قابل للإزالة (**Removable**)",
+                "`(x² - 1)/(x - 1)` عند `x = 1`"
+              ],
+              [
+                "`LHL ≠ RHL` (الاتنين أرقام)",
+                "قفزة (**Jump** — غير قابل للإزالة)",
+                "`|x|/x` عند `x = 0`"
+              ],
+              [
+                "النهاية من أي جنب `±∞`",
+                "خط تقارب رأسي **VA** `x = a`",
+                "`3/(x - 1)` عند `x = 1`"
+              ],
+              [
+                "`lim(x→±∞) f(x) = L`",
+                "خط تقارب أفقي **HA** `y = L`",
+                "`(3x² + 1)/(x² - 2x - 3)` ← `y = 3`"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-9-2",
+        "number": "9.2",
+        "title": "Worked Walkthroughs (Tutorial 9)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (توتوريال ٩)",
+        "content": "Finding continuity constants and asymptotes directly from Tutorial 9.",
+        "masriContent": "إيجاد ثوابت الاتصال وخطوط التقارب من توتوريال ٩.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Two-Parameter Continuity (Tutorial 9, Slide 11)",
+            "masriTitle": "إيجاد ثابتين `a, b` لاتصال دالة متفرعة (توتوريال ٩، شريحة 11)",
+            "problem": "Find a and b so that f(x) = { a(tan⁻¹x + 2) for x < 0;  2e^(bx) + 1 for 0 ≤ x ≤ 3;  ln(x - 2) + x² for x > 3 } is continuous at x = 0 and x = 3.",
+            "masriProblem": "أوجد `a` و `b` عشان الدالة المتفرعة `f(x)` تكون متصلة عند `x = 0` و `x = 3`.",
+            "steps": [
+              "At x = 0: LHL = a(tan⁻¹(0) + 2) = 2a; RHL = 2e⁰ + 1 = 3. Set 2a = 3 ⇒ a = 3/2.",
+              "At x = 3: LHL = 2e^(3b) + 1; RHL = ln(3 - 2) + 3² = ln(1) + 9 = 0 + 9 = 9.",
+              "Set 2e^(3b) + 1 = 9 ⇒ 2e^(3b) = 8 ⇒ e^(3b) = 4 ⇒ 3b = ln 4 ⇒ b = (ln 4)/3."
+            ],
+            "masriSteps": [
+              "عند `x = 0`: النهاية من الشمال `a(0 + 2) = 2a` ومن اليمين `2(1) + 1 = 3` ← إذن `2a = 3` ← `a = 3/2`.",
+              "عند `x = 3`: النهاية من الشمال `2e^(3b) + 1` ومن اليمين `ln(1) + 9 = 9`.",
+              "نساويهم: `2e^(3b) + 1 = 9` ← `e^(3b) = 4` ← ناخد `ln` ← `b = (ln 4)/3`."
+            ],
+            "finalAnswer": "a = 3/2,  b = (ln 4) / 3",
+            "masriFinalAnswer": "`a = 3/2` و `b = (ln 4) / 3`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Asymptotes of a Rational Function (Tutorial 9, Slide 7 Q3)",
+            "masriTitle": "خطوط التقارب لدالة نسبية (توتوريال ٩، شريحة 7 سؤال 3)",
+            "problem": "Find all vertical and horizontal asymptotes of f(x) = (3x² + 1) / (x² - 2x - 3).",
+            "masriProblem": "أوجد جميع خطوط التقارب الرأسية والأفقية للدالة `f(x) = (3x² + 1) / (x² - 2x - 3)`.",
+            "steps": [
+              "Factor denominator: x² - 2x - 3 = (x - 3)(x + 1). Neither root zeros the numerator (3x² + 1 > 0).",
+              "Vertical asymptotes: x = 3 and x = -1.",
+              "Horizontal asymptote: equal degrees (m = n = 2) ⇒ y = 3/1 = 3."
+            ],
+            "masriSteps": [
+              "نحلل المقام: `(x - 3)(x + 1) = 0`، ومفيش اختصار مع البسط `3x² + 1`.",
+              "خطوط التقارب الرأسية (**VA**): `x = 3` و `x = -1`.",
+              "خط التقارب الأفقي (**HA**): نفس الدرجة `2` ← نسبة المعاملين الرئيسيين `y = 3/1 = 3`."
+            ],
+            "finalAnswer": "VA: x = 3, x = -1;  HA: y = 3",
+            "masriFinalAnswer": "**VA**: `x = 3, x = -1`؛ **HA**: `y = 3`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 9 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ٩",
+            "items": [
+              "Assuming x² + 4 = 0 gives vertical asymptotes (x² + 4 has NO real roots ⇒ No VA!).",
+              "Forgetting that a single function like (x - 1)/(x³ - 1) cancels (x - 1), leaving no VA at x = 1.",
+              "Using sin(0) = 1 or ln(1) = 1 instead of sin(0) = 0 and ln(1) = 0 when matching continuity pieces."
+            ],
+            "masriItems": [
+              "الظن إن `x² + 4 = 0` ليه جذور حقيقية — المقام ده ملوش أصفار حقيقية إذن **No VA**!",
+              "نسيان اختصار العامل المشترك قبل إعلان خط التقارب الرأسي.",
+              "الخلط في `ln(1) = 0` عند مساواة فروع الاتصال."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 9",
+            "masriTitle": "اختبار سريع · المحاضرة ٩",
+            "items": [
+              {
+                "question": "Find k so f(x) = { 10x + 8 (x < -1); kx + 5 (x ≥ -1) } is continuous everywhere.",
+                "masriQuestion": "أوجد `k` عشان `f(x)` تكون متصلة عند `x = -1`: `10x + 8` لـ `x < -1` و `kx + 5` لـ `x ≥ -1`.",
+                "answer": "k = 7",
+                "masriAnswer": "`k = 7`",
+                "explanation": "10(-1) + 8 = k(-1) + 5 ⇒ -2 = -k + 5 ⇒ k = 7.",
+                "masriExplanation": "`10(-1) + 8 = -k + 5` ← `-2 = -k + 5` ← `k = 7`."
+              },
+              {
+                "question": "What are the horizontal asymptotes of f(x) = (x - 1)/(x² + 4)?",
+                "masriQuestion": "ما هو خط التقارب الأفقي للدالة `f(x) = (x - 1)/(x² + 4)`؟",
+                "answer": "y = 0",
+                "masriAnswer": "`y = 0`",
+                "explanation": "Degree of numerator (1) < degree of denominator (2) ⇒ lim(x→±∞) = 0 ⇒ HA: y = 0.",
+                "masriExplanation": "درجة البسط `1` أقل من المقام `2` ← إذن `y = 0`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat114-lec-10",
+    "subjectId": "mat114",
+    "number": 10,
+    "title": "Lecture 10 · Differentiation Rules, Tangent/Normal Lines & Curve Analysis",
+    "summary": "Limit definition of derivative, Power/Product/Quotient/Chain rules, derivatives of trig, exponential, logarithmic & inverse trig functions, tangent/normal lines, velocity/speed/acceleration, critical points, monotonicity, extrema & inflection points.",
+    "updatedAt": "2027-01-02",
+    "estimatedMinutes": 20,
+    "relatedDeck": "Doctor's Bank · TestBank 3",
+    "masriTitle": "المحاضرة ١٠ · قواعد الاشتقاق والمماس والعمودي وتطبيقات المشتقات",
+    "masriSummary": "تعريف المشتقة، قواعد القوى والضرب والقسمة والسلسلة، مشتقات المثلثية والأسية واللوغاريتمية والمثلثية العكسية، معادلات المماس والعمودي، السرعة والعجلة، والقيم القصوى ونقط الانقلاب.",
+    "examTraps": [
+      "الـ **Speed** = `|v(t)|` (دايمًا موجبة!) بينما الـ **Velocity** و **Acceleration** ممكن يكونوا سالبين — فخ مكرر في TestBank 3 سؤال 50 و 51!",
+      "مشتقة `ln(kx)` لأي ثابت `k > 0` هي `1/x` (الـ `k` بتختصر: `k/(kx) = 1/x`) — أوعى تسيب `k` في البسط!",
+      "مشتقة كل دوال الـ `co-` (`cos`, `cot`, `csc`, `cos⁻¹`, `cot⁻¹`, `csc⁻¹`) بتبدأ بإشارة **سالب** `-`.",
+      "مش كل نقطة عندها `f'(c) = 0` بتكون قيمة عظمى أو صغرى! زي `f'(x) = 3(x + 4)² ≥ 0` الإشارة متغيرتش حول `-4` إذن مفيش قيمة قصوى (**No local extrema**)."
+    ],
+    "sections": [
+      {
+        "id": "mat114-10-1",
+        "number": "10.1",
+        "title": "Core Differentiation Rules & Transcendental Derivatives",
+        "masriTitle": "قواعد الاشتقاق الأساسية ومشتقات الدوال المتسامية",
+        "content": "Differentiation measures instantaneous rate of change (tangent slope). Master the four structural rules (Power, Product, Quotient, Chain) plus the trig, exponential, log, and inverse trig derivative families.",
+        "masriContent": "المشتقة (**Derivative**) هي معدل التغير اللحظي وميل المماس للمنحنى. أتقن الـ 4 قواعد الهيكلية (**Power, Product, Quotient, Chain**) مع عائلات المشتقات المثلثية والأسية واللوغاريتمية والمثلثية العكسية.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "intuition",
+            "title": "Mental Model: Simplify First, Differentiate Second, Never Forget Chain Rule",
+            "masriTitle": "النموذج الذهني: بسّط الأول، اشتق تانيًا، وماتنساش قاعدة السلسلة",
+            "body": "Before launching into a messy Quotient Rule, check if you can split a monomial denominator (like (3 - 2x³ + x⁶)/x⁹ = 3x⁻⁹ - 2x⁻⁶ + x⁻³) or apply a log law (like ln((x + 2√x)³) = 3 ln(x + 2√x)). Whenever an outer function wraps anything other than bare x, peel one layer at a time and multiply by the derivative of the inside (Chain Rule).",
+            "masriBody": "قبل ما تغرق في **Quotient Rule**، بص الأول: ينفع توزّع المقام؟ (`(3 - 2x³ + x⁶)/x⁹`) أو تستخدم قوانين `ln` عشان تنزّل الأس؟ (`ln((x + 2√x)³) = 3 ln(x + 2√x)`). ولما تلاقي دالة جوه دالة، اشتق الطبقة اللي برّة واضرب في مشتقة اللي جوه (**Chain Rule**).",
+            "keyTakeaway": "Algebraic/log simplification before differentiating saves half the steps, and every co-function derivative carries a minus sign.",
+            "masriKeyTakeaway": "التبسيط الجبري أو اللوغاريتمي قبل الاشتقاق بيوفّر نص الخطوات، ومشتقة أي دالة تبدأ بـ `co-` دايمًا سالبة."
+          },
+          {
+            "type": "formula",
+            "title": "Structural, Exponential, Log & Inverse Trig Derivative Rules (Lecture 10 Part 1 & 2)",
+            "masriTitle": "قواعد الاشتقاق الشاملة (محاضرة ١٠ الجزء ١ و ٢)",
+            "masriNote": "احفظ الـ 3 أزواج للمثلثية العكسية: `sin⁻¹`/`cos⁻¹` (`±1/√(1-x²)`), `tan⁻¹`/`cot⁻¹` (`±1/(1+x²)`), `sec⁻¹`/`csc⁻¹` (`±1/(|x|√(x²-1))`).",
+            "latex": "(fg)' = f'g + fg', \\quad \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}, \\quad \\frac{d}{dx}(a^u) = a^u (\\ln a) u', \\quad \\frac{d}{dx}(\\ln u) = \\frac{u'}{u}, \\quad \\frac{d}{dx}(\\tan^{-1} u) = \\frac{u'}{1+u^2}",
+            "symbols": [
+              {
+                "symbol": "\\frac{d}{dx}(\\sin^{-1} u)",
+                "meaning": "u' / √(1 - u²) (negative for cos⁻¹ u)",
+                "masriMeaning": "`u' / √(1 - u²)` (وسالب لـ `cos⁻¹ u`)"
+              },
+              {
+                "symbol": "\\frac{d}{dx}(\\sec^{-1} u)",
+                "meaning": "u' / (u√(u² - 1)) (negative for csc⁻¹ u)",
+                "masriMeaning": "`u' / (u√(u² - 1))` (وسالب لـ `csc⁻¹ u`)"
+              }
+            ]
+          },
+          {
+            "type": "compare",
+            "title": "First & Second Derivative Curve Analysis (TestBank 3 Applications)",
+            "masriTitle": "تحليل المنحنى بالمشتقة الأولى والتانية (تطبيقات بنك ٣)",
+            "headers": [
+              "Sign / Condition",
+              "Geometric Meaning on f(x)",
+              "Exam Check"
+            ],
+            "masriHeaders": [
+              "الإشارة / الشرط",
+              "المعنى الهندسي على `f(x)`",
+              "الاختبار في الامتحان"
+            ],
+            "rows": [
+              [
+                "f'(x) > 0 / f'(x) < 0",
+                "Increasing / Decreasing",
+                "Sign chart around critical points (f' = 0 or DNE)"
+              ],
+              [
+                "f' changes + → - at c",
+                "Local maximum at c",
+                "Or Second Derivative Test: f'(c) = 0 and f''(c) < 0"
+              ],
+              [
+                "f' changes - → + at c",
+                "Local minimum at c",
+                "Or Second Derivative Test: f'(c) = 0 and f''(c) > 0"
+              ],
+              [
+                "f''(x) > 0 / f''(x) < 0",
+                "Concave UP / Concave DOWN",
+                "Inflection point where f'' changes sign"
+              ]
+            ],
+            "masriRows": [
+              [
+                "`f'(x) > 0` / `< 0`",
+                "متزايدة (**Increasing**) / متناقصة (**Decreasing**)",
+                "جدول إشارة حول النقط الحرجة (**Critical Points**)"
+              ],
+              [
+                "`f'` تتحول من `+` لـ `-`",
+                "عظمى محلية (**Local Maximum**)",
+                "أو `f'(c) = 0` و `f''(c) < 0`"
+              ],
+              [
+                "`f'` تتحول من `-` لـ `+`",
+                "صغرى محلية (**Local Minimum**)",
+                "أو `f'(c) = 0` و `f''(c) > 0`"
+              ],
+              [
+                "`f''(x) > 0` / `< 0`",
+                "مقعر لأعلى (**Concave Up**) / لأسفل (**Down**)",
+                "نقطة الانقلاب (**Inflection Point**) لما إشارة `f''` تتغير"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mat114-10-2",
+        "number": "10.2",
+        "title": "Worked Walkthroughs (Tutorial 10 & TestBank 3)",
+        "masriTitle": "مسائل محلولة خطوة بخطوة (توتوريال ١٠ وبنك ٣)",
+        "content": "Tangent/normal line, logarithmic simplification derivative, and full curve-analysis walkthroughs.",
+        "masriContent": "أهم مسائل المماس والعمودي واشتقاق اللوغاريتمات وتحليل المنحنيات.",
+        "isExamFocused": true,
+        "blocks": [
+          {
+            "type": "workedExample",
+            "title": "Tangent & Normal Lines (Tutorial 10, Slide 10)",
+            "masriTitle": "معادلتي المماس والعمودي (توتوريال ١٠، شريحة 10)",
+            "problem": "Find the tangent line and normal line to y = √(x² + 16) at x = 3.",
+            "masriProblem": "أوجد معادلة المماس (**Tangent**) والعمودي (**Normal**) للمنحنى `y = √(x² + 16)` عند `x = 3`.",
+            "steps": [
+              "Find the point: y₀ = √(3² + 16) = √25 = 5 ⇒ P = (3, 5).",
+              "Differentiate using Chain Rule: f'(x) = 2x / (2√(x² + 16)) = x / √(x² + 16).",
+              "Tangent slope: m_T = f'(3) = 3/5 ⇒ Tangent line: y = (3/5)(x - 3) + 5.",
+              "Normal slope: m_N = -1/m_T = -5/3 ⇒ Normal line: y = -(5/3)(x - 3) + 5."
+            ],
+            "masriSteps": [
+              "نجيب النقطة: `y₀ = √(9 + 16) = 5` ← إذن `P = (3, 5)`.",
+              "نشتق بقاعدة الجذر: `f'(x) = 2x / (2√(x² + 16)) = x / √(x² + 16)`.",
+              "ميل المماس `m_T = f'(3) = 3/5` ← معادلة المماس: `y = (3/5)(x - 3) + 5`.",
+              "ميل العمودي `m_N = -5/3` ← معادلة العمودي: `y = -(5/3)(x - 3) + 5`."
+            ],
+            "finalAnswer": "Tangent: y = (3/5)(x - 3) + 5;  Normal: y = -(5/3)(x - 3) + 5",
+            "masriFinalAnswer": "المماس: `y = (3/5)(x - 3) + 5`؛ العمودي: `y = -(5/3)(x - 3) + 5`"
+          },
+          {
+            "type": "workedExample",
+            "title": "Extrema & Inflection Point Analysis (TestBank 3, Q68)",
+            "masriTitle": "القيم القصوى ونقطة الانقلاب (بنك ٣، سؤال 68)",
+            "problem": "Find all local extrema and inflection points of y = 2x³ - 9x² + 12x.",
+            "masriProblem": "أوجد القيم القصوى المحلية ونقط الانقلاب للدالة `y = 2x³ - 9x² + 12x`.",
+            "steps": [
+              "First derivative: y' = 6x² - 18x + 12 = 6(x - 1)(x - 2) = 0 ⇒ critical points x = 1 and x = 2.",
+              "Second derivative: y'' = 12x - 18.",
+              "At x = 1: y''(1) = -6 < 0 ⇒ local maximum at (1, 2 - 9 + 12) = (1, 5).",
+              "At x = 2: y''(2) = +6 > 0 ⇒ local minimum at (2, 16 - 36 + 24) = (2, 4).",
+              "Inflection point: y'' = 0 ⇒ 12x - 18 = 0 ⇒ x = 3/2, y(3/2) = 27/4 - 81/4 + 18 = 9/2 ⇒ (3/2, 9/2)."
+            ],
+            "masriSteps": [
+              "المشتقة الأولى: `y' = 6(x - 1)(x - 2) = 0` ← نقط حرجة عند `x = 1` و `x = 2`.",
+              "المشتقة التانية: `y'' = 12x - 18`.",
+              "عند `x = 1`: `y''(1) = -6 < 0` ← عظمى محلية `(1, 5)`.",
+              "عند `x = 2`: `y''(2) = +6 > 0` ← صغرى محلية `(2, 4)`.",
+              "نقطة الانقلاب: `12x - 18 = 0` ← `x = 3/2` و `y(3/2) = 9/2` ← `(3/2, 9/2)`."
+            ],
+            "finalAnswer": "Local max (1, 5), local min (2, 4), inflection point (3/2, 9/2)",
+            "masriFinalAnswer": "عظمى `(1, 5)`، صغرى `(2, 4)`، انقلاب `(3/2, 9/2)`"
+          },
+          {
+            "type": "traps",
+            "title": "Lecture 10 Exam Traps",
+            "masriTitle": "فخاخ امتحان المحاضرة ١٠",
+            "items": [
+              "Reporting negative velocity as speed (speed = |v(t)| ≥ 0).",
+              "Writing d/dx[ln(5x)] = 5/x instead of 5/(5x) = 1/x.",
+              "Subtracting the wrong way in x⁻² → -2x⁻¹ instead of -2x⁻³.",
+              "Forgetting that (3 - x)(7 - x) = +(x - 3)(x - 7) has positive leading sign."
+            ],
+            "masriItems": [
+              "كتابة السرعة (**Speed**) بقيمة سالبة بدل `|v(t)|`.",
+              "كتابة مشتقة `ln(5x)` كـ `5/x` بدل `1/x`.",
+              "غلط شائع في الأس السالب: مشتقة `x⁻²` هي `-2x⁻³` مش `-2x⁻¹`!",
+              "تجاهل إن `(3 - x)(7 - x)` حاصل ضرب سالبين = موجب برّة الجذرين."
+            ]
+          },
+          {
+            "type": "selfCheck",
+            "title": "Quick Recall · Lecture 10",
+            "masriTitle": "اختبار سريع · المحاضرة ١٠",
+            "items": [
+              {
+                "question": "Differentiate y = tan⁻¹(ln 5x).",
+                "masriQuestion": "اشتق الدالة `y = tan⁻¹(ln 5x)`.",
+                "answer": "1 / (x(1 + (ln 5x)²))",
+                "masriAnswer": "`1 / (x(1 + (ln 5x)²))`",
+                "explanation": "d/dx[ln(5x)] = 1/x, multiplied by 1/(1 + (ln 5x)²).",
+                "masriExplanation": "مشتقة `ln(5x)` هي `1/x` مضروبة في `1/(1 + (ln 5x)²)`."
+              },
+              {
+                "question": "For s(t) = 5t - t² on [0, 5], what are the speed and acceleration at t = 5?",
+                "masriQuestion": "للموضع `s(t) = 5t - t²` على `[0, 5]`، ما هي **Speed** و **Acceleration** عند `t = 5`؟",
+                "answer": "Speed = 5 m/sec, Acceleration = -2 m/sec²",
+                "masriAnswer": "**Speed** = `5 m/sec`، **Acceleration** = `-2 m/sec²`",
+                "explanation": "v(5) = 5 - 10 = -5 ⇒ speed = |-5| = 5 m/sec; a(t) = -2 m/sec².",
+                "masriExplanation": "`v(5) = -5` إذن **Speed** = `|-5| = 5 m/sec` والعجلة `-2 m/sec²`."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

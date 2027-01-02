@@ -1,5 +1,166 @@
 {
-  "keyNumbers": [],
-  "distinctions": [],
-  "keyFormulasOrProofs": []
+  "keyNumbers": [
+    {
+      "label": "Special Trig Values (sin / cos / tan)",
+      "labelAr": "قيم الزوايا المثلثية الخاصة (`sin / cos / tan`)",
+      "value": "0 · π/6 · π/4 · π/3 · π/2",
+      "isNumeric": false,
+      "note": "sin: 0, 1/2, √2/2, √3/2, 1 · cos: 1, √3/2, √2/2, 1/2, 0 · tan: 0, 1/√3, 1, √3, undefined. Always work in RADIANS.",
+      "noteAr": "`sin`: `0, 1/2, √2/2, √3/2, 1` · `cos`: `1, √3/2, √2/2, 1/2, 0` · `tan`: `0, 1/√3, 1, √3, Undefined`. الزوايا دايمًا بالـ **Radians**."
+    },
+    {
+      "label": "Quadrant Signs (ASTC)",
+      "labelAr": "إشارات الأرباع الأربعة (**ASTC**)",
+      "value": "Q1 All · Q2 Sin · Q3 Tan · Q4 Cos",
+      "isNumeric": false,
+      "note": "Check the given interval first: [0, π/2] Q1, [π/2, π] Q2, [π, 3π/2] Q3, [-π/2, 0] or [3π/2, 2π] Q4.",
+      "noteAr": "بص على الفترة المعطاة الأول: الربع الأول الكل موجب، التاني `sin`، التالت `tan`، الرابع `cos` (بما فيه `[-π/2, 0]`)."
+    },
+    {
+      "label": "Inverse Trig Principal Ranges",
+      "labelAr": "المدى الرئيسي للدوال المثلثية العكسية",
+      "value": "sin⁻¹ [-π/2, π/2] · cos⁻¹ [0, π]",
+      "isNumeric": false,
+      "note": "tan⁻¹ has open range (-π/2, π/2). In Dr. Ahmed Salah's Lecture 7 & TestBank 2 Q27: cot⁻¹(-1) = -π/4.",
+      "noteAr": "`sin⁻¹` على `[-π/2, π/2]`، `cos⁻¹` على `[0, π]`، `tan⁻¹` على `(-π/2, π/2)`. وفي محاضرة 7 وبنك 2 سؤال 27: `cot⁻¹(-1) = -π/4`."
+    },
+    {
+      "label": "Exponential & Log Domains/Ranges",
+      "labelAr": "مجال ومدى الدالة الأسية واللوغاريتمية",
+      "value": "bˣ > 0 · ln(x): x > 0",
+      "isNumeric": false,
+      "note": "f(x) = bˣ has D = (-∞, ∞) and R = (0, ∞) (open!). f(x) = ln x has D = (0, ∞) and R = (-∞, ∞); ln 1 = 0, ln e = 1.",
+      "noteAr": "`bˣ` مجالها `(-∞, ∞)` ومداها `(0, ∞)` (مفتوح!)، و`ln x` مجالها `(0, ∞)` ومداها `(-∞, ∞)`؛ وافتكر `ln 1 = 0` و `ln e = 1`."
+    },
+    {
+      "label": "Fundamental Limits (x → 0)",
+      "labelAr": "النهايات الأساسية (`x → 0`)",
+      "value": "sin(ax)/x = a · tan(ax)/x = a",
+      "isNumeric": false,
+      "note": "Requires the angle u inside sin(u)/u to approach 0 (e.g., lim(x→2) sin(x² - 4)/(x² - 4) = 1). Power shortcut: lim(x→a) (x^m - a^m)/(x^n - a^n) = (m/n) a^(m-n).",
+      "noteAr": "لازم الزاوية `u` تروح لـ `0`! واختصار القوى: `lim(x→a) (x^m - a^m)/(x^n - a^n) = (m/n) a^(m-n)`."
+    },
+    {
+      "label": "Rational Limits at ±∞ (HA Rule)",
+      "labelAr": "قاعدة النهايات عند `±∞` (خط التقارب الأفقي **HA**)",
+      "value": "m < n → 0 · m = n → a_m/b_n",
+      "isNumeric": false,
+      "note": "For P(x)/Q(x) of degrees m and n: m < n gives HA y = 0; m = n gives HA y = a_m/b_n; m > n diverges to ±∞ (no HA).",
+      "noteAr": "قارن درجة البسط `m` بدرجة المقام `n`: `m < n` ← `y = 0`؛ `m = n` ← نسبة المعاملين الرئيسيين `a_m/b_n`؛ `m > n` ← `±∞` (مفيش **HA**)."
+    },
+    {
+      "label": "Speed vs. Velocity & Acceleration",
+      "labelAr": "الفرق بين **Speed** و **Velocity** و **Acceleration**",
+      "value": "Speed = |v(t)| ≥ 0 · a(t) = s''(t)",
+      "isNumeric": false,
+      "note": "v(t) = s'(t) and a(t) = v'(t) can be negative, but SPEED = |v(t)| is ALWAYS non-negative! (Tested in TestBank 3 Q50 & Q51.)",
+      "noteAr": "`v(t) = s'(t)` و `a(t) = v'(t)` ممكن يطلعوا بالسالب، بس الـ **Speed** = `|v(t)|` **دايمًا موجبة**! (فخ متكرر في بنك 3 سؤال 50 و 51)."
+    }
+  ],
+  "distinctions": [
+    {
+      "leftLabel": "Horizontal Line (y = c)",
+      "leftLabelAr": "الخط الأفقي (`y = c`)",
+      "rightLabel": "Vertical Line (x = c)",
+      "rightLabelAr": "الخط الرأسي (`x = c`)",
+      "leftDetail": "Slope m = 0 (Δy = 0). Parallel lines are horizontal (y = k); perpendicular lines are vertical (x = x₀).",
+      "leftDetailAr": "ميله `m = 0` (`Δy = 0`). أي خط موازي له أفقي `y = k`، وأي خط عمودي عليه رأسي `x = x₀`.",
+      "rightDetail": "Slope is UNDEFINED (Δx = 0). Fails the Vertical Line Test (not a function of x). Perpendicular to any horizontal line.",
+      "rightDetailAr": "ميله غير معرّف (**Undefined**، `Δx = 0`). مش دالة في `x` وعمودي على أي خط أفقي.",
+      "examTrap": "Through (0, -1), the line perpendicular to y = 1 is x = 0 (the y-axis), NOT y = -1.",
+      "examTrapAr": "الخط المار بـ `(0, -1)` والعمودي على `y = 1` هو `x = 0` (محور `y`)، مش `y = -1`!"
+    },
+    {
+      "leftLabel": "Even Function · f(-x) = f(x)",
+      "leftLabelAr": "الدالة الزوجية (`f(-x) = f(x)`)",
+      "rightLabel": "Odd Function · f(-x) = -f(x)",
+      "rightLabelAr": "الدالة الفردية (`f(-x) = -f(x)`)",
+      "leftDetail": "Symmetric about the y-axis. Constants (f(x) = 4), even powers (3x² - 2), cos x, and √(t² + 3) are even. Never one-to-one on ℝ!",
+      "leftDetailAr": "متماثلة حول محور `y`. الثوابت (`f(x) = 4`) والأسس الزوجية و`cos x` و`√(t² + 3)` زوجية — وعمرها ما بتبقى **One-to-One** على `ℝ`.",
+      "rightDetail": "Symmetric about the origin. Odd powers with NO constant term (-4x⁵ + 9x³), sin x, tan x, and 6x/(x² + 1) are odd.",
+      "rightDetailAr": "متماثلة حول نقطة الأصل. الأسس الفردية **بدون حد ثابت** و`sin x` و`tan x` و`6x/(x² + 1)` فردية.",
+      "examTrap": "Adding a nonzero constant to an odd polynomial (e.g., x³ + 5) or mixing even & odd powers (7x⁴ + 6x + 5) makes it NEITHER.",
+      "examTrapAr": "إضافة ثابت لدالة فردية أو خلط أسس زوجية مع فردية زي `7x⁴ + 6x + 5` يخلّيها **Neither**."
+    },
+    {
+      "leftLabel": "Vertical Line Test (Function?)",
+      "leftLabelAr": "اختبار الخط الرأسي (**VLT** — هل هي دالة؟)",
+      "rightLabel": "Horizontal Line Test (One-to-One?)",
+      "rightLabelAr": "اختبار الخط الأفقي (**HLT** — هل ليها عكسية؟)",
+      "leftDetail": "Every vertical line hits the curve at most ONCE ⇒ y is a function of x. Circles and sideways parabolas fail.",
+      "leftDetailAr": "لو كل خط رأسي يقطع المنحنى في نقطة واحدة بالكتير تبقى **Function**. الدوائر بتفشل.",
+      "rightDetail": "Every horizontal line hits the graph at most ONCE ⇒ function is one-to-one ⇒ inverse f⁻¹ exists (graph reflected across y = x).",
+      "rightDetailAr": "لو كل خط أفقي يقطع المنحنى في نقطة واحدة بالكتير تبقى **One-to-One** وليها **Inverse** `f⁻¹` (انعكاس حول `y = x`).",
+      "examTrap": "f⁻¹(x) means inverse function, NEVER 1/f(x). And D(f⁻¹) = R(f), R(f⁻¹) = D(f).",
+      "examTrapAr": "`f⁻¹(x)` هي الدالة العكسية ومش معناها `1/f(x)`، ومجال `f⁻¹` هو مدى `f`."
+    },
+    {
+      "leftLabel": "Removable Discontinuity (Hole)",
+      "leftLabelAr": "عدم اتصال قابل للإزالة (**Removable**)",
+      "rightLabel": "Vertical Asymptote (Infinite Discontinuity)",
+      "rightLabelAr": "خط تقارب رأسي (**Vertical Asymptote**)",
+      "leftDetail": "Occurs when direct substitution gives 0/0 and the common factor (x - a) cancels, leaving a finite limit L.",
+      "leftDetailAr": "بيحصل في حالة `0/0` لما العامل `(x - a)` يختصر مع البسط والنهاية تطلع رقم منتهي `L`.",
+      "rightDetail": "Occurs when denominator → 0 while numerator → nonzero, driving LHL or RHL to ±∞ (cannot be removed).",
+      "rightDetailAr": "بيحصل لما المقام يروح لصفر والبسط رقم غير صفر فالنهاية تروح لـ `±∞` (غير قابل للإزالة).",
+      "examTrap": "Do not declare a vertical asymptote before factoring & canceling; and remember x² + 4 = 0 has NO real roots (No VA).",
+      "examTrapAr": "متعلنّش خط تقارب رأسي قبل ما تختصر العوامل المشتركة؛ ومقام زي `x² + 4` ملوش أصفار حقيقية إذن **No VA**."
+    },
+    {
+      "leftLabel": "First Derivative f'(x) · Slope & Extrema",
+      "leftLabelAr": "المشتقة الأولى `f'(x)` · الميل والقيم القصوى",
+      "rightLabel": "Second Derivative f''(x) · Concavity & Inflection",
+      "rightLabelAr": "المشتقة التانية `f''(x)` · التقعر ونقط الانقلاب",
+      "leftDetail": "f' > 0 increasing, f' < 0 decreasing. Critical points where f' = 0 or DNE. Sign change +→- is local max; -→+ is local min.",
+      "leftDetailAr": "`f' > 0` متزايدة، `f' < 0` متناقصة. النقط الحرجة عند `f' = 0` أو غير معرّفة. تغير الإشارة `+→-` عظمى، `-→+` صغرى.",
+      "rightDetail": "f'' > 0 concave UP (cup ∪), f'' < 0 concave DOWN (cap ∩). Inflection point occurs ONLY where f'' actually changes sign.",
+      "rightDetailAr": "`f'' > 0` مقعر لأعلى، `f'' < 0` مقعر لأسفل. نقطة الانقلاب بتحصل بس لما إشارة `f''` **تتغير**.",
+      "examTrap": "If f'(x) = 3(x + 4)² ≥ 0 never changes sign across x = -4, there is NO local extremum at x = -4!",
+      "examTrapAr": "لو `f'(x) = 3(x + 4)² ≥ 0` إشارتها متغيرتش حول `-4` يبقى **مفيش أي قيمة قصوى** عند `-4`!"
+    }
+  ],
+  "keyFormulasOrProofs": [
+    {
+      "title": "Core Differentiation Rules (Power, Product, Quotient, Chain)",
+      "titleAr": "قواعد الاشتقاق الأساسية (القوى، الضرب، القسمة، السلسلة)",
+      "expression": "(xⁿ)' = n·xⁿ⁻¹  |  (fg)' = f'g + fg'  |  (f/g)' = (f'g - fg')/g²  |  [f(g(x))]' = f'(g(x))·g'(x)",
+      "note": "Always check if algebraic splitting (e.g., (3 - 2x³ + x⁶)/x⁹) or log laws simplify the expression BEFORE differentiating.",
+      "noteAr": "دايمًا جرّب توزع المقام أو تستخدم قوانين اللوغاريتمات للتبسيط **قبل** ما تبدأ الاشتقاق."
+    },
+    {
+      "title": "All 6 Trigonometric Derivatives (Co-functions Are Negative!)",
+      "titleAr": "مشتقات الدوال المثلثية الـ 6 (كل الـ `co-` سالبة!)",
+      "expression": "(sin x)' = cos x  |  (cos x)' = -sin x  |  (tan x)' = sec²x  |  (cot x)' = -csc²x  |  (sec x)' = sec x tan x  |  (csc x)' = -csc x cot x",
+      "note": "Rewrite 1/sin x as csc x and 1/cot x as tan x before differentiating (TestBank 3 Q39).",
+      "noteAr": "حوّل `1/sin x` لـ `csc x` و `1/cot x` لـ `tan x` قبل الاشتقاق لتوفير الوقت (بنك 3 سؤال 39)."
+    },
+    {
+      "title": "Exponential & Logarithmic Derivatives",
+      "titleAr": "مشتقات الدوال الأسية واللوغاريتمية",
+      "expression": "(eᵘ)' = eᵘ·u'  |  (aᵘ)' = aᵘ·(ln a)·u'  |  (ln u)' = u'/u  |  (log_a u)' = u'/(u·ln a)",
+      "note": "Exam trap: d/dx[ln(kx)] = k/(kx) = 1/x for any constant k > 0 (TestBank 3 Q37 & Q44).",
+      "noteAr": "فخ امتحان: مشتقة `ln(kx)` لأي ثابت `k > 0` هي `1/x` (الثابت `k` بيختصر! بنك 3 سؤال 37 و 44)."
+    },
+    {
+      "title": "All 6 Inverse Trigonometric Derivatives (with Chain Rule u)",
+      "titleAr": "مشتقات الدوال المثلثية العكسية الـ 6 (مع قاعدة السلسلة `u`)",
+      "expression": "(sin⁻¹ u)' = u'/√(1-u²)  |  (cos⁻¹ u)' = -u'/√(1-u²)  |  (tan⁻¹ u)' = u'/(1+u²)  |  (cot⁻¹ u)' = -u'/(1+u²)  |  (sec⁻¹ u)' = u'/(u√(u²-1))  |  (csc⁻¹ u)' = -u'/(u√(u²-1))",
+      "note": "For tan⁻¹(4x/5): (4/5)/(1 + 16x²/25) = 20/(16x² + 25) after multiplying top & bottom by 25 (TestBank 3 Q34).",
+      "noteAr": "في `tan⁻¹(4x/5)`: اضرب البسط والمقام في `25` للتبسيط لـ `20/(16x² + 25)` (بنك 3 سؤال 34)."
+    },
+    {
+      "title": "Tangent Line, Normal Line & Completing the Square",
+      "titleAr": "معادلتا المماس والعمودي وإكمال المربع",
+      "expression": "Tangent: y = f'(a)(x - a) + f(a)  |  Normal: y = (-1/f'(a))(x - a) + f(a)  |  x² + bx + c = (x + b/2)² - b²/4 + c",
+      "note": "Always plug x = a into f(x) to get y₀ and into f'(x) to get slope m_T; never leave the variable x inside m_T.",
+      "noteAr": "عوّض بـ `x = a` في `f(x)` عشان تجيب `y₀`، وفي `f'(x)` عشان تجيب رقم الميل `m_T` (ماتسيبش `x` جوه الميل!)."
+    },
+    {
+      "title": "Continuity 3-Point Test & Limit Laws",
+      "titleAr": "اختبار الاتصال الثلاثي وقوانين النهايات",
+      "expression": "Continuous at a ⇔ (1) f(a) defined, (2) LHL = RHL = L exists, (3) L = f(a)",
+      "note": "To solve for k (or a, b) making a piecewise function continuous, set LHL = RHL at every boundary point.",
+      "noteAr": "لإيجاد الثوابت `k` أو `a, b` اللي تخلي دالة متفرعة متصلة، ساوي النهاية اليسرى باليمنى عند كل نقطة فصل وحل المعادلات."
+    }
+  ]
 }
