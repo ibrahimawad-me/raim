@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mat114-tb3-q69",
+    "lectureId": "mat114-lec-10",
+    "number": 1,
+    "title": "Extrema, Inflection Points & Derivative Curves for y = x⁵ − 4x⁴ − 200",
+    "titleAr": "النقاط الحرجة ونقاط الانقلاب ورسم المنحنى والمشتقات لـ y = x⁵ − 4x⁴ − 200",
+    "sourceBadge": "doctor",
+    "sourceRef": "TestBank 3 · Q69",
+    "sourceRefAr": "بنك التدريب 3 · سؤال 69",
+    "prompt": "Find the inflection points (if any) on the graph of `y = x⁵ - 4x⁴ - 200` and the coordinates of the points where the function has a local maximum or local minimum value. Then sketch `y`, `y'`, and `y''` together on a region large enough to display all key points.",
+    "promptAr": "أوجد نقاط الانقلاب (**Inflection Points**) إن وُجدت وإحداثيات القيم العظمى والصغرى المحلية (**Local Maximum / Minimum**) للدالة `y = x⁵ - 4x⁴ - 200`، ثم ارسم منحنى الدالة `y` ومعه منحنيي المشتقة الأولى `y'` والمشتقة الثانية `y''` على نطاق يوضح كل النقاط الحرجة.",
+    "solutionStepsEn": [
+      "Compute the first derivative: `y' = 5x⁴ - 16x³ = x³(5x - 16)`.",
+      "Find critical points (`y' = 0`): `x = 0` and `x = 16/5 = 3.2`.",
+      "First-derivative sign chart: for `x < 0`, `x³ < 0` and `(5x - 16) < 0` → `y' > 0` (increasing); for `0 < x < 3.2`, `x³ > 0` and `(5x - 16) < 0` → `y' < 0` (decreasing); for `x > 3.2`, `y' > 0` (increasing).",
+      "Classify extrema: **Local maximum** at `x = 0` with `y(0) = -200` → `(0, -200)`. **Local minimum** at `x = 16/5 = 3.2` with `y(16/5) = (16/5)⁴(16/5 - 4) - 200 = -262144/3125 - 200 ≈ -283.89` → `(3.2, -283.89)`.",
+      "Compute the second derivative: `y'' = 20x³ - 48x² = 4x²(5x - 12)`.",
+      "Test `y'' = 0`: `x = 0` and `x = 12/5 = 2.4`. Because `x² ≥ 0` does not change sign across `x = 0`, `y''` stays negative on both sides of `0` (`x = 0` is NOT an inflection point). Across `x = 12/5`, `y''` changes from `-` (concave down) to `+` (concave up) → **Inflection point** at `x = 12/5 = 2.4`, `y(2.4) ≈ -253.08`.",
+      "Sketch guide (`x ∈ [-2, 5]`): `y` rises to `(0, -200)` with a flat horizontal tangent, falls through inflection `(2.4, -253.08)` to local min `(3.2, -283.89)`, then climbs steeply; `y'` crosses zero at `0` and `3.2`; `y''` touches zero at `0` (stays `≤ 0`) and crosses zero upward at `2.4`."
+    ],
+    "solutionStepsAr": [
+      "نحسب المشتقة الأولى: `y' = 5x⁴ - 16x³ = x³(5x - 16)`.",
+      "نساويها بالصفر لإيجاد الـ **Critical Points**: `x = 0` و `x = 16/5 = 3.2`.",
+      "اختبار إشارة `y'`: قبل `0` تكون `y' > 0` (**Increasing**)، وبين `0` و `3.2` تكون `y' < 0` (**Decreasing**)، وبعد `3.2` ترجع `y' > 0` (**Increasing**).",
+      "إذًا: **Local Maximum** عند `(0, -200)`، و**Local Minimum** عند `x = 16/5 = 3.2` وقيمتها `y(3.2) = -262144/3125 - 200 ≈ -283.89`.",
+      "نحسب المشتقة الثانية: `y'' = 20x³ - 48x² = 4x²(5x - 12)`، فتتلاشى عند `x = 0` و `x = 12/5 = 2.4`.",
+      "فخ مهم جدًا: عند `x = 0` العامل `x²` أُسّه زوجي فإشارة `y''` بتفضل سالبة قبله وبعده -> إذًا `x = 0` **ليست** نقطة انقلاب! أما عند `x = 12/5 = 2.4` الإشارة بتتغير من سالب (مقعّر لأسفل) لموجب (مقعّر لأعلى) -> نقطة الانقلاب الوحيدة عند `(2.4, -253.08)`.",
+      "في الرسم على `x ∈ [-2, 5]`: المنحنى `y` بيوصل قمة مسطحة عند `(0, -200)` وينزل مروراً بنقطة الانقلاب `(2.4, -253.08)` لقاع محلي عند `(3.2, -283.89)` ثم يصعد؛ و`y'` تقطع محور `x` عند `0` و `3.2`؛ و`y''` تلمس الصفر عند `0` وتقطعه صعوداً عند `2.4`."
+    ],
+    "finalAnswer": "Local max at `(0, -200)`; local min at `(16/5, -283.89)`; single inflection point at `x = 12/5` (`(2.4, -253.08)`).",
+    "finalAnswerAr": "**Local Max** عند `(0, -200)` · **Local Min** عند `(16/5, -283.89)` · نقطة انقلاب وحيدة (**Inflection Point**) عند `x = 12/5` (`(2.4, -253.08)`)."
+  },
+  {
+    "id": "mat114-tb3-q70",
+    "lectureId": "mat114-lec-10",
+    "number": 2,
+    "title": "Extrema, Inflection Point & Derivative Curves for y = x³ − 15x²",
+    "titleAr": "النقاط الحرجة ونقطة الانقلاب ورسم المنحنى والمشتقات لـ y = x³ − 15x²",
+    "sourceBadge": "doctor",
+    "sourceRef": "TestBank 3 · Q70",
+    "sourceRefAr": "بنك التدريب 3 · سؤال 70",
+    "prompt": "Find the inflection points (if any) on the graph of `y = x³ - 15x²` and the coordinates of the points where the function has a local maximum or local minimum value. Then sketch `y`, `y'`, and `y''` together on a region large enough to display all key points.",
+    "promptAr": "أوجد نقاط الانقلاب (**Inflection Points**) وإحداثيات القيم العظمى والصغرى المحلية (**Local Maximum / Minimum**) للدالة `y = x³ - 15x²`، ثم ارسم `y` و `y'` و `y''` معًا على نطاق يوضح كل النقاط.",
+    "solutionStepsEn": [
+      "Compute the first derivative: `y' = 3x² - 30x = 3x(x - 10)`.",
+      "Solve `y' = 0`: critical points are `x = 0` and `x = 10`.",
+      "Sign of `y'`: positive on `(-∞, 0)` (increasing), negative on `(0, 10)` (decreasing), positive on `(10, ∞)` (increasing).",
+      "Evaluate function values: **Local maximum** at `(0, 0)` (`y(0) = 0`); **Local minimum** at `(10, -500)` (`y(10) = 1000 - 1500 = -500`).",
+      "Compute the second derivative: `y'' = 6x - 30 = 6(x - 5)`.",
+      "Solve `y'' = 0` → `x = 5`. Sign changes from `-` (`x < 5`, concave down) to `+` (`x > 5`, concave up), so **Inflection point** is `(5, -250)` (`y(5) = 125 - 375 = -250`).",
+      "Sketch guide (`x ∈ [-5, 16]`): `y` peaks at `(0, 0)`, inflects at `(5, -250)`, bottoms out at `(10, -500)`, and crosses the x-axis again at `x = 15`; `y'` is an upward parabola with vertex `(5, -75)` and zeros at `0` and `10`; `y''` is the straight line `6x - 30` crossing zero at `x = 5`."
+    ],
+    "solutionStepsAr": [
+      "نحسب المشتقة الأولى: `y' = 3x² - 30x = 3x(x - 10)`.",
+      "نساويها بالصفر -> الـ **Critical Points** هي `x = 0` و `x = 10`.",
+      "إشارة `y'`: موجبة قبل `0` (**Increasing**)، وسالبة بين `0` و `10` (**Decreasing**)، وموجبة بعد `10` (**Increasing**).",
+      "نحسب الإحداثيات: **Local Maximum** عند `(0, 0)`، و**Local Minimum** عند `(10, -500)` لأن `10³ - 15(10²) = 1000 - 1500 = -500`.",
+      "نحسب المشتقة الثانية: `y'' = 6x - 30 = 6(x - 5)` -> تتلاشى عند `x = 5` وتغيّر إشارتها من سالب (**Concave Down**) لموجب (**Concave Up**).",
+      "إذًا نقطة الانقلاب (**Inflection Point**) عند `(5, -250)` لأن `5³ - 15(5²) = 125 - 375 = -250`.",
+      "في الرسم على `x ∈ [-5, 16]`: `y` لها قمة عند `(0, 0)` ونقطة انقلاب عند `(5, -250)` وقاع عند `(10, -500)` وتقطع محور `x` عند `15`؛ و`y'` قطع مكافئ لأعلى جذوره `0` و `10` ورأسه `(5, -75)`؛ و`y''` خط مستقيم يقطع الصفر عند `x = 5`."
+    ],
+    "finalAnswer": "Local max at `(0, 0)`; local min at `(10, -500)`; inflection point at `(5, -250)`.",
+    "finalAnswerAr": "**Local Max** عند `(0, 0)` · **Local Min** عند `(10, -500)` · نقطة الانقلاب (**Inflection Point**) عند `(5, -250)`."
+  }
+]

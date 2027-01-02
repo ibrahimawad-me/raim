@@ -289,6 +289,10 @@ export interface Question {
   sourceBadge: QuestionSourceBadge;
   question: string;
   code?: string;
+  /** Optional relative path under `/images/...` validated on disk in `public/` */
+  imageUrl?: string;
+  /** Accessible description for `imageUrl` */
+  imageAlt?: string;
   options: string[];
   correctAnswerText: string;
   /** Optional raw 0-based index supported in JSON drops; normalized to correctAnswerText */
@@ -302,6 +306,25 @@ export interface Question {
   /** Optional compact variable trace table displayed alongside the explanation */
   traceTable?: LearnWorkedExampleTraceTable;
   conflictNote?: string;
+}
+
+export interface WrittenProblem {
+  id: string;
+  lectureId: string;
+  number: number;
+  title: string;
+  titleAr?: string;
+  sourceBadge: QuestionSourceBadge;
+  sourceRef: string;
+  sourceRefAr?: string;
+  prompt: string;
+  promptAr?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  solutionStepsEn: string[];
+  solutionStepsAr: string[];
+  finalAnswer?: string;
+  finalAnswerAr?: string;
 }
 
 export interface PracticalProblem {
@@ -325,6 +348,7 @@ export interface SubjectContentBundle {
   pdfs: PdfResource[];
   examNightSheet?: ExamNightSheet;
   questions: Question[];
+  writtenProblems?: WrittenProblem[];
   practicalProblems?: PracticalProblem[];
 }
 

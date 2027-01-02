@@ -172,6 +172,90 @@ function validateOptionalMasriTable(block, blockRef, blockType) {
   }
 }
 
+function validateLocalImageUrl(imageUrl, ref) {
+  if (imageUrl === undefined) return;
+  if (!isNonEmptyString(imageUrl) || !imageUrl.startsWith("/images/")) {
+    addError(
+      ref,
+      `\`imageUrl\` ("${String(imageUrl)}") must be a relative path starting with "/images/".`
+    );
+    return;
+  }
+  const decodedRel = imageUrl
+    .split("/")
+    .filter(Boolean)
+    .map((seg) => decodeURIComponent(seg))
+    .join(path.sep);
+  const diskPath = path.join(PUBLIC_DIR, decodedRel);
+  if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) {
+    addError(
+      ref,
+      `Local image path "${imageUrl}" does not exist on disk at public/${decodedRel}.`
+    );
+  }
+}
+
+function validateWrittenProblems(written, sourceLabel, globalSeenIds) {
+  if (!Array.isArray(written)) {
+    addError(sourceLabel, `Expected written problems array, got ${typeof written}`);
+    return 0;
+  }
+
+  let validCount = 0;
+  written.forEach((item, idx) => {
+    const wRef =
+      item && typeof item === "object" && isNonEmptyString(item.id)
+        ? `${sourceLabel}#${item.id}`
+        : `${sourceLabel}[index=${idx}]`;
+
+    if (!item || typeof item !== "object") {
+      addError(wRef, "Written problem entry must be an object.");
+      return;
+    }
+    if (!isNonEmptyString(item.id)) {
+      addError(wRef, "Missing or empty written problem `id`.");
+    } else {
+      const prev = globalSeenIds.get(item.id);
+      if (prev) {
+        addError(wRef, `Duplicate written problem ID "${item.id}" (already defined in ${prev}).`);
+      } else {
+        globalSeenIds.set(item.id, sourceLabel);
+      }
+    }
+    if (!isNonEmptyString(item.lectureId)) {
+      addError(wRef, "Missing or empty `lectureId`.");
+    }
+    if (!isNonEmptyString(item.title)) {
+      addError(wRef, "Missing or empty `title`.");
+    }
+    if (!isNonEmptyString(item.prompt)) {
+      addError(wRef, "Missing or empty `prompt`.");
+    }
+    if (!isNonEmptyString(item.sourceRef)) {
+      addError(wRef, "Missing or empty `sourceRef`.");
+    }
+    if (!VALID_SOURCE_BADGES.has(item.sourceBadge)) {
+      addError(wRef, `Invalid \`sourceBadge\` "${String(item.sourceBadge)}".`);
+    }
+    validateOptionalString(item.titleAr, wRef, "titleAr");
+    validateOptionalString(item.sourceRefAr, wRef, "sourceRefAr");
+    validateOptionalString(item.promptAr, wRef, "promptAr");
+    validateOptionalString(item.imageAlt, wRef, "imageAlt");
+    validateOptionalString(item.finalAnswer, wRef, "finalAnswer");
+    validateOptionalString(item.finalAnswerAr, wRef, "finalAnswerAr");
+    validateLocalImageUrl(item.imageUrl, wRef);
+    if (!Array.isArray(item.solutionStepsEn) || item.solutionStepsEn.length === 0) {
+      addError(wRef, "`solutionStepsEn` must be a non-empty string array.");
+    }
+    if (!Array.isArray(item.solutionStepsAr) || item.solutionStepsAr.length === 0) {
+      addError(wRef, "`solutionStepsAr` must be a non-empty string array.");
+    }
+    validCount += 1;
+  });
+
+  return validCount;
+}
+
 function validateQuestionList(questions, sourceLabel, globalSeenIds) {
   if (!Array.isArray(questions)) {
     addError(sourceLabel, `Expected questions array, got ${typeof questions}`);
@@ -270,6 +354,8 @@ function validateQuestionList(questions, sourceLabel, globalSeenIds) {
 
     validateOptionalString(q.explanationAr, qRef, "explanationAr");
     validateOptionalString(q.explanationEn, qRef, "explanationEn");
+    validateOptionalString(q.imageAlt, qRef, "imageAlt");
+    validateLocalImageUrl(q.imageUrl, qRef);
 
     if (q.traceTable !== undefined) {
       const tt = q.traceTable;
@@ -866,7 +952,9 @@ function validateGeneratedPdfs() {
 
 function main() {
   const globalSeenQuestionIds = new Map();
+  const globalSeenWrittenIds = new Map();
   let totalQuestions = 0;
+  let totalWritten = 0;
   let totalLectures = 0;
   let totalBlocks = 0;
 
@@ -908,6 +996,7 @@ function main() {
     const qFile = path.join(folderAbs, "questions.json");
     const lFile = path.join(folderAbs, "learn.json");
     const eFile = path.join(folderAbs, "exam-night.json");
+    const wFile = path.join(folderAbs, "written.json");
 
     if (fs.existsSync(qFile)) {
       const rel = `src/content/subjects/${folder}/questions.json`;
@@ -944,6 +1033,20 @@ function main() {
         addError(rel, `Invalid JSON: ${err.message}`);
       }
     }
+
+    if (fs.existsSync(wFile)) {
+      const rel = `src/content/subjects/${folder}/written.json`;
+      try {
+        const wJson = JSON.parse(fs.readFileSync(wFile, "utf8"));
+        totalWritten += validateWrittenProblems(
+          wJson,
+          rel,
+          globalSeenWrittenIds
+        );
+      } catch (err) {
+        addError(rel, `Invalid JSON: ${err.message}`);
+      }
+    }
   }
 
   // 3. Validate Generated PDFs Index
@@ -964,7 +1067,7 @@ function main() {
   }
 
   console.log(
-    `[validate:content] OK — ${subjectFolders.length} modular subject folders, ${totalLectures} lectures, ${totalBlocks} modular Learn blocks, ${totalQuestions} unique verified questions, ${pdfCount} synced PDFs (${warnings.length} warnings, 0 errors).`
+    `[validate:content] OK — ${subjectFolders.length} modular subject folders, ${totalLectures} lectures, ${totalBlocks} modular Learn blocks, ${totalQuestions} unique verified questions, ${totalWritten} written problems, ${pdfCount} synced PDFs (${warnings.length} warnings, 0 errors).`
   );
 }
 

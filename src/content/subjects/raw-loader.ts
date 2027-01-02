@@ -9,6 +9,7 @@ import type {
   QuestionSourceBadge,
   QuestionType,
   SubjectContentBundle,
+  WrittenProblem,
 } from "@/types/curriculum";
 import { ARABIC_101_RAW } from "@/content/subjects/arabic-101";
 import { MGT_101_RAW } from "@/content/subjects/mgt-101";
@@ -41,6 +42,7 @@ import mat111ExamNight from "@/content/subjects/mat111/exam-night.json";
 import mat114Questions from "@/content/subjects/mat114/questions.json";
 import mat114Learn from "@/content/subjects/mat114/learn.json";
 import mat114ExamNight from "@/content/subjects/mat114/exam-night.json";
+import mat114Written from "@/content/subjects/mat114/written.json";
 
 import phy212Questions from "@/content/subjects/phy212/questions.json";
 import phy212Learn from "@/content/subjects/phy212/learn.json";
@@ -61,6 +63,8 @@ interface RawJsonQuestion {
   question?: string;
   prompt?: string;
   code?: string;
+  imageUrl?: string;
+  imageAlt?: string;
   options: string[];
   correctAnswerText?: string;
   correctIndex?: number;
@@ -131,6 +135,8 @@ function normalizeQuestion(
     sourceBadge: normalizeSourceBadge(raw.sourceBadge),
     question: raw.question ?? raw.prompt ?? "",
     ...(raw.code ? { code: raw.code } : {}),
+    ...(raw.imageUrl ? { imageUrl: raw.imageUrl } : {}),
+    ...(raw.imageAlt ? { imageAlt: raw.imageAlt } : {}),
     options,
     correctAnswerText,
     ...(typeof raw.correctIndex === "number"
@@ -200,6 +206,25 @@ function mergeExamNightSheets(
   };
 }
 
+function normalizeWrittenProblems(
+  rawWritten: unknown,
+  subjectId: string
+): WrittenProblem[] {
+  if (!Array.isArray(rawWritten) || rawWritten.length === 0) return [];
+  return (rawWritten as WrittenProblem[]).map((item, idx) => ({
+    ...item,
+    lectureId: item.lectureId || `${subjectId}-lec-1`,
+    number: typeof item.number === "number" ? item.number : idx + 1,
+    sourceBadge: normalizeSourceBadge(item.sourceBadge),
+    solutionStepsEn: Array.isArray(item.solutionStepsEn)
+      ? item.solutionStepsEn
+      : [],
+    solutionStepsAr: Array.isArray(item.solutionStepsAr)
+      ? item.solutionStepsAr
+      : [],
+  }));
+}
+
 function buildPayload(
   subjectId: string,
   params: {
@@ -207,6 +232,7 @@ function buildPayload(
     jsonQuestions?: unknown;
     jsonLearn?: unknown;
     jsonExamNight?: unknown;
+    jsonWritten?: unknown;
   }
 ): RawSubjectPayload {
   const baseLectures = params.base?.lectures ?? [];
@@ -235,12 +261,17 @@ function buildPayload(
     params.base?.practicalProblems,
     subjectId
   );
+  const writtenProblems = normalizeWrittenProblems(
+    params.jsonWritten,
+    subjectId
+  );
 
   return {
     lectures,
     pdfs,
     ...(examNightSheet ? { examNightSheet } : {}),
     questions,
+    ...(writtenProblems.length > 0 ? { writtenProblems } : {}),
     ...(practicalProblems ? { practicalProblems } : {}),
   };
 }
@@ -282,6 +313,7 @@ export const RAW_BUNDLES: Record<string, RawSubjectPayload> = {
     jsonQuestions: mat114Questions,
     jsonLearn: mat114Learn,
     jsonExamNight: mat114ExamNight,
+    jsonWritten: mat114Written,
   }),
   phy212: buildPayload("phy212", {
     jsonQuestions: phy212Questions,

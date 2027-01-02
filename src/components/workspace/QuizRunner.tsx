@@ -31,6 +31,7 @@ import { hasFormulaSheet } from "@/data/formulas";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { QuestionFigure } from "@/components/ui/QuestionFigure";
 import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { ModalPortal } from "@/components/ui/ModalPortal";
 import { RichText } from "@/components/workspace/RichText";
@@ -773,6 +774,14 @@ export function QuizRunner({
             />
           )}
 
+          {currentQuestion.imageUrl && (
+            <QuestionFigure
+              imageUrl={currentQuestion.imageUrl}
+              imageAlt={currentQuestion.imageAlt ?? currentQuestion.question}
+              compact
+            />
+          )}
+
           {isPracticeReveal && rapidShowExpl && (
             <div className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-3.5">
               <QuestionExplanation
@@ -1444,6 +1453,14 @@ export function QuizRunner({
                 subjectId={subject.id}
                 subjectCode={subject.code}
                 filename={`${currentQuestion.id}.cs`}
+              />
+            )}
+
+            {/* Optional Figure / Graph Image */}
+            {currentQuestion.imageUrl && (
+              <QuestionFigure
+                imageUrl={currentQuestion.imageUrl}
+                imageAlt={currentQuestion.imageAlt ?? currentQuestion.question}
               />
             )}
 

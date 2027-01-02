@@ -42,6 +42,7 @@ import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { QuestionFigure } from "@/components/ui/QuestionFigure";
 import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { ModalPortal } from "@/components/ui/ModalPortal";
 import { RichText } from "@/components/workspace/RichText";
@@ -51,6 +52,7 @@ import {
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
 import { CodingEssayCards } from "@/components/workspace/CodingEssayCards";
+import { WrittenProblemsSection } from "@/components/workspace/WrittenProblemsSection";
 import {
   clearQuizDraft,
   readQuizDraft,
@@ -2178,6 +2180,17 @@ export function BanksTab({
                     {copy.workspace.banks.browser.essaysHeading} ↓
                   </a>
                 )}
+                {bundle.writtenProblems && bundle.writtenProblems.length > 0 && (
+                  <a
+                    href="#subject-written-problems"
+                    onClick={() => sound.tick()}
+                    className="inline-flex h-8 items-center rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors tabular-nums"
+                  >
+                    {uiLang === "ar"
+                      ? `المسائل المقالية (${bundle.writtenProblems.length}) ↓`
+                      : `Written Problems (${bundle.writtenProblems.length}) ↓`}
+                  </a>
+                )}
               </div>
 
               {activeFilterCount >= 2 && (
@@ -2533,6 +2546,13 @@ export function BanksTab({
                         />
                       )}
 
+                      {q.imageUrl && (
+                        <QuestionFigure
+                          imageUrl={q.imageUrl}
+                          imageAlt={q.imageAlt ?? q.question}
+                        />
+                      )}
+
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         {q.options.map((opt) => {
                           const isAnswer =
@@ -2585,6 +2605,16 @@ export function BanksTab({
           {subject.id === "cse014" && (
             <div id="cse014-coding-essays" className="scroll-mt-20 pt-4">
               <CodingEssayCards />
+            </div>
+          )}
+
+          {/* Universal Verified Written / Sketching Problems Section */}
+          {bundle.writtenProblems && bundle.writtenProblems.length > 0 && (
+            <div id="subject-written-problems" className="scroll-mt-20 pt-4">
+              <WrittenProblemsSection
+                problems={bundle.writtenProblems}
+                lectures={lectures}
+              />
             </div>
           )}
 

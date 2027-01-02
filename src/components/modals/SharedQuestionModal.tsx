@@ -18,6 +18,7 @@ import { useRaim } from "@/lib/providers";
 import { ModalPortal } from "@/components/ui/ModalPortal";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { QuestionFigure } from "@/components/ui/QuestionFigure";
 import { RichText } from "@/components/workspace/RichText";
 
 interface SharedQuestionModalProps {
@@ -215,6 +216,14 @@ export function SharedQuestionModal({
                 subjectId={subject.id}
                 subjectCode={subject.code}
                 filename={`${question.id}.cs`}
+                compact
+              />
+            )}
+
+            {question.imageUrl && (
+              <QuestionFigure
+                imageUrl={question.imageUrl}
+                imageAlt={question.imageAlt ?? question.question}
                 compact
               />
             )}

@@ -29,6 +29,7 @@ import { OdometerNumber } from "@/components/ui/OdometerNumber";
 import { StudyPulse } from "@/components/ui/StudyPulse";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
+import { QuestionFigure } from "@/components/ui/QuestionFigure";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -1125,6 +1126,13 @@ export function MistakesTab({
                           />
                         </div>
                       )}
+                      {activeCard.imageUrl && (
+                        <QuestionFigure
+                          imageUrl={activeCard.imageUrl}
+                          imageAlt={activeCard.imageAlt ?? activeCard.question}
+                          compact
+                        />
+                      )}
                       {fcShowOptions && (
                         <ul className="space-y-1.5 pt-1 text-[13px] text-[var(--text-secondary)]">
                           {activeCard.options.map((opt, idx) => (
@@ -1365,6 +1373,13 @@ export function MistakesTab({
                     <p className="text-[15px] font-medium leading-[1.65] text-[var(--text-primary)] max-w-[68ch]">
                       <RichText text={q.question} />
                     </p>
+                    {q.imageUrl && (
+                      <QuestionFigure
+                        imageUrl={q.imageUrl}
+                        imageAlt={q.imageAlt ?? q.question}
+                        compact
+                      />
+                    )}
                     <p className="text-[13px] font-medium text-[var(--status-correct)]">
                       <RichText text={q.correctAnswerText} />
                     </p>

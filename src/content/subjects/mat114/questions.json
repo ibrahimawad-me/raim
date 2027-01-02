@@ -57,6 +57,69 @@
     "explanationEn": "[Source: TestBank 1 · Q3] The leading term is -5x³, giving degree 3 and coefficients -5, -4, 7, 2."
   },
   {
+    "id": "mat114-tb1-q04",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q4] Give the x-intercept and y-intercept of the graph shown.",
+    "imageUrl": "/images/mat114/tb1-q04.png",
+    "imageAlt": "Straight line crossing the x-axis at -2 and the y-axis at -5",
+    "options": [
+      "x-intercept: 2; y-intercept: 5",
+      "x-intercept: 5; y-intercept: 2",
+      "x-intercept: -2; y-intercept: -5",
+      "x-intercept: -5; y-intercept: -2"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "x-intercept: -2; y-intercept: -5",
+    "explanation": "The line crosses the x-axis at (-2, 0) and the y-axis at (0, -5), so x-intercept = -2 and y-intercept = -5.",
+    "explanationAr": "الـ **x-intercept** هي النقطة اللي الخط بيقطع فيها محور `x` (وهنا عند `x = -2`)، والـ **y-intercept** هي نقطة تقاطع الخط مع محور `y` (وهنا عند `y = -5`). إذًا الإجابة الصحيحة `x-intercept: -2; y-intercept: -5`.",
+    "explanationEn": "Read where the line crosses each axis: it crosses the x-axis at `(-2, 0)` (`x-intercept = -2`) and the y-axis at `(0, -5)` (`y-intercept = -5`)."
+  },
+  {
+    "id": "mat114-tb1-q05",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q5] Give the x-intercept and y-intercept of the graph shown.",
+    "imageUrl": "/images/mat114/tb1-q05.png",
+    "imageAlt": "Straight line crossing the x-axis at -3 and the y-axis at 7",
+    "options": [
+      "x-intercept: -7; y-intercept: 3",
+      "x-intercept: 7; y-intercept: -3",
+      "x-intercept: 3; y-intercept: -7",
+      "x-intercept: -3; y-intercept: 7"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "x-intercept: -3; y-intercept: 7",
+    "explanation": "The line crosses the x-axis at (-3, 0) and the y-axis at (0, 7).",
+    "explanationAr": "الخط بيقطع محور `x` عند `-3` (يعني النقطة `(-3, 0)`) وبيقطع محور `y` فوق عند `7` (النقطة `(0, 7)`). فخ شائع: ما تبدِّلش إحداثيات `x` مع `y`!",
+    "explanationEn": "The line intersects the x-axis at `(-3, 0)` and the y-axis at `(0, 7)`, giving `x-intercept: -3; y-intercept: 7`."
+  },
+  {
+    "id": "mat114-tb1-q06",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q6] Give the x-intercepts and y-intercept of the graph shown.",
+    "imageUrl": "/images/mat114/tb1-q06.png",
+    "imageAlt": "Upward parabola crossing the x-axis at -2 and 2 and the y-axis at -4",
+    "options": [
+      "x-intercept: 4; y-intercepts: -2, 2",
+      "x-intercept: 2; y-intercepts: -4",
+      "x-intercepts: -2, 2; y-intercept: -4",
+      "x-intercept: -2; y-intercepts: 4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "x-intercepts: -2, 2; y-intercept: -4",
+    "explanation": "The parabola crosses the x-axis twice at x = -2 and x = 2, and crosses the y-axis once at y = -4.",
+    "explanationAr": "القطع المكافئ (**Parabola**) بيقطع محور `x` في نقطتين هما `-2` و `2`، وبيقطع محور `y` تحت عند `-4` (رأسه `(0, -4)`). إذًا `x-intercepts: -2, 2; y-intercept: -4`.",
+    "explanationEn": "The curve crosses the x-axis at both `(-2, 0)` and `(2, 0)` and crosses the y-axis at `(0, -4)`."
+  },
+  {
     "id": "mat114-tb1-q07",
     "subjectId": "mat114",
     "lectureId": "mat114-lec-2",
@@ -228,6 +291,132 @@
     "explanationEn": "[Source: TestBank 1 · Q15] Solve for y: 3y = -x - 3 ⇒ y = -(1/3)x - 1, so m = -1/3 and b = -1."
   },
   {
+    "id": "mat114-tb1-q16",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q16] Identify whether the slope of the graphed line is positive, negative, zero, or undefined.",
+    "imageUrl": "/images/mat114/tb1-q16.png",
+    "imageAlt": "Line rising from left to right indicating a positive slope",
+    "options": [
+      "Zero",
+      "Positive",
+      "Negative",
+      "Undefined"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Positive",
+    "explanation": "Reading from left to right, the line rises (y increases as x increases), so its slope is positive.",
+    "explanationAr": "دايمًا اقرأ الخط من **الشمال لليمين**: هنا الخط طالع لفوق (كل ما `x` تزيد `y` تزيد) -> إذًا الميل **Positive** (`m > 0`).",
+    "explanationEn": "Moving from left to right, the line goes upward (`Δy > 0` for `Δx > 0`), so the slope is **Positive**."
+  },
+  {
+    "id": "mat114-tb1-q17",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q17] Identify whether the slope of the graphed line is positive, negative, zero, or undefined.",
+    "imageUrl": "/images/mat114/tb1-q17.png",
+    "imageAlt": "Line falling from left to right indicating a negative slope",
+    "options": [
+      "Undefined",
+      "Negative",
+      "Zero",
+      "Positive"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Negative",
+    "explanation": "Reading from left to right, the line falls (y decreases as x increases), so its slope is negative.",
+    "explanationAr": "من الشمال لليمين الخط نازل لتحت (كل ما `x` تزيد `y` بتقل) -> إذًا الميل **Negative** (`m < 0`).",
+    "explanationEn": "Moving left to right, the line descends (`Δy < 0` for `Δx > 0`), so the slope is **Negative**."
+  },
+  {
+    "id": "mat114-tb1-q18",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q18] Identify whether the slope of the graphed line is positive, negative, zero, or undefined.",
+    "imageUrl": "/images/mat114/tb1-q18.png",
+    "imageAlt": "Horizontal line indicating zero slope",
+    "options": [
+      "Zero",
+      "Positive",
+      "Undefined",
+      "Negative"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Zero",
+    "explanation": "A horizontal line has Δy = 0, so m = 0 / Δx = 0 (Zero).",
+    "explanationAr": "أي خط أفقي (**Horizontal Line**) قيم `y` عليه ثابتة (`Δy = 0`)، فالميل بيكون `m = 0 / Δx = 0` (**Zero**). ما تلخبطوش مع الخط الرأسي!",
+    "explanationEn": "A horizontal line has constant `y` (`Δy = 0`), giving slope `m = 0` (**Zero**)."
+  },
+  {
+    "id": "mat114-tb1-q19",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q19] Identify whether the slope of the graphed line is positive, negative, zero, or undefined.",
+    "imageUrl": "/images/mat114/tb1-q19.png",
+    "imageAlt": "Vertical line indicating an undefined slope",
+    "options": [
+      "Zero",
+      "Undefined",
+      "Positive",
+      "Negative"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Undefined",
+    "explanation": "A vertical line has Δx = 0, which causes division by zero in m = Δy / Δx, so the slope is Undefined.",
+    "explanationAr": "أي خط رأسي (**Vertical Line**) معادلته `x = c` يعني `Δx = 0`، والقسمة على صفر في `m = Δy / 0` غير معرّفة (**Undefined**).",
+    "explanationEn": "A vertical line has `Δx = 0`, so `m = Δy / 0` is **Undefined**."
+  },
+  {
+    "id": "mat114-tb1-q20",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q20] Choose which of the four graphed lines most closely resembles the graph of `y = 4x + 5`.",
+    "imageUrl": "/images/mat114/tb1-q20.png",
+    "imageAlt": "Four line graphs labeled A, B, C, and D for y = 4x + 5",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Graph C",
+    "explanation": "y = 4x + 5 has positive slope m = 4 (rises steeply left to right) and y-intercept b = 5 at (0, 5), which matches Graph C.",
+    "explanationAr": "في المعادلة `y = 4x + 5`: الميل `m = +4` (موجب وطالع جامد من الشمال لليمين)، والـ **y-intercept** هو `b = +5` يعني يقطع محور `y` فوق عند `(0, 5)`. ده بالظبط **Graph C** (`A` و `B` بيقطعوا عند `-5`، و `D` ميله سالب).",
+    "explanationEn": "From `y = mx + b`, slope `m = 4 > 0` (rises left to right) and y-intercept `b = 5` at `(0, 5)`. Only **Graph C** has both a positive slope and positive y-intercept at `5`."
+  },
+  {
+    "id": "mat114-tb1-q21",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-2",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q21] Choose which of the four graphed lines most closely resembles the graph of `y = 3x - 6`.",
+    "imageUrl": "/images/mat114/tb1-q21.png",
+    "imageAlt": "Four line graphs labeled A, B, C, and D for y = 3x - 6",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Graph B",
+    "explanation": "y = 3x - 6 has positive slope m = 3, y-intercept (0, -6), and x-intercept (2, 0), matching Graph B.",
+    "explanationAr": "في `y = 3x - 6`: الميل `m = +3 > 0` (طالع من الشمال لليمين)، يقطع محور `y` عند `(0, -6)` ويقطع محور `x` عند `3x - 6 = 0 => x = 2` يعني `(2, 0)`. الكلام ده منطبق على **Graph B**.",
+    "explanationEn": "Slope `m = 3 > 0`, y-intercept is `(0, -6)`, and x-intercept is `(2, 0)`. This matches **Graph B**."
+  },
+  {
     "id": "mat114-tb1-q22",
     "subjectId": "mat114",
     "lectureId": "mat114-lec-2",
@@ -356,6 +545,48 @@
     "explanationEn": "[Source: TestBank 1 · Q28] Add 11x: -x + 10 ≥ 2 ⇒ -x ≥ -8. Divide by -1 (flipping the inequality sign!): x ≤ 8, i.e., (-∞, 8]."
   },
   {
+    "id": "mat114-tb1-q29",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q29] Solve the inequality `|4x - 9| ≥ 3` and choose the correct number-line graph.",
+    "imageUrl": "/images/mat114/tb1-q29.png",
+    "imageAlt": "Four number line graphs A, B, C, and D for |4x - 9| >= 3",
+    "options": [
+      "Number line A",
+      "Number line B",
+      "Number line C",
+      "Number line D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Number line D",
+    "explanation": "|4x - 9| ≥ 3 splits into 4x - 9 ≤ -3 (x ≤ 3/2 = 1.5) OR 4x - 9 ≥ 3 (x ≥ 3), giving closed dots at 1.5 and 3 shaded outward (Number line D).",
+    "explanationAr": "متباينة القيمة المطلقة `|A| ≥ c` بتتفك لفرعين برا: إما `4x - 9 ≥ 3 => 4x ≥ 12 => x ≥ 3` أو `4x - 9 ≤ -3 => 4x ≤ 6 => x ≤ 1.5`. بما إن فيه `=` فالدوائر **مقفولة** عند `1.5` و `3` والتظليل لبرّا (`(-∞, 1.5] ∪ [3, ∞)`), وهو **Number line D**.",
+    "explanationEn": "Split `|4x - 9| ≥ 3` into `4x - 9 ≤ -3` (`x ≤ 1.5`) or `4x - 9 ≥ 3` (`x ≥ 3`). Closed dots at `1.5` and `3` shading outward match **Number line D**."
+  },
+  {
+    "id": "mat114-tb1-q30",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-1",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q30] Solve the inequality `|6x + 1| < 16` and choose the correct number-line graph.",
+    "imageUrl": "/images/mat114/tb1-q30.png",
+    "imageAlt": "Four number line graphs A, B, C, and D for |6x + 1| < 16",
+    "options": [
+      "Number line A",
+      "Number line B",
+      "Number line C",
+      "Number line D"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Number line B",
+    "explanation": "-16 < 6x + 1 < 16 gives -17 < 6x < 15, so -17/6 < x < 5/2 (-2.83 < x < 2.5), shaded between open endpoints (Number line B).",
+    "explanationAr": "متباينة `|A| < c` بتتحصر جوه: `-16 < 6x + 1 < 16`. نطرح `1`: `-17 < 6x < 15`، نقسم على `6`: `-17/6 < x < 5/2` (يعني من `-2.83` لـ `2.5` بدوائر **مفتوحة** وتظليل في النص)، وهو **Number line B**.",
+    "explanationEn": "Rewrite as `-16 < 6x + 1 < 16` → `-17 < 6x < 15` → `-17/6 < x < 5/2` (`-2.83 < x < 2.5`), an open bounded interval matching **Number line B**."
+  },
+  {
     "id": "mat114-tb1-q31",
     "subjectId": "mat114",
     "lectureId": "mat114-lec-1",
@@ -468,6 +699,204 @@
     "explanation": "[Source: TestBank 1 · Q36] √x requires x ≥ 0 ⇒ D = [0, ∞). Since √x ≥ 0, adding -5 shifts the range to [-5, ∞).",
     "explanationAr": "[المصدر: TestBank 1 · سؤال 36] تحت الجذر لازم `x ≥ 0` إذن `D = [0, ∞)`. وبما إن `√x ≥ 0` فبطرح `5` يبدأ الـ **Range** من `-5` لما لا نهاية: `[-5, ∞)`.",
     "explanationEn": "[Source: TestBank 1 · Q36] √x requires x ≥ 0 ⇒ D = [0, ∞). Since √x ≥ 0, adding -5 shifts the range to [-5, ∞)."
+  },
+  {
+    "id": "mat114-tb1-q37",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q37] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q37.png",
+    "imageAlt": "Graph tested by the Vertical Line Test (TB1 Q37)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Function",
+    "explanation": "Every vertical line intersects the graph at most once, so by the Vertical Line Test it represents a function of x.",
+    "explanationAr": "باختبار الخط الرأسي (**Vertical Line Test**): أي خط رأسي هيقطع المنحنى في **نقطة واحدة على الأكثر** -> إذًا هي **Function**.",
+    "explanationEn": "Every vertical line crosses the curve at most once, so it passes the **Vertical Line Test** and is a **Function**."
+  },
+  {
+    "id": "mat114-tb1-q38",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q38] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q38.png",
+    "imageAlt": "Graph tested by the Vertical Line Test (TB1 Q38)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Function",
+    "explanation": "Every vertical line intersects the graph at most once, so it is a function of x.",
+    "explanationAr": "كل قيمة لـ `x` ليها قيمة `y` واحدة فقط (بتنجح في الـ **Vertical Line Test**) -> إذًا **Function**.",
+    "explanationEn": "No vertical line hits the curve more than once, so it represents a **Function** of `x`."
+  },
+  {
+    "id": "mat114-tb1-q39",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q39] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q39.png",
+    "imageAlt": "Graph failing the Vertical Line Test (TB1 Q39)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Not a function",
+    "explanation": "A vertical line can intersect the graph at more than one point, so it fails the Vertical Line Test (Not a function).",
+    "explanationAr": "فيه خط رأسي بيقطع الرسم في **أكتر من نقطة** (يعني نفس الـ `x` ليها أكتر من `y`) -> تفشل في الـ **Vertical Line Test** -> **Not a function**.",
+    "explanationEn": "At least one vertical line intersects the graph in two or more points, failing the **Vertical Line Test** (**Not a function**)."
+  },
+  {
+    "id": "mat114-tb1-q40",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q40] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q40.png",
+    "imageAlt": "Graph failing the Vertical Line Test (TB1 Q40)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Not a function",
+    "explanation": "A vertical line intersects the graph more than once, failing the Vertical Line Test (Not a function).",
+    "explanationAr": "باختبار الخط الرأسي (**Vertical Line Test**) نقدر نرسم خط رأسي يقطع المنحنى في نقطتين -> إذًا **Not a function**.",
+    "explanationEn": "A vertical line crosses the graph at multiple points, so it is **Not a function** of `x`."
+  },
+  {
+    "id": "mat114-tb1-q41",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q41] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q41.png",
+    "imageAlt": "Graph passing the Vertical Line Test (TB1 Q41)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Function",
+    "explanation": "Every vertical line intersects the graph at most once, so it is a function of x.",
+    "explanationAr": "أي خط رأسي يقطع الشكل في نقطة واحدة على الأكثر -> ينجح في الـ **Vertical Line Test** -> إذًا **Function**.",
+    "explanationEn": "Passes the **Vertical Line Test**: each `x` maps to at most one `y`, so it is a **Function**."
+  },
+  {
+    "id": "mat114-tb1-q42",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q42] Determine whether or not the graph is a graph of a function of `x`.",
+    "imageUrl": "/images/mat114/tb1-q42.png",
+    "imageAlt": "Graph passing the Vertical Line Test (TB1 Q42)",
+    "options": [
+      "Function",
+      "Not a function"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Function",
+    "explanation": "Every vertical line intersects the curve at most once, so it is a function of x.",
+    "explanationAr": "لا يوجد أي خط رأسي يقطع المنحنى في أكتر من نقطة -> إذًا هي **Function**.",
+    "explanationEn": "Passes the **Vertical Line Test** everywhere, so it is a **Function**."
+  },
+  {
+    "id": "mat114-tb1-q43",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q43] Choose the correct graph of the piecewise function `f(x) = -2 - x` for `x < 1`, and `f(x) = 4` for `x ≥ 1`.",
+    "imageUrl": "/images/mat114/tb1-q43.png",
+    "imageAlt": "Four piecewise function graphs A, B, C, and D for TB1 Q43",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Graph A",
+    "explanation": "For x < 1, y = -2 - x ends with an open circle at (1, -3) and slopes downward; for x ≥ 1, y = 4 starts with a solid dot at (1, 4) and goes right horizontally (Graph A).",
+    "explanationAr": "ركز على نقطة الفصل `x = 1`: الفرع الأول `y = -2 - x` لـ `x < 1` ينتهي بـ **دائرة مفتوحة** عند `(1, -3)` ويمتد شمال بميل `-1`؛ والفرع التاني `y = 4` لـ `x ≥ 1` يبدأ بـ **نقطة مقفولة** عند `(1, 4)` ويمتد يمين أفقياً. ده بالظبط **Graph A**.",
+    "explanationEn": "At `x = 1`, `x < 1` gives an open circle at `(1, -3)` along `y = -2 - x` to the left, while `x ≥ 1` gives a solid dot at `(1, 4)` with a horizontal ray `y = 4` to the right (**Graph A**)."
+  },
+  {
+    "id": "mat114-tb1-q44",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q44] Choose the correct graph of the piecewise function `g(x) = 4` for `x ≤ 0`, and `g(x) = x + 1` for `x > 0`.",
+    "imageUrl": "/images/mat114/tb1-q44.png",
+    "imageAlt": "Four piecewise function graphs A, B, C, and D for TB1 Q44",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Graph C",
+    "explanation": "For x ≤ 0, g(x) = 4 is a horizontal ray ending with a solid dot at (0, 4); for x > 0, g(x) = x + 1 starts with an open circle at (0, 1) and rises with slope 1 (Graph C).",
+    "explanationAr": "عند نقطة الفصل `x = 0`: لـ `x ≤ 0` خط أفقي `y = 4` ينتهي بـ **نقطة مقفولة** عند `(0, 4)`؛ ولـ `x > 0` خط `y = x + 1` يبدأ بـ **دائرة مفتوحة** عند `(0, 1)` وطالع بميل `+1`. ده **Graph C**.",
+    "explanationEn": "Left piece (`x ≤ 0`) is horizontal at `y = 4` with a closed dot at `(0, 4)`; right piece (`x > 0`) starts with an open circle at `(0, 1)` and rises with slope `1` (**Graph C**)."
+  },
+  {
+    "id": "mat114-tb1-q45",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q45] Choose the correct graph of the piecewise function `F(x) = -1 - x` for `x ≤ 2`, and `F(x) = 1 - 2x` for `x > 2`.",
+    "imageUrl": "/images/mat114/tb1-q45.png",
+    "imageAlt": "Four piecewise function graphs A, B, C, and D for TB1 Q45",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Graph D",
+    "explanation": "Both pieces meet at (2, -3): for x ≤ 2 the line y = -1 - x has slope -1 and y-intercept (0, -1); for x > 2 the line y = 1 - 2x drops steeper with slope -2 (Graph D).",
+    "explanationAr": "عند `x = 2`: الفرعين بيتقابلوا عند نفس النقطة `(2, -3)` لأن `-1 - 2 = -3` و `1 - 2(2) = -3`! على الشمال الميل `-1` ويقطع محور `y` عند `(0, -1)`، وعلى اليمين الميل `-2` (انحدار أشد لأسفل) -> **Graph D**.",
+    "explanationEn": "At `x = 2`, both formulas give `y = -3`, so the pieces connect continuously at `(2, -3)` with slope `-1` for `x ≤ 2` (y-intercept `(0, -1)`) and steeper slope `-2` for `x > 2` (**Graph D**)."
+  },
+  {
+    "id": "mat114-tb1-q46",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 1 · Q46] Choose the correct graph of `f(x) = 5x + 2` for `x < -2`, `f(x) = x` for `-2 ≤ x ≤ 3`, and `f(x) = 4x - 1` for `x > 3`.",
+    "imageUrl": "/images/mat114/tb1-q46.png",
+    "imageAlt": "Four three-piece function graphs A, B, C, and D for TB1 Q46",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Graph D",
+    "explanation": "The middle segment is y = x with closed dots at (-2, -2) and (3, 3); left piece ends open at (-2, -8) with slope 5; right piece starts open at (3, 11) with slope 4 (Graph D).",
+    "explanationAr": "أسرع طريقة في الدالة من 3 فروع: بص على الفرع اللي في النص `y = x` على `[-2, 3]` -> لازم يكون قطعة مستقيمة بنقط **مقفولة** عند `(-2, -2)` و `(3, 3)` بتمر بالأصل `(0, 0)`، والفرعين التانيين دوائر مفتوحة عند `(-2, -8)` و `(3, 11)` -> ده **Graph D**.",
+    "explanationEn": "The middle piece `y = x` spans closed endpoints `(-2, -2)` to `(3, 3)` through the origin; the outer rays have open endpoints at `(-2, -8)` and `(3, 11)` (**Graph D**)."
   },
   {
     "id": "mat114-tb1-q47",
@@ -630,6 +1059,145 @@
     "explanation": "[Source: TestBank 1 · Q55] h(-t) = √((-t)² + 3) = √(t² + 3) = h(t), so h is even.",
     "explanationAr": "[المصدر: TestBank 1 · سؤال 55] `h(-t) = √((-t)² + 3) = √(t² + 3) = h(t)`، إذن الدالة **Even**.",
     "explanationEn": "[Source: TestBank 1 · Q55] h(-t) = √((-t)² + 3) = √(t² + 3) = h(t), so h is even."
+  },
+  {
+    "id": "mat114-tb2-q01",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q1] Is the function graphed below one-to-one?",
+    "imageUrl": "/images/mat114/tb2-q01.png",
+    "imageAlt": "Function graph tested with the Horizontal Line Test (TB2 Q1)",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "No",
+    "explanation": "A horizontal line intersects the graph at more than one point, so by the Horizontal Line Test it is NOT one-to-one.",
+    "explanationAr": "اختبار الدالة الأحادية (**One-to-One**) هو اختبار الخط الأفقي (**Horizontal Line Test**): هنا نقدر نرسم خط أفقي يقطع المنحنى في أكتر من نقطة -> إذًا **No**.",
+    "explanationEn": "Fails the **Horizontal Line Test**: a horizontal line crosses the curve more than once, so the function is **No** (not one-to-one)."
+  },
+  {
+    "id": "mat114-tb2-q02",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q2] Is the function graphed below one-to-one?",
+    "imageUrl": "/images/mat114/tb2-q02.png",
+    "imageAlt": "Monotonic graph passing the Horizontal Line Test (TB2 Q2)",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Yes",
+    "explanation": "Every horizontal line intersects the graph at most once, so it is one-to-one (Yes).",
+    "explanationAr": "أي خط أفقي هيقطع المنحنى في نقطة واحدة على الأكثر (بينجح في الـ **Horizontal Line Test**) -> إذًا **Yes**.",
+    "explanationEn": "Passes the **Horizontal Line Test**: every horizontal line meets the graph at most once (**Yes**)."
+  },
+  {
+    "id": "mat114-tb2-q03",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q3] Is the function graphed below one-to-one?",
+    "imageUrl": "/images/mat114/tb2-q03.png",
+    "imageAlt": "Monotonic graph passing the Horizontal Line Test (TB2 Q3)",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Yes",
+    "explanation": "Every horizontal line intersects the graph at most once, so it is one-to-one (Yes).",
+    "explanationAr": "المنحنى متزايد/متناقص باتجاه واحد بدون رجوع، فأي خط أفقي يقطعه في نقطة واحدة بالكتير -> **Yes**.",
+    "explanationEn": "Passes the **Horizontal Line Test** everywhere, so the function is one-to-one (**Yes**)."
+  },
+  {
+    "id": "mat114-tb2-q04",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q4] Is the function graphed below one-to-one?",
+    "imageUrl": "/images/mat114/tb2-q04.png",
+    "imageAlt": "Graph failing the Horizontal Line Test (TB2 Q4)",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "No",
+    "explanation": "A horizontal line intersects the graph at two or more points, so it is NOT one-to-one (No).",
+    "explanationAr": "فيه قيم `y` بتتكرر عند أكتر من قيمة لـ `x` (الخط الأفقي بيقطع الرسم في أكتر من نقطة) -> تفشل في الـ **Horizontal Line Test** -> **No**.",
+    "explanationEn": "Fails the **Horizontal Line Test**: a horizontal line hits multiple points, so **No**."
+  },
+  {
+    "id": "mat114-tb2-q05",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q5] Choose the graph showing the inverse of the plotted function (dashed curve) on the same set of axes.",
+    "imageUrl": "/images/mat114/tb2-q05.png",
+    "imageAlt": "Plotted curve and four inverse graph choices A, B, C, and D (TB2 Q5)",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Graph A",
+    "explanation": "Reflecting the given curve across y = x swaps coordinates: the starting point (-6, 0) reflects to (0, -6), and the gentle square-root curve reflects to an upward half-parabola (Graph A).",
+    "explanationAr": "رسم الدالة العكسية (**Inverse Function**) هو انعكاس حول المستقيم `y = x` يعني بنبدّل `(x, y)` لـ `(y, x)`! نقطة البداية في الرسم الأصلي `(-6, 0)` بتنعكس لـ `(0, -6)`، والمنحنى يطلع لأعلى يمينًا -> ده **Graph A**.",
+    "explanationEn": "The inverse graph reflects across `y = x`, swapping `(x, y) → (y, x)`. The endpoint `(-6, 0)` maps to `(0, -6)` with the dashed branch curving steeply upward (**Graph A**)."
+  },
+  {
+    "id": "mat114-tb2-q06",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q6] Choose the graph showing the inverse of the plotted function (dashed curve) on the same set of axes.",
+    "imageUrl": "/images/mat114/tb2-q06.png",
+    "imageAlt": "Plotted curve and four inverse graph choices A, B, C, and D (TB2 Q6)",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "Graph A",
+    "explanation": "Reflecting key points (x, y) of the solid curve across y = x to (y, x) produces the dashed curve in Graph A.",
+    "explanationAr": "خد أي نقطتين واضحين على المنحنى الأصلي واعكس إحداثياتهم `(x, y) -> (y, x)` حول خط `y = x` هتلاقي المنحنى المتقطع مطابق تمامًا لـ **Graph A**.",
+    "explanationEn": "Swapping coordinates `(x, y) → (y, x)` across the symmetry line `y = x` yields the dashed inverse curve in **Graph A**."
+  },
+  {
+    "id": "mat114-tb2-q07",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q7] Choose the graph showing the inverse of the plotted function (dashed curve) on the same set of axes.",
+    "imageUrl": "/images/mat114/tb2-q07.png",
+    "imageAlt": "Plotted curve and four inverse graph choices A, B, C, and D (TB2 Q7)",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Graph B",
+    "explanation": "Reflecting the plotted curve across y = x swaps every (x, y) to (y, x), matching the dashed curve in Graph B.",
+    "explanationAr": "بانعكاس المنحنى الأصلي حول المستقيم `y = x` (تبديل `x` و `y` لكل نقطة على المنحنى)، المنحنى العكسي المتقطع هو **Graph B**.",
+    "explanationEn": "Reflecting the original curve across `y = x` (`(x, y) → (y, x)`) gives the dashed curve in **Graph B**."
   },
   {
     "id": "mat114-tb2-q08",
@@ -842,6 +1410,27 @@
     "explanationEn": "[Source: TestBank 2 · Q18] In Quadrant III ([π, 3π/2]), both sin x and cos x are negative. From opposite = 3, adjacent = 4, hypotenuse = 5: sin x = -3/5 and cos x = -4/5."
   },
   {
+    "id": "mat114-tb2-q19",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-5",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q19] State the period and choose the correct graph of `y = cos(8x)`.",
+    "imageUrl": "/images/mat114/tb2-q19.png",
+    "imageAlt": "Four cosine/sine graphs A, B, C, and D with period pi/4 for y = cos(8x)",
+    "options": [
+      "Graph A (Period π/4)",
+      "Graph B (Period π/4)",
+      "Graph C (Period π/4)",
+      "Graph D (Period π/4)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Graph C (Period π/4)",
+    "explanation": "For cos(bx), Period = 2π/b = 2π/8 = π/4. At x = 0, cos(0) = 1 (starts at peak (0, 1)) and returns to 1 at x = π/4, which is Graph C.",
+    "explanationAr": "الدورة (**Period**) لدالة `cos(bx)` هي `2π / b = 2π / 8 = π/4`. وبعدين عوّض بـ `x = 0`: `cos(0) = +1` (يعني لازم المنحنى يبدأ من **القمة `(0, 1)`** ويرجع للقمة تاني عند `x = π/4`). `A` بادئة عند `-1`، `B` و `D` بادئين من `0` -> الوحيدة الصح هي **Graph C**.",
+    "explanationEn": "Period is `2π / 8 = π/4`. Since `cos(0) = 1`, the curve starts at its maximum `(0, 1)` and completes one full cycle at `x = π/4`, matching **Graph C**."
+  },
+  {
     "id": "mat114-tb2-q20",
     "subjectId": "mat114",
     "lectureId": "mat114-lec-5",
@@ -1050,6 +1639,195 @@
     "explanation": "[Source: TestBank 2 · Q30] For (f/g)(x) = 4/(4 + √x): √x requires x ≥ 0, and 4 + √x ≥ 4 > 0 so the denominator is never 0. Thus D: x ≥ 0.",
     "explanationAr": "[المصدر: TestBank 2 · سؤال 30] في `4 / (4 + √x)`: الجذر محتاج `x ≥ 0`، والمقام `4 + √x` دايمًا `≥ 4` يعني عمره ما هيساوي صفر! إذن المجال `x ≥ 0`.",
     "explanationEn": "[Source: TestBank 2 · Q30] For (f/g)(x) = 4/(4 + √x): √x requires x ≥ 0, and 4 + √x ≥ 4 > 0 so the denominator is never 0. Thus D: x ≥ 0."
+  },
+  {
+    "id": "mat114-tb2-q31",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q31] The accompanying figure shows the graph of `y = x²` shifted to a new position. Write the equation for the new graph.",
+    "imageUrl": "/images/mat114/tb2-q31.png",
+    "imageAlt": "Parabola y = x^2 shifted down 2 units to vertex (0, -2)",
+    "options": [
+      "y = x² + 2",
+      "y = (x - 2)²",
+      "y = (x + 2)²",
+      "y = x² - 2"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "y = x² - 2",
+    "explanation": "The vertex shifted vertically down 2 units from (0, 0) to (0, -2), giving y = x² - 2.",
+    "explanationAr": "رأس القطع المكافئ اتحرك **لتحت وحدتين** من `(0, 0)` لـ `(0, -2)` (إزاحة رأسية للأسفل = نطرح `2` برا التربيع) -> `y = x² - 2`.",
+    "explanationEn": "A vertical shift down by `2` units moves the vertex from `(0, 0)` to `(0, -2)`, giving `y = x² - 2`."
+  },
+  {
+    "id": "mat114-tb2-q32",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q32] The accompanying figure shows the graph of `y = x²` shifted to a new position. Write the equation for the new graph.",
+    "imageUrl": "/images/mat114/tb2-q32.png",
+    "imageAlt": "Parabola y = x^2 shifted up 4 units to vertex (0, 4)",
+    "options": [
+      "y = (x - 4)²",
+      "y = (x + 4)²",
+      "y = x² + 4",
+      "y = x² - 4"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y = x² + 4",
+    "explanation": "The vertex shifted vertically up 4 units from (0, 0) to (0, 4), giving y = x² + 4.",
+    "explanationAr": "الرأس اتحرك **لفوق 4 وحدات** من `(0, 0)` لـ `(0, 4)` (إزاحة رأسية لأعلى = نجمع `4` برا التربيع) -> `y = x² + 4`.",
+    "explanationEn": "Shifting `y = x²` upward by `4` units moves the vertex to `(0, 4)`, yielding `y = x² + 4`."
+  },
+  {
+    "id": "mat114-tb2-q33",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q33] The accompanying figure shows the graph of `y = x²` shifted to a new position. Write the equation for the new graph.",
+    "imageUrl": "/images/mat114/tb2-q33.png",
+    "imageAlt": "Parabola y = x^2 shifted right 6 units to vertex (6, 0)",
+    "options": [
+      "y = (x + 6)²",
+      "y = x² - 6",
+      "y = (x - 6)²",
+      "y = x² + 6"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "y = (x - 6)²",
+    "explanation": "The vertex shifted right 6 units to (6, 0). Horizontal shift right by h replaces x with (x - h), giving y = (x - 6)².",
+    "explanationAr": "الرأس اتحرك **يمين 6 وحدات** لـ `(6, 0)`. افتكر قاعدة الإزاحة الأفقية (عكس الإشارة جوه القوس): لليمين بمقدار `6` تبقى `y = (x - 6)²`!",
+    "explanationEn": "Shifting right by `6` units moves the vertex to `(6, 0)` and replaces `x` with `x - 6`, giving `y = (x - 6)²`."
+  },
+  {
+    "id": "mat114-tb2-q34",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q34] The accompanying figure shows the graph of `y = x²` shifted to a new position. Write the equation for the new graph.",
+    "imageUrl": "/images/mat114/tb2-q34.png",
+    "imageAlt": "Parabola y = x^2 shifted right 2 units and down 5 units to vertex (2, -5)",
+    "options": [
+      "y = (x - 2)² - 5",
+      "y = (x + 5)² - 2",
+      "y = (x + 2)² - 5",
+      "y = (x - 2)² + 5"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "y = (x - 2)² - 5",
+    "explanation": "The vertex moved right 2 units and down 5 units to (2, -5), which corresponds to y = (x - 2)² - 5.",
+    "explanationAr": "بص على رأس المنحنى الجديد: عند `(2, -5)` يعني إزاحة **يمين 2** (`(x - 2)²`) و **لتحت 5** (`- 5`) -> إذًا `y = (x - 2)² - 5`.",
+    "explanationEn": "The vertex at `(2, -5)` represents a shift right `2` and down `5`: `y = (x - 2)² - 5`."
+  },
+  {
+    "id": "mat114-tb2-q35",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q35] Choose the correct graph of the exponential function `f(x) = 3^x`.",
+    "imageUrl": "/images/mat114/tb2-q35.png",
+    "imageAlt": "Four exponential graphs A, B, C, and D for f(x) = 3^x",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Graph C",
+    "explanation": "Since base 3 > 1, f(x) = 3^x is strictly positive, increasing, passes through (0, 1) and (1, 3), and has horizontal asymptote y = 0 (Graph C).",
+    "explanationAr": "الدالة `f(x) = 3^x` أساسها `3 > 1` -> إذًا هي **موجبة دايمًا** (`y > 0`)، **متزايدة** من الشمال لليمين، وبتعدي بالنقطة `(0, 1)` و `(1, 3)` وخط التقارب الأفقي `y = 0`. ده **Graph C**.",
+    "explanationEn": "Because base `3 > 1`, `3^x` is positive everywhere, strictly increasing, passes through `(0, 1)` and `(1, 3)`, and approaches `y = 0` as `x → -∞` (**Graph C**)."
+  },
+  {
+    "id": "mat114-tb2-q36",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q36] Choose the correct graph of the exponential function `f(x) = (1/2)^x`.",
+    "imageUrl": "/images/mat114/tb2-q36.png",
+    "imageAlt": "Four exponential graphs A, B, C, and D for f(x) = (1/2)^x",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Graph D",
+    "explanation": "Since 0 < 1/2 < 1, f(x) = (1/2)^x is positive, strictly decreasing, passes through (0, 1) and (-1, 2), and approaches y = 0 as x → ∞ (Graph D).",
+    "explanationAr": "الأساس `1/2` محصور بين `0` و `1` -> إذًا الدالة **موجبة دايمًا** لكن **متناقصة** من الشمال لليمين، بتعدي بـ `(0, 1)` و `(-1, 2)` وتقرب من `y = 0` لما `x → +∞` -> **Graph D**.",
+    "explanationEn": "With base `0 < 1/2 < 1`, `(1/2)^x` stays above `y = 0`, decreases left to right, and passes through `(-1, 2)` and `(0, 1)` (**Graph D**)."
+  },
+  {
+    "id": "mat114-tb2-q37",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q37] Choose the correct graph of the exponential function `f(x) = 5^(-x)`.",
+    "imageUrl": "/images/mat114/tb2-q37.png",
+    "imageAlt": "Four exponential graphs A, B, C, and D for f(x) = 5^(-x)",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Graph D",
+    "explanation": "5^(-x) = (1/5)^x is positive and strictly decreasing, passing through (0, 1) and (-1, 5) with horizontal asymptote y = 0 (Graph D).",
+    "explanationAr": "الدالة `5^(-x)` هي نفسها `(1/5)^x` (انعكاس لـ `5^x` حول محور `y`): موجبة دايمًا، متناقصة بشدة، وبتعدي عند `(0, 1)` و `(-1, 5)` -> **Graph D**.",
+    "explanationEn": "`5^(-x) = (1/5)^x` is strictly positive and decreasing, passing through `(0, 1)` and `(-1, 5)` with asymptote `y = 0` (**Graph D**)."
+  },
+  {
+    "id": "mat114-tb2-q38",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q38] Choose the correct graph of the exponential function `f(x) = 3^(x - 2)`.",
+    "imageUrl": "/images/mat114/tb2-q38.png",
+    "imageAlt": "Four exponential graphs A, B, C, and D for f(x) = 3^(x - 2)",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Graph D",
+    "explanation": "f(x) = 3^(x - 2) shifts y = 3^x right by 2 units, so it is positive, increasing, passes through (2, 1) and (3, 3), and has asymptote y = 0 (Graph D).",
+    "explanationAr": "الدالة `3^(x - 2)` هي `3^x` متزاحة **يمين وحدتين**: عوّض `x = 2` يطلع `3^0 = 1` يعني تعدي بـ `(2, 1)`، وعند `x = 3` تطلع `(3, 3)`، وخط التقارب لسه `y = 0` -> **Graph D**.",
+    "explanationEn": "Replacing `x` with `x - 2` shifts `3^x` right by `2` units, passing through `(2, 1)` and `(3, 3)` while keeping horizontal asymptote `y = 0` (**Graph D**)."
+  },
+  {
+    "id": "mat114-tb2-q39",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 2 · Q39] Choose the correct graph of the exponential function `f(x) = (1/4)^x + 1`.",
+    "imageUrl": "/images/mat114/tb2-q39.png",
+    "imageAlt": "Four exponential graphs A, B, C, and D for f(x) = (1/4)^x + 1",
+    "options": [
+      "Graph A",
+      "Graph B",
+      "Graph C",
+      "Graph D"
+    ],
+    "correctIndex": 1,
+    "correctAnswerText": "Graph B",
+    "explanation": "f(x) = (1/4)^x + 1 shifts the decreasing curve (1/4)^x up 1 unit, giving horizontal asymptote y = 1 and y-intercept (0, 2) (Graph B).",
+    "explanationAr": "الدالة `(1/4)^x + 1` هي دالة أسية **متناقصة** ومتزاحة **لفوق وحدة واحدة**: إذًا خط التقارب الأفقي بقى `y = 1` (مش `0`!) وعند `x = 0` القيمة `1 + 1 = 2` يعني تعدي بـ `(0, 2)` -> **Graph B**.",
+    "explanationEn": "Shifting the decreasing exponential `(1/4)^x` upward by `1` moves the horizontal asymptote to `y = 1` and the y-intercept to `(0, 2)` (**Graph B**)."
   },
   {
     "id": "mat114-tb2-q40",
@@ -1525,6 +2303,48 @@
     "explanation": "[Source: TestBank 2 · Q64] For any valid base b > 0, b ≠ 1, log_b(b) = 1. Hence log₁₀(10) = 1.",
     "explanationAr": "[المصدر: TestBank 2 · سؤال 64] دايمًا `log_b(b) = 1` لأن `10¹ = 10`، إذن الناتج `1`.",
     "explanationEn": "[Source: TestBank 2 · Q64] For any valid base b > 0, b ≠ 1, log_b(b) = 1. Hence log₁₀(10) = 1."
+  },
+  {
+    "id": "mat114-tb3-q01",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 3 · Q1] Use the graph to evaluate `lim_{x → 0} f(x)`.",
+    "imageUrl": "/images/mat114/tb3-q01.png",
+    "imageAlt": "Step function graph with left limit -1 and right limit 1 at x = 0",
+    "options": [
+      "-1",
+      "1",
+      "∞",
+      "does not exist"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "does not exist",
+    "explanation": "As x → 0⁻, f(x) → -1, while as x → 0⁺, f(x) → 1. Because the left-hand and right-hand limits differ (-1 ≠ 1), the two-sided limit does not exist.",
+    "explanationAr": "من الشمال (`x → 0⁻`) الدالة بتقرب من `-1`، ومن اليمين (`x → 0⁺`) بتقرب من `+1`. بما إن النهاية اليسرى لا تساوي النهاية اليمنى (`-1 ≠ 1`) -> النهاية الكلية غير موجودة (**does not exist**).",
+    "explanationEn": "`lim_{x→0⁻} f(x) = -1` while `lim_{x→0⁺} f(x) = 1`. Since left and right limits disagree, `lim_{x→0} f(x)` **does not exist**."
+  },
+  {
+    "id": "mat114-tb3-q02",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 3 · Q2] Use the graph to evaluate `lim_{x → 0} f(x)`.",
+    "imageUrl": "/images/mat114/tb3-q02.png",
+    "imageAlt": "Graph approaching y = 1 from both sides of x = 0",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "does not exist"
+    ],
+    "correctIndex": 0,
+    "correctAnswerText": "1",
+    "explanation": "Both the left-hand limit and right-hand limit approach 1 as x → 0, so lim_{x→0} f(x) = 1 (regardless of the value at x = 0 itself).",
+    "explanationAr": "فخ كلاسيكي في النهايات: النهاية بتبص على **الاقتراب** من الشمال واليمين مش قيمة `f(0)` نفسها! هنا من الشمال واليمين المنحنى بيقرب من `1` -> إذًا النهاية = `1`.",
+    "explanationEn": "Both one-sided limits approach `1` as `x → 0`, so `lim_{x→0} f(x) = 1` regardless of any removable hole/point at `x = 0`."
   },
   {
     "id": "mat114-tb3-q03",
@@ -2666,6 +3486,69 @@
     "explanation": "[Source: TestBank 3 · Q62] Since e⁻ˣ > 0 everywhere, the sign of f'(x) matches (x - 3): negative on (-∞, 3) (decreasing) and positive on (3, ∞) (increasing).",
     "explanationAr": "[المصدر: TestBank 3 · سؤال 62] لأن `e⁻ˣ > 0` دايمًا، إشارة `f'(x)` هي نفسها إشارة `(x - 3)`: سالبة على `(-∞, 3)` (**Decreasing**) وموجبة على `(3, ∞)` (**Increasing**).",
     "explanationEn": "[Source: TestBank 3 · Q62] Since e⁻ˣ > 0 everywhere, the sign of f'(x) matches (x - 3): negative on (-∞, 3) (decreasing) and positive on (3, ∞) (increasing)."
+  },
+  {
+    "id": "mat114-tb3-q63",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 3 · Q63] Use the graph of `f(x)` to locate the local extrema and identify the intervals where the function is concave up and concave down.",
+    "imageUrl": "/images/mat114/tb3-q63.png",
+    "imageAlt": "Cubic-like curve with local maximum at x = -1, local minimum at x = 1, and inflection at x = 0",
+    "options": [
+      "Local minimum at x = 1; local maximum at x = -1; concave up on (-∞, ∞)",
+      "Local minimum at x = 1; local maximum at x = -1; concave down on (0, ∞); concave up on (-∞, 0)",
+      "Local minimum at x = 1; local maximum at x = -1; concave up on (0, ∞); concave down on (-∞, 0)",
+      "Local minimum at x = 1; local maximum at x = -1; concave down on (-∞, ∞)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Local minimum at x = 1; local maximum at x = -1; concave up on (0, ∞); concave down on (-∞, 0)",
+    "explanation": "The curve peaks (local max) at x = -1 and bottoms out (local min) at x = 1; it opens downward (concave down) on (-∞, 0) and opens upward (concave up) on (0, ∞).",
+    "explanationAr": "بص على الرسم: فيه قمة (**Local Maximum**) عند `x = -1` وقاع (**Local Minimum**) عند `x = 1`. على الشمال (`(-∞, 0)`) المنحنى مقعّر لأسفل (**Concave Down** زي قبة)، وعلى اليمين (`(0, ∞)`) مقعّر لأعلى (**Concave Up** زي طبق).",
+    "explanationEn": "The graph has a local maximum at `x = -1` and local minimum at `x = 1`, curving downward (**concave down**) on `(-∞, 0)` and upward (**concave up**) on `(0, ∞)`."
+  },
+  {
+    "id": "mat114-tb3-q64",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 3 · Q64] Use the graph of `f(x)` to locate the local extrema and identify the intervals where the function is concave up and concave down.",
+    "imageUrl": "/images/mat114/tb3-q64.png",
+    "imageAlt": "Cubic-like curve with local maximum at x = -3, local minimum at x = 3, and inflection at x = 0",
+    "options": [
+      "Local maximum at x = 3; local minimum at x = -3; concave up on (0, -3) and (3, ∞); concave down on (-3, 3)",
+      "Local minimum at x = 3; local maximum at x = -3; concave up on (0, -3) and (3, ∞); concave down on (-3, 3)",
+      "Local minimum at x = 3; local maximum at x = -3; concave down on (0, ∞); concave up on (-∞, 0)",
+      "Local minimum at x = 3; local maximum at x = -3; concave up on (0, ∞); concave down on (-∞, 0)"
+    ],
+    "correctIndex": 3,
+    "correctAnswerText": "Local minimum at x = 3; local maximum at x = -3; concave up on (0, ∞); concave down on (-∞, 0)",
+    "explanation": "The curve has a local maximum at x = -3, a local minimum at x = 3, is concave down on (-∞, 0), and is concave up on (0, ∞).",
+    "explanationAr": "القمة (**Local Maximum**) عند `x = -3` والقاع (**Local Minimum**) عند `x = 3`. التقعر لأسفل (**Concave Down**) على `(-∞, 0)` والتقعر لأعلى (**Concave Up**) على `(0, ∞)`.",
+    "explanationEn": "Local maximum occurs at `x = -3`, local minimum at `x = 3`, concave down on `(-∞, 0)`, and concave up on `(0, ∞)`."
+  },
+  {
+    "id": "mat114-tb3-q65",
+    "subjectId": "mat114",
+    "lectureId": "mat114-lec-10",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "[TestBank 3 · Q65] Use the graph of `f(x)` to locate the local extrema and identify the intervals where the function is concave up and concave down.",
+    "imageUrl": "/images/mat114/tb3-q65.png",
+    "imageAlt": "Cubic-like curve with local maximum at x = 0 and local minimum at x = 2",
+    "options": [
+      "Local minimum at x = 0; local maximum at x = 2; concave down on (0, ∞); concave up on (-∞, 0)",
+      "Local minimum at x = 0; local maximum at x = 2; concave up on (0, ∞); concave down on (-∞, 0)",
+      "Local minimum at x = 2; local maximum at x = 0; concave up on (0, ∞); concave down on (-∞, 0)",
+      "Local minimum at x = 2; local maximum at x = 0; concave down on (0, ∞); concave up on (-∞, 0)"
+    ],
+    "correctIndex": 2,
+    "correctAnswerText": "Local minimum at x = 2; local maximum at x = 0; concave up on (0, ∞); concave down on (-∞, 0)",
+    "explanation": "The curve has a local maximum at x = 0 and a local minimum at x = 2, opening downward to the left and upward to the right (Option C per official TestBank key).",
+    "explanationAr": "في الرسم: القمة (**Local Maximum**) عند `x = 0` والقاع (**Local Minimum**) عند `x = 2`، والتقعر لأسفل على الشمال ولأعلى على اليمين -> الاختيار الصحيح حسب مفتاح البنك هو **C**.",
+    "explanationEn": "The graph peaks at `x = 0` (local max) and reaches its local minimum at `x = 2`, concave down on the left branch and concave up on the right branch (matching Option C in the official key)."
   },
   {
     "id": "mat114-tb3-q66",
