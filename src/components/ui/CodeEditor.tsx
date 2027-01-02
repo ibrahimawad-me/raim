@@ -48,6 +48,7 @@ interface CodeEditorProps {
   borderless?: boolean;
   errorLines?: number[];
   onRunShortcut?: () => void;
+  textareaRef?: React.RefObject<HTMLTextAreaElement | null>;
 }
 
 /**
@@ -65,6 +66,7 @@ export function CodeEditor({
   borderless = false,
   errorLines,
   onRunShortcut,
+  textareaRef,
 }: CodeEditorProps) {
   const preRef = useRef<HTMLPreElement>(null);
   const gutterInnerRef = useRef<HTMLDivElement>(null);
@@ -230,10 +232,10 @@ export function CodeEditor({
       dir="ltr"
       lang="en"
       translate="no"
-      className={`grid grid-cols-[48px_1fr] grid-rows-[minmax(0,1fr)] overflow-hidden text-left ${
+      className={`grid grid-cols-[48px_1fr] grid-rows-[minmax(0,1fr)] overflow-hidden text-left code-slate ${
         borderless
-          ? "bg-[var(--surface-recessed,transparent)]"
-          : "rounded-[12px] recessed-well"
+          ? "border-0"
+          : "rounded-[12px]"
       } ${minHeightClass} ${className}`}
     >
       {/* Line Number Gutter (transform-synced to textarea scrollTop) */}
@@ -301,6 +303,7 @@ export function CodeEditor({
 
         {/* Native Editable Textarea */}
         <textarea
+          ref={textareaRef}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}

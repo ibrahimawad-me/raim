@@ -94,6 +94,8 @@ const PRE_HYDRATION_SCRIPT = `
     var root = document.documentElement;
     if (theme === 'dark') root.classList.add('dark');
     else root.classList.remove('dark');
+    root.style.colorScheme = theme;
+    root.dataset.theme = theme;
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   } catch (e) {}

@@ -4,6 +4,7 @@ import type { AcademicTrack, WorkspaceTab } from "@/types/curriculum";
 
 export type ThemeMode = "light" | "dark";
 export type UiLanguage = "en" | "ar";
+export type ExplanationLanguage = "ar" | "en";
 
 export interface LastVisitedState {
   subjectId: string;
@@ -30,6 +31,7 @@ export interface RaimStoredState {
   version: 1;
   theme: ThemeMode;
   uiLang: UiLanguage;
+  explanationLang: ExplanationLanguage;
   soundEnabled: boolean;
   selectedTrack: AcademicTrack;
   manualCompletedSubjectIds: string[];
@@ -48,6 +50,7 @@ export const DEFAULT_STATE: RaimStoredState = {
   version: 1,
   theme: "dark",
   uiLang: "ar",
+  explanationLang: "ar",
   soundEnabled: true,
   selectedTrack: "CS",
   manualCompletedSubjectIds: [],
@@ -194,6 +197,9 @@ export function sanitizeStoredState(raw: unknown): RaimStoredState {
     version: 1,
     theme: isValidTheme(parsed.theme) ? parsed.theme : DEFAULT_STATE.theme,
     uiLang: isValidLang(parsed.uiLang) ? parsed.uiLang : DEFAULT_STATE.uiLang,
+    explanationLang: isValidLang(parsed.explanationLang)
+      ? parsed.explanationLang
+      : DEFAULT_STATE.explanationLang,
     soundEnabled:
       typeof parsed.soundEnabled === "boolean"
         ? parsed.soundEnabled

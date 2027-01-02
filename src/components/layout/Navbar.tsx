@@ -4,29 +4,25 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BookOpen,
   ChevronDown,
   Compass,
   HardDrive,
-  Home,
   Keyboard,
   Moon,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Sun,
-  Terminal,
-  Trophy,
   Volume2,
   VolumeX,
 } from "lucide-react";
 import {
-  DEFAULT_SUBJECT_ID,
+  ACADEMIC_TRACKS,
   getSubjectsForTrack,
   isExamFinished,
   isSubjectOpen,
-  resolveSubjectId,
 } from "@/content/registry";
+import type { AcademicTrack } from "@/types/curriculum";
 import { useRaim } from "@/lib/providers";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { RaimLogo } from "@/components/ui/RaimLogo";
@@ -48,11 +44,11 @@ export function Navbar() {
     uiLang,
     now,
     selectedTrack,
+    setSelectedTrack,
     manualCompletedSubjectIds,
     soundEnabled,
     focusMode,
     copy,
-    lastVisited,
     toggleTheme,
     setUiLang,
     toggleSound,
@@ -66,8 +62,10 @@ export function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
+  const [trackMenuOpen, setTrackMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const prefsRef = useRef<HTMLDivElement>(null);
+  const trackMenuRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   // 1.5px Reading-Depth Hairline via rAF (zero React re-renders)
@@ -106,9 +104,9 @@ export function Navbar() {
         ? "leaderboard"
         : "home";
 
-  // Dismiss Subjects dropdown or Preferences menu on outside click or Escape
+  // Dismiss Subjects dropdown, Track switcher, or Preferences menu on outside click or Escape
   useEffect(() => {
-    if (!menuOpen && !prefsOpen) return;
+    if (!menuOpen && !prefsOpen && !trackMenuOpen) return;
 
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node;
@@ -126,12 +124,20 @@ export function Navbar() {
       ) {
         setPrefsOpen(false);
       }
+      if (
+        trackMenuOpen &&
+        trackMenuRef.current &&
+        !trackMenuRef.current.contains(target)
+      ) {
+        setTrackMenuOpen(false);
+      }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
         setPrefsOpen(false);
+        setTrackMenuOpen(false);
       }
     }
 
@@ -141,7 +147,7 @@ export function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen, prefsOpen]);
+  }, [menuOpen, prefsOpen, trackMenuOpen]);
 
   const handleSelectSubject = (subjectId: string) => {
     sound.thock();
@@ -157,17 +163,13 @@ export function Navbar() {
         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
     }`;
 
-  const defaultSubjectHref = `/subjects/${resolveSubjectId(
-    lastVisited.subjectId || DEFAULT_SUBJECT_ID
-  )}`;
-
   if (focusMode) return null;
 
   return (
     <>
       <header className="apple-glass sticky top-0 z-40 h-[56px] w-full no-print relative">
         <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6">
-          {/* Left/Start: Official Folded-Ribbon Mark + Wordmark + v1.1 pill */}
+          {/* Left/Start: Official Folded-Ribbon Mark + Wordmark + v1.3 pill */}
           <Link
             href="/"
             onClick={() => sound.detent()}
@@ -177,8 +179,8 @@ export function Navbar() {
           >
             <RaimLogo size={22} />
             <span>Raim</span>
-            <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/60 text-[var(--text-secondary)] tracking-normal tabular-nums">
-              v1.1
+            <span className="hidden sm:inline-flex font-mono text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/60 text-[var(--text-secondary)] tracking-normal tabular-nums">
+              v1.3
             </span>
           </Link>
 
@@ -332,15 +334,94 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Right/End: ONLY 3 Calm Controls (Search · EN|AR · Preferences) */}
+          {/* Right/End: Slim Mobile Controls (Track Pill + Theme Toggle + Prefs) & Desktop Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* 1. Quiet Monochrome Search Trigger */}
+            {/* Mobile Compact Track Pill (CS ▾) */}
+            <div ref={trackMenuRef} className="relative md:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.bloom(!trackMenuOpen);
+                  setPrefsOpen(false);
+                  setMenuOpen(false);
+                  setTrackMenuOpen((prev) => !prev);
+                }}
+                aria-expanded={trackMenuOpen}
+                aria-haspopup="menu"
+                aria-label={copy.curriculum.trackLabel}
+                dir="ltr"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)] px-2.5 font-mono text-[11.5px] font-semibold text-[var(--text-primary)] tabular-nums transition-colors active:scale-[0.985] cursor-pointer"
+              >
+                <span>{selectedTrack}</span>
+                <ChevronDown
+                  className={`h-3 w-3 text-[var(--text-secondary)] transition-transform duration-200 ${
+                    trackMenuOpen ? "rotate-180" : ""
+                  }`}
+                  strokeWidth={1.8}
+                />
+              </button>
+
+              {trackMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label={copy.curriculum.trackLabel}
+                  dir="ltr"
+                  className="absolute end-0 mt-2 w-32 rounded-[16px] surface-card shadow-xl shadow-black/15 dark:shadow-black/65 p-1 z-50"
+                >
+                  {ACADEMIC_TRACKS.map((track: AcademicTrack) => {
+                    const active = track === selectedTrack;
+                    return (
+                      <button
+                        key={track}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => {
+                          setSelectedTrack(track);
+                          setTrackMenuOpen(false);
+                        }}
+                        className={`w-full rounded-[10px] px-3 py-2 text-left font-mono text-[12px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        <span>{track}</span>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Direct Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={copy.nav.appearanceLabel}
+              title={copy.nav.appearanceLabel}
+              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors active:scale-[0.985] cursor-pointer"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-3.5 w-3.5" strokeWidth={1.6} />
+              ) : (
+                <Moon className="h-3.5 w-3.5" strokeWidth={1.6} />
+              )}
+            </button>
+
+            {/* 1. Quiet Monochrome Search Trigger (Desktop) */}
             <button
               type="button"
               onClick={openCommandPalette}
               aria-label={copy.nav.search}
               title={`${copy.nav.search} (⌘K)`}
-              className="inline-flex h-8 items-center gap-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/75 hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer"
+              className="hidden md:inline-flex h-8 items-center gap-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/75 hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] px-2.5 text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer"
             >
               <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span className="hidden lg:inline">{copy.nav.search}</span>
@@ -352,8 +433,8 @@ export function Navbar() {
               </kbd>
             </button>
 
-            {/* 2. Crisp EN | AR Segmented Toggle */}
-            <div dir="ltr">
+            {/* 2. Crisp EN | AR Segmented Toggle (Desktop) */}
+            <div dir="ltr" className="hidden md:block">
               <SegmentedControl<UiLanguage>
                 options={LANG_OPTIONS}
                 value={uiLang}
@@ -371,13 +452,14 @@ export function Navbar() {
                 onClick={() => {
                   sound.bloom(!prefsOpen);
                   setMenuOpen(false);
+                  setTrackMenuOpen(false);
                   setPrefsOpen((prev) => !prev);
                 }}
                 aria-label={copy.nav.preferences}
                 aria-expanded={prefsOpen}
                 aria-haspopup="menu"
                 title={copy.nav.preferences}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-[10px] border transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer ${
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-full md:rounded-[10px] border transition-colors duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)] cursor-pointer ${
                   prefsOpen
                     ? "border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]"
                     : "border-[var(--border-hairline)] bg-[var(--surface-elevated)]/75 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
@@ -402,6 +484,31 @@ export function Navbar() {
                     >
                       {copy.nav.preferences}
                     </span>
+                  </div>
+
+                  {/* Mobile-only Quick Search + UI Language row inside Preferences */}
+                  <div className="md:hidden px-2 py-1.5 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPrefsOpen(false);
+                        openCommandPalette();
+                      }}
+                      className="flex-1 inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>{copy.nav.search}</span>
+                    </button>
+                    <div dir="ltr">
+                      <SegmentedControl<UiLanguage>
+                        options={LANG_OPTIONS}
+                        value={uiLang}
+                        onChange={setUiLang}
+                        ariaLabel={copy.nav.langLabel}
+                        size="sm"
+                        silent
+                      />
+                    </div>
                   </div>
 
                   {/* Appearance Toggle */}
@@ -581,107 +688,6 @@ export function Navbar() {
           />
         </div>
       </header>
-
-      {/* Floating iOS Frosted Glass Bottom Dock (Mobile Thumb Zone) */}
-      <nav
-        aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-[420px] no-print"
-      >
-        <div className="ios-dock-glass rounded-[22px] p-1.5 flex items-center gap-1">
-          <div className="relative grid flex-1 grid-cols-4 gap-0.5 text-center">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 start-0 w-1/4 rounded-[15px] bg-[var(--surface-segment-active)] border border-[var(--border-hairline)] shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                transform: `translateX(${
-                  (uiLang === "ar" ? -1 : 1) *
-                  (activeRoute === "home"
-                    ? 0
-                    : activeRoute === "subjects"
-                      ? 100
-                      : activeRoute === "compiler"
-                        ? 200
-                        : 300)
-                }%)`,
-              }}
-            />
-
-            <Link
-              href="/"
-              onClick={() => sound.tick()}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
-                activeRoute === "home"
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <Home className="h-4 w-4" strokeWidth={1.6} />
-              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
-                {copy.nav.home}
-              </span>
-            </Link>
-
-            <Link
-              href={defaultSubjectHref}
-              onClick={() => sound.tick()}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
-                activeRoute === "subjects"
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <BookOpen className="h-4 w-4" strokeWidth={1.6} />
-              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
-                {copy.nav.subjects}
-              </span>
-            </Link>
-
-            <Link
-              href="/compiler"
-              onClick={() => sound.tick()}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
-                activeRoute === "compiler"
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <Terminal className="h-4 w-4" strokeWidth={1.6} />
-              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
-                {copy.nav.compiler}
-              </span>
-            </Link>
-
-            <Link
-              href="/leaderboard"
-              onClick={() => sound.tick()}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-1.5 transition-colors active:scale-[0.97] ${
-                activeRoute === "leaderboard"
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)]"
-              }`}
-            >
-              <Trophy className="h-4 w-4" strokeWidth={1.6} />
-              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
-                {copy.nav.leaderboard}
-              </span>
-            </Link>
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="h-7 w-px shrink-0 bg-[var(--border-hairline)]"
-          />
-
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            aria-label={copy.nav.search}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[15px] recessed-well text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:scale-[0.96] transition-colors cursor-pointer"
-          >
-            <Search className="h-4 w-4" strokeWidth={1.6} />
-          </button>
-        </div>
-      </nav>
     </>
   );
 }

@@ -36,8 +36,10 @@ const LANG_OPTIONS = [
   { value: "cpp" as const, label: "C++" },
 ];
 
-type MobilePaneTab = "code" | "input" | "output";
+type MobilePaneTab = "code" | "output";
 type ExpandedPane = "none" | "editor" | "output";
+
+const QUICK_SYMBOLS = ["{", "}", "(", ")", ";", "*", "&"] as const;
 
 const DEFAULT_EDITOR_PCT = 58;
 const DEFAULT_STDIN_PCT = 35;
@@ -94,6 +96,7 @@ export default function CompilerPage() {
   const [handoffFilename, setHandoffFilename] = useState<string | null>(null);
   const [handoffSource, setHandoffSource] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<MobilePaneTab>("code");
+  const [mobileStdinOpen, setMobileStdinOpen] = useState(false);
   const [expandedPane, setExpandedPane] = useState<ExpandedPane>("none");
   const [editorSplitPct, setEditorSplitPct] = useState<number>(DEFAULT_EDITOR_PCT);
   const [stdinSplitPct, setStdinSplitPct] = useState<number>(DEFAULT_STDIN_PCT);
@@ -111,6 +114,7 @@ export default function CompilerPage() {
   const ioContainerRef = useRef<HTMLDivElement>(null);
   const desktopStdinRef = useRef<HTMLTextAreaElement>(null);
   const mobileStdinRef = useRef<HTMLTextAreaElement>(null);
+  const mobileEditorTextareaRef = useRef<HTMLTextAreaElement>(null);
   const copyRef = useRef(copy);
   copyRef.current = copy;
 
@@ -336,6 +340,27 @@ export default function CompilerPage() {
     setCodeEditedSinceRun(true);
   }, []);
 
+  const handleInsertQuickSymbol = useCallback(
+    (symbol: string) => {
+      sound.tick();
+      const ta = mobileEditorTextareaRef.current;
+      if (!ta) {
+        handleCodeChange(code + symbol);
+        return;
+      }
+      const start = ta.selectionStart ?? code.length;
+      const end = ta.selectionEnd ?? start;
+      const next = code.slice(0, start) + symbol + code.slice(end);
+      handleCodeChange(next);
+      requestAnimationFrame(() => {
+        ta.focus();
+        const caret = start + symbol.length;
+        ta.setSelectionRange(caret, caret);
+      });
+    },
+    [code, handleCodeChange]
+  );
+
   const handleLanguageChange = (nextLang: CompilerLanguage) => {
     draftLockedByHandoffRef.current = false;
     activeRunIdRef.current += 1;
@@ -449,7 +474,8 @@ export default function CompilerPage() {
   const handleFocusInput = useCallback(() => {
     sound.tick();
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setMobileTab("input");
+      setMobileTab("code");
+      setMobileStdinOpen(true);
       requestAnimationFrame(() => {
         mobileStdinRef.current?.focus();
       });
@@ -558,20 +584,9 @@ export default function CompilerPage() {
   const mobileTabOptions = useMemo(
     () => [
       { value: "code" as const, label: copy.compilerPage.tabCode },
-      {
-        value: "input" as const,
-        label: showEmptyStdinWarning
-          ? `${copy.compilerPage.tabInput} •`
-          : copy.compilerPage.tabInput,
-      },
       { value: "output" as const, label: copy.compilerPage.tabOutput },
     ],
-    [
-      copy.compilerPage.tabCode,
-      copy.compilerPage.tabInput,
-      copy.compilerPage.tabOutput,
-      showEmptyStdinWarning,
-    ]
+    [copy.compilerPage.tabCode, copy.compilerPage.tabOutput]
   );
 
   const activeFilename = handoffFilename ?? currentPreset.filename;
@@ -785,7 +800,7 @@ export default function CompilerPage() {
               <select
                 value={presetId}
                 onChange={(e) => handlePresetChange(e.target.value)}
-                className="h-9 rounded-[10px] bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3 text-[12.5px] font-medium text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-colors cursor-pointer"
+                className="h-9 rounded-[10px] bg-[var(--surface-elevated)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] px-3 text-[16px] sm:text-[12.5px] font-medium text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 {presets.map((preset) => (
                   <option key={preset.id} value={preset.id}>
@@ -1266,7 +1281,7 @@ export default function CompilerPage() {
         </div>
 
         {/* ============================================================ */}
-        {/* MOBILE / TABLET (< lg): Segmented Tabs (Code | Input | Output) */}
+        {/* MOBILE / TABLET (< lg): Segmented Tabs (Code | Output)       */}
         {/* ============================================================ */}
         <div dir={uiDir} className="flex lg:hidden flex-1 flex-col min-h-[440px]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/20 px-3 py-2 shrink-0">
@@ -1284,7 +1299,8 @@ export default function CompilerPage() {
 
           {mobileTab === "code" && (
             <div className="flex-1 flex flex-col min-h-[380px]">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3.5 py-2 text-[11.5px] text-[var(--text-secondary)]">
+              {/* File Strip + Collapsible Stdin Toggle */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 py-2 text-[11.5px] text-[var(--text-secondary)]">
                 <span dir="ltr" className="inline-flex items-center gap-1.5 font-mono">
                   <Terminal
                     className="h-3.5 w-3.5 text-[var(--text-tertiary)]"
@@ -1292,53 +1308,90 @@ export default function CompilerPage() {
                   />
                   <span>{activeFilename}</span>
                 </span>
-                {showEmptyStdinWarning && (
-                  <button
-                    type="button"
-                    onClick={handleFocusInput}
-                    className="cursor-pointer"
-                  >
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    setMobileStdinOpen((v) => !v);
+                  }}
+                  aria-expanded={mobileStdinOpen}
+                  className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
+                    showEmptyStdinWarning
+                      ? "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
+                      : mobileStdinOpen || stdin.trim().length > 0
+                        ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <span>{copy.compilerPage.tabInput}</span>
+                  {showEmptyStdinWarning && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--status-warning)]"
+                    />
+                  )}
+                </button>
+              </div>
+
+              {/* Collapsible Stdin Tray inside Code Pane */}
+              {mobileStdinOpen && (
+                <div className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/35 px-3 py-2.5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <span className="font-medium text-[var(--text-secondary)]">
+                      {copy.compilerPage.stdinTitle}
+                    </span>
                     {renderStdinWarningBadge()}
+                  </div>
+                  <textarea
+                    ref={mobileStdinRef}
+                    dir="ltr"
+                    rows={3}
+                    value={stdin}
+                    onChange={(e) => setStdin(e.target.value)}
+                    onKeyDown={(e) => {
+                      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+                        e.preventDefault();
+                        void handleRun();
+                      }
+                    }}
+                    placeholder={copy.compilerPage.stdinPlaceholder}
+                    spellCheck={false}
+                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-3 py-2 font-mono text-[16px] sm:text-[13px] leading-[1.55] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]/70 focus:outline-none focus:border-[var(--accent)] text-left"
+                  />
+                </div>
+              )}
+
+              {/* Compact Quick-Symbol Row for Mobile Coding ({ } ( ) ; * &) */}
+              <div
+                dir="ltr"
+                translate="no"
+                className="flex items-center justify-between gap-1.5 border-b border-white/[0.08] bg-[#10131A] px-2.5 py-1.5"
+              >
+                {QUICK_SYMBOLS.map((sym) => (
+                  <button
+                    key={sym}
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleInsertQuickSymbol(sym)}
+                    aria-label={`Insert ${sym}`}
+                    className="flex-1 min-h-[34px] max-w-[48px] rounded-lg border border-white/[0.1] bg-white/[0.06] active:bg-white/[0.16] font-mono text-[14px] font-medium text-[#E5E7EB] transition-colors cursor-pointer"
+                  >
+                    {sym}
                   </button>
-                )}
+                ))}
               </div>
 
               <CodeEditor
                 value={code}
                 onChange={handleCodeChange}
+                textareaRef={mobileEditorTextareaRef}
                 ariaLabel="Source code editor"
-                minHeightClass="min-h-[360px]"
+                minHeightClass="min-h-[340px]"
                 borderless
                 errorLines={activeErrorLines}
                 onRunShortcut={() => void handleRun()}
                 className="flex-1"
-              />
-            </div>
-          )}
-
-          {mobileTab === "input" && (
-            <div className="flex-1 flex flex-col min-h-[380px]">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3.5 py-2 text-[12px]">
-                <span className="font-medium text-[var(--text-secondary)]">
-                  {copy.compilerPage.stdinTitle}
-                </span>
-                {renderStdinWarningBadge()}
-              </div>
-
-              <textarea
-                ref={mobileStdinRef}
-                dir="ltr"
-                value={stdin}
-                onChange={(e) => setStdin(e.target.value)}
-                onKeyDown={(e) => {
-                  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-                    e.preventDefault();
-                    void handleRun();
-                  }
-                }}
-                placeholder={copy.compilerPage.stdinPlaceholder}
-                spellCheck={false}
-                className="flex-1 w-full min-h-[340px] resize-none bg-transparent p-4 font-mono text-[13px] leading-[1.6] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)]/70 focus:outline-none text-left"
               />
             </div>
           )}
@@ -1395,8 +1448,11 @@ export default function CompilerPage() {
         </div>
       </div>
 
-      {/* Mobile / Tablet Sticky Run Bar (< lg) */}
-      <div dir={uiDir} className="lg:hidden sticky bottom-[76px] md:bottom-4 z-30 mt-3">
+      {/* Mobile / Tablet Floating Run Bar (< lg) */}
+      <div
+        dir={uiDir}
+        className="lg:hidden sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:bottom-4 z-30 mt-3"
+      >
         <div className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)]/90 backdrop-blur-md p-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.12)] flex items-center gap-2">
           <button
             type="button"

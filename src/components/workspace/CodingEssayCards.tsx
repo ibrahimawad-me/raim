@@ -104,7 +104,7 @@ function EssayCard({ essay }: { essay: CodingEssayItem }) {
       {/* Expected Output (and optional Sample Input) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {essay.sampleInput && (
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-3.5 space-y-1">
+          <div className="rounded-xl code-slate p-3.5 space-y-1">
             <div className="text-[11px] font-medium text-[var(--text-tertiary)]">
               {copy.workspace.practical.sampleInput}
             </div>
@@ -119,7 +119,7 @@ function EssayCard({ essay }: { essay: CodingEssayItem }) {
         )}
 
         <div
-          className={`rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-3.5 space-y-1 ${
+          className={`rounded-xl code-slate p-3.5 space-y-1 ${
             essay.sampleInput ? "" : "sm:col-span-2"
           }`}
         >
@@ -169,7 +169,7 @@ function EssayCard({ essay }: { essay: CodingEssayItem }) {
               dir="ltr"
               lang="en"
               translate="no"
-              className="rounded-xl recessed-well overflow-hidden"
+              className="rounded-xl code-slate overflow-hidden"
             >
               <pre
                 translate="no"

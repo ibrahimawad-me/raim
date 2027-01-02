@@ -19,6 +19,7 @@ import {
   readStoredState,
   sanitizeStoredState,
   writeStoredState,
+  type ExplanationLanguage,
   type LastVisitedState,
   type RaimStoredState,
   type ThemeMode,
@@ -66,6 +67,7 @@ interface RaimContextValue {
   totalAnsweredQuestions: number;
   theme: ThemeMode;
   uiLang: UiLanguage;
+  explanationLang: ExplanationLanguage;
   soundEnabled: boolean;
   selectedTrack: AcademicTrack;
   manualCompletedSubjectIds: string[];
@@ -88,6 +90,7 @@ interface RaimContextValue {
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setUiLang: (lang: UiLanguage) => void;
+  setExplanationLang: (lang: ExplanationLanguage) => void;
   setSelectedTrack: (track: AcademicTrack) => void;
   toggleManualCourseDone: (subjectId: string) => boolean;
   isCourseManuallyDone: (subjectId: string) => boolean;
@@ -364,6 +367,16 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
         sound.toggle(uiLang === "ar");
       }
       updateState((prev) => ({ ...prev, uiLang }));
+    },
+    [updateState]
+  );
+
+  const setExplanationLang = useCallback(
+    (explanationLang: ExplanationLanguage) => {
+      if (explanationLang !== stateRef.current.explanationLang) {
+        sound.tick();
+      }
+      updateState((prev) => ({ ...prev, explanationLang }));
     },
     [updateState]
   );
@@ -954,6 +967,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       totalAnsweredQuestions,
       theme: state.theme,
       uiLang: state.uiLang,
+      explanationLang: state.explanationLang,
       soundEnabled: state.soundEnabled,
       selectedTrack: state.selectedTrack,
       manualCompletedSubjectIds: state.manualCompletedSubjectIds,
@@ -976,6 +990,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       setTheme,
       toggleTheme,
       setUiLang,
+      setExplanationLang,
       setSelectedTrack,
       toggleManualCourseDone,
       isCourseManuallyDone,
@@ -1041,6 +1056,7 @@ export function RaimProvider({ children }: { children: React.ReactNode }) {
       setTheme,
       toggleTheme,
       setUiLang,
+      setExplanationLang,
       setSelectedTrack,
       toggleManualCourseDone,
       isCourseManuallyDone,

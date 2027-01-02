@@ -273,22 +273,27 @@ export function HomeClient() {
         id="curriculum"
         className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-5 pb-10 sm:pt-7 sm:pb-12 scroll-mt-16"
       >
-        {/* Compact Unfinished Quiz Autosave Banner (<7 days old) */}
-        {primaryDraft && primaryDraftSubject && (
-          <div className="mb-4 rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-elevated)]/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
+        {/* Returning User: Clean "Continue Studying" Card (Active Quiz Draft OR Last Course) */}
+        {primaryDraft && primaryDraftSubject ? (
+          <div className="mb-5 rounded-[18px] surface-card px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <span
                 dir="ltr"
-                className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)] tabular-nums"
+                className="shrink-0 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-fg,var(--accent))] tabular-nums"
               >
                 {primaryDraftSubject.code}
               </span>
-              <span className="text-[13px] font-medium text-[var(--text-primary)] tabular-nums truncate">
-                {copy.workspace.banks.browser.draftBannerTitle(
-                  Object.keys(primaryDraft.answers).length,
-                  primaryDraft.questionIds.length
-                )}
-              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-[var(--text-tertiary)]">
+                  {uiLang === "ar" ? "كمّل مذاكرة" : "Continue Studying"}
+                </p>
+                <p className="text-[13.5px] font-semibold text-[var(--text-primary)] tabular-nums truncate">
+                  {copy.workspace.banks.browser.draftBannerTitle(
+                    Object.keys(primaryDraft.answers).length,
+                    primaryDraft.questionIds.length
+                  )}
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -298,7 +303,7 @@ export function HomeClient() {
                   sound.thock();
                   recordVisit(primaryDraft.courseId, "practice");
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-3.5 text-[12px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 text-[12.5px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985]"
               >
                 <Play
                   className="h-3 w-3 fill-current rtl:rotate-180"
@@ -310,14 +315,52 @@ export function HomeClient() {
               <button
                 type="button"
                 onClick={() => handleDiscardHomeDraft(primaryDraft.courseId)}
-                className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
-                <Trash2 className="h-3 w-3" strokeWidth={1.6} />
+                <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{copy.workspace.banks.browser.draftDiscardBtn}</span>
               </button>
             </div>
           </div>
-        )}
+        ) : resumeSubject ? (
+          <Link
+            href={resumeHref}
+            onClick={() => {
+              sound.thock();
+              recordVisit(
+                resumeSubject.id,
+                lastVisited.tab ?? "learn",
+                lastVisited.lessonId
+              );
+            }}
+            className="mb-5 rounded-[18px] surface-card px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:border-[var(--border-strong)] transition-colors active:scale-[0.995]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span
+                dir="ltr"
+                className="shrink-0 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-fg,var(--accent))] tabular-nums"
+              >
+                {resumeSubject.code}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-[var(--text-tertiary)]">
+                  {uiLang === "ar" ? "كمّل مذاكرة" : "Continue Studying"}
+                </p>
+                <p className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
+                  {uiLang === "ar" ? resumeSubject.titleAr : resumeSubject.title}
+                </p>
+              </div>
+            </div>
+
+            <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 text-[12.5px] font-medium text-[var(--btn-primary-fg)]">
+              <span>{copy.hero.resumePrefix}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+            </span>
+          </Link>
+        ) : null}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <h2 className="text-[15px] sm:text-[16px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
@@ -496,7 +539,7 @@ export function HomeClient() {
       </section>
 
       {/* 4. Founder Colophon Band */}
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-24 md:pb-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-12 md:pb-16">
         <FounderColophon />
       </div>
     </div>

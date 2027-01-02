@@ -86,10 +86,10 @@ export function CodeSnippetCard({
       dir="ltr"
       lang="en"
       translate="no"
-      className={`max-w-full overflow-hidden rounded-[14px] recessed-well text-left ${className}`}
+      className={`max-w-full overflow-hidden rounded-[14px] code-slate text-left ${className}`}
     >
       {(showRunInLab || showCopy || filename) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 px-3.5 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[#1B202C]/75 px-3.5 py-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-tertiary)]">
             <Terminal className="h-3 w-3 shrink-0" strokeWidth={1.6} />
             <span>{displayFilename}</span>

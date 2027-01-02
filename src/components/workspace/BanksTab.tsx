@@ -15,6 +15,7 @@ import {
   Search,
   ShieldCheck,
   Shuffle,
+  SlidersHorizontal,
   Table2,
   Trash2,
   X,
@@ -135,6 +136,9 @@ export function BanksTab({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const {
+    uiLang,
+    explanationLang,
+    setExplanationLang,
     copy,
     getSubjectMasteryState,
     toggleBookmark,
@@ -234,6 +238,7 @@ export function BanksTab({
   const [bankQuizLength, setBankQuizLength] = useState<BankQuizLength>("all");
   const [bankQuizShuffle, setBankQuizShuffle] = useState(true);
   const [savedDraft, setSavedDraft] = useState<QuizDraft | null>(null);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   // Sync deep-linked sub-view params (leave exact ?q= deep links to SharedQuestionModal)
   useEffect(() => {
@@ -1669,9 +1674,399 @@ export function BanksTab({
           QUESTION BANK (SEARCHABLE BANK BROWSER)
          =================================================================== */}
       {topView === "bank" && (
-        <div className="space-y-5">
-          {/* Search & Filters Panel */}
-          <div className="surface-card rounded-2xl p-5 space-y-4 no-print">
+        <div className="space-y-4 sm:space-y-5">
+          {/* Mobile (<768px) Sticky Utility Strip: [Search] + [Filters (N)] + [Start Quiz (N)] */}
+          <div className="md:hidden sticky top-[56px] z-30 -mx-4 px-4 py-2.5 bg-[var(--bg-canvas)]/92 backdrop-blur-xl border-b border-[var(--border-hairline)] space-y-2 no-print">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]"
+                strokeWidth={1.6}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={copy.workspace.banks.browser.searchPlaceholder}
+                className="h-10 w-full rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-hairline)] ps-10 pe-9 text-[16px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={copy.workspace.banks.browser.clearSearch}
+                  className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" strokeWidth={1.6} />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.bloom(true);
+                  setMobileFilterOpen(true);
+                }}
+                className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium tabular-nums transition-colors active:scale-[0.985] cursor-pointer ${
+                  activeFilterCount > 0
+                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                    : "border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.6} />
+                <span>{uiLang === "ar" ? "الفلاتر" : "Filters"}</span>
+                {activeFilterCount > 0 && (
+                  <span
+                    dir="ltr"
+                    className="inline-flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[var(--accent)] px-1 font-mono text-[10.5px] font-semibold text-white"
+                  >
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                disabled={bankQuizLaunchCount === 0}
+                onClick={handleLaunchFilteredBankQuiz}
+                className={`flex-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-[13px] font-medium tabular-nums transition-colors ${
+                  bankQuizLaunchCount === 0
+                    ? "bg-[var(--surface-subtle)] text-[var(--text-tertiary)] cursor-not-allowed"
+                    : "bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] active:scale-[0.985] cursor-pointer"
+                }`}
+              >
+                <Play
+                  className="h-3.5 w-3.5 fill-current rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+                <span>
+                  {copy.workspace.banks.browser.startQuizCta(
+                    bankQuizLaunchCount
+                  )}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile (<768px) Filter Bottom-Sheet Drawer */}
+          {mobileFilterOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={uiLang === "ar" ? "فلاتر بنك الأسئلة" : "Question Bank Filters"}
+              className="md:hidden fixed inset-0 z-50 flex items-end bg-black/45 dark:bg-black/70 backdrop-blur-xs no-print"
+              onClick={() => setMobileFilterOpen(false)}
+            >
+              <div
+                className="w-full max-h-[85dvh] rounded-t-[24px] bg-[var(--surface-elevated)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Drag Handle + Header */}
+                <div className="pt-2.5 pb-3 px-5 border-b border-[var(--border-hairline)] shrink-0">
+                  <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                      {uiLang === "ar" ? "تصفية الأسئلة" : "Filter Questions"}
+                    </h3>
+                    <div className="flex items-center gap-2">
+                      {activeFilterCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleClearAllFilters}
+                          className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-primary)] cursor-pointer"
+                        >
+                          <span>{copy.workspace.banks.browser.clearFilters}</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setMobileFilterOpen(false)}
+                        aria-label="Close"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface-subtle)] text-[var(--text-secondary)] cursor-pointer"
+                      >
+                        <X className="h-4 w-4" strokeWidth={1.6} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Scrollable Sheet Body */}
+                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+                  {/* Smart Presets */}
+                  <div className="space-y-2">
+                    <div className="text-[11.5px] font-semibold text-[var(--text-tertiary)]">
+                      {uiLang === "ar" ? "اختصارات سريعة" : "Smart Presets"}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePreset("mistakes")}
+                        className={pillClass(isPresetMyMistakes)}
+                      >
+                        {copy.workspace.banks.browser.presetMyMistakes}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePreset("exam-ready")}
+                        className={pillClass(isPresetExamReady)}
+                      >
+                        {copy.workspace.banks.browser.presetExamReady}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePreset("unsolved")}
+                        className={pillClass(isPresetUnsolved)}
+                      >
+                        {copy.workspace.banks.browser.presetUnsolved}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Lectures */}
+                  <div className="space-y-2">
+                    <div className="text-[11.5px] font-semibold text-[var(--text-tertiary)]">
+                      {copy.workspace.banks.browser.allLectures}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.tick();
+                          setSelectedLectures([]);
+                        }}
+                        className={pillClass(selectedLectures.length === 0)}
+                      >
+                        {copy.workspace.banks.browser.allLectures}
+                      </button>
+                      {lectures.map((lec) => (
+                        <button
+                          key={lec.id}
+                          type="button"
+                          aria-pressed={selectedLectures.includes(lec.id)}
+                          onClick={() => {
+                            sound.tick();
+                            setSelectedLectures((prev) =>
+                              toggleArrayItem(prev, lec.id)
+                            );
+                          }}
+                          className={pillClass(selectedLectures.includes(lec.id))}
+                        >
+                          {copy.workspace.banks.builder.lecturePrefix}{" "}
+                          <span dir="ltr" className="font-mono tabular-nums">
+                            {lec.number}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Sources */}
+                  <div className="space-y-2">
+                    <div className="text-[11.5px] font-semibold text-[var(--text-tertiary)]">
+                      {copy.workspace.banks.browser.allSources}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.tick();
+                          setSelectedSources([]);
+                        }}
+                        className={pillClass(selectedSources.length === 0)}
+                      >
+                        {copy.workspace.banks.browser.allSources}
+                      </button>
+                      {(
+                        [
+                          "doctor",
+                          "past-exam",
+                          "lab-assignment",
+                          "lecture",
+                        ] as const
+                      ).map((src) => (
+                        <button
+                          key={src}
+                          type="button"
+                          aria-pressed={selectedSources.includes(src)}
+                          onClick={() => {
+                            sound.tick();
+                            setSelectedSources((prev) =>
+                              toggleArrayItem(prev, src)
+                            );
+                          }}
+                          className={pillClass(selectedSources.includes(src))}
+                        >
+                          {copy.workspace.banks.badges[src]}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Mastery Status */}
+                  <div className="space-y-2">
+                    <div className="text-[11.5px] font-semibold text-[var(--text-tertiary)]">
+                      {copy.workspace.banks.browser.allMastery}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.tick();
+                          setSelectedMastery([]);
+                        }}
+                        className={pillClass(selectedMastery.length === 0)}
+                      >
+                        {copy.workspace.banks.browser.allMastery}
+                      </button>
+                      {(
+                        [
+                          ["mastered", copy.workspace.banks.browser.masteryMastered],
+                          [
+                            "improving",
+                            copy.workspace.banks.browser.masteryImproving,
+                          ],
+                          [
+                            "needs_practice",
+                            copy.workspace.banks.browser.masteryNeedsPractice,
+                          ],
+                          ["unsolved", copy.workspace.banks.browser.masteryUnsolved],
+                          [
+                            "difficult",
+                            copy.workspace.banks.browser.masteryDifficult,
+                          ],
+                        ] as const
+                      ).map(([val, label]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          aria-pressed={selectedMastery.includes(val)}
+                          onClick={() => {
+                            sound.tick();
+                            setSelectedMastery((prev) =>
+                              toggleArrayItem(prev, val)
+                            );
+                          }}
+                          className={pillClass(selectedMastery.includes(val))}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Explanation Language (مصري | EN) + Quiz Options */}
+                  <div className="rounded-xl bg-[var(--surface-subtle)]/70 p-3.5 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12.5px] font-medium text-[var(--text-primary)]">
+                        {copy.workspace.banks.browser.explanationLabel}
+                      </span>
+                      <div
+                        dir="ltr"
+                        role="group"
+                        className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-0.5 text-[11.5px] font-medium"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setExplanationLang("ar")}
+                          className={`h-7 rounded-full px-3 transition-colors cursor-pointer ${
+                            explanationLang === "ar"
+                              ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                              : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {copy.workspace.banks.browser.explanationMasriLabel}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setExplanationLang("en")}
+                          className={`h-7 rounded-full px-3 transition-colors cursor-pointer ${
+                            explanationLang === "en"
+                              ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                              : "text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {copy.workspace.banks.browser.explanationEnLabel}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="h-px bg-[var(--border-hairline)]" />
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12.5px] font-medium text-[var(--text-primary)]">
+                        {copy.workspace.banks.builder.countLabel}
+                      </span>
+                      <div
+                        dir="ltr"
+                        className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-0.5 text-[11.5px] font-medium tabular-nums"
+                      >
+                        {([10, 20, "all"] as const).map((len) => (
+                          <button
+                            key={String(len)}
+                            type="button"
+                            onClick={() => {
+                              sound.tick();
+                              setBankQuizLength(len);
+                            }}
+                            className={`h-7 rounded-full px-2.5 transition-colors cursor-pointer ${
+                              bankQuizLength === len
+                                ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                                : "text-[var(--text-secondary)]"
+                            }`}
+                          >
+                            {len === "all"
+                              ? copy.workspace.banks.browser.lengthAll
+                              : len}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="h-px bg-[var(--border-hairline)]" />
+
+                    <ToggleSwitch
+                      id="mobile-browser-shuffle"
+                      checked={bankQuizShuffle}
+                      onChange={setBankQuizShuffle}
+                      label={copy.workspace.banks.browser.shuffleToggle}
+                    />
+                    <ToggleSwitch
+                      id="mobile-browser-answers"
+                      checked={showAnswers}
+                      onChange={setShowAnswers}
+                      label={copy.workspace.banks.browser.showAnswers}
+                    />
+                    <ToggleSwitch
+                      id="mobile-browser-exp"
+                      checked={showExplanations}
+                      onChange={setShowExplanations}
+                      label={copy.workspace.banks.browser.showExplanations}
+                    />
+                  </div>
+                </div>
+
+                {/* Pinned Bottom CTA */}
+                <div className="px-5 py-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[var(--border-hairline)] bg-[var(--surface-elevated)] shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.thock();
+                      setMobileFilterOpen(false);
+                    }}
+                    className="w-full h-11 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] text-[13.5px] font-semibold tabular-nums transition-colors active:scale-[0.985] cursor-pointer"
+                  >
+                    {uiLang === "ar"
+                      ? `عرض ${browserQuestions.length} سؤال`
+                      : `Show ${browserQuestions.length} Questions`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Desktop (md+) Search & Filters Panel */}
+          <div className="hidden md:block surface-card rounded-2xl p-5 space-y-4 no-print">
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
                 <Search
@@ -1683,7 +2078,7 @@ export function BanksTab({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={copy.workspace.banks.browser.searchPlaceholder}
-                  className="h-10 w-full rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] ps-10 pe-9 text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)]"
+                  className="h-10 w-full rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] ps-10 pe-9 text-[16px] sm:text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)]"
                 />
                 {searchQuery && (
                   <button
@@ -1695,6 +2090,37 @@ export function BanksTab({
                     <X className="h-3.5 w-3.5" strokeWidth={1.6} />
                   </button>
                 )}
+              </div>
+
+              {/* Persistent Global مصري | EN Explanation Toggle */}
+              <div
+                dir="ltr"
+                role="group"
+                aria-label={copy.workspace.banks.browser.explanationLabel}
+                className="inline-flex h-10 shrink-0 items-center rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-1 text-[12px] font-medium"
+              >
+                <button
+                  type="button"
+                  onClick={() => setExplanationLang("ar")}
+                  className={`h-8 rounded-lg px-3 transition-colors cursor-pointer ${
+                    explanationLang === "ar"
+                      ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {copy.workspace.banks.browser.explanationMasriLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExplanationLang("en")}
+                  className={`h-8 rounded-lg px-3 transition-colors cursor-pointer ${
+                    explanationLang === "en"
+                      ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {copy.workspace.banks.browser.explanationEnLabel}
+                </button>
               </div>
 
               <button

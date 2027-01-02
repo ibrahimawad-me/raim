@@ -37,6 +37,7 @@ export function RichText({ text, className = "" }: RichTextProps) {
               key={index}
               dir="ltr"
               translate="no"
+              style={{ unicodeBidi: "isolate" }}
               className="mx-0.5 inline-block rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-1.5 py-0.5 font-mono text-[0.86em] font-medium text-[var(--text-primary)] align-baseline"
             >
               {code}
@@ -53,7 +54,13 @@ export function RichText({ text, className = "" }: RichTextProps) {
               key={index}
               className="font-semibold text-[var(--text-primary)]"
             >
-              {isLtrTerm ? <bdi dir="ltr">{boldText}</bdi> : boldText}
+              {isLtrTerm ? (
+                <bdi dir="ltr" style={{ unicodeBidi: "isolate" }}>
+                  {boldText}
+                </bdi>
+              ) : (
+                boldText
+              )}
             </strong>
           );
         }

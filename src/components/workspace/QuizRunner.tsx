@@ -130,6 +130,7 @@ export function QuizRunner({
   const [elapsedSec, setElapsedSec] = useState(session.initialElapsedSec ?? 0);
 
   const submittedRef = useRef(false);
+  const explanationSectionRef = useRef<HTMLDivElement>(null);
   const sessionStreakRef = useRef(0);
   const pulsedIdsRef = useRef<Set<string>>(
     new Set(Object.keys(session.initialAnswers ?? {}))
@@ -785,7 +786,7 @@ export function QuizRunner({
         </div>
 
         {/* Bottom One-Thumb Reach Zone */}
-        <div className="sticky bottom-0 z-10 pt-2 pb-2 bg-[var(--bg-canvas)]/95 backdrop-blur-md space-y-2.5">
+        <div className="sticky bottom-0 z-50 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--bg-canvas)]/95 backdrop-blur-md space-y-2.5">
           {/* Compact Post-Answer Feedback Strip */}
           {isPracticeReveal && (
             <div
@@ -1094,64 +1095,91 @@ export function QuizRunner({
     </div>
   );
 
+  const standardProgressPct =
+    session.questions.length > 0
+      ? Math.round(((currentIndex + 1) / session.questions.length) * 100)
+      : 0;
+
   return (
-    <div className="space-y-4">
-      {/* Top Session Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl surface-card px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={onExit}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            <ArrowLeft
-              className="h-3.5 w-3.5 rtl:rotate-180"
-              strokeWidth={1.6}
-            />
-            <span>{copy.workspace.banks.runner.backToStudio}</span>
-          </button>
-
-          <span className="text-[13.5px] font-semibold text-[var(--text-primary)] truncate">
-            {session.title}
-          </span>
-
-          <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
-            {session.mode === "exam"
-              ? copy.workspace.banks.models.examModeShort
-              : copy.workspace.banks.models.practiceModeShort}
-          </span>
+    <div className="space-y-4 pb-24 md:pb-0">
+      {/* Top Session Bar with Hairline Progress Track */}
+      <div className="rounded-2xl surface-card overflow-hidden">
+        <div
+          role="progressbar"
+          aria-valuenow={currentIndex + 1}
+          aria-valuemin={1}
+          aria-valuemax={session.questions.length}
+          aria-label="Quiz progress"
+          className="h-[3px] w-full bg-[var(--surface-subtle)]"
+        >
+          <div
+            className="h-full bg-[var(--accent)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ width: `${Math.max(4, standardProgressPct)}%` }}
+          />
         </div>
+        <div className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 sm:px-4 py-2.5 sm:py-3">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onExit}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <ArrowLeft
+                className="h-3.5 w-3.5 rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+              <span>{copy.workspace.banks.runner.backToStudio}</span>
+            </button>
 
-        <div className="flex items-center gap-2">
-          {session.timerInitialSec > 0 && (
+            <span className="text-[13px] sm:text-[13.5px] font-semibold text-[var(--text-primary)] truncate max-w-[160px] sm:max-w-none">
+              {session.title}
+            </span>
+
+            <span className="hidden sm:inline-flex rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+              {session.mode === "exam"
+                ? copy.workspace.banks.models.examModeShort
+                : copy.workspace.banks.models.practiceModeShort}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {session.timerInitialSec > 0 && (
+              <span
+                dir="ltr"
+                className={`lg:hidden inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[12px] font-semibold tabular-nums ${
+                  timerUnderTwoMin
+                    ? "bg-[var(--status-wrong-bg)] text-[var(--status-wrong)] animate-pulse"
+                    : "bg-[var(--surface-subtle)] text-[var(--text-primary)]"
+                }`}
+              >
+                <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
+                {formatTimer(timerRemaining)}
+              </span>
+            )}
+
             <span
               dir="ltr"
-              className={`lg:hidden inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[12px] font-semibold tabular-nums ${
-                timerUnderTwoMin
-                  ? "bg-[var(--status-wrong-bg)] text-[var(--status-wrong)] animate-pulse"
-                  : "bg-[var(--surface-subtle)] text-[var(--text-primary)]"
-              }`}
+              className="sm:hidden font-mono text-[11.5px] font-medium tabular-nums text-[var(--text-secondary)]"
             >
-              <Clock className="h-3.5 w-3.5" strokeWidth={1.6} />
-              {formatTimer(timerRemaining)}
+              {currentIndex + 1}/{session.questions.length}
             </span>
-          )}
 
-          <span className="hidden sm:inline text-[12.5px] text-[var(--text-secondary)] tabular-nums">
-            {copy.workspace.banks.runner.questionCounter(
-              currentIndex + 1,
-              session.questions.length
-            )}
-          </span>
+            <span className="hidden sm:inline text-[12.5px] text-[var(--text-secondary)] tabular-nums">
+              {copy.workspace.banks.runner.questionCounter(
+                currentIndex + 1,
+                session.questions.length
+              )}
+            </span>
 
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen(true)}
-            className="lg:hidden inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--text-primary)] cursor-pointer"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.6} />
-            <span>{copy.workspace.banks.runner.openNavigator}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className="lg:hidden inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-primary)] cursor-pointer"
+            >
+              <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.6} />
+              <span className="hidden xs:inline">{copy.workspace.banks.runner.openNavigator}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1166,7 +1194,7 @@ export function QuizRunner({
           }
           as="section"
           {...swipeHandlers}
-          className={`rounded-2xl p-6 sm:p-8 ${
+          className={`rounded-2xl p-4 sm:p-8 ${
             lockedInIds[currentQuestion.id] ? "mastery-lockin-card" : ""
           }`}
         >
@@ -1495,6 +1523,7 @@ export function QuizRunner({
             {/* Instant Practice Feedback & Explanation */}
             {isPracticeReveal && (
               <div
+                ref={explanationSectionRef}
                 className={`rounded-xl border p-4 sm:p-5 space-y-2 ${
                   isRight
                     ? "bg-[var(--status-correct-bg)] border-[var(--status-correct-border)]"
@@ -1589,7 +1618,7 @@ export function QuizRunner({
               <span>{copy.workspace.banks.runner.reportMistake}</span>
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2">
               <button
                 type="button"
                 disabled={currentIndex === 0}
@@ -1636,6 +1665,91 @@ export function QuizRunner({
         <aside className="hidden lg:block sticky top-20 surface-card rounded-2xl p-5">
           {navigatorPanel}
         </aside>
+      </div>
+
+      {/* Mobile Thumb-First Bottom Action Bar (<768px): Prev · Explain · Next */}
+      <div
+        dir={uiLang === "ar" ? "rtl" : "ltr"}
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-dock-glass border-t border-[var(--border-hairline)] px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] no-print"
+      >
+        <div className="mx-auto max-w-[540px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <button
+            type="button"
+            disabled={currentIndex === 0}
+            onClick={goPrev}
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-hairline)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] disabled:opacity-38 disabled:cursor-not-allowed active:scale-[0.985] cursor-pointer"
+          >
+            <ArrowLeft
+              className="h-3.5 w-3.5 rtl:rotate-180"
+              strokeWidth={1.6}
+            />
+            <span>{copy.workspace.banks.runner.previous}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!isPracticeReveal && !currentQuestion.hintAr}
+            onClick={() => {
+              sound.tick();
+              if (isPracticeReveal) {
+                explanationSectionRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest",
+                });
+              } else if (currentQuestion.hintAr) {
+                setShowHint((v) => !v);
+              }
+            }}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              isPracticeReveal
+                ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                : showHint
+                  ? "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
+                  : "border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+            }`}
+          >
+            <Lightbulb className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+            <span>
+              {isPracticeReveal
+                ? uiLang === "ar"
+                  ? "الشرح"
+                  : "Explain"
+                : currentQuestion.hintAr
+                  ? uiLang === "ar"
+                    ? "تلميح"
+                    : "Hint"
+                  : uiLang === "ar"
+                    ? "الشرح"
+                    : "Explain"}
+            </span>
+          </button>
+
+          {currentIndex >= session.questions.length - 1 ? (
+            <button
+              type="button"
+              onClick={requestFinish}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-3.5 text-[13px] font-semibold text-[var(--btn-primary-fg)] active:scale-[0.985] cursor-pointer"
+            >
+              <span>{copy.workspace.banks.runner.finishAndView}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 rtl:rotate-180"
+                strokeWidth={1.8}
+              />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={goNext}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-3.5 text-[13px] font-semibold text-[var(--btn-primary-fg)] active:scale-[0.985] cursor-pointer"
+            >
+              <span>{copy.workspace.banks.runner.next}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 rtl:rotate-180"
+                strokeWidth={1.8}
+              />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Mobile Navigator Modal */}

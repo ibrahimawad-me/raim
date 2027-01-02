@@ -552,9 +552,9 @@ export function LearnTab({
         translate="no"
         className={`${
           params.compact ? "mt-3.5" : "mt-6"
-        } max-w-full overflow-hidden rounded-[14px] recessed-well text-left learn-block-card`}
+        } max-w-full overflow-hidden rounded-[14px] code-slate text-left learn-block-card`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 px-4 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[#1B202C]/75 px-4 py-2">
           <span className="font-mono text-[11.5px] font-medium text-[var(--text-secondary)]">
             {params.filename ?? defaultFilename}
           </span>

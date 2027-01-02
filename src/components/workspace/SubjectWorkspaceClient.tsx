@@ -3,7 +3,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Archive, ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import {
+  Archive,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  FileText,
+  FolderOpen,
+  Layers,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
 import {
   getExamScheduleState,
   getSubjectExamDate,
@@ -418,7 +430,7 @@ export function SubjectWorkspaceClient({
   return (
     <div
       className={`mx-auto max-w-7xl px-4 sm:px-6 space-y-6 ${
-        focusMode ? "py-14 sm:py-16" : "py-8 sm:py-10"
+        focusMode ? "py-14 sm:py-16" : "pt-6 pb-28 sm:pt-10 md:pb-10"
       }`}
     >
       {/* Unified Subject Switcher & Header Card (Hidden in Studio Focus Mode & Learn Print) */}
@@ -566,14 +578,52 @@ export function SubjectWorkspaceClient({
       {isOpen ? (
         <>
           {!focusMode && (
-            <div className="overflow-x-auto pb-1 no-print">
-              <SegmentedControl<WorkspaceTab>
-                options={tabOptions}
-                value={activeTab}
-                onChange={handleSelectTab}
-                ariaLabel={displayTitle}
-              />
-            </div>
+            <>
+              {/* Desktop 4-Tab Segmented Control */}
+              <div className="hidden md:block overflow-x-auto pb-1 no-print">
+                <SegmentedControl<WorkspaceTab>
+                  options={tabOptions}
+                  value={activeTab}
+                  onChange={handleSelectTab}
+                  ariaLabel={displayTitle}
+                />
+              </div>
+
+              {/* Mobile Compact Course Sub-Bar for Review (Mistakes/Flashcards) & Exam Night */}
+              <div className="md:hidden flex items-center gap-2 overflow-x-auto pb-0.5 no-print">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    handleSelectTab("review");
+                  }}
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer ${
+                    activeTab === "review"
+                      ? "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-fg,var(--accent))]"
+                      : "bg-[var(--surface-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <Sparkles className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{copy.workspace.tabs.review}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    handleSelectTab("exam-night");
+                  }}
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium transition-colors active:scale-[0.985] cursor-pointer ${
+                    activeTab === "exam-night"
+                      ? "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-fg,var(--accent))]"
+                      : "bg-[var(--surface-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <FileText className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{copy.workspace.tabs["exam-night"]}</span>
+                </button>
+              </div>
+            </>
           )}
 
           {/* Active Tab Panel (Optical 160ms Settle) */}
@@ -615,6 +665,88 @@ export function SubjectWorkspaceClient({
         <div className="surface-card rounded-2xl p-8 text-center text-[14px] text-[var(--text-secondary)]">
           {copy.workspace.comingSoonNotice}
         </div>
+      )}
+
+      {/* Translucent Mobile Course Floating Bottom Bar (<768px Thumb Zone) */}
+      {isOpen && !focusMode && (
+        <nav
+          aria-label="Course navigation"
+          className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-[420px] no-print"
+        >
+          <div
+            className={`ios-dock-glass rounded-[22px] p-1.5 grid gap-1 text-center ${
+              subject.hasCompiler ? "grid-cols-4" : "grid-cols-3"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                sound.tick();
+                setShowOverview(false);
+                handleSelectTab("learn");
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-2 transition-colors active:scale-[0.97] cursor-pointer ${
+                activeTab === "learn" && !showOverview
+                  ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" strokeWidth={1.7} />
+              <span className="text-[10.5px] font-medium leading-none truncate max-w-full px-1">
+                {uiLang === "ar" ? "الشرح" : "Learn"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sound.tick();
+                handleSelectTab("practice");
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-2 transition-colors active:scale-[0.97] cursor-pointer ${
+                activeTab === "practice"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <Layers className="h-4 w-4" strokeWidth={1.7} />
+              <span className="text-[10.5px] font-medium leading-none truncate max-w-full px-1">
+                {uiLang === "ar" ? "البنك" : "Bank"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sound.tick();
+                handleSelectOverview();
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-2 transition-colors active:scale-[0.97] cursor-pointer ${
+                activeTab === "learn" && showOverview
+                  ? "bg-[var(--accent-soft)] text-[var(--accent-fg,var(--accent))]"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <FolderOpen className="h-4 w-4" strokeWidth={1.7} />
+              <span className="text-[10.5px] font-medium leading-none truncate max-w-full px-1">
+                {uiLang === "ar" ? "الملفات" : "Files"}
+              </span>
+            </button>
+
+            {subject.hasCompiler && (
+              <Link
+                href="/compiler"
+                onClick={() => sound.thock()}
+                className="flex flex-col items-center justify-center gap-0.5 rounded-[15px] py-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors active:scale-[0.97]"
+              >
+                <Terminal className="h-4 w-4" strokeWidth={1.7} />
+                <span className="text-[10.5px] font-medium leading-none truncate max-w-full px-1">
+                  {uiLang === "ar" ? "الكومبايلر" : "Compiler"}
+                </span>
+              </Link>
+            )}
+          </div>
+        </nav>
       )}
 
       {/* Deep-Link Shared Question Preview Modal (?q=<questionId>) */}

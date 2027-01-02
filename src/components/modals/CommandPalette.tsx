@@ -240,7 +240,7 @@ export function CommandPalette() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={copy.palette.placeholder(TOTAL_VERIFIED_QUESTIONS)}
             aria-label={copy.nav.search}
-            className="w-full bg-transparent text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+            className="w-full bg-transparent text-[16px] sm:text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
           />
           {query && (
             <button

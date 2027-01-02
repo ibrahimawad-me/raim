@@ -29,34 +29,37 @@ Never introduce any of the following anywhere in the application:
 
 ```css
 :root {
-  /* Surfaces */
-  --bg-canvas: #F5F5F7;
+  /* Warm Editorial Light Surfaces */
+  --bg-canvas: #F6F5F1;
   --surface-elevated: #FFFFFF;
-  --surface-subtle: #EFEFF1;
-  --surface-nav: rgba(255, 255, 255, 0.75);
+  --surface-subtle: #EEECE6;
+  --surface-nav: rgba(246, 245, 241, 0.84);
+  --glass-lip: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -12px rgba(0, 0, 0, 0.06);
 
   /* Borders */
-  --border-hairline: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.16);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
 
   /* Typography */
-  --text-primary: #1D1D1F;
-  --text-secondary: #6E6E73;
-  --text-tertiary: #86868B;
+  --text-primary: #111318;
+  --text-secondary: #4B5563;
+  --text-tertiary: #71717A;
 
   /* Actions */
-  --btn-primary-bg: #1D1D1F;
+  --btn-primary-bg: #111318;
   --btn-primary-fg: #FFFFFF;
-  --btn-primary-hover: #333336;
-  --accent: #0071E3;
+  --btn-primary-hover: #262A34;
+  --accent: #2563EB;
+  --accent-fg: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
 
   /* Semantic Status (feedback only, never decoration) */
-  --status-correct: #248A3D;
-  --status-correct-bg: rgba(36, 138, 61, 0.10);
-  --status-wrong: #D70015;
-  --status-wrong-bg: rgba(215, 0, 21, 0.10);
-  --status-warning: #B25000;
-  --status-warning-bg: rgba(178, 80, 0, 0.10);
+  --status-correct: #15803D;
+  --status-correct-bg: #ECFDF5;
+  --status-wrong: #BE123C;
+  --status-wrong-bg: #FFF1F2;
+  --status-warning: #B45309;
+  --status-warning-bg: #FFFBEB;
 }
 
 .dark {
@@ -96,19 +99,20 @@ Never introduce any of the following anywhere in the application:
 
 | Role | Light Mode | Dark Mode | Usage |
 | :--- | :--- | :--- | :--- |
-| **Page Canvas** | `#F5F5F7` | `#09090B` (or `#000000`) | App root background |
-| **Elevated Surface** | `#FFFFFF` | `#141416` | Primary cards, panels, drawers, modals |
-| **Subtle Surface** | `#EFEFF1` | `#1D1D20` | Inputs, segmented tracks, secondary pills, hover fills |
-| **Hairline Border** | `rgba(0, 0, 0, 0.08)` | `rgba(255, 255, 255, 0.09)` | Default 1px borders and dividers |
-| **Strong Border** | `rgba(0, 0, 0, 0.16)` | `rgba(255, 255, 255, 0.18)` | Hover/active borders on interactive surfaces |
-| **Primary Text** | `#1D1D1F` | `#F5F5F7` | Headings, body copy, primary values |
-| **Secondary Text** | `#6E6E73` | `#98989D` | Descriptions, metadata, subtitles |
-| **Tertiary Text** | `#86868B` | `#6E6E73` | Placeholders, disabled text, quiet hints |
-| **Primary Button** | `#1D1D1F` / `#FFFFFF` (hover `#333336`) | `#F5F5F7` / `#09090B` (hover `#E5E5EA`) | Primary call-to-action |
-| **System Accent** | `#0071E3` | `#0A84FF` | Active states, focus rings, links, selected indicator |
-| **Correct / Mastered** | `#248A3D` (`10%` tint) | `#30D158` (`10%` tint) | Verified correct answer, mastery state |
-| **Wrong / Mistake** | `#D70015` (`10%` tint) | `#FF453A` (`10%` tint) | Incorrect answer, error feedback |
-| **Warning / Exam Trick / Flag** | `#B25000` (`10%` tint) | `#FF9F0A` (`10%` tint) | Flagged items, exam traps, caution notices |
+| **Page Canvas** | `#F6F5F1` | `#09090B` (or `#000000`) | Warm editorial app root background |
+| **Elevated Surface** | `#FFFFFF` | `#141416` | Primary cards (`1px solid rgba(15,23,42,0.08)` + soft lift) |
+| **Subtle Surface** | `#EEECE6` | `#1D1D20` | Recessed inputs, segmented tracks, secondary pills |
+| **Code Slate Surface** | `#14171F` | `#14171F` | `.code-slate` dark syntax-highlighted code blocks in both themes |
+| **Hairline Border** | `rgba(15, 23, 42, 0.08)` | `rgba(255, 255, 255, 0.09)` | Default 1px borders and dividers |
+| **Strong Border** | `rgba(15, 23, 42, 0.16)` | `rgba(255, 255, 255, 0.18)` | Hover/active borders on interactive surfaces |
+| **Primary Text** | `#111318` | `#F5F5F7` | Headings, body copy, primary values |
+| **Secondary Text** | `#4B5563` | `#98989D` | Descriptions, metadata, subtitles |
+| **Tertiary Text** | `#71717A` | `#6E6E73` | Placeholders, disabled text, quiet hints |
+| **Primary Button** | `#111318` / `#FFFFFF` (hover `#262A34`) | `#F5F5F7` / `#09090B` (hover `#E5E5EA`) | Primary call-to-action |
+| **System Accent** | `#2563EB` (`rgba(37,99,235,0.09)` / `#1D4ED8`) | `#0A84FF` | Active states, focus rings, links, selected indicator |
+| **Correct / Mastered** | `#15803D` on `#ECFDF5` | `#30D158` (`10%` tint) | Verified correct answer, mastery state |
+| **Wrong / Mistake** | `#BE123C` on `#FFF1F2` | `#FF453A` (`10%` tint) | Incorrect answer, error feedback |
+| **Warning / Exam Trick / Flag** | `#B45309` on `#FFFBEB` | `#FF9F0A` (`10%` tint) | Flagged items, exam traps, caution notices |
 
 **Semantic Color Rule:** Semantic hues are strictly reserved for genuine learning or system feedback. Never color-code categories or decorative cards with green/red/amber unless they represent real status.
 

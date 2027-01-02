@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { ContentLanguage, Question } from "@/types/curriculum";
 import { resolveQuestionExplanation } from "@/lib/i18n";
 import { useRaim } from "@/lib/providers";
@@ -20,10 +20,10 @@ interface QuestionExplanationProps {
 }
 
 /**
- * Renders bilingual question explanations with Masri (`explanationAr`) as default
- * when available, safe fallback when only one language exists, a subtle inline
- * `مصري | EN` toggle whenever both exist, and an optional compact variable
- * `traceTable` underneath.
+ * Renders bilingual question explanations synced to the global persistent
+ * `explanationLang` (default Masri `"ar"`), with a subtle per-card inline
+ * `Show EN` / `مصري` override toggle whenever both languages exist, and an
+ * optional compact variable `traceTable` underneath.
  */
 export function QuestionExplanation({
   question,
@@ -33,55 +33,42 @@ export function QuestionExplanation({
   className = "text-[13.5px] leading-[1.7] text-[var(--text-secondary)]",
   constrainWidth = true,
 }: QuestionExplanationProps) {
-  const { uiLang, copy } = useRaim();
-  const [preferredLang, setPreferredLang] = useState<"ar" | "en">("ar");
+  const { uiLang, explanationLang, copy } = useRaim();
+  const [localOverride, setLocalOverride] = useState<"ar" | "en" | null>(null);
 
-  const resolved = resolveQuestionExplanation(question, preferredLang);
+  // Reset per-card override whenever the global explanation preference changes
+  useEffect(() => {
+    setLocalOverride(null);
+  }, [explanationLang]);
+
+  const activeLang = localOverride ?? explanationLang;
+  const resolved = resolveQuestionExplanation(question, activeLang);
   if (!resolved.text && !question.traceTable) return null;
 
   const isAr = resolved.lang === "ar";
   const dir = isAr ? "rtl" : fallbackDir;
   const lang = isAr ? "ar" : fallbackLang;
 
+  const handleToggleCardLang = () => {
+    sound.tick();
+    setLocalOverride(activeLang === "ar" ? "en" : "ar");
+  };
+
   return (
     <div className="w-full space-y-2.5">
       {resolved.hasBoth && (
         <div className="flex items-center justify-end gap-1 no-print">
-          <div
-            dir="ltr"
-            role="group"
+          <button
+            type="button"
+            onClick={handleToggleCardLang}
+            dir={activeLang === "ar" ? "ltr" : "rtl"}
             aria-label={copy.workspace.banks.browser.explanationLabel}
-            className="inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-0.5 text-[10.5px] font-medium"
+            className="inline-flex h-6 items-center gap-1 rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-subtle)] px-2.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
-            <button
-              type="button"
-              onClick={() => {
-                sound.tick();
-                setPreferredLang("ar");
-              }}
-              className={`rounded-md px-2 py-0.5 transition-colors cursor-pointer ${
-                preferredLang === "ar"
-                  ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)]"
-                  : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {copy.workspace.banks.browser.explanationMasriLabel}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.tick();
-                setPreferredLang("en");
-              }}
-              className={`rounded-md px-2 py-0.5 transition-colors cursor-pointer ${
-                preferredLang === "en"
-                  ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)]"
-                  : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {copy.workspace.banks.browser.explanationEnLabel}
-            </button>
-          </div>
+            {activeLang === "ar"
+              ? "Show EN"
+              : copy.workspace.banks.browser.explanationMasriLabel}
+          </button>
         </div>
       )}
 

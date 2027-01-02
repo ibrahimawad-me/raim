@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AlertTriangle, FileDown, FileText, Loader2 } from "lucide-react";
 import type { ExamNightSheet, SubjectContentBundle } from "@/types/curriculum";
 import { SpecularCard } from "@/components/ui/SpecularCard";
@@ -31,7 +31,7 @@ function hasExamNightArabicLayer(sheet?: ExamNightSheet): boolean {
 
 export function ExamNightTab({ bundle }: ExamNightTabProps) {
   const { subject, examNightSheet } = bundle;
-  const { uiLang, copy, showToast } = useRaim();
+  const { explanationLang, setExplanationLang, copy, showToast } = useRaim();
   const [exporting, setExporting] = useState(false);
 
   const hasArabicLayer = useMemo(
@@ -39,18 +39,8 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
     [examNightSheet]
   );
 
-  // Sync Exam Night reading mode automatically with global EN | AR switcher
-  const [sheetMode, setSheetMode] = useState<"en" | "ar">(
-    hasArabicLayer && uiLang === "ar" ? "ar" : "en"
-  );
-
-  useEffect(() => {
-    if (!hasArabicLayer) {
-      setSheetMode("en");
-      return;
-    }
-    setSheetMode(uiLang === "ar" ? "ar" : "en");
-  }, [uiLang, hasArabicLayer]);
+  // Sync Exam Night reading mode with the persistent global `مصري | EN` preference
+  const sheetMode: "en" | "ar" = hasArabicLayer ? explanationLang : "en";
 
   const isNativeAr = subject.lang === "ar";
   const useArabicView = isNativeAr || (hasArabicLayer && sheetMode === "ar");
@@ -126,21 +116,7 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
                 type="button"
                 onClick={() => {
                   sound.tick();
-                  setSheetMode("en");
-                }}
-                className={`h-8 rounded-full px-3 transition-colors cursor-pointer ${
-                  sheetMode === "en"
-                    ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {copy.workspace.learn.lessonModeEn}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sound.tick();
-                  setSheetMode("ar");
+                  setExplanationLang("ar");
                 }}
                 className={`h-8 rounded-full px-3 transition-colors cursor-pointer ${
                   sheetMode === "ar"
@@ -149,6 +125,20 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
                 }`}
               >
                 {copy.workspace.learn.lessonModeMasri}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.tick();
+                  setExplanationLang("en");
+                }}
+                className={`h-8 rounded-full px-3 transition-colors cursor-pointer ${
+                  sheetMode === "en"
+                    ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {copy.workspace.learn.lessonModeEn}
               </button>
             </div>
           )}
@@ -336,12 +326,16 @@ export function ExamNightTab({ bundle }: ExamNightTabProps) {
                     dir="ltr"
                     lang="en"
                     translate="no"
-                    className="mt-3 overflow-x-auto rounded-xl bg-[var(--surface-subtle)] p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)] text-left"
+                    className="mt-3 overflow-x-auto rounded-xl code-slate p-3.5 font-mono text-[12.5px] leading-[1.6] text-left"
                   >
                     <code>{item.expression}</code>
                   </pre>
                 ) : (
-                  <p className="mt-3 rounded-xl bg-[var(--surface-subtle)] p-3.5 text-[14px] font-medium leading-[1.7] text-[var(--text-primary)]">
+                  <p
+                    dir={isNativeAr ? "rtl" : "ltr"}
+                    style={{ unicodeBidi: "isolate" }}
+                    className="mt-3 rounded-xl bg-[var(--surface-subtle)] p-3.5 text-[14px] font-medium leading-[1.7] text-[var(--text-primary)]"
+                  >
                     {item.expression}
                   </p>
                 )}
