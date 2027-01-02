@@ -271,6 +271,32 @@ function validateQuestionList(questions, sourceLabel, globalSeenIds) {
     validateOptionalString(q.explanationAr, qRef, "explanationAr");
     validateOptionalString(q.explanationEn, qRef, "explanationEn");
 
+    if (q.traceTable !== undefined) {
+      const tt = q.traceTable;
+      if (
+        !tt ||
+        typeof tt !== "object" ||
+        !Array.isArray(tt.headers) ||
+        tt.headers.length < 1 ||
+        !Array.isArray(tt.rows) ||
+        tt.rows.length === 0
+      ) {
+        addError(
+          qRef,
+          "`traceTable` requires non-empty `headers` and `rows` arrays when present."
+        );
+      } else {
+        tt.rows.forEach((row, rIdx) => {
+          if (!Array.isArray(row) || row.length !== tt.headers.length) {
+            addError(
+              qRef,
+              `\`traceTable.rows[${rIdx}]\` length must match headers length (${tt.headers.length}).`
+            );
+          }
+        });
+      }
+    }
+
     if (
       !isNonEmptyString(q.explanation) &&
       !isNonEmptyString(q.explanationAr) &&

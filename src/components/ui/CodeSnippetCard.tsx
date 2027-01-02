@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Copy, Terminal } from "lucide-react";
+import { Check, Copy, Play, Terminal } from "lucide-react";
 import { getSubjectById } from "@/content/registry";
 import {
   prepareCSharpSnippetForLab,
@@ -129,9 +129,9 @@ export function CodeSnippetCard({
                   uiLang === "ar" ? "tracking-normal" : ""
                 }`}
               >
-                <span>{copy.workspace.learn.runInLab}</span>
-                <ArrowRight
-                  className="h-3 w-3 shrink-0 rtl:rotate-180"
+                <span>{copy.workspace.banks.browser.runInCompiler}</span>
+                <Play
+                  className="h-2.5 w-2.5 shrink-0 fill-current rtl:rotate-180"
                   strokeWidth={1.6}
                 />
               </button>

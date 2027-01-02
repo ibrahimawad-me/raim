@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Archive,
@@ -8,12 +8,15 @@ import {
   BookMarked,
   CheckCircle2,
   ChevronDown,
+  Play,
   Terminal,
+  Trash2,
 } from "lucide-react";
 import {
   ACADEMIC_LEVELS,
   ACADEMIC_SEMESTERS,
   ACADEMIC_TRACKS,
+  SUBJECTS,
   TOTAL_VERIFIED_QUESTIONS,
   getSubjectById,
   getSubjectExamDate,
@@ -21,6 +24,11 @@ import {
   isExamFinished,
   isSubjectOpen,
 } from "@/content/registry";
+import {
+  clearQuizDraft,
+  readAllActiveQuizDrafts,
+  type QuizDraft,
+} from "@/lib/quiz-draft";
 import type {
   AcademicLevel,
   AcademicSemester,
@@ -54,12 +62,31 @@ export function HomeClient() {
     lastVisited,
     recordVisit,
     openQuickPracticeModal,
+    showToast,
   } = useRaim();
 
   const [selectedLevel, setSelectedLevel] = useState<AcademicLevel>(1);
   const [selectedSemester, setSelectedSemester] =
     useState<AcademicSemester>(1);
   const [completedDrawerOpen, setCompletedDrawerOpen] = useState(false);
+  const [activeDrafts, setActiveDrafts] = useState<QuizDraft[]>([]);
+
+  useEffect(() => {
+    setActiveDrafts(readAllActiveQuizDrafts(SUBJECTS.map((s) => s.id)));
+  }, []);
+
+  const primaryDraft = activeDrafts[0] ?? null;
+  const primaryDraftSubject = useMemo(
+    () => (primaryDraft ? getSubjectById(primaryDraft.courseId) ?? null : null),
+    [primaryDraft]
+  );
+
+  const handleDiscardHomeDraft = (courseId: string) => {
+    sound.tick();
+    clearQuizDraft(courseId);
+    setActiveDrafts((prev) => prev.filter((d) => d.courseId !== courseId));
+    showToast(copy.workspace.banks.browser.draftDiscardedToast);
+  };
 
   // Returning user subject ONLY when genuine history exists in localStorage
   const resumeSubject = useMemo(() => {
@@ -246,6 +273,51 @@ export function HomeClient() {
         id="curriculum"
         className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-5 pb-10 sm:pt-7 sm:pb-12 scroll-mt-16"
       >
+        {/* Compact Unfinished Quiz Autosave Banner (<7 days old) */}
+        {primaryDraft && primaryDraftSubject && (
+          <div className="mb-4 rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-elevated)]/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span
+                dir="ltr"
+                className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)] tabular-nums"
+              >
+                {primaryDraftSubject.code}
+              </span>
+              <span className="text-[13px] font-medium text-[var(--text-primary)] tabular-nums truncate">
+                {copy.workspace.banks.browser.draftBannerTitle(
+                  Object.keys(primaryDraft.answers).length,
+                  primaryDraft.questionIds.length
+                )}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href={`/subjects/${primaryDraft.courseId}?tab=practice&resumeDraft=1`}
+                onClick={() => {
+                  sound.thock();
+                  recordVisit(primaryDraft.courseId, "practice");
+                }}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-3.5 text-[12px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985]"
+              >
+                <Play
+                  className="h-3 w-3 fill-current rtl:rotate-180"
+                  strokeWidth={1.6}
+                />
+                <span>{copy.workspace.banks.browser.draftResumeBtn}</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => handleDiscardHomeDraft(primaryDraft.courseId)}
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                <Trash2 className="h-3 w-3" strokeWidth={1.6} />
+                <span>{copy.workspace.banks.browser.draftDiscardBtn}</span>
+              </button>
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <h2 className="text-[15px] sm:text-[16px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">

@@ -908,14 +908,36 @@ export function prepareCSharpSnippetForLab(rawCode: string): string {
     /\b(?:unsafe|fixed|stackalloc)\b|\b(?:int|double|float|char|byte|short|long|void|bool|decimal)\s*\*\s*\w|->/.test(
       trimmed
     );
+  const mainSignature = usesUnsafePointers
+    ? "    static unsafe void Main()"
+    : "    static void Main()";
+
+  // Hoist class-level static helper methods declared before `// Inside Main:`
+  // so overloaded methods (e.g. `Calc`) and `ref` helpers compile cleanly in .NET.
+  const insideMainMarker = /^\/\/\s*Inside Main\s*:?\s*$/m;
+  const markerMatch = insideMainMarker.exec(trimmed);
+  if (markerMatch && markerMatch.index > 0) {
+    const helperSection = trimmed.slice(0, markerMatch.index).trim();
+    const mainBodySection = trimmed
+      .slice(markerMatch.index + markerMatch[0].length)
+      .trim();
+
+    const indentedHelpers = helperSection
+      .split("\n")
+      .map((line) => (line.trim().length > 0 ? `    ${line}` : ""))
+      .join("\n");
+    const indentedMain = mainBodySection
+      .split("\n")
+      .map((line) => (line.trim().length > 0 ? `        ${line}` : ""))
+      .join("\n");
+
+    return `using System;\n\nclass Program\n{\n${indentedHelpers}\n\n${mainSignature}\n    {\n${indentedMain}\n    }\n}`;
+  }
+
   const indentedBody = trimmed
     .split("\n")
     .map((line) => (line.trim().length > 0 ? `        ${line}` : ""))
     .join("\n");
-
-  const mainSignature = usesUnsafePointers
-    ? "    static unsafe void Main()"
-    : "    static void Main()";
 
   return `using System;\n\nclass Program\n{\n${mainSignature}\n    {\n${indentedBody}\n    }\n}`;
 }

@@ -9,6 +9,15 @@ const RAIM_STORAGE_KEYS = [
   "raim:mastery:v1",
   "raim:compiler:draft:v1",
   "raim:intro:seen:v1",
+  "raim:quiz-draft:psc101",
+  "raim:quiz-draft:phy211",
+  "raim:quiz-draft:cse014",
+  "raim:quiz-draft:lan011",
+  "raim:quiz-draft:mgt101",
+  "raim:quiz-draft:mat111",
+  "raim:quiz-draft:mat114",
+  "raim:quiz-draft:phy212",
+  "raim:quiz-draft:mat123",
 ] as const;
 
 export default function AppError({

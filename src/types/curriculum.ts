@@ -289,6 +289,8 @@ export interface Question {
   explanationAr?: string;
   /** English explanation (secondary toggle or fallback) */
   explanationEn?: string;
+  /** Optional compact variable trace table displayed alongside the explanation */
+  traceTable?: LearnWorkedExampleTraceTable;
   conflictNote?: string;
 }
 

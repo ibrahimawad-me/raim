@@ -1,6 +1,7 @@
 import { resolveSubjectId } from "@/content/aliases";
 import type {
   ExamNightSheet,
+  LearnWorkedExampleTraceTable,
   Lecture,
   PdfResource,
   PracticalProblem,
@@ -67,6 +68,7 @@ interface RawJsonQuestion {
   explanation?: string;
   explanationAr?: string;
   explanationEn?: string;
+  traceTable?: LearnWorkedExampleTraceTable;
   conflictNote?: string;
 }
 
@@ -138,6 +140,7 @@ function normalizeQuestion(
     explanation: raw.explanation ?? raw.explanationAr ?? raw.explanationEn ?? "",
     ...(raw.explanationAr ? { explanationAr: raw.explanationAr } : {}),
     ...(raw.explanationEn ? { explanationEn: raw.explanationEn } : {}),
+    ...(raw.traceTable ? { traceTable: raw.traceTable } : {}),
     ...(raw.conflictNote ? { conflictNote: raw.conflictNote } : {}),
   };
 }

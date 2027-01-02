@@ -1311,5 +1311,201 @@
     ],
     "correctAnswerText": "1:Very Good",
     "explanation": "[Deck 4 · Ch. 10 Case Study · Q20] `s + 1` evaluates to `1` for `{0}`. Inside `GetGrade(75)`: `75 >= 85` is false, `75 >= 75` is true and immediately returns `\"Very Good\"` for `{1}`. Output: `1:Very Good`."
+  },
+  {
+    "id": "cse014-d5-01",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-3",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# code?",
+    "code": "int a = 17, b = 4;\ndouble x = (double)(a / b) + (double)a / b;\nConsole.Write((int)(x * 2) + \" \" + Convert.ToInt32(x * 3));",
+    "options": [
+      "17 25",
+      "16 25",
+      "16 24",
+      "17 26"
+    ],
+    "correctAnswerText": "16 25",
+    "explanation": "Integer division `(a / b)` evaluates first to `4`, then casts to `4.0`, while `(double)a / b` is `4.25`, giving `x = 8.25`. `(int)(16.5)` truncates to `16`, and `Convert.ToInt32(24.75)` rounds to `25`. Output: `16 25`.",
+    "explanationAr": "خد بالك من فرق الأقواس في الـ **Explicit Casting**: أول جزء `(double)(a / b)` بيقسم `17 / 4` قسمة أعداد صحيحة (**Integer Division**) الأول فتطلع `4` وبعدين يحولها لـ `4.0`. أما `(double)a / b` فبيحول `a` الأول فتبقى `17.0 / 4 = 4.25`، فالمجموع `x = 8.25`. في الطباعة: `(int)(x * 2)` يعني `(int)(16.5)` والـ cast للـ `int` بيقص الكسر (**Truncation**) مش بيقرب فتبقى `16`، أما `Convert.ToInt32(24.75)` فبيقرب لأقرب عدد صحيح فتطلع `25`.",
+    "explanationEn": "Notice the parentheses difference: `(double)(a / b)` performs integer division `17 / 4 = 4` first, then casts to `4.0`. In contrast, `(double)a / b` casts `a` first, giving `17.0 / 4 = 4.25`, so `x = 8.25`. Then `(int)(x * 2)` truncates `16.5` to `16`, while `Convert.ToInt32(x * 3)` rounds `24.75` to `25`. Final output: `16 25`.",
+    "traceTable": {
+      "headers": ["Expression", "Evaluation", "Value"],
+      "rows": [
+        ["(double)(a / b)", "(double)(17 / 4) -> (double)4", "4.0"],
+        ["(double)a / b", "17.0 / 4", "4.25"],
+        ["x", "4.0 + 4.25", "8.25"],
+        ["(int)(x * 2)", "(int)(16.5) [truncate]", "16"],
+        ["Convert.ToInt32(x * 3)", "Convert.ToInt32(24.75) [round]", "25"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-02",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-4",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# code?",
+    "code": "int x = 3, y = 4, z = 2;\nif (x++ > y && ++z > 1 || ++y == x + 1)\n    z += x++;\nelse\n    z += ++x;\nConsole.Write(x + \" \" + y + \" \" + z);",
+    "options": [
+      "5 5 7",
+      "4 5 6",
+      "5 4 7",
+      "5 5 6"
+    ],
+    "correctAnswerText": "5 5 6",
+    "explanation": "`&&` binds tighter than `||`. `x++ > y` tests `3 > 4` (false) and increments `x` to `4`; short-circuit skips `++z` (`z` stays `2`). Then `++y == x + 1` increments `y` to `5` and tests `5 == 5` (true), executing `z += x++` -> `z = 6`, `x = 5`. Output: `5 5 6`.",
+    "explanationAr": "في الـ **Operator Precedence**، الـ `&&` بتتنفذ قبل الـ `||`. نبدأ بشمال `&&`: `x++ > y` بيقارن `3 > 4` (غلط `false`) وبعد المقارنة `x` بتزيد وتبقى `4`. بسبب الـ **Short-Circuit Evaluation**، لما شمال `&&` يطلع `false`، الجزء بتاع `++z > 1` مش بيتنفذ أصلاً فـ `z` تفضل `2`! نروح لليمين بتاع `||`: `++y` تزود `y` وتبقى `5`، وتقارنها بـ `x + 1` اللي هي `4 + 1 = 5` فتطلع `true`. ندخل الـ `if`: `z += x++` تضيف `4` على `z` فتبقى `6`، وبعدين `x` تزيد وتبقى `5`. الناتج: `5 5 6`.",
+    "explanationEn": "Because `&&` has higher precedence than `||`, C# evaluates `(x++ > y && ++z > 1) || (++y == x + 1)`. First `x++ > y` checks `3 > 4` (`false`) and post-increments `x` to `4`. Short-circuiting skips `++z > 1`, so `z` remains `2`. Next, the right side of `||` runs: `++y` makes `y = 5`, and `5 == 4 + 1` is `true`. Entering the `if` branch, `z += x++` sets `z = 2 + 4 = 6` and post-increments `x` to `5`. Output: `5 5 6`.",
+    "traceTable": {
+      "headers": ["Step", "x", "y", "z", "Result"],
+      "rows": [
+        ["Init", "3", "4", "2", "-"],
+        ["x++ > y", "4", "4", "2", "3 > 4 -> false"],
+        ["&& ++z > 1", "4", "4", "2", "Skipped (short-circuit)"],
+        ["|| ++y == x + 1", "4", "5", "2", "5 == 5 -> true"],
+        ["z += x++", "5", "5", "6", "z = 2 + 4; x -> 5"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-03",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-6",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# nested loop?",
+    "code": "int sum = 0;\nfor (int i = 1; i <= 4; i++)\n{\n    for (int j = 0; j < i + 2; j++)\n    {\n        if ((i + j) % 3 == 0) continue;\n        if (j == i) break;\n        sum += i + j;\n    }\n}\nConsole.Write(sum);",
+    "options": [
+      "28",
+      "41",
+      "35",
+      "32"
+    ],
+    "correctAnswerText": "35",
+    "explanation": "Trap at `i = 3, j = 3`: `(3 + 3) % 3 == 0` triggers `continue` BEFORE `if (j == i) break;` is reached! So `j = 4` still executes and adds `3 + 4 = 7`. Total sum = `1 + 2 + (4 + 5 + 7) + (4 + 5 + 7) = 35`.",
+    "explanationAr": "فخ جامد جدًا في ترتيب `continue` قبل `break`! كل لفة بنجمع `i + j` طول ما `(i + j) % 3 != 0` ولسه موصلناش لـ `j == i`. عند `i = 1`: نجمع `1` (`j=0`) ثم `j=1` تعمل `break`. عند `i = 2`: نجمع `2` (`j=0`)، نعدّي `j=1` (`continue`)، وعند `j=2` تعمل `break`. **الفخ عند `i = 3`**: عند `j = 3`، الشرط `(3 + 3) % 3 == 0` يتحقق الأول وينفذ `continue` **قبل** ما يوصل لـ `if (j == i) break;`! فاللوب متكسرش وتكمل لـ `j = 4` وتضيف `3 + 4 = 7`! وعند `i = 4`: نضيف `4, 5, 7` ثم `j = 4` تعمل `break`. المجموع النهائي = `35`.",
+    "explanationEn": "Watch the critical trap at `i = 3, j = 3`: `(3 + 3) % 3 == 0` hits `continue` BEFORE `if (j == i) break;` is checked! Because the loop does not break there, `j = 4` (`< 5`) still runs and adds `3 + 4 = 7` to `sum`. Summing all contributions across `i = 1..4` yields `1 + 2 + (4 + 5 + 7) + (4 + 5 + 7) = 35`.",
+    "traceTable": {
+      "headers": ["i", "j values visited", "Added (i + j)", "sum"],
+      "rows": [
+        ["1", "0 (+1), 1 (break)", "+1", "1"],
+        ["2", "0 (+2), 1 (cont), 2 (break)", "+2", "3"],
+        ["3", "0 (cont), 1 (+4), 2 (+5), 3 (cont! skips break), 4 (+7)", "+4, +5, +7", "19"],
+        ["4", "0 (+4), 1 (+5), 2 (cont), 3 (+7), 4 (break)", "+4, +5, +7", "35"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-04",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# 1D array snippet?",
+    "code": "int[] a = { 2, 4, 1, 5, 3 };\nfor (int i = 1; i < a.Length; i++)\n{\n    if (a[i - 1] % 2 == 0)\n        a[i] += a[i - 1];\n    else\n        a[i] -= a[i - 1];\n}\nint sum = 0;\nforeach (int n in a) sum += n;\nConsole.Write(a[3] + \" \" + sum);",
+    "options": [
+      "-2 14",
+      "4 16",
+      "-2 12",
+      "4 14"
+    ],
+    "correctAnswerText": "-2 14",
+    "explanation": "Each iteration reads the already-updated `a[i - 1]`. The array evolves to `{ 2, 6, 7, -2, 1 }` (note `-2 % 2 == 0` is true, so `a[4] = 3 + (-2) = 1`). Thus `a[3] = -2` and `sum = 2 + 6 + 7 - 2 + 1 = 14`. Output: `-2 14`.",
+    "explanationAr": "كل خطوة في اللوب بتعتمد على القيمة **الجديدة** لـ `a[i - 1]` بعد التعديل. نمشي واحدة واحدة: `a[0] = 2` (زوجي) فـ `a[1] = 4 + 2 = 6`؛ `a[1] = 6` (زوجي) فـ `a[2] = 1 + 6 = 7`؛ `a[2] = 7` (فردي) فـ `a[3] = 5 - 7 = -2`. خد بالك هنا: `-2 % 2 == 0` لأن `-2` عدد **زوجي** حتى لو سالب! فـ `a[4] = 3 + (-2) = 1`. المصفوفة النهائية `{ 2, 6, 7, -2, 1 }` ومجموعها `14` و`a[3] = -2`. الناتج: `-2 14`.",
+    "explanationEn": "Each iteration mutates `a[i]` in place using the newly updated `a[i - 1]`. Tracing `i = 1..4`: `a[1] = 4 + 2 = 6`, `a[2] = 1 + 6 = 7`, `a[3] = 5 - 7 = -2`, and since `-2 % 2 == 0` is `true` (negative even number), `a[4] = 3 + (-2) = 1`. Final array is `{ 2, 6, 7, -2, 1 }`, giving `a[3] = -2` and `sum = 14`. Output: `-2 14`.",
+    "traceTable": {
+      "headers": ["i", "a[i-1]", "Even?", "Update", "Array a"],
+      "rows": [
+        ["1", "2", "Yes", "a[1] = 4 + 2 = 6", "{ 2, 6, 1, 5, 3 }"],
+        ["2", "6", "Yes", "a[2] = 1 + 6 = 7", "{ 2, 6, 7, 5, 3 }"],
+        ["3", "7", "No", "a[3] = 5 - 7 = -2", "{ 2, 6, 7, -2, 3 }"],
+        ["4", "-2", "Yes (-2%2==0)", "a[4] = 3 + (-2) = 1", "{ 2, 6, 7, -2, 1 }"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-05",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-7",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# 2D array snippet?",
+    "code": "int[,] a = { { 2, 4, 1 }, { 3, 1, 5 } };\nfor (int j = 0; j < 3; j++)\n{\n    a[1, j] += a[0, j];\n    if (j > 0)\n        a[0, j] += a[1, j - 1];\n}\nint sum = 0;\nfor (int i = 0; i < 2; i++)\n    sum += a[i, i + 1];\nConsole.Write(sum + \" \" + a[0, 2]);",
+    "options": [
+      "10 6",
+      "15 6",
+      "15 5",
+      "11 2"
+    ],
+    "correctAnswerText": "15 6",
+    "explanation": "After column passes `j = 0, 1, 2`, Row 0 becomes `{ 2, 9, 6 }` and Row 1 becomes `{ 5, 5, 6 }`. Then `sum = a[0, 1] + a[1, 2] = 9 + 6 = 15`, and `a[0, 2] = 6`. Output: `15 6`.",
+    "explanationAr": "اللوب الأولى بتمشي عمود بعمود (`j = 0, 1, 2`) وتعدّل الصف التاني الأول `a[1, j] += a[0, j]`، ولو `j > 0` تضيف العنصر اللي على شماله في الصف التاني (`a[1, j - 1]`) على الصف الأول! بعد التتبع: الصف 0 بيبقى `{ 2, 9, 6 }` والصف 1 بيبقى `{ 5, 5, 6 }`. في اللوب التانية بنجمع `a[0, 1] + a[1, 2] = 9 + 6 = 15`، ومعانا `a[0, 2] = 6`. الناتج: `15 6`.",
+    "explanationEn": "In each column `j = 0..2`, `a[1, j]` first adds `a[0, j]`, then (for `j > 0`) `a[0, j]` adds the already-updated `a[1, j - 1]`. This produces Row 0 = `{ 2, 9, 6 }` and Row 1 = `{ 5, 5, 6 }`. The second loop sums `a[0, 1] + a[1, 2] = 9 + 6 = 15`, and `a[0, 2]` is `6`. Output: `15 6`.",
+    "traceTable": {
+      "headers": ["j", "a[1, j] update", "a[0, j] update", "Row 0 / Row 1"],
+      "rows": [
+        ["0", "a[1,0] = 3 + 2 = 5", "skipped (j == 0)", "{2,4,1} / {5,1,5}"],
+        ["1", "a[1,1] = 1 + 4 = 5", "a[0,1] = 4 + 5 = 9", "{2,9,1} / {5,5,5}"],
+        ["2", "a[1,2] = 5 + 1 = 6", "a[0,2] = 1 + 5 = 6", "{2,9,6} / {5,5,6}"],
+        ["Sum", "a[0,1] + a[1,2] = 9 + 6", "a[0,2] = 6", "15 6"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-06",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# method overloading snippet?",
+    "code": "static int Calc(int a, int b = 2)\n{\n    return a - b;\n}\nstatic int Calc(double a, int b = 3)\n{\n    return (int)(a * b);\n}\n// Inside Main:\nConsole.Write(Calc(b: 4, a: 7) + \" \" + Calc(a: 2.5) + \" \" + Calc(5));",
+    "options": [
+      "28 7 15",
+      "3 5 3",
+      "3 7 3",
+      "A compilation error occurs."
+    ],
+    "correctAnswerText": "3 7 3",
+    "explanation": "`Calc(b: 4, a: 7)` matches `Calc(int, int)` -> `7 - 4 = 3`; `Calc(a: 2.5)` matches `Calc(double, int = 3)` -> `(int)(2.5 * 3) = 7`; `Calc(5)` prefers the exact `int` overload `Calc(int, int = 2)` -> `5 - 2 = 3`. Output: `3 7 3`.",
+    "explanationAr": "في الـ **Method Overloading** مع **Named & Optional Arguments**: أول استدعاء `Calc(b: 4, a: 7)` بعت `int` لـ `a` فيختار نسخة الـ `int` ويرجع `7 - 4 = 3`. تاني استدعاء `Calc(a: 2.5)` بعت `double` فيختار نسخة الـ `double` ويستخدم القيمة الافتراضية `b = 3` فـ `(int)(2.5 * 3) = (int)7.5 = 7`. تالت استدعاء `Calc(5)` الرقم `5` نوعه `int` بالظبط (تطابق مباشر أفضل من تحويله لـ `double`) فيختار نسخة الـ `int` مع `b = 2` ويرجع `5 - 2 = 3`. الناتج: `3 7 3`.",
+    "explanationEn": "C# overload resolution picks the best exact match for each call: `Calc(b: 4, a: 7)` binds to `Calc(int, int)` returning `7 - 4 = 3`; `Calc(a: 2.5)` binds to `Calc(double, int = 3)` returning `(int)(2.5 * 3) = 7`; `Calc(5)` prefers the exact `int` parameter over implicit conversion to `double`, binding to `Calc(int, int = 2)` returning `5 - 2 = 3`. Output: `3 7 3`.",
+    "traceTable": {
+      "headers": ["Call", "Selected Overload", "Calculation", "Return"],
+      "rows": [
+        ["Calc(b: 4, a: 7)", "Calc(int a, int b)", "7 - 4", "3"],
+        ["Calc(a: 2.5)", "Calc(double a, int b = 3)", "(int)(2.5 * 3) = (int)7.5", "7"],
+        ["Calc(5)", "Calc(int a, int b = 2)", "5 - 2", "3"]
+      ]
+    }
+  },
+  {
+    "id": "cse014-d5-07",
+    "subjectId": "cse014",
+    "lectureId": "cse014-lec-8",
+    "type": "mcq",
+    "sourceBadge": "doctor",
+    "question": "What is the exact output of the following C# `ref` parameter snippet?",
+    "code": "static int F(int a, ref int b)\n{\n    a += 2;\n    b += a;\n    return a + b;\n}\n// Inside Main:\nint x = 3;\nint y = F(x, ref x);\ny = F(y, ref x);\nConsole.Write(x + \" \" + y);",
+    "options": [
+      "8 23",
+      "23 36",
+      "3 17",
+      "23 38"
+    ],
+    "correctAnswerText": "23 38",
+    "explanation": "Call 1 `F(3, ref x)`: `a` becomes `5`, `b` (alias of `x`) becomes `3 + 5 = 8`, returns `5 + 8 = 13` (`y = 13`). Call 2 `F(13, ref x)`: `a` becomes `15`, `b` (`x`) becomes `8 + 15 = 23`, returns `15 + 23 = 38` (`y = 38`). Output: `23 38`.",
+    "explanationAr": "هنا `a` مبعوتة **Pass by Value** (نسخة منفصلة)، لكن `b` مبعوتة **Pass by Reference** (`ref x`) يعني أي تعديل في `b` بيعدّل `x` مباشرةً! في أول استدعاء `F(x, ref x)`: `a = 3` (نسخة) و`b` هو نفسه `x = 3`. نعمل `a += 2` فتبقى `a = 5` (و`x` لسه `3`)، بعدين `b += a` فتبقى `x = 3 + 5 = 8`، ويرجع `5 + 8 = 13` تتحط في `y`. في تاني استدعاء `F(y, ref x)`: `a = 13` و`b` هو `x = 8`. تبقى `a = 15`، بعدين `x = 8 + 15 = 23`، ويرجع `15 + 23 = 38` تتحط في `y`. الناتج: `23 38`.",
+    "explanationEn": "Parameter `a` is passed by value (independent copy), whereas `ref int b` aliases `Main`'s `x` directly. In Call 1 `F(3, ref x)`: `a` becomes `5`, `x` (`b`) becomes `3 + 5 = 8`, and `F` returns `5 + 8 = 13` (`y = 13`). In Call 2 `F(13, ref x)`: `a` becomes `15`, `x` (`b`) becomes `8 + 15 = 23`, and `F` returns `15 + 23 = 38` (`y = 38`). Output: `23 38`.",
+    "traceTable": {
+      "headers": ["Call", "a (val)", "b / x (ref)", "Return -> y"],
+      "rows": [
+        ["Init", "-", "x = 3", "-"],
+        ["Call 1: F(x, ref x)", "3 -> 5", "3 + 5 = 8", "5 + 8 = 13"],
+        ["Call 2: F(y, ref x)", "13 -> 15", "8 + 15 = 23", "15 + 23 = 38"]
+      ]
+    }
   }
 ]

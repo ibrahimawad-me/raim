@@ -623,6 +623,29 @@ export interface UiCopy {
         verifiedSourcesBadge: string;
         explanationMasriLabel: string;
         explanationEnLabel: string;
+        traceTableLabel: string;
+        clearFilters: string;
+        presetMyMistakes: string;
+        presetExamReady: string;
+        presetUnsolved: string;
+        startQuizCta: (count: number) => string;
+        lengthAll: string;
+        shuffleToggle: string;
+        runInCompiler: string;
+        draftBannerTitle: (answered: number, total: number) => string;
+        draftResumeBtn: string;
+        draftDiscardBtn: string;
+        draftDiscardedToast: string;
+        draftResumedToast: string;
+        essaysHeading: string;
+        essaysSubtitle: string;
+        essayPromptLabel: string;
+        essayExpectedOutputLabel: string;
+        essayShowSolution: string;
+        essayHideSolution: string;
+        essayWalkthroughLabel: string;
+        essaySolveInCompiler: string;
+        essayNoLinqTag: string;
       };
       badges: {
         mcq: string;
@@ -1451,6 +1474,31 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           verifiedSourcesBadge: "100% Verified Course Sources",
           explanationMasriLabel: "مصري",
           explanationEnLabel: "EN",
+          traceTableLabel: "Variable Trace",
+          clearFilters: "Clear Filters",
+          presetMyMistakes: "My Mistakes",
+          presetExamReady: "Exam Ready",
+          presetUnsolved: "Unsolved",
+          startQuizCta: (count) => `Start Quiz (${count})`,
+          lengthAll: "All",
+          shuffleToggle: "Shuffle",
+          runInCompiler: "Run in Compiler",
+          draftBannerTitle: (answered, total) =>
+            `Continue Unfinished Quiz (${answered}/${total} answered)`,
+          draftResumeBtn: "Resume",
+          draftDiscardBtn: "Discard",
+          draftDiscardedToast: "Quiz draft discarded",
+          draftResumedToast: "Resumed unfinished quiz",
+          essaysHeading: "Verified Coding Essays",
+          essaysSubtitle:
+            "Doctor's written C# essay problems — pure arrays, zero LINQ.",
+          essayPromptLabel: "Problem Statement",
+          essayExpectedOutputLabel: "Expected Output",
+          essayShowSolution: "Show Verified C# Solution",
+          essayHideSolution: "Hide Verified C# Solution",
+          essayWalkthroughLabel: "Walkthrough",
+          essaySolveInCompiler: "Solve in Live Compiler",
+          essayNoLinqTag: "Pure Arrays · No LINQ",
         },
         badges: {
           mcq: "MCQ",
@@ -2305,6 +2353,31 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           verifiedSourcesBadge: "مصادر المقرر الموثّقة 100%",
           explanationMasriLabel: "مصري",
           explanationEnLabel: "EN",
+          traceTableLabel: "جدول تتبّع المتغيرات",
+          clearFilters: "مسح الفلاتر",
+          presetMyMistakes: "أخطائي",
+          presetExamReady: "جاهز للامتحان",
+          presetUnsolved: "غير المحلول",
+          startQuizCta: (count) => `ابدأ الاختبار (${count})`,
+          lengthAll: "الكل",
+          shuffleToggle: "خلط",
+          runInCompiler: "تشغيل في المترجم",
+          draftBannerTitle: (answered, total) =>
+            `استكمال اختبار غير مكتمل (${answered}/${total} محلول)`,
+          draftResumeBtn: "استكمال",
+          draftDiscardBtn: "تجاهل",
+          draftDiscardedToast: "تم مسح مسودة الاختبار",
+          draftResumedToast: "تم استكمال الاختبار من حيث توقفت",
+          essaysHeading: "مسائل البرمجة المقالية الموثّقة",
+          essaysSubtitle:
+            "مسائل الدكتور المقالية بلغة C# — مصفوفات صافية بدون LINQ.",
+          essayPromptLabel: "نص المسألة",
+          essayExpectedOutputLabel: "المخرجات المتوقعة",
+          essayShowSolution: "عرض الحل الموثّق (C#)",
+          essayHideSolution: "إخفاء الحل الموثّق",
+          essayWalkthroughLabel: "شرح خطوة بخطوة",
+          essaySolveInCompiler: "حل في المترجم المباشر",
+          essayNoLinqTag: "مصفوفات صافية · بدون LINQ",
         },
         badges: {
           mcq: "اختيار من متعدد",

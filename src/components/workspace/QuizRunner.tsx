@@ -35,6 +35,11 @@ import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
+import {
+  clearQuizDraft,
+  saveQuizDraft,
+  type QuizDraftFilterSnapshot,
+} from "@/lib/quiz-draft";
 import { sound } from "@/lib/sound";
 import { useSwipe } from "@/lib/useSwipe";
 
@@ -53,6 +58,7 @@ export interface ActiveQuizSession {
   initialElapsedSec?: number;
   startedAt: string;
   rapidFire?: boolean;
+  filterSnapshot?: QuizDraftFilterSnapshot;
 }
 
 interface QuizRunnerProps {
@@ -129,11 +135,15 @@ export function QuizRunner({
     new Set(Object.keys(session.initialAnswers ?? {}))
   );
   const answersRef = useRef(answers);
+  const flagsRef = useRef(flags);
   const guessesRef = useRef(guesses);
   const elapsedRef = useRef(elapsedSec);
+  const timerRemainingRef = useRef(timerRemaining);
   answersRef.current = answers;
+  flagsRef.current = flags;
   guessesRef.current = guesses;
   elapsedRef.current = elapsedSec;
+  timerRemainingRef.current = timerRemaining;
 
   const masteryState = getSubjectMasteryState(subject.id);
   const bookmarkSet = useMemo(
@@ -181,6 +191,7 @@ export function QuizRunner({
         guessedIds: guessesRef.current,
         timeTakenSec: Math.max(1, elapsedRef.current),
       });
+      clearQuizDraft(subject.id);
 
       if (record.accuracy >= 80) {
         sound.masteryLockIn();
@@ -268,6 +279,54 @@ export function QuizRunner({
     saveQuizProgress,
   ]);
 
+  const persistAutosaveDraft = useCallback(
+    (
+      nextAnswers: Record<string, string>,
+      nextIndex: number,
+      nextFlags: Record<string, boolean>
+    ) => {
+      if (submittedRef.current || session.questions.length === 0) return;
+      saveQuizDraft(subject.id, {
+        questionIds: session.questions.map((q) => q.id),
+        answers: nextAnswers,
+        currentIndex: nextIndex,
+        filterSnapshot: {
+          lectures: session.filterSnapshot?.lectures ?? [],
+          sources: session.filterSnapshot?.sources ?? [],
+          mastery: session.filterSnapshot?.mastery ?? [],
+          ...(session.filterSnapshot?.search
+            ? { search: session.filterSnapshot.search }
+            : {}),
+          title: session.title,
+          mode: session.mode,
+          rapidFire: isRapidFire,
+          timerInitialSec: session.timerInitialSec,
+          timerRemainingSec: timerRemainingRef.current,
+          optionOrders: session.optionOrders,
+          flags: nextFlags,
+        },
+        elapsedSeconds: elapsedRef.current,
+      });
+    },
+    [
+      subject.id,
+      session.questions,
+      session.filterSnapshot,
+      session.title,
+      session.mode,
+      session.timerInitialSec,
+      session.optionOrders,
+      isRapidFire,
+    ]
+  );
+
+  // Keep draft updated on navigation or flag changes once at least one answer is logged
+  useEffect(() => {
+    if (submittedRef.current) return;
+    if (Object.keys(answers).length === 0) return;
+    persistAutosaveDraft(answers, currentIndex, flags);
+  }, [answers, currentIndex, flags, persistAutosaveDraft]);
+
   const handleSelectOption = useCallback(
     (optionText: string) => {
       if (!currentQuestion || submittedRef.current) return;
@@ -278,7 +337,11 @@ export function QuizRunner({
       ) {
         return;
       }
-      setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionText }));
+      const nextAnswers = { ...answers, [currentQuestion.id]: optionText };
+      answersRef.current = nextAnswers;
+      setAnswers(nextAnswers);
+      // Silently autosave immediately on every answer selection
+      persistAutosaveDraft(nextAnswers, currentIndex, flagsRef.current);
       if (!pulsedIdsRef.current.has(currentQuestion.id)) {
         pulsedIdsRef.current.add(currentQuestion.id);
         recordDailyPulse(1);
@@ -313,6 +376,8 @@ export function QuizRunner({
       currentQuestion,
       session.mode,
       answers,
+      currentIndex,
+      persistAutosaveDraft,
       recordDailyPulse,
       masteryState.questions,
     ]

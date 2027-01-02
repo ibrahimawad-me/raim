@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   Bookmark,
@@ -14,7 +14,9 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  Shuffle,
   Table2,
+  Trash2,
   X,
   Zap,
 } from "lucide-react";
@@ -46,6 +48,13 @@ import {
   type ActiveQuizSession,
 } from "@/components/workspace/QuizRunner";
 import { QuizResults } from "@/components/workspace/QuizResults";
+import { CodingEssayCards } from "@/components/workspace/CodingEssayCards";
+import {
+  clearQuizDraft,
+  readQuizDraft,
+  type QuizDraft,
+  type QuizDraftFilterSnapshot,
+} from "@/lib/quiz-draft";
 import { useRaim } from "@/lib/providers";
 import { sound } from "@/lib/sound";
 import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
@@ -64,13 +73,48 @@ type BuilderScope =
   | `lec:${string}`;
 type BuilderCount = 10 | 20 | 30 | 50 | "all";
 type BuilderTimer = 0 | 15 | 30 | 60;
-type BrowserMasteryFilter =
-  | "all"
+type BankQuizLength = 10 | 20 | "all";
+type BrowserMasteryValue =
   | "mastered"
   | "improving"
   | "needs_practice"
   | "unsolved"
   | "difficult";
+
+const VALID_MASTERY_VALUES: ReadonlySet<string> = new Set([
+  "mastered",
+  "improving",
+  "needs_practice",
+  "unsolved",
+  "difficult",
+]);
+
+function parseSourceToken(token: string): QuestionSourceBadge | null {
+  const norm = token.trim().toLowerCase();
+  if (norm === "doctor") return "doctor";
+  if (norm === "past" || norm === "past-exam") return "past-exam";
+  if (norm === "lab" || norm === "lab-assignment") return "lab-assignment";
+  if (norm === "lecture") return "lecture";
+  return null;
+}
+
+function serializeSourceToken(source: QuestionSourceBadge): string {
+  if (source === "past-exam") return "past";
+  if (source === "lab-assignment") return "lab";
+  return source;
+}
+
+function toggleArrayItem<T>(list: T[], item: T): T[] {
+  return list.includes(item)
+    ? list.filter((entry) => entry !== item)
+    : [...list, item];
+}
+
+function sameStringSet(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  const setA = new Set(a);
+  return b.every((item) => setA.has(item));
+}
 
 interface BanksTabProps {
   bundle: SubjectContentBundle;
@@ -88,6 +132,7 @@ export function BanksTab({
 }: BanksTabProps) {
   const { subject, lectures, questions } = bundle;
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const {
     copy,
@@ -102,10 +147,13 @@ export function BanksTab({
   const paramQuery = searchParams.get("q");
   const paramSmart = searchParams.get("smart");
   const paramQuick = searchParams.get("quick");
+  const paramResumeDraft = searchParams.get("resumeDraft");
   const lastHandledSmartNonceRef = useRef(0);
   const lastHandledLectureNonceRef = useRef(0);
   const handledSmartParamRef = useRef(false);
   const handledQuickParamRef = useRef<string | null>(null);
+  const handledResumeDraftRef = useRef(false);
+  const urlSyncReadyRef = useRef(false);
 
   const [topView, setTopView] = useState<PracticeTopView>(
     paramSub === "models" || paramSub === "builder" || paramSub === "studio"
@@ -136,8 +184,56 @@ export function BanksTab({
   const [shuffleQ, setShuffleQ] = useState(true);
   const [shuffleO, setShuffleO] = useState(true);
 
-  // Bank Browser state
+  // Bank Browser multi-select filter state (empty array = "All")
   const [searchQuery, setSearchQuery] = useState(paramQuery ?? "");
+  const [selectedLectures, setSelectedLectures] = useState<string[]>(() => {
+    const rawCh = searchParams.get("ch");
+    if (!rawCh) return [];
+    const tokens = rawCh
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const matched: string[] = [];
+    for (const token of tokens) {
+      const lec = lectures.find(
+        (l) => String(l.number) === token || l.id === token
+      );
+      if (lec && !matched.includes(lec.id)) matched.push(lec.id);
+    }
+    return matched;
+  });
+  const [selectedSources, setSelectedSources] = useState<QuestionSourceBadge[]>(
+    () => {
+      const rawSrc = searchParams.get("src");
+      if (!rawSrc) return [];
+      const matched: QuestionSourceBadge[] = [];
+      for (const token of rawSrc.split(",")) {
+        const parsed = parseSourceToken(token);
+        if (parsed && !matched.includes(parsed)) matched.push(parsed);
+      }
+      return matched;
+    }
+  );
+  const [selectedMastery, setSelectedMastery] = useState<BrowserMasteryValue[]>(
+    () => {
+      const rawStatus = searchParams.get("status");
+      if (!rawStatus) return [];
+      const matched: BrowserMasteryValue[] = [];
+      for (const token of rawStatus.split(",")) {
+        const norm = token.trim().toLowerCase();
+        if (
+          VALID_MASTERY_VALUES.has(norm) &&
+          !matched.includes(norm as BrowserMasteryValue)
+        ) {
+          matched.push(norm as BrowserMasteryValue);
+        }
+      }
+      return matched;
+    }
+  );
+  const [bankQuizLength, setBankQuizLength] = useState<BankQuizLength>("all");
+  const [bankQuizShuffle, setBankQuizShuffle] = useState(true);
+  const [savedDraft, setSavedDraft] = useState<QuizDraft | null>(null);
 
   // Sync deep-linked sub-view params (leave exact ?q= deep links to SharedQuestionModal)
   useEffect(() => {
@@ -156,12 +252,61 @@ export function BanksTab({
       setStudioView("builder");
     }
   }, [paramSub, paramQuery]);
-  const [browserLecture, setBrowserLecture] = useState<string>("all");
-  const [browserSource, setBrowserSource] = useState<
-    "all" | QuestionSourceBadge
-  >("all");
-  const [browserMastery, setBrowserMastery] =
-    useState<BrowserMasteryFilter>("all");
+
+  // Sync active multi-select filters to URL query params (?ch=1,2,3&src=doctor,past)
+  useEffect(() => {
+    if (!urlSyncReadyRef.current) {
+      urlSyncReadyRef.current = true;
+      return;
+    }
+    const currentParams = new URLSearchParams(searchParams.toString());
+    const nextParams = new URLSearchParams(searchParams.toString());
+
+    if (selectedLectures.length > 0) {
+      const chNums = lectures
+        .filter((l) => selectedLectures.includes(l.id))
+        .map((l) => String(l.number));
+      if (chNums.length > 0) {
+        nextParams.set("ch", chNums.join(","));
+      } else {
+        nextParams.delete("ch");
+      }
+    } else {
+      nextParams.delete("ch");
+    }
+
+    if (selectedSources.length > 0) {
+      nextParams.set(
+        "src",
+        selectedSources.map(serializeSourceToken).join(",")
+      );
+    } else {
+      nextParams.delete("src");
+    }
+
+    if (selectedMastery.length > 0) {
+      nextParams.set("status", selectedMastery.join(","));
+    } else {
+      nextParams.delete("status");
+    }
+
+    const currStr = currentParams.toString();
+    const nextStr = nextParams.toString();
+    if (currStr !== nextStr) {
+      router.replace(nextStr ? `${pathname}?${nextStr}` : pathname, {
+        scroll: false,
+      });
+    }
+  }, [
+    selectedLectures,
+    selectedSources,
+    selectedMastery,
+    lectures,
+    pathname,
+    router,
+    searchParams,
+  ]);
+
   const [showAnswers, setShowAnswers] = useState(true);
   const [showExplanations, setShowExplanations] = useState(true);
 
@@ -239,6 +384,7 @@ export function BanksTab({
       shuffleQuestions: boolean;
       shuffleOptions: boolean;
       rapidFire?: boolean;
+      filterSnapshot?: QuizDraftFilterSnapshot;
     }) => {
       if (!params.qs.length) return;
       const orderedQs = params.shuffleQuestions
@@ -256,12 +402,114 @@ export function BanksTab({
         timerRemainingSec: timerSec,
         startedAt: new Date().toISOString(),
         rapidFire: params.rapidFire,
+        filterSnapshot: params.filterSnapshot,
       };
       setCompletedResult(null);
       setActiveSession(session);
     },
     [subject.id, buildOptionOrders]
   );
+
+  // Hydrate unfinished quiz draft (<7 days) on mount and whenever returning from a quiz
+  useEffect(() => {
+    if (activeSession) return;
+    setSavedDraft(readQuizDraft(subject.id));
+  }, [subject.id, activeSession]);
+
+  const handleResumeDraft = useCallback(
+    (draft: QuizDraft) => {
+      const qMap = new Map(questions.map((q) => [q.id, q]));
+      // Reconstruct strictly by questionIds — never array index
+      const orderedQs = draft.questionIds
+        .map((id) => qMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+
+      if (orderedQs.length === 0) {
+        clearQuizDraft(subject.id);
+        setSavedDraft(null);
+        return;
+      }
+
+      const validIdSet = new Set(orderedQs.map((q) => q.id));
+      const cleanAnswers: Record<string, string> = {};
+      for (const [qId, ans] of Object.entries(draft.answers)) {
+        if (validIdSet.has(qId)) cleanAnswers[qId] = ans;
+      }
+
+      const optionOrders: Record<string, string[]> = {};
+      for (const q of orderedQs) {
+        const savedOrder = draft.filterSnapshot.optionOrders?.[q.id];
+        optionOrders[q.id] =
+          savedOrder && savedOrder.length === q.options.length
+            ? savedOrder
+            : [...q.options];
+      }
+
+      const safeIndex = Math.max(
+        0,
+        Math.min(orderedQs.length - 1, draft.currentIndex)
+      );
+
+      const session: ActiveQuizSession = {
+        subjectId: subject.id,
+        title: draft.filterSnapshot.title || `${subject.code} · Quiz`,
+        mode: draft.filterSnapshot.mode ?? "practice",
+        questions: orderedQs,
+        optionOrders,
+        initialAnswers: cleanAnswers,
+        initialFlags: draft.filterSnapshot.flags ?? {},
+        initialIndex: safeIndex,
+        timerInitialSec: draft.filterSnapshot.timerInitialSec ?? 0,
+        timerRemainingSec:
+          draft.filterSnapshot.timerRemainingSec ??
+          draft.filterSnapshot.timerInitialSec ??
+          0,
+        initialElapsedSec: draft.elapsedSeconds,
+        startedAt: draft.updatedAt,
+        rapidFire: draft.filterSnapshot.rapidFire,
+        filterSnapshot: draft.filterSnapshot,
+      };
+      sound.thock();
+      setCompletedResult(null);
+      setActiveSession(session);
+      showToast(copy.workspace.banks.browser.draftResumedToast);
+    },
+    [questions, subject.id, subject.code, showToast, copy.workspace.banks.browser]
+  );
+
+  const handleDiscardDraft = useCallback(() => {
+    sound.tick();
+    clearQuizDraft(subject.id);
+    setSavedDraft(null);
+    showToast(copy.workspace.banks.browser.draftDiscardedToast);
+  }, [subject.id, showToast, copy.workspace.banks.browser]);
+
+  // Auto-resume when navigated with ?resumeDraft=1 (e.g. from Homepage draft banner)
+  useEffect(() => {
+    if (
+      paramResumeDraft === "1" &&
+      savedDraft &&
+      !activeSession &&
+      !handledResumeDraftRef.current
+    ) {
+      handledResumeDraftRef.current = true;
+      handleResumeDraft(savedDraft);
+      const nextParams = new URLSearchParams(searchParams.toString());
+      nextParams.delete("resumeDraft");
+      const nextStr = nextParams.toString();
+      router.replace(nextStr ? `${pathname}?${nextStr}` : pathname, {
+        scroll: false,
+      });
+    }
+  }, [
+    paramResumeDraft,
+    savedDraft,
+    activeSession,
+    handleResumeDraft,
+    searchParams,
+    pathname,
+    router,
+  ]);
 
   const handleLaunchSmartSession = useCallback(() => {
     const plan = buildSmartSession(subject.id, questions, masteryState, 12);
@@ -576,34 +824,35 @@ export function BanksTab({
     });
   };
 
-  // Bank Browser filtered list (with Arabic normalization)
+  // Bank Browser filtered list: OR within each group, AND across groups
   const browserQuestions = useMemo(() => {
     const query = normalizeSearchText(searchQuery);
     return questions.filter((q) => {
-      if (browserLecture !== "all" && q.lectureId !== browserLecture) {
-        return false;
-      }
-      if (browserSource !== "all" && q.sourceBadge !== browserSource) {
-        return false;
-      }
-      const rec = masteryState.questions[q.id];
-      if (browserMastery === "mastered" && rec?.mastery !== "mastered") {
-        return false;
-      }
-      if (browserMastery === "improving" && rec?.mastery !== "improving") {
-        return false;
-      }
       if (
-        browserMastery === "needs_practice" &&
-        rec?.mastery !== "needs_practice"
+        selectedLectures.length > 0 &&
+        !selectedLectures.includes(q.lectureId)
       ) {
         return false;
       }
-      if (browserMastery === "unsolved" && rec !== undefined) {
+      if (
+        selectedSources.length > 0 &&
+        !selectedSources.includes(q.sourceBadge)
+      ) {
         return false;
       }
-      if (browserMastery === "difficult" && !rec?.isDifficult) {
-        return false;
+      if (selectedMastery.length > 0) {
+        const rec = masteryState.questions[q.id];
+        const matchesAnyStatus = selectedMastery.some((status) => {
+          if (status === "mastered") return rec?.mastery === "mastered";
+          if (status === "improving") return rec?.mastery === "improving";
+          if (status === "needs_practice") {
+            return rec?.mastery === "needs_practice";
+          }
+          if (status === "unsolved") return rec === undefined;
+          if (status === "difficult") return Boolean(rec?.isDifficult);
+          return false;
+        });
+        if (!matchesAnyStatus) return false;
       }
 
       if (!query) return true;
@@ -624,11 +873,103 @@ export function BanksTab({
   }, [
     questions,
     searchQuery,
-    browserLecture,
-    browserSource,
-    browserMastery,
+    selectedLectures,
+    selectedSources,
+    selectedMastery,
     masteryState.questions,
   ]);
+
+  const activeFilterCount =
+    selectedLectures.length +
+    selectedSources.length +
+    selectedMastery.length +
+    (searchQuery.trim() ? 1 : 0);
+
+  const isPresetMyMistakes =
+    selectedLectures.length === 0 &&
+    selectedSources.length === 0 &&
+    sameStringSet(selectedMastery, ["needs_practice", "difficult"]);
+
+  const isPresetExamReady =
+    selectedLectures.length === 0 &&
+    selectedMastery.length === 0 &&
+    sameStringSet(selectedSources, ["doctor", "past-exam"]);
+
+  const isPresetUnsolved =
+    selectedLectures.length === 0 &&
+    selectedSources.length === 0 &&
+    sameStringSet(selectedMastery, ["unsolved"]);
+
+  const handleClearAllFilters = () => {
+    sound.tick();
+    setSelectedLectures([]);
+    setSelectedSources([]);
+    setSelectedMastery([]);
+    setSearchQuery("");
+  };
+
+  const handleTogglePreset = (
+    preset: "mistakes" | "exam-ready" | "unsolved"
+  ) => {
+    sound.detent();
+    if (preset === "mistakes") {
+      if (isPresetMyMistakes) {
+        setSelectedMastery([]);
+      } else {
+        setSelectedLectures([]);
+        setSelectedSources([]);
+        setSelectedMastery(["needs_practice", "difficult"]);
+      }
+      return;
+    }
+    if (preset === "exam-ready") {
+      if (isPresetExamReady) {
+        setSelectedSources([]);
+      } else {
+        setSelectedLectures([]);
+        setSelectedMastery([]);
+        setSelectedSources(["doctor", "past-exam"]);
+      }
+      return;
+    }
+    if (isPresetUnsolved) {
+      setSelectedMastery([]);
+    } else {
+      setSelectedLectures([]);
+      setSelectedSources([]);
+      setSelectedMastery(["unsolved"]);
+    }
+  };
+
+  const bankQuizLaunchCount =
+    bankQuizLength === "all"
+      ? browserQuestions.length
+      : Math.min(bankQuizLength, browserQuestions.length);
+
+  const handleLaunchFilteredBankQuiz = () => {
+    if (browserQuestions.length === 0) return;
+    sound.thock();
+    const ordered = bankQuizShuffle
+      ? shuffleArray(browserQuestions)
+      : [...browserQuestions];
+    const sliced =
+      bankQuizLength === "all" ? ordered : ordered.slice(0, bankQuizLength);
+
+    launchNewSession({
+      title: `${subject.code} · ${copy.workspace.banks.topViews.bank} (${sliced.length})`,
+      mode: "practice",
+      qs: sliced,
+      timerMinutes: 0,
+      shuffleQuestions: false,
+      shuffleOptions: bankQuizShuffle,
+      filterSnapshot: {
+        lectures: selectedLectures,
+        sources: selectedSources,
+        mastery: selectedMastery,
+        ...(searchQuery.trim() ? { search: searchQuery.trim() } : {}),
+      },
+    });
+  };
 
   const isNativeAr = subject.lang === "ar";
   const contentDir = isNativeAr ? "rtl" : "ltr";
@@ -725,6 +1066,39 @@ export function BanksTab({
 
   return (
     <div className="space-y-6">
+      {/* Unfinished Quiz Autosave Banner (<7 days old) */}
+      {savedDraft && (
+        <div className="no-print rounded-[16px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[13px] font-medium text-[var(--text-primary)] tabular-nums">
+            {copy.workspace.banks.browser.draftBannerTitle(
+              Object.keys(savedDraft.answers).length,
+              savedDraft.questionIds.length
+            )}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleResumeDraft(savedDraft)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-3.5 text-[12px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+            >
+              <Play
+                className="h-3 w-3 fill-current rtl:rotate-180"
+                strokeWidth={1.6}
+              />
+              <span>{copy.workspace.banks.browser.draftResumeBtn}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDiscardDraft}
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <Trash2 className="h-3 w-3" strokeWidth={1.6} />
+              <span>{copy.workspace.banks.browser.draftDiscardBtn}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* 10-Min Smart Session One-Tap Header Banner */}
       <div className="no-print">
         <SmartSessionBanner
@@ -1333,13 +1707,63 @@ export function BanksTab({
               </button>
             </div>
 
-            {/* Filter Pills */}
+            {/* One-Tap Smart Presets + Clear Filters */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleTogglePreset("mistakes")}
+                  className={pillClass(isPresetMyMistakes)}
+                >
+                  {copy.workspace.banks.browser.presetMyMistakes}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTogglePreset("exam-ready")}
+                  className={pillClass(isPresetExamReady)}
+                >
+                  {copy.workspace.banks.browser.presetExamReady}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTogglePreset("unsolved")}
+                  className={pillClass(isPresetUnsolved)}
+                >
+                  {copy.workspace.banks.browser.presetUnsolved}
+                </button>
+                {subject.id === "cse014" && (
+                  <a
+                    href="#cse014-coding-essays"
+                    onClick={() => sound.tick()}
+                    className="inline-flex h-8 items-center rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {copy.workspace.banks.browser.essaysHeading} ↓
+                  </a>
+                )}
+              </div>
+
+              {activeFilterCount >= 2 && (
+                <button
+                  type="button"
+                  onClick={handleClearAllFilters}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{copy.workspace.banks.browser.clearFilters}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Multi-Select Filter Pills (OR within group, AND across groups) */}
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setBrowserLecture("all")}
-                  className={pillClass(browserLecture === "all")}
+                  onClick={() => {
+                    sound.tick();
+                    setSelectedLectures([]);
+                  }}
+                  className={pillClass(selectedLectures.length === 0)}
                 >
                   {copy.workspace.banks.browser.allLectures}
                 </button>
@@ -1347,8 +1771,14 @@ export function BanksTab({
                   <button
                     key={lec.id}
                     type="button"
-                    onClick={() => setBrowserLecture(lec.id)}
-                    className={pillClass(browserLecture === lec.id)}
+                    aria-pressed={selectedLectures.includes(lec.id)}
+                    onClick={() => {
+                      sound.tick();
+                      setSelectedLectures((prev) =>
+                        toggleArrayItem(prev, lec.id)
+                      );
+                    }}
+                    className={pillClass(selectedLectures.includes(lec.id))}
                   >
                     {copy.workspace.banks.builder.lecturePrefix}{" "}
                     <span dir="ltr" className="font-mono tabular-nums">
@@ -1362,9 +1792,18 @@ export function BanksTab({
                   className="mx-1 hidden sm:inline-block h-4 w-px bg-[var(--border-hairline)]"
                 />
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.tick();
+                    setSelectedSources([]);
+                  }}
+                  className={pillClass(selectedSources.length === 0)}
+                >
+                  {copy.workspace.banks.browser.allSources}
+                </button>
                 {(
                   [
-                    "all",
                     "doctor",
                     "past-exam",
                     "lab-assignment",
@@ -1374,21 +1813,32 @@ export function BanksTab({
                   <button
                     key={src}
                     type="button"
-                    onClick={() => setBrowserSource(src)}
-                    className={pillClass(browserSource === src)}
+                    aria-pressed={selectedSources.includes(src)}
+                    onClick={() => {
+                      sound.tick();
+                      setSelectedSources((prev) => toggleArrayItem(prev, src));
+                    }}
+                    className={pillClass(selectedSources.includes(src))}
                   >
-                    {src === "all"
-                      ? copy.workspace.banks.browser.allSources
-                      : copy.workspace.banks.badges[src]}
+                    {copy.workspace.banks.badges[src]}
                   </button>
                 ))}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.tick();
+                      setSelectedMastery([]);
+                    }}
+                    className={pillClass(selectedMastery.length === 0)}
+                  >
+                    {copy.workspace.banks.browser.allMastery}
+                  </button>
                   {(
                     [
-                      ["all", copy.workspace.banks.browser.allMastery],
                       ["mastered", copy.workspace.banks.browser.masteryMastered],
                       [
                         "improving",
@@ -1408,8 +1858,14 @@ export function BanksTab({
                     <button
                       key={val}
                       type="button"
-                      onClick={() => setBrowserMastery(val)}
-                      className={pillClass(browserMastery === val)}
+                      aria-pressed={selectedMastery.includes(val)}
+                      onClick={() => {
+                        sound.tick();
+                        setSelectedMastery((prev) =>
+                          toggleArrayItem(prev, val)
+                        );
+                      }}
+                      className={pillClass(selectedMastery.includes(val))}
                     >
                       {label}
                     </button>
@@ -1433,11 +1889,81 @@ export function BanksTab({
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[var(--border-hairline)] text-[12px] text-[var(--text-tertiary)] tabular-nums">
-              {copy.workspace.banks.browser.showingCount(
-                browserQuestions.length,
-                questions.length
-              )}
+            {/* Live Count + Custom Quiz Launcher (Length: 10/20/All + Shuffle + Start Quiz (N)) */}
+            <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+              <div className="text-[12px] text-[var(--text-tertiary)] tabular-nums">
+                {copy.workspace.banks.browser.showingCount(
+                  browserQuestions.length,
+                  questions.length
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div
+                  dir="ltr"
+                  role="group"
+                  aria-label={copy.workspace.banks.builder.countLabel}
+                  className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-0.5 text-[11.5px] font-medium tabular-nums"
+                >
+                  {([10, 20, "all"] as const).map((len) => (
+                    <button
+                      key={String(len)}
+                      type="button"
+                      onClick={() => {
+                        sound.tick();
+                        setBankQuizLength(len);
+                      }}
+                      className={`h-7 rounded-full px-2.5 transition-colors cursor-pointer ${
+                        bankQuizLength === len
+                          ? "bg-[var(--surface-segment-active)] text-[var(--text-primary)] shadow-xs"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {len === "all"
+                        ? copy.workspace.banks.browser.lengthAll
+                        : len}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={bankQuizShuffle}
+                  onClick={() => {
+                    sound.toggle(!bankQuizShuffle);
+                    setBankQuizShuffle((prev) => !prev);
+                  }}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors cursor-pointer ${
+                    bankQuizShuffle
+                      ? "border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+                      : "border-[var(--border-hairline)] bg-transparent text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <Shuffle className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{copy.workspace.banks.browser.shuffleToggle}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={bankQuizLaunchCount === 0}
+                  onClick={handleLaunchFilteredBankQuiz}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-medium tabular-nums transition-colors ${
+                    bankQuizLaunchCount === 0
+                      ? "bg-[var(--surface-subtle)] text-[var(--text-tertiary)] cursor-not-allowed"
+                      : "bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] active:scale-[0.985] cursor-pointer"
+                  }`}
+                >
+                  <Play
+                    className="h-3.5 w-3.5 fill-current rtl:rotate-180"
+                    strokeWidth={1.6}
+                  />
+                  <span>
+                    {copy.workspace.banks.browser.startQuizCta(
+                      bankQuizLaunchCount
+                    )}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1616,6 +2142,13 @@ export function BanksTab({
           ) : (
             <div className="surface-card rounded-2xl p-10 text-center text-[13.5px] text-[var(--text-secondary)]">
               {copy.workspace.banks.browser.noResults}
+            </div>
+          )}
+
+          {/* CSE014 Verified Coding Essays Section */}
+          {subject.id === "cse014" && (
+            <div id="cse014-coding-essays" className="scroll-mt-20 pt-4">
+              <CodingEssayCards />
             </div>
           )}
         </div>
