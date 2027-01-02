@@ -2225,11 +2225,9 @@ export function BanksTab({
                   </button>
                 ))}
 
-                <span
-                  aria-hidden="true"
-                  className="mx-1 hidden sm:inline-block h-4 w-px bg-[var(--border-hairline)]"
-                />
+              </div>
 
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {

@@ -775,9 +775,12 @@ export interface UiCopy {
         scopeBookmarked: string;
         cardCounter: (idx: number, total: number) => string;
         flipHint: string;
+        flipHintTouch: string;
         showOptions: string;
         clickToReveal: string;
+        tapToReveal: string;
         clickToFlipBack: string;
+        tapToFlipBack: string;
         verifiedAnswer: string;
         previous: string;
         next: string;
@@ -1628,9 +1631,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           scopeBookmarked: "Bookmarked",
           cardCounter: (idx, total) => `Card ${idx} of ${total}`,
           flipHint: "Press Space to flip",
+          flipHintTouch: "Tap card to flip",
           showOptions: "Show Options",
           clickToReveal: "Click card or press Space to reveal answer",
+          tapToReveal: "Tap card to reveal answer",
           clickToFlipBack: "Click card or press Space to flip back",
+          tapToFlipBack: "Tap card to flip back",
           verifiedAnswer: "Verified Answer",
           previous: "Previous",
           next: "Next",
@@ -2506,9 +2512,12 @@ export const UI_COPY: Record<UiLanguage, UiCopy> = {
           scopeBookmarked: "المحفوظة",
           cardCounter: (idx, total) => `بطاقة ${idx} من ${total}`,
           flipHint: "اضغط مسافة لقلب البطاقة",
+          flipHintTouch: "اضغط على البطاقة لقلبها",
           showOptions: "إظهار الاختيارات",
           clickToReveal: "اضغط البطاقة أو زر المسافة لإظهار الإجابة",
+          tapToReveal: "اضغط على البطاقة لإظهار الإجابة",
           clickToFlipBack: "اضغط البطاقة للعودة إلى السؤال",
+          tapToFlipBack: "اضغط على البطاقة للعودة إلى السؤال",
           verifiedAnswer: "الإجابة الصحيحة",
           previous: "السابق",
           next: "التالي",

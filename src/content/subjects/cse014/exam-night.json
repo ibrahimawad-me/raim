@@ -124,7 +124,7 @@
     {
       "title": "Template 1 · Right-Triangle & Number Patterns (Labs 6 & 9)",
       "titleAr": "قالب 1 · أنماط المثلث والنجوم والأرقام (معمل 6 و 9)",
-      "expression": "for (int i = 1; i <= 4; i++) { for (int j = 1; j <= i; j++) Console.Write(j + \" \"); Console.WriteLine(); }",
+      "expression": "for (int i = 1; i <= 4; i++)\n{\n    for (int j = 1; j <= i; j++)\n        Console.Write(j + \" \");\n    Console.WriteLine();\n}",
       "isCode": true,
       "note": "Swap `j` with `\"*\"` for star triangle (Lab 6 Ex. 4), `i` for repeated row numbers `1 / 2 2 / 3 3 3` (Lab 9 Ex. 4), or `count++` for sequential `1 / 2 3 / 4 5 6` (Lab 9 Ex. 5).",
       "noteAr": "بدّل `j` بـ `\"*\"` لمثلث النجوم، أو بـ `i` لتكرار رقم الصف `1 / 2 2 / 3 3 3`، أو بـ `count++` للأرقام المتسلسلة `1 / 2 3 / 4 5 6`."
@@ -132,7 +132,7 @@
     {
       "title": "Template 2 · Sentinel Loop (Stop on Zero or Negative — Lab 9 Ex. 2)",
       "titleAr": "قالب 2 · حلقة التوقف بشرط (Sentinel Loop — معمل 9)",
-      "expression": "int n; do { n = Convert.ToInt32(Console.ReadLine()); } while (n > 0);",
+      "expression": "int n;\ndo\n{\n    n = Convert.ToInt32(Console.ReadLine());\n} while (n > 0);",
       "isCode": true,
       "note": "Use `do-while` whenever you must prompt/read at least once before checking the stopping condition.",
       "noteAr": "استخدم `do-while` دايمًا لما تحتاج تقرأ قيمة من المستخدم مرة واحدة على الأقل قبل ما تختبر شرط التوقف."
@@ -140,7 +140,7 @@
     {
       "title": "Template 3 · 1D Array Input, Sum, Even Filter & Min/Max (Labs 7 & 8)",
       "titleAr": "قالب 3 · مجموع وأكبر وأصغر عنصر في مصفوفة أحادية (معمل 7 و 8)",
-      "expression": "int sum = 0, max = arr[0], min = arr[0]; foreach (int x in arr) { sum += x; if (x > max) max = x; if (x < min) min = x; }",
+      "expression": "int sum = 0, max = arr[0], min = arr[0];\nforeach (int x in arr)\n{\n    sum += x;\n    if (x > max) max = x;\n    if (x < min) min = x;\n}",
       "isCode": true,
       "note": "Always initialize `max` and `min` to `arr[0]` (NOT `0`, which breaks when all numbers are negative!). For descending sort: `Array.Sort(arr); Array.Reverse(arr);`.",
       "noteAr": "دايمًا ابدأ `max` و`min` بقيمة `arr[0]` (مش `0` عشان الكود ما يبوظش لو كل الأرقام سالبة!). وللترتيب التنازلي: `Array.Sort(arr); Array.Reverse(arr);`."
@@ -148,7 +148,7 @@
     {
       "title": "Template 4 · 2D Array Even/Odd Value & Row Averages (Lab 9 & Ch. 10)",
       "titleAr": "قالب 4 · متوسط كل صف في مصفوفة ثنائية الأبعاد (معمل 9 وفصل 10)",
-      "expression": "for (int r = 0; r < a.GetLength(0); r++) { float rowSum = 0; for (int c = 0; c < a.GetLength(1); c++) rowSum += a[r, c]; avgs[r] = rowSum / a.GetLength(1); }",
+      "expression": "for (int r = 0; r < a.GetLength(0); r++)\n{\n    float rowSum = 0;\n    for (int c = 0; c < a.GetLength(1); c++)\n        rowSum += a[r, c];\n    avgs[r] = rowSum / a.GetLength(1);\n}",
       "isCode": true,
       "note": "Reset `rowSum = 0` INSIDE the outer row loop (`r`), and use `a.GetLength(0)` for rows and `a.GetLength(1)` for columns.",
       "noteAr": "لازم تصفر `rowSum = 0` **جوه** اللوب الخارجية بتاعة الصفوف (`r`) مش براها، وتستخدم `a.GetLength(0)` للصفوف و`a.GetLength(1)` للأعمدة."
@@ -156,7 +156,7 @@
     {
       "title": "Template 5 · Reusable Methods, Default Params & Overloading (Lab 10)",
       "titleAr": "قالب 5 · الدوال وإعادة التحميل (Overloading — معمل 10)",
-      "expression": "static double Calc(double a, double b, char op) { switch (op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b != 0 ? a / b : 0; default: return 0; } }",
+      "expression": "static double Calc(double a, double b, char op)\n{\n    switch (op)\n    {\n        case '+': return a + b;\n        case '-': return a - b;\n        case '*': return a * b;\n        case '/': return b != 0 ? a / b : 0;\n        default:  return 0;\n    }\n}",
       "isCode": true,
       "note": "Overloading requires different parameter counts or types (`static int Add(int a, int b)` vs `static double Add(double a, double b)`).",
       "noteAr": "الـ **Method Overloading** بيشترط اختلاف عدد أو نوع الـ **Parameters** — تغيير نوع الإرجاع (`return type`) بس بيعمل خطأ ترجمة."
@@ -164,7 +164,7 @@
     {
       "title": "Template 6 · Chapter 9 Unsafe Pointer Array Sum & `stackalloc`",
       "titleAr": "قالب 6 · جمع مصفوفة بالمؤشرات (`fixed`) وحجز `stackalloc` (فصل 9)",
-      "expression": "unsafe static int PointerSum(int[] arr) { int sum = 0; fixed (int* p = arr) { for (int i = 0; i < arr.Length; i++) sum += *(p + i); } return sum; }",
+      "expression": "unsafe static int PointerSum(int[] arr)\n{\n    int sum = 0;\n    fixed (int* p = arr)\n    {\n        for (int i = 0; i < arr.Length; i++)\n            sum += *(p + i);\n    }\n    return sum;\n}",
       "isCode": true,
       "note": "For stack buffers: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (requires Unsafe code build flag).",
       "noteAr": "لحجز مصفوفة مؤقتة على الـ **Stack**: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (يتطلب تفعيل خيار **Unsafe Code**)."

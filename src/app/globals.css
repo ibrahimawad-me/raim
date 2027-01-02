@@ -630,7 +630,10 @@
 
 .flash-card {
   position: relative;
-  min-height: 290px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 280px;
+  height: auto;
   transform-style: preserve-3d;
   transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -640,18 +643,28 @@
 }
 
 .flash-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  min-height: 280px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 20px;
   background-color: var(--surface-elevated);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--glass-lip);
-  padding: 28px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .flash-face {
+    padding: 28px;
+  }
 }
 
 .flash-back {

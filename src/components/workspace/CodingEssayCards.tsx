@@ -53,10 +53,10 @@ function EssayCard({ essay }: { essay: CodingEssayItem }) {
               dir="ltr"
               className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums"
             >
-              Essay 0{essay.number}
+              Essay {String(essay.number).padStart(2, "0")}
             </span>
             <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-medium text-[var(--text-secondary)]">
-              {copy.workspace.banks.badges.doctor}
+              {isArUi ? essay.sourceRefAr : essay.sourceRef}
             </span>
             <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-medium text-[var(--text-tertiary)]">
               {copy.workspace.banks.browser.essayNoLinqTag}
@@ -241,11 +241,33 @@ function EssayCard({ essay }: { essay: CodingEssayItem }) {
 }
 
 export function CodingEssayCards() {
-  const { copy } = useRaim();
+  const { uiLang, copy } = useRaim();
+  const [sourceFilter, setSourceFilter] = useState<"all" | "doctor" | "labs">(
+    "all"
+  );
+
+  const doctorCount = CSE014_CODING_ESSAYS.filter(
+    (e) => e.sourceTag === "doctor"
+  ).length;
+  const labsCount = CSE014_CODING_ESSAYS.length - doctorCount;
+
+  const visibleEssays =
+    sourceFilter === "all"
+      ? CSE014_CODING_ESSAYS
+      : sourceFilter === "doctor"
+        ? CSE014_CODING_ESSAYS.filter((e) => e.sourceTag === "doctor")
+        : CSE014_CODING_ESSAYS.filter((e) => e.sourceTag !== "doctor");
+
+  const filterPillClass = (active: boolean) =>
+    `h-8 rounded-full border px-3 text-[12px] font-medium tabular-nums transition-colors active:scale-[0.985] cursor-pointer ${
+      active
+        ? "bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-fg,var(--accent))]"
+        : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+    }`;
 
   return (
     <section className="space-y-3.5 pt-2">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h3 className="text-[15.5px] font-semibold text-[var(--text-primary)] ltr:tracking-[-0.02em] rtl:tracking-normal">
             {copy.workspace.banks.browser.essaysHeading}
@@ -254,16 +276,49 @@ export function CodingEssayCards() {
             {copy.workspace.banks.browser.essaysSubtitle}
           </p>
         </div>
-        <span
-          dir="ltr"
-          className="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] tabular-nums"
-        >
-          {CSE014_CODING_ESSAYS.length} Essays
-        </span>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              sound.tick();
+              setSourceFilter("all");
+            }}
+            className={filterPillClass(sourceFilter === "all")}
+          >
+            {uiLang === "ar"
+              ? `الكل (${CSE014_CODING_ESSAYS.length})`
+              : `All (${CSE014_CODING_ESSAYS.length})`}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sound.tick();
+              setSourceFilter("doctor");
+            }}
+            className={filterPillClass(sourceFilter === "doctor")}
+          >
+            {uiLang === "ar"
+              ? `مسائل الدكتور (${doctorCount})`
+              : `Doctor's Bank (${doctorCount})`}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sound.tick();
+              setSourceFilter("labs");
+            }}
+            className={filterPillClass(sourceFilter === "labs")}
+          >
+            {uiLang === "ar"
+              ? `المعامل 5–10 والكتاب (${labsCount})`
+              : `Labs 5–10 & Book (${labsCount})`}
+          </button>
+        </div>
       </div>
 
       <div className="space-y-4">
-        {CSE014_CODING_ESSAYS.map((essay) => (
+        {visibleEssays.map((essay) => (
           <EssayCard key={essay.id} essay={essay} />
         ))}
       </div>

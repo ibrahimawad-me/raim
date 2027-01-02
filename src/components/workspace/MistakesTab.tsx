@@ -988,7 +988,7 @@ export function MistakesTab({
           SUB-VIEW 2: 3D FLASHCARDS
          =================================================================== */}
       {topView === "flashcards" && (
-        <div className="max-w-2xl mx-auto space-y-5">
+        <div className="max-w-2xl mx-auto pt-1 scroll-mt-24 space-y-5">
           {/* Scope Pills + Show Options Toggle */}
           <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1033,12 +1033,25 @@ export function MistakesTab({
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)]">
               <span className="text-[12.5px] text-[var(--text-secondary)] tabular-nums">
-                {activeCard
-                  ? `${copy.workspace.mistakes.flashcards.cardCounter(
-                      safeFcIdx + 1,
-                      flashcardDeck.length
-                    )} · ${copy.workspace.mistakes.flashcards.flipHint}`
-                  : copy.workspace.mistakes.flashcards.emptyScope}
+                {activeCard ? (
+                  <>
+                    <span>
+                      {copy.workspace.mistakes.flashcards.cardCounter(
+                        safeFcIdx + 1,
+                        flashcardDeck.length
+                      )}
+                    </span>
+                    <span aria-hidden="true"> · </span>
+                    <span className="sm:hidden">
+                      {copy.workspace.mistakes.flashcards.flipHintTouch}
+                    </span>
+                    <span className="hidden sm:inline">
+                      {copy.workspace.mistakes.flashcards.flipHint}
+                    </span>
+                  </>
+                ) : (
+                  copy.workspace.mistakes.flashcards.emptyScope
+                )}
               </span>
               <ToggleSwitch
                 id="fc-show-options"
@@ -1094,18 +1107,23 @@ export function MistakesTab({
                       </span>
                     </div>
 
-                    <div className="my-5 space-y-3">
-                      <p className="text-[17px] font-medium leading-[1.65] text-[var(--text-primary)]">
+                    <div className="my-4 sm:my-5 min-w-0 space-y-3">
+                      <p className="text-[16px] sm:text-[17px] font-medium leading-[1.65] text-[var(--text-primary)] break-words">
                         <RichText text={activeCard.question} />
                       </p>
                       {activeCard.code && (
-                        <CodeSnippetCard
-                          code={activeCard.code}
-                          subjectId={subject.id}
-                          subjectCode={subject.code}
-                          filename={`${activeCard.id}.cs`}
-                          compact
-                        />
+                        <div
+                          className="min-w-0 max-w-full overflow-x-auto"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <CodeSnippetCard
+                            code={activeCard.code}
+                            subjectId={subject.id}
+                            subjectCode={subject.code}
+                            filename={`${activeCard.id}.cs`}
+                            compact
+                          />
+                        </div>
                       )}
                       {fcShowOptions && (
                         <ul className="space-y-1.5 pt-1 text-[13px] text-[var(--text-secondary)]">
@@ -1117,7 +1135,7 @@ export function MistakesTab({
                               >
                                 {idx + 1}.
                               </span>
-                              <span>
+                              <span className="min-w-0 break-words">
                                 <RichText text={opt} />
                               </span>
                             </li>
@@ -1128,9 +1146,14 @@ export function MistakesTab({
 
                     <p
                       dir={uiLang === "ar" ? "rtl" : "ltr"}
-                      className="text-center text-[11.5px] text-[var(--text-tertiary)]"
+                      className="pt-2 text-center text-[11.5px] text-[var(--text-tertiary)]"
                     >
-                      {copy.workspace.mistakes.flashcards.clickToReveal}
+                      <span className="sm:hidden">
+                        {copy.workspace.mistakes.flashcards.tapToReveal}
+                      </span>
+                      <span className="hidden sm:inline">
+                        {copy.workspace.mistakes.flashcards.clickToReveal}
+                      </span>
                     </p>
                   </div>
 
@@ -1152,30 +1175,40 @@ export function MistakesTab({
                       </span>
                     </div>
 
-                    <div className="my-5 space-y-3">
-                      <p className="text-[18px] font-semibold leading-snug text-[var(--status-correct)]">
+                    <div className="my-4 sm:my-5 min-w-0 space-y-3">
+                      <p className="text-[17px] sm:text-[18px] font-semibold leading-snug text-[var(--status-correct)] break-words">
                         <RichText text={activeCard.correctAnswerText} />
                       </p>
-                      <QuestionExplanation
-                        question={activeCard}
-                        fallbackDir={contentDir}
-                        fallbackLang={subject.lang}
-                        constrainWidth={false}
-                      />
+                      <div
+                        className="min-w-0 max-w-full overflow-x-auto"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <QuestionExplanation
+                          question={activeCard}
+                          fallbackDir={contentDir}
+                          fallbackLang={subject.lang}
+                          constrainWidth={false}
+                        />
+                      </div>
                     </div>
 
                     <p
                       dir={uiLang === "ar" ? "rtl" : "ltr"}
-                      className="text-center text-[11.5px] text-[var(--text-tertiary)]"
+                      className="pt-2 text-center text-[11.5px] text-[var(--text-tertiary)]"
                     >
-                      {copy.workspace.mistakes.flashcards.clickToFlipBack}
+                      <span className="sm:hidden">
+                        {copy.workspace.mistakes.flashcards.tapToFlipBack}
+                      </span>
+                      <span className="hidden sm:inline">
+                        {copy.workspace.mistakes.flashcards.clickToFlipBack}
+                      </span>
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Navigation & Mastery Feedback Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"

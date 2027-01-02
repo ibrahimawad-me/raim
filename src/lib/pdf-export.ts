@@ -121,7 +121,7 @@ function formatInlineRichHtml(text: string): string {
         if (isAr) {
           return `<strong dir="rtl" style="font-family:${ARABIC_FONT};color:#111111;">${escapeHtml(inner)}</strong>`;
         }
-        return `<code dir="ltr" style="display:inline-block;padding:1px 5px;margin:0 1px;border-radius:4px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:0.88em;font-weight:500;color:#111111;">${escapeHtml(inner)}</code>`;
+        return `<code dir="ltr" style="display:inline;unicode-bidi:isolate;padding:1px 5px;margin:0 1px;border-radius:4px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:0.86em;font-weight:500;color:#111111;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;">${escapeHtml(inner)}</code>`;
       }
       if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
         const inner = part.slice(2, -2);
@@ -1354,12 +1354,12 @@ export async function exportExamNightPdf(
             const valDir =
               item.isNumeric || !(isArabicSheet && item.valueAr) ? "ltr" : dir;
             return `
-            <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
-              <div dir="${valDir}" style="display:inline-block;font-size:16px;font-weight:700;color:#111111;font-variant-numeric:tabular-nums;">
+            <div style="min-width:0;overflow:hidden;border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
+              <div dir="${valDir}" style="display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:16px;font-weight:700;color:#111111;font-variant-numeric:tabular-nums;">
                 ${escapeHtml(val)}
               </div>
-              <div style="margin-top:5px;font-size:12px;font-weight:600;color:#111111;">${formatInlineRichHtml(lbl)}</div>
-              ${note ? `<div style="margin-top:4px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;">${formatInlineRichHtml(note)}</div>` : ""}
+              <div style="margin-top:5px;font-size:12px;font-weight:600;color:#111111;overflow-wrap:anywhere;">${formatInlineRichHtml(lbl)}</div>
+              ${note ? `<div style="margin-top:4px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;overflow-wrap:anywhere;">${formatInlineRichHtml(note)}</div>` : ""}
             </div>
           `;
           })
@@ -1397,13 +1397,13 @@ export async function exportExamNightPdf(
           makeEntry(`
             <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;overflow:hidden;">
               <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));">
-                <div style="padding:12px 14px;border-${isArabicSheet ? "left" : "right"}:1px solid #d4d4d8;">
-                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${formatInlineRichHtml(leftLabel)}</div>
-                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;">${formatInlineRichHtml(leftDetail)}</div>
+                <div style="min-width:0;overflow:hidden;padding:12px 14px;border-${isArabicSheet ? "left" : "right"}:1px solid #d4d4d8;">
+                  <div style="font-size:12.5px;font-weight:700;color:#111111;overflow-wrap:anywhere;">${formatInlineRichHtml(leftLabel)}</div>
+                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;overflow-wrap:anywhere;">${formatInlineRichHtml(leftDetail)}</div>
                 </div>
-                <div style="padding:12px 14px;">
-                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${formatInlineRichHtml(rightLabel)}</div>
-                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;">${formatInlineRichHtml(rightDetail)}</div>
+                <div style="min-width:0;overflow:hidden;padding:12px 14px;">
+                  <div style="font-size:12.5px;font-weight:700;color:#111111;overflow-wrap:anywhere;">${formatInlineRichHtml(rightLabel)}</div>
+                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;overflow-wrap:anywhere;">${formatInlineRichHtml(rightDetail)}</div>
                 </div>
               </div>
               ${
@@ -1419,31 +1419,43 @@ export async function exportExamNightPdf(
 
     if (sheet.keyFormulasOrProofs.length > 0) {
       pushSectionTitle(copy.workspace.examNight.formulasTitle);
-      for (let i = 0; i < sheet.keyFormulasOrProofs.length; i += 2) {
-        const pair = sheet.keyFormulasOrProofs.slice(i, i + 2);
-        const cards = pair
-          .map((item) => {
-            const titleText =
-              isArabicSheet && item.titleAr ? item.titleAr : item.title;
-            const noteText =
-              isArabicSheet && item.noteAr ? item.noteAr : item.note;
-            const expr = item.isCode
-              ? `<pre dir="ltr" style="margin:7px 0 0 0;padding:8px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10.5px;line-height:1.55;color:#111111;white-space:pre-wrap;word-break:break-word;text-align:left;">${escapeHtml(item.expression)}</pre>`
-              : `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding:8px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-size:11.5px;font-weight:600;line-height:1.6;color:#111111;">${escapeHtml(item.expression)}</div>`;
-            return `
-              <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
-                <div style="font-size:12px;font-weight:700;color:#111111;">${formatInlineRichHtml(titleText)}</div>
-                ${expr}
-                ${noteText ? `<div style="margin-top:6px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;">${formatInlineRichHtml(noteText)}</div>` : ""}
-              </div>
-            `;
-          })
-          .join("");
-        entries.push(
-          makeEntry(
-            `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">${cards}</div>`
-          )
-        );
+      const renderFormulaCard = (item: ExamNightSheet["keyFormulasOrProofs"][number]) => {
+        const titleText =
+          isArabicSheet && item.titleAr ? item.titleAr : item.title;
+        const noteText =
+          isArabicSheet && item.noteAr ? item.noteAr : item.note;
+        const expr = item.isCode
+          ? `<pre dir="ltr" style="margin:7px 0 0 0;padding:10px 12px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10.5px;line-height:1.58;color:#111111;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;text-align:left;max-width:100%;overflow:hidden;">${escapeHtml(item.expression)}</pre>`
+          : `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding:8px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-size:11.5px;font-weight:600;line-height:1.6;color:#111111;overflow-wrap:anywhere;word-break:break-word;">${escapeHtml(item.expression)}</div>`;
+        return `
+          <div style="min-width:0;overflow:hidden;border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:700;color:#111111;overflow-wrap:anywhere;">${formatInlineRichHtml(titleText)}</div>
+            ${expr}
+            ${noteText ? `<div style="margin-top:6px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;overflow-wrap:anywhere;">${formatInlineRichHtml(noteText)}</div>` : ""}
+          </div>
+        `;
+      };
+
+      const hasCodeItems = sheet.keyFormulasOrProofs.some((f) => Boolean(f.isCode));
+      if (hasCodeItems) {
+        // Code-heavy Exam Night cards use a clean single-column layout so long C# lines never collide
+        for (const item of sheet.keyFormulasOrProofs) {
+          entries.push(
+            makeEntry(
+              `<div style="display:grid;grid-template-columns:1fr;gap:10px;">${renderFormulaCard(item)}</div>`
+            )
+          );
+        }
+      } else {
+        for (let i = 0; i < sheet.keyFormulasOrProofs.length; i += 2) {
+          const pair = sheet.keyFormulasOrProofs.slice(i, i + 2);
+          const cards = pair.map(renderFormulaCard).join("");
+          entries.push(
+            makeEntry(
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">${cards}</div>`
+            )
+          );
+        }
       }
     }
 
