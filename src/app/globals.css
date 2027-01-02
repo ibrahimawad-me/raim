@@ -283,19 +283,17 @@
   }
 }
 
-/* Optical 160ms Route & Tab Settle */
+/* Optical 160ms Route & Tab Settle (opacity-only so position:fixed descendants never trap inside a transform containing block) */
 .route-settle {
-  animation: raimRouteSettle 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: raimRouteSettle 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes raimRouteSettle {
   0% {
     opacity: 0.92;
-    transform: translateY(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

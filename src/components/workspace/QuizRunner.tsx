@@ -32,6 +32,7 @@ import { SpecularCard } from "@/components/ui/SpecularCard";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { RichText } from "@/components/workspace/RichText";
 import { useRaim } from "@/lib/providers";
 import { QuestionExplanation } from "@/components/workspace/QuestionExplanation";
@@ -1668,10 +1669,12 @@ export function QuizRunner({
       </div>
 
       {/* Mobile Thumb-First Bottom Action Bar (<768px): Prev · Explain · Next */}
-      <div
-        dir={uiLang === "ar" ? "rtl" : "ltr"}
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-dock-glass border-t border-[var(--border-hairline)] px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] no-print"
-      >
+      <ModalPortal lockScroll={false}>
+        <div
+          data-quiz-mobile-bar="true"
+          dir={uiLang === "ar" ? "rtl" : "ltr"}
+          className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-dock-glass border-t border-[var(--border-hairline)] px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] no-print"
+        >
         <div className="mx-auto max-w-[540px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <button
             type="button"
@@ -1750,95 +1753,100 @@ export function QuizRunner({
             </button>
           )}
         </div>
-      </div>
+        </div>
+      </ModalPortal>
 
       {/* Mobile Navigator Modal */}
       {mobileNavOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={copy.workspace.banks.runner.navigatorTitle}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs lg:hidden"
-          onClick={() => setMobileNavOpen(false)}
-        >
+        <ModalPortal>
           <div
-            className="w-full max-w-md rounded-2xl surface-card p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={copy.workspace.banks.runner.navigatorTitle}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/25 dark:bg-black/70 backdrop-blur-xs lg:hidden"
+            onClick={() => setMobileNavOpen(false)}
           >
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-[14px] font-semibold text-[var(--text-primary)]">
-                {copy.workspace.banks.runner.navigatorTitle}
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileNavOpen(false)}
-                aria-label={copy.workspace.banks.runner.closeNavigator}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
-              >
-                <X className="h-4 w-4" strokeWidth={1.6} />
-              </button>
+            <div
+              className="w-full max-w-md rounded-2xl surface-card p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                  {copy.workspace.banks.runner.navigatorTitle}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileNavOpen(false)}
+                  aria-label={copy.workspace.banks.runner.closeNavigator}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.6} />
+                </button>
+              </div>
+              {navigatorPanel}
             </div>
-            {navigatorPanel}
           </div>
-        </div>
+        </ModalPortal>
       )}
 
       {/* Confirm Finish Modal (when unanswered questions remain) */}
       {confirmFinishOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-finish-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs"
-          onClick={() => setConfirmFinishOpen(false)}
-        >
+        <ModalPortal>
           <div
-            className="w-full max-w-md rounded-2xl surface-card p-6 sm:p-7 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-finish-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 dark:bg-black/70 backdrop-blur-xs"
+            onClick={() => setConfirmFinishOpen(false)}
           >
-            <div className="flex items-center justify-between gap-3">
-              <h3
-                id="confirm-finish-title"
-                className="text-[17px] font-semibold text-[var(--text-primary)]"
-              >
-                {copy.workspace.banks.runner.confirmFinishTitle}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setConfirmFinishOpen(false)}
-                aria-label={copy.workspace.banks.runner.keepSolving}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
-              >
-                <X className="h-4 w-4" strokeWidth={1.6} />
-              </button>
-            </div>
+            <div
+              className="w-full max-w-md rounded-2xl surface-card p-6 sm:p-7 shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3
+                  id="confirm-finish-title"
+                  className="text-[17px] font-semibold text-[var(--text-primary)]"
+                >
+                  {copy.workspace.banks.runner.confirmFinishTitle}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setConfirmFinishOpen(false)}
+                  aria-label={copy.workspace.banks.runner.keepSolving}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.6} />
+                </button>
+              </div>
 
-            <p className="mt-3 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
-              {copy.workspace.banks.runner.confirmFinishBody(
-                answeredCount,
-                session.questions.length,
-                session.questions.length - answeredCount
-              )}
-            </p>
+              <p className="mt-3 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
+                {copy.workspace.banks.runner.confirmFinishBody(
+                  answeredCount,
+                  session.questions.length,
+                  session.questions.length - answeredCount
+                )}
+              </p>
 
-            <div className="mt-6 flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmFinishOpen(false)}
-                className="rounded-xl px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
-              >
-                {copy.workspace.banks.runner.keepSolving}
-              </button>
-              <button
-                type="button"
-                onClick={() => executeFinalize(false)}
-                className="rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
-              >
-                {copy.workspace.banks.runner.submitNow}
-              </button>
+              <div className="mt-6 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setConfirmFinishOpen(false)}
+                  className="rounded-xl px-4 py-2 text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+                >
+                  {copy.workspace.banks.runner.keepSolving}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => executeFinalize(false)}
+                  className="rounded-xl bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] px-4 py-2 text-[13px] font-medium text-[var(--btn-primary-fg)] transition-colors active:scale-[0.985] cursor-pointer"
+                >
+                  {copy.workspace.banks.runner.submitNow}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </ModalPortal>
       )}
 
       {/* Collapsible Formula & SI-Unit Drawer (peek mid-question without losing quiz state) */}

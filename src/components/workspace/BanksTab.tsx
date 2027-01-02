@@ -43,6 +43,7 @@ import { SmartSessionBanner } from "@/components/ui/SmartSessionBanner";
 import { ShareQuestionButton } from "@/components/ui/ShareQuestionButton";
 import { CodeSnippetCard } from "@/components/ui/CodeSnippetCard";
 import { FormulaDrawer } from "@/components/ui/FormulaDrawer";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { RichText } from "@/components/workspace/RichText";
 import {
   QuizRunner,
@@ -124,12 +125,14 @@ interface BanksTabProps {
     lectureId: string;
     nonce: number;
   } | null;
+  onQuizActiveChange?: (active: boolean) => void;
 }
 
 export function BanksTab({
   bundle,
   smartLaunchNonce = 0,
   lectureDrillRequest = null,
+  onQuizActiveChange,
 }: BanksTabProps) {
   const { subject, lectures, questions } = bundle;
   const router = useRouter();
@@ -170,6 +173,13 @@ export function BanksTab({
   const [activeSession, setActiveSession] = useState<ActiveQuizSession | null>(
     null
   );
+
+  useEffect(() => {
+    onQuizActiveChange?.(Boolean(activeSession));
+    return () => {
+      onQuizActiveChange?.(false);
+    };
+  }, [activeSession, onQuizActiveChange]);
   const [completedResult, setCompletedResult] = useState<{
     record: AttemptHistoryRecord;
     sourceSession?: ActiveQuizSession;
@@ -1751,13 +1761,14 @@ export function BanksTab({
 
           {/* Mobile (<768px) Filter Bottom-Sheet Drawer */}
           {mobileFilterOpen && (
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label={uiLang === "ar" ? "فلاتر بنك الأسئلة" : "Question Bank Filters"}
-              className="md:hidden fixed inset-0 z-50 flex items-end bg-black/45 dark:bg-black/70 backdrop-blur-xs no-print"
-              onClick={() => setMobileFilterOpen(false)}
-            >
+            <ModalPortal>
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={uiLang === "ar" ? "فلاتر بنك الأسئلة" : "Question Bank Filters"}
+                className="md:hidden fixed inset-0 z-50 flex items-end bg-black/25 dark:bg-black/70 backdrop-blur-xs no-print"
+                onClick={() => setMobileFilterOpen(false)}
+              >
               <div
                 className="w-full max-h-[85dvh] rounded-t-[24px] bg-[var(--surface-elevated)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
@@ -2062,7 +2073,8 @@ export function BanksTab({
                   </button>
                 </div>
               </div>
-            </div>
+              </div>
+            </ModalPortal>
           )}
 
           {/* Desktop (md+) Search & Filters Panel */}

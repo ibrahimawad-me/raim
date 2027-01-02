@@ -29,6 +29,7 @@ import { useRaim } from "@/lib/providers";
 import { sound } from "@/lib/sound";
 import { SpecularCard } from "@/components/ui/SpecularCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { ModalPortal } from "@/components/ui/ModalPortal";
 import { LearnTab } from "@/components/workspace/LearnTab";
 import { BanksTab } from "@/components/workspace/BanksTab";
 import { MistakesTab } from "@/components/workspace/MistakesTab";
@@ -112,13 +113,27 @@ export function SubjectWorkspaceClient({
   }, [setFocusMode]);
 
   const bundle = useMemo(() => getSubjectContent(subjectId), [subjectId]);
-  const liveSubjects = useMemo(
-    () =>
-      getSubjectsForTrack(selectedTrack).filter(
-        (s) => isSubjectOpen(s.status) && !s.comingSoon
-      ),
-    [selectedTrack]
-  );
+  const liveSubjects = useMemo(() => {
+    const list = getSubjectsForTrack(selectedTrack).filter(
+      (s) => isSubjectOpen(s.status) && !s.comingSoon
+    );
+    return [...list].sort((a, b) => {
+      const aDone = now
+        ? isExamFinished(a, selectedTrack, now)
+        : a.status === "completed";
+      const bDone = now
+        ? isExamFinished(b, selectedTrack, now)
+        : b.status === "completed";
+      if (aDone !== bDone) return aDone ? 1 : -1;
+      const aTs =
+        Date.parse(getSubjectExamDate(a, selectedTrack) ?? "") ||
+        Number.POSITIVE_INFINITY;
+      const bTs =
+        Date.parse(getSubjectExamDate(b, selectedTrack) ?? "") ||
+        Number.POSITIVE_INFINITY;
+      return aDone ? bTs - aTs : aTs - bTs;
+    });
+  }, [selectedTrack, now]);
 
   const availableTabs = useMemo<WorkspaceTab[]>(() => {
     if (!bundle) return [];
@@ -183,6 +198,7 @@ export function SubjectWorkspaceClient({
     initialLessonId
   );
   const [smartLaunchNonce, setSmartLaunchNonce] = useState(0);
+  const [isQuizActive, setIsQuizActive] = useState(false);
   const [lectureDrillRequest, setLectureDrillRequest] = useState<{
     lectureId: string;
     nonce: number;
@@ -646,6 +662,7 @@ export function SubjectWorkspaceClient({
                 bundle={bundle}
                 smartLaunchNonce={smartLaunchNonce}
                 lectureDrillRequest={lectureDrillRequest}
+                onQuizActiveChange={setIsQuizActive}
               />
             )}
 
@@ -668,11 +685,12 @@ export function SubjectWorkspaceClient({
       )}
 
       {/* Translucent Mobile Course Floating Bottom Bar (<768px Thumb Zone) */}
-      {isOpen && !focusMode && (
-        <nav
-          aria-label="Course navigation"
-          className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-[420px] no-print"
-        >
+      {isOpen && !focusMode && !isQuizActive && (
+        <ModalPortal lockScroll={false}>
+          <nav
+            aria-label="Course navigation"
+            className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 mx-auto max-w-[420px] no-print"
+          >
           <div
             className={`ios-dock-glass rounded-[22px] p-1.5 grid gap-1 text-center ${
               subject.hasCompiler ? "grid-cols-4" : "grid-cols-3"
@@ -746,7 +764,8 @@ export function SubjectWorkspaceClient({
               </Link>
             )}
           </div>
-        </nav>
+          </nav>
+        </ModalPortal>
       )}
 
       {/* Deep-Link Shared Question Preview Modal (?q=<questionId>) */}

@@ -1872,7 +1872,7 @@ export function LearnTab({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
               {/* Progressive EN | مصري Lesson Toggle (ONLY shown when lesson has Masri content) */}
               {hasMasriContent && (
                 <div
