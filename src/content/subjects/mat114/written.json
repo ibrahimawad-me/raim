@@ -62,5 +62,1420 @@
     ],
     "finalAnswer": "Local max at `(0, 0)`; local min at `(10, -500)`; inflection point at `(5, -250)`.",
     "finalAnswerAr": "**Local Max** عند `(0, 0)` · **Local Min** عند `(10, -500)` · نقطة الانقلاب (**Inflection Point**) عند `(5, -250)`."
+  },
+  {
+    "id": "mat114-tut01-ineq-linear",
+    "lectureId": "mat114-lec-1",
+    "number": 3,
+    "title": "Linear & Compound Inequalities (Q1–Q4)",
+    "titleAr": "حل المتباينات الخطية والمركبة (س1–س4)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slides 3–6 · Q1–Q4",
+    "sourceRefAr": "توتوريال 1–2 · شرائح 3–6 · س1–س4",
+    "prompt": "Solve each inequality and write the solution set in interval notation: (1) `3x + 2 < 8`, (2) `3 - 2x < 7`, (3) `1 ≤ 2 - 3x < 6`, (4) `-2 < 2x - 3 ≤ 5`.",
+    "promptAr": "حل كل متباينة (**Inequality**) واكتب مجموعة الحل على صورة فترة (**Interval Notation**): (1) `3x + 2 < 8`، (2) `3 - 2x < 7`، (3) `1 ≤ 2 - 3x < 6`، (4) `-2 < 2x - 3 ≤ 5`.",
+    "solutionStepsEn": [
+      "Q1: `3x + 2 < 8` → subtract `2`: `3x < 6` → divide by `+3`: `x < 2`, so `x ∈ (-∞, 2)`.",
+      "Q2: `3 - 2x < 7` → subtract `3`: `-2x < 4` → divide by `-2` (flip the inequality sign!): `x > -2`, so `x ∈ (-2, ∞)`.",
+      "Q3: `1 ≤ 2 - 3x < 6` → subtract `2` from all three parts: `-1 ≤ -3x < 4` → divide by `-3` (flip BOTH inequality signs!): `1/3 ≥ x > -4/3`, i.e., `-4/3 < x ≤ 1/3` → `x ∈ (-4/3, 1/3]`.",
+      "Q4: `-2 < 2x - 3 ≤ 5` → add `3` to all three parts: `1 < 2x ≤ 8` → divide by `+2`: `1/2 < x ≤ 4` → `x ∈ (1/2, 4]`."
+    ],
+    "solutionStepsAr": [
+      "س1: `3x + 2 < 8` ← نطرح `2` تبقى `3x < 6` ← نقسم على `+3` تطلع `x < 2` يعني `x ∈ (-∞, 2)`.",
+      "س2: `3 - 2x < 7` ← نطرح `3` تبقى `-2x < 4` ← نقسم على `-2` (وما تنساش تقلب علامة المتباينة!) تطلع `x > -2` يعني `x ∈ (-2, ∞)`.",
+      "س3: `1 ≤ 2 - 3x < 6` ← نطرح `2` من الأطراف الثلاثة: `-1 ≤ -3x < 4` ← نقسم على `-3` ونقلب العلامتين: `1/3 ≥ x > -4/3` يعني `-4/3 < x ≤ 1/3` ← `x ∈ (-4/3, 1/3]`.",
+      "س4: `-2 < 2x - 3 ≤ 5` ← نجمع `3` على الأطراف الثلاثة: `1 < 2x ≤ 8` ← نقسم على `+2`: `1/2 < x ≤ 4` ← `x ∈ (1/2, 4]`."
+    ],
+    "finalAnswer": "(1) `(-∞, 2)` · (2) `(-2, ∞)` · (3) `(-4/3, 1/3]` · (4) `(1/2, 4]`.",
+    "finalAnswerAr": "(1) `(-∞, 2)` · (2) `(-2, ∞)` · (3) `(-4/3, 1/3]` · (4) `(1/2, 4]`."
+  },
+  {
+    "id": "mat114-tut01-ineq-rat-quad",
+    "lectureId": "mat114-lec-1",
+    "number": 4,
+    "title": "Rational & Quadratic Inequalities via Sign Charts (Q5–Q8)",
+    "titleAr": "المتباينات الكسرية والتربيعية باستخدام خط الإشارات (س5–س8)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slides 7–10 · Q5–Q8",
+    "sourceRefAr": "توتوريال 1–2 · شرائح 7–10 · س5–س8",
+    "prompt": "Solve each inequality using a sign chart: (5) `(x + 2)/(x - 4) ≥ 0`, (6) `(2x + 1)/(x + 2) < 0`, (7) `x² + 2x - 3 ≥ 0`, (8) `x² - 5x - 6 < 0`.",
+    "promptAr": "حل كل متباينة باستخدام خط الإشارات (**Sign Chart**): (5) `(x + 2)/(x - 4) ≥ 0`، (6) `(2x + 1)/(x + 2) < 0`، (7) `x² + 2x - 3 ≥ 0`، (8) `x² - 5x - 6 < 0`.",
+    "solutionStepsEn": [
+      "Q5: Critical points of `(x + 2)/(x - 4)` are `x = -2` (numerator zero, included) and `x = 4` (denominator zero, ALWAYS excluded). Sign chart on `(-∞, -2)`, `(-2, 4)`, `(4, ∞)` gives `+`, `-`, `+` → `(-∞, -2] ∪ (4, ∞)`.",
+      "Q6: Critical points of `(2x + 1)/(x + 2)` are `x = -2` and `x = -1/2` (strict `< 0`, both excluded). Sign chart on `(-∞, -2)`, `(-2, -1/2)`, `(-1/2, ∞)` gives `+`, `-`, `+` → `(-2, -1/2)`.",
+      "Q7: Factor `x² + 2x - 3 = (x + 3)(x - 1) ≥ 0`. Roots are `-3` and `1` (included). Sign chart gives `+`, `-`, `+` → `(-∞, -3] ∪ [1, ∞)`.",
+      "Q8: Factor `x² - 5x - 6 = (x + 1)(x - 6) < 0`. Roots are `-1` and `6` (excluded). Expression is negative strictly between the roots → `(-1, 6)`."
+    ],
+    "solutionStepsAr": [
+      "س5: أصفار البسط والمقام هي `x = -2` (مغلق عشان `≥`) و`x = 4` (مفتوح دايمًا لأنه صفر مقام!). الإشارات على الفترات `(-∞, -2)` و`(-2, 4)` و`(4, ∞)` هي `+` ثم `-` ثم `+` ← الحل `(-∞, -2] ∪ (4, ∞)`.",
+      "س6: أصفار `(2x + 1)/(x + 2)` هي `-2` و`-1/2` (الاتنين مفتوحين عشان `<`). الكسر بيكون سالب بين النقطتين فقط ← `(-2, -1/2)`.",
+      "س7: نحلّل `x² + 2x - 3 = (x + 3)(x - 1) ≥ 0`. الجذور `-3` و`1`، والإشارة موجبة برّه الجذرين ← `(-∞, -3] ∪ [1, ∞)`.",
+      "س8: نحلّل `x² - 5x - 6 = (x + 1)(x - 6) < 0`. الجذور `-1` و`6`، والإشارة سالبة بين الجذرين فقط ← `(-1, 6)`."
+    ],
+    "finalAnswer": "(5) `(-∞, -2] ∪ (4, ∞)` · (6) `(-2, -1/2)` · (7) `(-∞, -3] ∪ [1, ∞)` · (8) `(-1, 6)`.",
+    "finalAnswerAr": "(5) `(-∞, -2] ∪ (4, ∞)` · (6) `(-2, -1/2)` · (7) `(-∞, -3] ∪ [1, ∞)` · (8) `(-1, 6)`."
+  },
+  {
+    "id": "mat114-tut01-ineq-abs",
+    "lectureId": "mat114-lec-1",
+    "number": 5,
+    "title": "Absolute Value Inequalities (Q9–Q10)",
+    "titleAr": "متباينات القيمة المطلقة (س9–س10)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slides 11–12 · Q9–Q10",
+    "sourceRefAr": "توتوريال 1–2 · شرائح 11–12 · س9–س10",
+    "prompt": "Solve each absolute value inequality: (9) `|x + 5| < 2`, (10) `|2x + 1| < 4`.",
+    "promptAr": "حل متباينات القيمة المطلقة (**Absolute Value Inequalities**): (9) `|x + 5| < 2`، (10) `|2x + 1| < 4`.",
+    "solutionStepsEn": [
+      "Recall the rule for `a > 0`: `|u| < a` is equivalent to `-a < u < a`.",
+      "Q9: `|x + 5| < 2` ⟺ `-2 < x + 5 < 2` → subtract `5` from all parts: `-7 < x < -3` → `(-7, -3)`.",
+      "Q10: `|2x + 1| < 4` ⟺ `-4 < 2x + 1 < 4` → subtract `1`: `-5 < 2x < 3` → divide by `2`: `-5/2 < x < 3/2` → `(-5/2, 3/2)`."
+    ],
+    "solutionStepsAr": [
+      "القاعدة الأساسية لما `a > 0`: `|u| < a` تتفك لمتباينة محصورة `-a < u < a`.",
+      "س9: `|x + 5| < 2` ⟺ `-2 < x + 5 < 2` ← نطرح `5` من الثلاث أطراف: `-7 < x < -3` ← `(-7, -3)`.",
+      "س10: `|2x + 1| < 4` ⟺ `-4 < 2x + 1 < 4` ← نطرح `1`: `-5 < 2x < 3` ← نقسم على `2`: `-5/2 < x < 3/2` ← `(-5/2, 3/2)`."
+    ],
+    "finalAnswer": "(9) `(-7, -3)` · (10) `(-5/2, 3/2)`.",
+    "finalAnswerAr": "(9) `(-7, -3)` · (10) `(-5/2, 3/2)`."
+  },
+  {
+    "id": "mat114-tut02-two-points",
+    "lectureId": "mat114-lec-2",
+    "number": 6,
+    "title": "Distance, Slope & Line Equation Between Two Points (Q15–Q18)",
+    "titleAr": "المسافة والميل ومعادلة الخط المستقيم بين نقطتين (س15–س18)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slide 14 · Q15–Q18",
+    "sourceRefAr": "توتوريال 1–2 · شريحة 14 · س15–س18",
+    "prompt": "For each pair of points, find (a) the distance between the points, (b) the slope of the line through them, and (c) an equation of the line: (15) `(1, 2), (3, 6)`; (16) `(1, -2), (-1, -3)`; (17) `(0.3, -1.4), (-1.1, -0.4)`; (18) `(1.2, 2.1), (3.1, 2.4)`.",
+    "promptAr": "لكل زوج من النقاط، أوجد (a) المسافة (**Distance**)، (b) الميل (**Slope**)، و(c) معادلة الخط المستقيم (**Equation of the Line**): (15) `(1, 2), (3, 6)`؛ (16) `(1, -2), (-1, -3)`؛ (17) `(0.3, -1.4), (-1.1, -0.4)`؛ (18) `(1.2, 2.1), (3.1, 2.4)`.",
+    "solutionStepsEn": [
+      "Formulas: `d = √((x₂ - x₁)² + (y₂ - y₁)²)`, `m = (y₂ - y₁)/(x₂ - x₁)`, and `y = m(x - x₁) + y₁`.",
+      "Q15 `(1, 2), (3, 6)`: `d = √((3 - 1)² + (6 - 2)²) = √(4 + 16) = √20 = 2√5`; `m = (6 - 2)/(3 - 1) = 2`; `y = 2(x - 1) + 2 = 2x`.",
+      "Q16 `(1, -2), (-1, -3)`: `d = √((-1 - 1)² + (-3 - (-2))²) = √(4 + 1) = √5`; `m = (-1)/(-2) = 1/2`; `y = (1/2)(x - 1) - 2 = (1/2)x - 5/2`.",
+      "Q17 `(0.3, -1.4), (-1.1, -0.4)`: `Δx = -1.4`, `Δy = 1.0`, so `d = √(1.96 + 1) = √2.96 ≈ 1.720`; `m = 1.0/(-1.4) = -5/7`; `y = (-5/7)(x - 0.3) - 1.4 = (-5/7)x - 83/70`.",
+      "Q18 `(1.2, 2.1), (3.1, 2.4)`: `Δx = 1.9`, `Δy = 0.3`, so `d = √(3.61 + 0.09) = √3.70 ≈ 1.924`; `m = 0.3/1.9 = 3/19`; `y = (3/19)(x - 1.2) + 2.1 = (3/19)x + 363/190`."
+    ],
+    "solutionStepsAr": [
+      "القوانين: `d = √((x₂ - x₁)² + (y₂ - y₁)²)`, والميل `m = (y₂ - y₁)/(x₂ - x₁)`, والمعادلة `y = m(x - x₁) + y₁`.",
+      "س15 `(1, 2), (3, 6)`: `d = √(4 + 16) = √20 = 2√5`؛ الميل `m = 4/2 = 2`؛ المعادلة `y = 2(x - 1) + 2 = 2x`.",
+      "س16 `(1, -2), (-1, -3)`: `d = √((-2)² + (-1)²) = √5`؛ الميل `m = (-1)/(-2) = 1/2`؛ المعادلة `y = (1/2)(x - 1) - 2 = (1/2)x - 5/2`.",
+      "س17 `(0.3, -1.4), (-1.1, -0.4)`: `Δx = -1.4` و`Δy = 1.0` ← `d = √(1.96 + 1) = √2.96 ≈ 1.720`؛ الميل `m = -10/14 = -5/7`؛ المعادلة `y = (-5/7)(x - 0.3) - 1.4 = (-5/7)x - 83/70`.",
+      "س18 `(1.2, 2.1), (3.1, 2.4)`: `Δx = 1.9` و`Δy = 0.3` ← `d = √(3.61 + 0.09) = √3.70 ≈ 1.924`؛ الميل `m = 3/19`؛ المعادلة `y = (3/19)(x - 1.2) + 2.1 = (3/19)x + 363/190`."
+    ],
+    "finalAnswer": "(15) `d = 2√5, m = 2, y = 2x` · (16) `d = √5, m = 1/2, y = (1/2)x - 5/2` · (17) `d = √2.96, m = -5/7, y = (-5/7)x - 83/70` · (18) `d = √3.7, m = 3/19, y = (3/19)x + 363/190`.",
+    "finalAnswerAr": "(15) `d = 2√5, m = 2, y = 2x` · (16) `d = √5, m = 1/2, y = (1/2)x - 5/2` · (17) `d = √2.96, m = -5/7, y = (-5/7)x - 83/70` · (18) `d = √3.7, m = 3/19, y = (3/19)x + 363/190`."
+  },
+  {
+    "id": "mat114-tut02-slope-point",
+    "lectureId": "mat114-lec-2",
+    "number": 7,
+    "title": "Line Equation & Second Point from Slope m and Point P (Q19–Q22)",
+    "titleAr": "إيجاد نقطة ثانية ومعادلة الخط من الميل ونقطة (س19–س22)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slides 15–16 · Q19–Q22",
+    "sourceRefAr": "توتوريال 1–2 · شرائح 15–16 · س19–س22",
+    "prompt": "Find a second point on the line with slope `m` and point `P`, sketch the line, and find its equation: (19) `m = 2, P = (1, 3)`; (20) `m = 0, P = (-1, 1)`; (21) `m = 1.2, P = (2.3, 1.1)`; (22) `m = -1/4, P = (-2, 1)`.",
+    "promptAr": "أوجد نقطة ثانية على الخط بمعلومية الميل `m` والنقطة `P`، ثم ارسمه وأوجد معادلته: (19) `m = 2, P = (1, 3)`؛ (20) `m = 0, P = (-1, 1)`؛ (21) `m = 1.2, P = (2.3, 1.1)`؛ (22) `m = -1/4, P = (-2, 1)`.",
+    "solutionStepsEn": [
+      "Use point-slope form `y = m(x - x₀) + y₀`; any second point follows by stepping `(x₀ + Δx, y₀ + m·Δx)` or plugging in any convenient `x`.",
+      "Q19 (`m = 2, P = (1, 3)`): `y = 2(x - 1) + 3 = 2x + 1`. Setting `x = 0` gives `P₂ = (0, 1)` (also `(2, 5)`).",
+      "Q20 (`m = 0, P = (-1, 1)`): `y = 0(x + 1) + 1 = 1` (horizontal line). Any second point has `y = 1`, e.g., `P₂ = (0, 1)`.",
+      "Q21 (`m = 1.2, P = (2.3, 1.1)`): `y = 1.2(x - 2.3) + 1.1 = 1.2x - 1.66`. Stepping `Δx = 1` gives `P₂ = (3.3, 2.3)`.",
+      "Q22 (`m = -1/4, P = (-2, 1)`): `y = -(1/4)(x + 2) + 1 = -(1/4)x + 1/2`. Stepping `Δx = 4` gives `P₂ = (2, 0)`."
+    ],
+    "solutionStepsAr": [
+      "بنستخدم صيغة الميل ونقطة (**Point-Slope Form**): `y = m(x - x₀) + y₀`، وعشان تجيب نقطة تانية عوّض بأي `x` سهلة (أو زوّد `Δx` وزوّد على `y` بمقدار `m·Δx`).",
+      "س19 (`m = 2, P = (1, 3)`): `y = 2(x - 1) + 3 = 2x + 1`، وبالتعويض `x = 0` نحصل على `P₂ = (0, 1)`.",
+      "س20 (`m = 0, P = (-1, 1)`): خط أفقي معادلته `y = 1`، وأي نقطة تانية عليه زي `P₂ = (0, 1)`.",
+      "س21 (`m = 1.2, P = (2.3, 1.1)`): `y = 1.2(x - 2.3) + 1.1 = 1.2x - 1.66`، ولما نزوّد `x` بمقدار `1` تبقى `P₂ = (3.3, 2.3)`.",
+      "س22 (`m = -1/4, P = (-2, 1)`): `y = -(1/4)(x + 2) + 1 = -(1/4)x + 1/2`، وعند `x = 2` تطلع `P₂ = (2, 0)`."
+    ],
+    "finalAnswer": "(19) `y = 2x + 1`, `P₂ = (0, 1)` · (20) `y = 1`, `P₂ = (0, 1)` · (21) `y = 1.2x - 1.66`, `P₂ = (3.3, 2.3)` · (22) `y = -(1/4)x + 1/2`, `P₂ = (2, 0)`.",
+    "finalAnswerAr": "(19) `y = 2x + 1`, `P₂ = (0, 1)` · (20) `y = 1`, `P₂ = (0, 1)` · (21) `y = 1.2x - 1.66`, `P₂ = (3.3, 2.3)` · (22) `y = -(1/4)x + 1/2`, `P₂ = (2, 0)`."
+  },
+  {
+    "id": "mat114-tut02-par-perp",
+    "lectureId": "mat114-lec-2",
+    "number": 8,
+    "title": "Parallel & Perpendicular Lines Through a Given Point (Q29–Q32)",
+    "titleAr": "معادلتا الموازي والعمودي لخط معلوم من نقطة (س29–س32)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 01–02 · Slide 18 · Q29–Q32",
+    "sourceRefAr": "توتوريال 1–2 · شريحة 18 · س29–س32",
+    "prompt": "Find an equation of the line through the given point that is (a) parallel to and (b) perpendicular to the given line: (29) `y = 2(x + 1) - 2` at `(2, 1)`; (30) `y = 3(x - 2) + 1` at `(0, 3)`; (31) `y = 2x + 1` at `(3, 1)`; (32) `y = 1` at `(0, -1)`.",
+    "promptAr": "أوجد معادلة الخط المار بالنقطة المعطاة ويكون (a) موازيًا (**Parallel**) و(b) عموديًا (**Perpendicular**) على الخط المعطى: (29) `y = 2(x + 1) - 2` عند `(2, 1)`؛ (30) `y = 3(x - 2) + 1` عند `(0, 3)`؛ (31) `y = 2x + 1` عند `(3, 1)`؛ (32) `y = 1` عند `(0, -1)`.",
+    "solutionStepsEn": [
+      "Parallel lines share the same slope `m_∥ = m`; perpendicular lines have negative reciprocal slope `m_⊥ = -1/m` (except horizontal `y = c` ⊥ vertical `x = c`).",
+      "Q29 (`m = 2`, point `(2, 1)`): (a) parallel `y = 2(x - 2) + 1 = 2x - 3`; (b) perpendicular `m_⊥ = -1/2` → `y = -(1/2)(x - 2) + 1 = -(1/2)x + 2`.",
+      "Q30 (`m = 3`, point `(0, 3)`): (a) parallel `y = 3x + 3`; (b) perpendicular `m_⊥ = -1/3` → `y = -(1/3)x + 3`.",
+      "Q31 (`m = 2`, point `(3, 1)`): (a) parallel `y = 2(x - 3) + 1 = 2x - 5`; (b) perpendicular `m_⊥ = -1/2` → `y = -(1/2)(x - 3) + 1 = -(1/2)x + 5/2`.",
+      "Q32 (`y = 1` is horizontal with `m = 0`, point `(0, -1)`): (a) parallel horizontal line is `y = -1`; (b) perpendicular vertical line through `x = 0` is `x = 0` (the y-axis)."
+    ],
+    "solutionStepsAr": [
+      "الخط الموازي بياخد نفس الميل `m_∥ = m`، والعمودي بياخد السالب المقلوب `m_⊥ = -1/m` (ما عدا الأفقي `y = c` فعموديه رأسي `x = c`).",
+      "س29 (`m = 2` عند `(2, 1)`): (a) الموازي `y = 2(x - 2) + 1 = 2x - 3`؛ (b) العمودي (`m_⊥ = -1/2`): `y = -(1/2)(x - 2) + 1 = -(1/2)x + 2`.",
+      "س30 (`m = 3` عند `(0, 3)`): (a) الموازي `y = 3x + 3`؛ (b) العمودي (`m_⊥ = -1/3`): `y = -(1/3)x + 3`.",
+      "س31 (`m = 2` عند `(3, 1)`): (a) الموازي `y = 2(x - 3) + 1 = 2x - 5`؛ (b) العمودي (`m_⊥ = -1/2`): `y = -(1/2)(x - 3) + 1 = -(1/2)x + 5/2`.",
+      "س32 (`y = 1` خط أفقي ميله `0` عند `(0, -1)`): (a) الموازي الأفقي هو `y = -1`؛ (b) العمودي الرأسي اللي بيمر بـ `x = 0` هو `x = 0` (محور الصادات — سؤال امتحان شهير!)."
+    ],
+    "finalAnswer": "(29) `y = 2x - 3` / `y = -(1/2)x + 2` · (30) `y = 3x + 3` / `y = -(1/3)x + 3` · (31) `y = 2x - 5` / `y = -(1/2)x + 5/2` · (32) `y = -1` / `x = 0`.",
+    "finalAnswerAr": "(29) `y = 2x - 3` و `y = -(1/2)x + 2` · (30) `y = 3x + 3` و `y = -(1/3)x + 3` · (31) `y = 2x - 5` و `y = -(1/2)x + 5/2` · (32) `y = -1` و `x = 0`."
+  },
+  {
+    "id": "mat114-tut03-domains",
+    "lectureId": "mat114-lec-3",
+    "number": 9,
+    "title": "Finding Domains of Radical & Rational Functions",
+    "titleAr": "إيجاد مجال الدوال الجذرية والكسرية",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 03 · Slides 3–8",
+    "sourceRefAr": "توتوريال 3 · شرائح 3–8",
+    "prompt": "Find the domain `D_f` of each function: (1) `f(x) = √(x + 2)`, (2) `f(x) = 4 / (x² - 1)`, (3) `f(x) = √(x² - x - 6) / (x - 5)`, (4) `f(x) = √(x² - 4) / √(9 - x²)`, (5) `f(x) = 4x / (x² + 2x - 6)`.",
+    "promptAr": "أوجد المجال (**Domain**) لكل دالة: (1) `f(x) = √(x + 2)`، (2) `f(x) = 4 / (x² - 1)`، (3) `f(x) = √(x² - x - 6) / (x - 5)`، (4) `f(x) = √(x² - 4) / √(9 - x²)`، (5) `f(x) = 4x / (x² + 2x - 6)`.",
+    "solutionStepsEn": [
+      "(1) Even root requires `x + 2 ≥ 0` → `x ≥ -2` → `D_f = [-2, ∞)`.",
+      "(2) Exclude denominator zeros: `x² - 1 = 0` → `x = ±1` → `D_f = ℝ - {-1, 1}`.",
+      "(3) Numerator root requires `x² - x - 6 = (x - 3)(x + 2) ≥ 0`, giving `(-∞, -2] ∪ [3, ∞)`. Denominator requires `x ≠ 5`. Removing `5` yields `D_f = (-∞, -2] ∪ [3, 5) ∪ (5, ∞)`.",
+      "(4) Numerator requires `x² - 4 ≥ 0` (`x ≤ -2` or `x ≥ 2`); denominator root requires strictly `9 - x² > 0` (`-3 < x < 3`). Intersecting both gives `D_f = (-3, -2] ∪ [2, 3)`.",
+      "(5) Set denominator `x² + 2x - 6 = 0`. By quadratic formula: `x = (-2 ± √(4 + 24))/2 = (-2 ± 2√7)/2 = -1 ± √7`. Thus `D_f = ℝ - {-1 - √7, -1 + √7}`."
+    ],
+    "solutionStepsAr": [
+      "(1) اللي تحت الجذر التربيعي لازم `≥ 0`: `x + 2 ≥ 0` ← `x ≥ -2` ← `D_f = [-2, ∞)`.",
+      "(2) نستبعد أصفار المقام: `x² - 1 = 0` ← `x = ±1` ← `D_f = ℝ - {-1, 1}`.",
+      "(3) البسط عايز `x² - x - 6 = (x - 3)(x + 2) ≥ 0` يعني `(-∞, -2] ∪ [3, ∞)`، والمقام يمنع `x = 5` ← نشيل `5` تبقى `D_f = (-∞, -2] ∪ [3, 5) ∪ (5, ∞)`.",
+      "(4) جذر البسط: `x² - 4 ≥ 0` (`x ≤ -2` أو `x ≥ 2`)؛ وجذر المقام لازم أكبر قطعًا من الصفر: `9 - x² > 0` (`-3 < x < 3`). التقاطع = `D_f = (-3, -2] ∪ [2, 3)`.",
+      "(5) أصفار المقام بالقانون العام: `x = (-2 ± √(4 + 24))/2 = -1 ± √7` ← `D_f = ℝ - {-1 - √7, -1 + √7}`."
+    ],
+    "finalAnswer": "(1) `[-2, ∞)` · (2) `ℝ - {±1}` · (3) `(-∞, -2] ∪ [3, 5) ∪ (5, ∞)` · (4) `(-3, -2] ∪ [2, 3)` · (5) `ℝ - {-1 ± √7}`.",
+    "finalAnswerAr": "(1) `[-2, ∞)` · (2) `ℝ - {±1}` · (3) `(-∞, -2] ∪ [3, 5) ∪ (5, ∞)` · (4) `(-3, -2] ∪ [2, 3)` · (5) `ℝ - {-1 ± √7}`."
+  },
+  {
+    "id": "mat114-tut03-intercepts",
+    "lectureId": "mat114-lec-3",
+    "number": 10,
+    "title": "Finding x- and y-Intercepts of Polynomial Functions",
+    "titleAr": "إيجاد نقاط التقاطع مع المحاور (Intercepts)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 03 · Slides 9–11",
+    "sourceRefAr": "توتوريال 3 · شرائح 9–11",
+    "prompt": "Find all x-intercepts and y-intercepts of each function: (1) `y = x² - 2x - 8`, (2) `y = x² + 4x + 4`, (3) `y = x³ - 8`.",
+    "promptAr": "أوجد جميع نقاط التقاطع مع المحاور (**x-intercepts** و**y-intercept**) لكل دالة: (1) `y = x² - 2x - 8`، (2) `y = x² + 4x + 4`، (3) `y = x³ - 8`.",
+    "solutionStepsEn": [
+      "Rule: y-intercept sets `x = 0`; x-intercepts set `y = 0`.",
+      "(1) `y = x² - 2x - 8`: at `x = 0`, `y = -8` → `(0, -8)`. For `y = 0`: `(x - 4)(x + 2) = 0` → `x = 4` or `x = -2` → `(4, 0), (-2, 0)`.",
+      "(2) `y = x² + 4x + 4`: at `x = 0`, `y = 4` → `(0, 4)`. For `y = 0`: `(x + 2)² = 0` → `x = -2` → `(-2, 0)` (tangent vertex).",
+      "(3) `y = x³ - 8`: at `x = 0`, `y = -8` → `(0, -8)`. For `y = 0`: `(x - 2)(x² + 2x + 4) = 0`; the quadratic has discriminant `Δ = 4 - 16 = -12 < 0` (no real roots), so only real x-intercept is `(2, 0)`."
+    ],
+    "solutionStepsAr": [
+      "لإيجاد **y-intercept** حط `x = 0`، ولإيجاد **x-intercepts** حط `y = 0`.",
+      "(1) `y = x² - 2x - 8`: عند `x = 0` تطلع `(0, -8)`. وعند `y = 0` نحلّل `(x - 4)(x + 2) = 0` ← `(4, 0)` و`(-2, 0)`.",
+      "(2) `y = x² + 4x + 4`: عند `x = 0` تطلع `(0, 4)`. وعند `y = 0`: `(x + 2)² = 0` ← نقطة تماس واحدة `(-2, 0)`.",
+      "(3) `y = x³ - 8`: عند `x = 0` تطلع `(0, -8)`. وعند `y = 0`: `(x - 2)(x² + 2x + 4) = 0` — القوس التربيعي مميّزه سالب (`4 - 16 < 0`) فملوش حلول حقيقية، إذًا التقاطع الحقيقي الوحيد `(2, 0)`."
+    ],
+    "finalAnswer": "(1) y-int `(0, -8)`, x-int `(4, 0), (-2, 0)` · (2) y-int `(0, 4)`, x-int `(-2, 0)` · (3) y-int `(0, -8)`, x-int `(2, 0)`.",
+    "finalAnswerAr": "(1) `(0, -8)` و`(4, 0), (-2, 0)` · (2) `(0, 4)` و`(-2, 0)` · (3) `(0, -8)` و`(2, 0)`."
+  },
+  {
+    "id": "mat114-tut03-zeros",
+    "lectureId": "mat114-lec-3",
+    "number": 11,
+    "title": "Finding All Zeros of Polynomial Functions by Factoring",
+    "titleAr": "إيجاد جميع أصفار كثيرات الحدود بالتحليل",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 03 · Slides 12–13",
+    "sourceRefAr": "توتوريال 3 · شرائح 12–13",
+    "prompt": "Factor or use the quadratic formula to find all zeros of: (a) `f(x) = x² - 4x + 3`, (b) `f(x) = x³ - 3x² + 2x`.",
+    "promptAr": "استخدم التحليل (**Factoring**) أو القانون العام لإيجاد جميع أصفار (**Zeros**) الدالتين: (a) `f(x) = x² - 4x + 3`، (b) `f(x) = x³ - 3x² + 2x`.",
+    "solutionStepsEn": [
+      "(a) Set `x² - 4x + 3 = 0` → factor as `(x - 3)(x - 1) = 0` → `x = 1` or `x = 3`.",
+      "(b) Factor out common `x` first: `x(x² - 3x + 2) = 0` → factor the quadratic: `x(x - 1)(x - 2) = 0` → `x ∈ {0, 1, 2}`."
+    ],
+    "solutionStepsAr": [
+      "(a) نساوي بالصفر ونحلّل: `x² - 4x + 3 = (x - 3)(x - 1) = 0` ← الأصفار `x = 1` و`x = 3`.",
+      "(b) نسحب `x` عامل مشترك أولًا: `x(x² - 3x + 2) = x(x - 1)(x - 2) = 0` ← الأصفار `x ∈ {0, 1, 2}`."
+    ],
+    "finalAnswer": "(a) `x ∈ {1, 3}` · (b) `x ∈ {0, 1, 2}`.",
+    "finalAnswerAr": "(a) `x ∈ {1, 3}` · (b) `x ∈ {0, 1, 2}`."
+  },
+  {
+    "id": "mat114-tut03-intersection",
+    "lectureId": "mat114-lec-3",
+    "number": 12,
+    "title": "Points of Intersection Between a Parabola and a Line",
+    "titleAr": "نقاط تقاطع قطع مكافئ مع خط مستقيم",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 03 · Slide 14",
+    "sourceRefAr": "توتوريال 3 · شريحة 14",
+    "prompt": "Find all points of intersection between the function `f(x) = x² + 2x + 3` and the line `y = x + 5`.",
+    "promptAr": "أوجد جميع نقاط التقاطع (**Points of Intersection**) بين الدالة `f(x) = x² + 2x + 3` والخط المستقيم `y = x + 5`.",
+    "solutionStepsEn": [
+      "Equate the two y-expressions: `x² + 2x + 3 = x + 5`.",
+      "Move all terms to one side: `x² + x - 2 = 0`.",
+      "Factor: `(x - 1)(x + 2) = 0` → `x = 1` or `x = -2`.",
+      "Substitute each `x` into `y = x + 5` to get the full coordinates: at `x = 1`, `y = 6` → `(1, 6)`; at `x = -2`, `y = 3` → `(-2, 3)`."
+    ],
+    "solutionStepsAr": [
+      "نساوي الدالتين ببعض: `x² + 2x + 3 = x + 5`.",
+      "ننقل كله لطرف واحد: `x² + x - 2 = 0`.",
+      "نحلّل: `(x - 1)(x + 2) = 0` ← إما `x = 1` أو `x = -2`.",
+      "نعوّض في معادلة الخط السهلة `y = x + 5` عشان نجيب الـ `y`: عند `x = 1` تطلع `(1, 6)`، وعند `x = -2` تطلع `(-2, 3)`."
+    ],
+    "finalAnswer": "`(1, 6)` and `(-2, 3)`.",
+    "finalAnswerAr": "نقطتا التقاطع هما `(1, 6)` و`(-2, 3)`."
+  },
+  {
+    "id": "mat114-tut03-vlt",
+    "lectureId": "mat114-lec-3",
+    "number": 13,
+    "title": "Vertical Line Test on Three Given Curves",
+    "titleAr": "اختبار الخط الرأسي (Vertical Line Test) لثلاثة منحنيات",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 03 · Slide 15",
+    "sourceRefAr": "توتوريال 3 · شريحة 15",
+    "prompt": "Use the **Vertical Line Test** to determine whether each of the three curves (Left, Middle, Right) shown in the figure is the graph of a function `y = f(x)`.",
+    "promptAr": "استخدم اختبار الخط الرأسي (**Vertical Line Test**) لتحديد ما إذا كان كل منحنى من المنحنيات الثلاثة (اليسار، الوسط، اليمين) يمثّل دالة `y = f(x)` أم لا.",
+    "imageUrl": "/images/mat114/tut03-vlt.png",
+    "imageAlt": "Three curves for the Vertical Line Test: a cubic-like curve (left), a self-intersecting loop curve (middle), and a bulging arch extending slightly left of x=0 (right).",
+    "solutionStepsEn": [
+      "**Vertical Line Test:** A curve represents a function `y = f(x)` if and only if NO vertical line intersects the curve more than once.",
+      "Left curve (cubic shape): Every vertical line crosses the curve at most once → **YES, it is a function**.",
+      "Middle curve (loop around the y-axis between `y ≈ 2.7` and `y = 4`): A vertical line slightly left or right of `x = 0` intersects the curve in 3 points (and `x = 0` hits twice) → **NO, not a function**.",
+      "Right curve (arch bulging slightly left of `x = 0`): A vertical line just to the left of the y-axis (e.g., `x = -0.1`) intersects the curve in 2 points → **NO, not a function**."
+    ],
+    "solutionStepsAr": [
+      "قاعدة **Vertical Line Test**: المنحنى يكون دالة لو ومفيش أي خط رأسي يقطعه في أكتر من نقطة واحدة.",
+      "المنحنى اليسار (شكل تكعيبي): أي خط رأسي بيقطعه في نقطة واحدة بس ← **نعم، دالة**.",
+      "المنحنى الأوسط (فيه حلقة/عقدة عند محور الصادات): خط رأسي قريب من `x = 0` بيقطعه في 3 نقاط (وعند `x = 0` في نقطتين) ← **لا، ليس دالة**.",
+      "المنحنى اليمين (بيخرج سنة شمال محور الصادات): خط رأسي عند `x = -0.1` بيقطعه في نقطتين ← **لا، ليس دالة** (فخ كلاسيكي!)."
+    ],
+    "finalAnswer": "Left: **Function (Yes)** · Middle: **Not a function (No)** · Right: **Not a function (No)**.",
+    "finalAnswerAr": "اليسار: **دالة (نعم)** · الوسط: **ليس دالة (لا)** · اليمين: **ليس دالة (لا)**."
+  },
+  {
+    "id": "mat114-tut04-verify-inv",
+    "lectureId": "mat114-lec-4",
+    "number": 14,
+    "title": "Verifying Inverse Pairs via Composition (Q1–Q4)",
+    "titleAr": "إثبات أن الدالتين عكسيتان بالتركيب f(g(x)) = g(f(x)) = x (س1–س4)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 04 · Slides 2–5 · Q1–Q4",
+    "sourceRefAr": "توتوريال 4 · شرائح 2–5 · س1–س4",
+    "prompt": "Show that `f(g(x)) = x` and `g(f(x)) = x` for all `x` in their domains: (1) `f(x) = x⁵`, `g(x) = x^(1/5)`; (2) `f(x) = 4x³`, `g(x) = ((1/4)x)^(1/3)`; (3) `f(x) = 2x³ + 1`, `g(x) = ∛((x - 1)/2)`; (4) `f(x) = 1/(x + 2)`, `g(x) = (1 - 2x)/x` (`x ≠ 0, -2`).",
+    "promptAr": "أثبت أن `f(g(x)) = x` و`g(f(x)) = x`: (1) `f(x) = x⁵`, `g(x) = x^(1/5)`؛ (2) `f(x) = 4x³`, `g(x) = ((1/4)x)^(1/3)`؛ (3) `f(x) = 2x³ + 1`, `g(x) = ∛((x - 1)/2)`؛ (4) `f(x) = 1/(x + 2)`, `g(x) = (1 - 2x)/x` (`x ≠ 0, -2`).",
+    "solutionStepsEn": [
+      "Q1: `f(g(x)) = (x^(1/5))⁵ = x` and `g(f(x)) = (x⁵)^(1/5) = x`.",
+      "Q2: `f(g(x)) = 4(((1/4)x)^(1/3))³ = 4((1/4)x) = x`; `g(f(x)) = ((1/4)(4x³))^(1/3) = (x³)^(1/3) = x`.",
+      "Q3: `f(g(x)) = 2(∛((x - 1)/2))³ + 1 = 2((x - 1)/2) + 1 = (x - 1) + 1 = x`; `g(f(x)) = ∛(((2x³ + 1) - 1)/2) = ∛(2x³/2) = ∛(x³) = x`.",
+      "Q4: `f(g(x)) = 1 / ((1 - 2x)/x + 2)`. Multiply numerator & denominator by `x`: `x / (1 - 2x + 2x) = x / 1 = x`.",
+      "Q4 reverse: `g(f(x)) = (1 - 2/(x + 2)) / (1/(x + 2))`. Multiply top & bottom by `(x + 2)`: `(x + 2) - 2 = x`."
+    ],
+    "solutionStepsAr": [
+      "س1: `f(g(x)) = (x^(1/5))⁵ = x` و`g(f(x)) = (x⁵)^(1/5) = x`.",
+      "س2: `f(g(x)) = 4(((1/4)x)^(1/3))³ = 4·(1/4)x = x`، و`g(f(x)) = ((1/4)(4x³))^(1/3) = (x³)^(1/3) = x`.",
+      "س3: `f(g(x)) = 2((x - 1)/2) + 1 = x - 1 + 1 = x`، و`g(f(x)) = ∛((2x³ + 1 - 1)/2) = ∛(x³) = x`.",
+      "س4: `f(g(x)) = 1 / ((1 - 2x)/x + 2)` — نضرب البسط والمقام في `x`: تبقى `x / (1 - 2x + 2x) = x`.",
+      "تكملة س4: `g(f(x)) = (1 - 2/(x + 2)) / (1/(x + 2))` — نضرب البسط والمقام في `(x + 2)`: تبقى `(x + 2) - 2 = x`."
+    ],
+    "finalAnswer": "All four pairs satisfy `f(g(x)) = g(f(x)) = x`, so each pair consists of exact inverse functions.",
+    "finalAnswerAr": "الأزواج الأربعة كلها تحقق `f(g(x)) = g(f(x)) = x`، إذًا كل زوج يمثّل دالة ودالتها العكسية."
+  },
+  {
+    "id": "mat114-tut04-find-inv",
+    "lectureId": "mat114-lec-4",
+    "number": 15,
+    "title": "One-to-One Check & Finding Inverses of Odd-Power Polynomials (Q5–Q8)",
+    "titleAr": "اختبار الأحادية (One-to-One) وإيجاد الدالة العكسية (س5–س8)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 04 · Slides 6–9 · Q5–Q8",
+    "sourceRefAr": "توتوريال 4 · شرائح 6–9 · س5–س8",
+    "prompt": "Determine whether each function is one-to-one; if so, find its inverse `f⁻¹(x)` and describe how to graph both: (5) `f(x) = x³ - 2`, (6) `f(x) = x³ + 4`, (7) `f(x) = x⁵ - 1`, (8) `f(x) = x⁵ + 4`.",
+    "promptAr": "حدّد ما إذا كانت كل دالة أحادية (**One-to-One**) أم لا، وإن كانت كذلك فأوجد الدالة العكسية `f⁻¹(x)` مع وصف الرسم: (5) `f(x) = x³ - 2`، (6) `f(x) = x³ + 4`، (7) `f(x) = x⁵ - 1`، (8) `f(x) = x⁵ + 4`.",
+    "solutionStepsEn": [
+      "All four functions have strictly increasing odd powers (`x³` or `x⁵` shifted vertically), so every horizontal line crosses their graph once → ALL four are **one-to-one** and invertible.",
+      "Q5: `y = x³ - 2` → `x³ = y + 2` → `x = ∛(y + 2)` → `f⁻¹(x) = ∛(x + 2)`.",
+      "Q6: `y = x³ + 4` → `x³ = y - 4` → `x = ∛(y - 4)` → `f⁻¹(x) = ∛(x - 4)`.",
+      "Q7: `y = x⁵ - 1` → `x⁵ = y + 1` → `x = (y + 1)^(1/5)` → `f⁻¹(x) = (x + 1)^(1/5)`.",
+      "Q8: `y = x⁵ + 4` → `x⁵ = y - 4` → `x = (y - 4)^(1/5)` → `f⁻¹(x) = (x - 4)^(1/5)`.",
+      "Graphing rule: for every function, reflect its curve across the diagonal line `y = x` (swap `(a, b)` on `f` to `(b, a)` on `f⁻¹`)."
+    ],
+    "solutionStepsAr": [
+      "الأربع دوال أُس فردي (`x³` أو `x⁵`) متزايدة دائمًا فبتنجح في **Horizontal Line Test** ← الأربعة **One-to-One** وليهم دالة عكسية.",
+      "س5: `y = x³ - 2` ← `x = ∛(y + 2)` ← نبدّل المتغيرات: `f⁻¹(x) = ∛(x + 2)`.",
+      "س6: `y = x³ + 4` ← `x = ∛(y - 4)` ← `f⁻¹(x) = ∛(x - 4)`.",
+      "س7: `y = x⁵ - 1` ← `x = (y + 1)^(1/5)` ← `f⁻¹(x) = (x + 1)^(1/5)`.",
+      "س8: `y = x⁵ + 4` ← `x = (y - 4)^(1/5)` ← `f⁻¹(x) = (x - 4)^(1/5)`.",
+      "في الرسم: نعكس منحنى `f(x)` حول المستقيم `y = x` (كل نقطة `(a, b)` تبقى `(b, a)`)."
+    ],
+    "finalAnswer": "All 1-to-1: (5) `∛(x + 2)` · (6) `∛(x - 4)` · (7) `(x + 1)^(1/5)` · (8) `(x - 4)^(1/5)`.",
+    "finalAnswerAr": "كلها **One-to-One**: (5) `∛(x + 2)` · (6) `∛(x - 4)` · (7) `(x + 1)^(1/5)` · (8) `(x - 4)^(1/5)`."
+  },
+  {
+    "id": "mat114-tut04-not-1to1",
+    "lectureId": "mat114-lec-4",
+    "number": 16,
+    "title": "Non-Invertible Even Function Counterexample: f(x) = x⁴ + 2 (Q9)",
+    "titleAr": "مثال دالة زوجية ليس لها معكوس: f(x) = x⁴ + 2 (س9)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 04 · Slide 10 · Q9",
+    "sourceRefAr": "توتوريال 4 · شريحة 10 · س9",
+    "prompt": "Determine whether `f(x) = x⁴ + 2` has an inverse function (is one-to-one) on `ℝ`. Justify your answer.",
+    "promptAr": "حدّد ما إذا كانت الدالة `f(x) = x⁴ + 2` لها دالة عكسية (**Inverse**) على `ℝ` أم لا مع التعليل.",
+    "solutionStepsEn": [
+      "Check symmetry: `f(-x) = (-x)⁴ + 2 = x⁴ + 2 = f(x)`, so `f` is an **even function**.",
+      "Provide an explicit counterexample: `f(-2) = (-2)⁴ + 2 = 18` and `f(2) = 2⁴ + 2 = 18` (also `f(-1) = f(1) = 3`).",
+      "Because two distinct inputs (`x = -2` and `x = 2`) yield the same output (`18`), `f` fails the Horizontal Line Test and is **not one-to-one**.",
+      "Therefore, `f(x) = x⁴ + 2` has **no inverse function** on `ℝ` (unless its domain is restricted, e.g., to `x ≥ 0`)."
+    ],
+    "solutionStepsAr": [
+      "نختبر الزوجية: `f(-x) = (-x)⁴ + 2 = f(x)` ← إذًا `f` دالة زوجية (**Even Function**).",
+      "مثال مضاد مباشر من الجدول: `f(-2) = 18` و`f(2) = 18` (وكذلك `f(-1) = f(1) = 3`).",
+      "بما إن قيمتين مختلفتين لـ `x` أعطوا نفس الـ `y` ← تفشل في **Horizontal Line Test** وليست **One-to-One**.",
+      "وبالتالي ليس لها دالة عكسية على `ℝ` (إلا لو قيدنا المجال مثلاً لـ `x ≥ 0`)."
+    ],
+    "finalAnswer": "Not one-to-one (even function: `f(-2) = f(2) = 18`), so `f` has **no inverse** on `ℝ`.",
+    "finalAnswerAr": "ليست **One-to-One** (دالة زوجية: `f(-2) = f(2) = 18`) ← **ليس لها دالة عكسية** على `ℝ`."
+  },
+  {
+    "id": "mat114-tut04-graph-inv",
+    "lectureId": "mat114-lec-4",
+    "number": 17,
+    "title": "Graphing Inverse Functions by Reflecting Across y = x",
+    "titleAr": "رسم الدالة العكسية بالانعكاس حول y = x من المنحنى",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 04 · Slide 11",
+    "sourceRefAr": "توتوريال 4 · شريحة 11",
+    "prompt": "Use each of the three given blue graphs `y = f(x)` in the figure to sketch the graph of its inverse function `y = f⁻¹(x)` (reflecting key points across the green line `y = x`).",
+    "promptAr": "استخدم المنحنيات الزرقاء الثلاثة `y = f(x)` في الشكل لرسم منحنى الدالة العكسية `y = f⁻¹(x)` لكل منها (بانعكاس النقاط حول المستقيم الأخضر `y = x`).",
+    "imageUrl": "/images/mat114/tut04-inverse-graphs.png",
+    "imageAlt": "Three inverse reflection graphs showing original blue curves y=f(x), green diagonal y=x, and reflected inverse curves in yellow/red.",
+    "solutionStepsEn": [
+      "Method: Pick 3–4 clear coordinates `(x, y)` on the blue curve `f`, swap them to `(y, x)` for `f⁻¹`, and connect smoothly (also swap horizontal ↔ vertical asymptotes!).",
+      "Left graph: `f` passes near `(-4, 1)`, `(-2, 1.3)`, `(0, 1.9)`, `(2, 4.2)` with horizontal asymptote `y = 1`. Swapping gives `f⁻¹` passing through `(1, -4)`, `(1.3, -2)`, `(1.9, 0)`, `(4.2, 2)` with **vertical asymptote** `x = 1` (yellow curve).",
+      "Middle graph: `f` is a decreasing exponential-like curve passing through `(0, 1)` and crossing `y = x` near `(0.7, 0.7)` with HA `y = 0` (`x → ∞`). Reflecting gives a decreasing log-like curve through `(1, 0)` crossing `y = x` at the same point `(0.7, 0.7)` with VA `x = 0` (red curve).",
+      "Right graph: `f` decreases along `x < 0` with VA `x = 0` (`y → -∞`) and crosses `y = x` near `(-0.6, -0.6)`. Reflecting swaps the VA `x = 0` into HA `y = 0` (`x → -∞`) and passes through the same fixed point `(-0.6, -0.6)` curving downward as `x` grows (red curve)."
+    ],
+    "solutionStepsAr": [
+      "الطريقة المضمونة: خد 3–4 نقط واضحة `(x, y)` على المنحنى الأزرق وبدّل إحداثياتها لـ `(y, x)`، وكمان بدّل أي خط تقارب أفقي (`y = c`) بخط تقارب رأسي (`x = c`) والعكس.",
+      "الشكل اليسار: النقط `(-4, 1), (-2, 1.3), (0, 1.9), (2, 4.2)` بتتقلب لـ `(1, -4), (1.3, -2), (1.9, 0), (4.2, 2)` وخط التقارب الأفقي `y = 1` بيتحول لرأسي `x = 1` (المنحنى الأصفر).",
+      "الشكل الأوسط: `f` بتمر بـ `(0, 1)` وليها **HA** عند `y = 0` ← انعكاسها بيمر بـ `(1, 0)` ويقطعها على `y = x` عند `(0.7, 0.7)` وليه **VA** عند `x = 0` (المنحنى الأحمر).",
+      "الشكل اليمين: `f` ليها **VA** عند `x = 0` ← انعكاسها بيبقى ليه **HA** عند `y = 0` على الشمال ويتقاطع معاها عند `(-0.6, -0.6)` وينزل لتحت على اليمين (المنحنى الأحمر)."
+    ],
+    "finalAnswer": "Reflect every `(x, y)` to `(y, x)` across `y = x`: Left swaps HA `y = 1` → VA `x = 1`; Middle swaps HA `y = 0` → VA `x = 0`; Right swaps VA `x = 0` → HA `y = 0`.",
+    "finalAnswerAr": "نعكس كل `(x, y)` إلى `(y, x)` حول `y = x`: اليسار يحوّل `y = 1` إلى `x = 1`؛ الوسط يحوّل `y = 0` إلى `x = 0`؛ اليمين يحوّل `x = 0` إلى `y = 0`."
+  },
+  {
+    "id": "mat114-tut05-q1-angles",
+    "lectureId": "mat114-lec-5",
+    "number": 18,
+    "title": "Radian/Degree Conversion & Exact Unit-Circle Trig Values (Q1)",
+    "titleAr": "التحويل بين الراديان والدرجات وحساب cos و sin من دائرة الوحدة (س1)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 05 · Slide 2 · Q1",
+    "sourceRefAr": "توتوريال 5 · شريحة 2 · س1",
+    "prompt": "Convert each angle `θ` between radians and degrees, then find exact values of `cos(θ)` and `sin(θ)`: `π`, `120°`, `60°`, `π/2`, `3π/2`, `360°`, `π/4`, `135°`, `270°`, `π/6`.",
+    "promptAr": "حوّل كل زاوية `θ` من راديان لدرجات والعكس، ثم أوجد القيم الدقيقة لـ `cos(θ)` و`sin(θ)`: `π`, `120°`, `60°`, `π/2`, `3π/2`, `360°`, `π/4`, `135°`, `270°`, `π/6`.",
+    "solutionStepsEn": [
+      "Conversion formulas: `rad = deg × (π/180°)` and `deg = rad × (180°/π)`.",
+      "`π = 180°`: `cos = -1`, `sin = 0` · `120° = 2π/3`: `cos = -1/2`, `sin = √3/2`.",
+      "`60° = π/3`: `cos = 1/2`, `sin = √3/2` · `π/2 = 90°`: `cos = 0`, `sin = 1`.",
+      "`3π/2 = 270°`: `cos = 0`, `sin = -1` · `360° = 2π`: `cos = 1`, `sin = 0`.",
+      "`π/4 = 45°`: `cos = √2/2`, `sin = √2/2` · `135° = 3π/4`: `cos = -√2/2`, `sin = √2/2`.",
+      "`270° = 3π/2`: `cos = 0`, `sin = -1` · `π/6 = 30°`: `cos = √3/2`, `sin = 1/2`."
+    ],
+    "solutionStepsAr": [
+      "للتحويل: للراديان نضرب في `π/180°`، وللدرجات نضرب في `180°/π`.",
+      "`π = 180°`: `(cos, sin) = (-1, 0)` · `120° = 2π/3`: `(-1/2, √3/2)`.",
+      "`60° = π/3`: `(1/2, √3/2)` · `π/2 = 90°`: `(0, 1)`.",
+      "`3π/2 = 270°`: `(0, -1)` · `360° = 2π`: `(1, 0)`.",
+      "`π/4 = 45°`: `(√2/2, √2/2)` · `135° = 3π/4`: `(-√2/2, √2/2)`.",
+      "`270° = 3π/2`: `(0, -1)` · `π/6 = 30°`: `(√3/2, 1/2)`."
+    ],
+    "finalAnswer": "`π (180°): (-1,0)` · `120° (2π/3): (-1/2,√3/2)` · `60° (π/3): (1/2,√3/2)` · `π/2 (90°): (0,1)` · `3π/2 (270°): (0,-1)` · `360° (2π): (1,0)` · `π/4 (45°): (√2/2,√2/2)` · `135° (3π/4): (-√2/2,√2/2)` · `π/6 (30°): (√3/2,1/2)`.",
+    "finalAnswerAr": "`π (180°): (-1,0)` · `120° (2π/3): (-1/2,√3/2)` · `60° (π/3): (1/2,√3/2)` · `π/2 (90°): (0,1)` · `3π/2 (270°): (0,-1)` · `360° (2π): (1,0)` · `π/4 (45°): (√2/2,√2/2)` · `135° (3π/4): (-√2/2,√2/2)` · `π/6 (30°): (√3/2,1/2)`."
+  },
+  {
+    "id": "mat114-tut05-q2-trig-eq",
+    "lectureId": "mat114-lec-5",
+    "number": 19,
+    "title": "Solving Trigonometric Equations on Specified Intervals (Q2)",
+    "titleAr": "حل المعادلات المثلثية على فترات محددة (س2)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 05 · Slide 3 · Q2 (a–d)",
+    "sourceRefAr": "توتوريال 5 · شريحة 3 · س2 (a–d)",
+    "prompt": "Find all solutions (if any) on the specified interval: (a) `2 cos(x) - 1 = 0`, `x ∈ [0, π]`; (b) `2 sin(x) - √3 = 0`, `x ∈ [0, π/2]`; (c) `sin²(x) + sin(x) = 0`, `x ∈ [0, 3π/2]`; (d) `3 sec(x) = 1`, `x ∈ [0, 2π]`.",
+    "promptAr": "أوجد جميع حلول المعادلات المثلثية التالية (إن وُجدت) في الفترة المحددة: (a) `2 cos(x) - 1 = 0` على `[0, π]`؛ (b) `2 sin(x) - √3 = 0` على `[0, π/2]`؛ (c) `sin²(x) + sin(x) = 0` على `[0, 3π/2]`؛ (d) `3 sec(x) = 1` على `[0, 2π]`.",
+    "solutionStepsEn": [
+      "(a) `cos(x) = 1/2` gives `x = π/3` (QI) or `5π/3` (QIV). Since `5π/3 ∉ [0, π]`, keep only `x = π/3`.",
+      "(b) `sin(x) = √3/2` gives `x = π/3` (QI) or `2π/3` (QII). Since `2π/3 ∉ [0, π/2]`, keep only `x = π/3`.",
+      "(c) Factor: `sin(x)(sin(x) + 1) = 0` → `sin(x) = 0` (`x = 0, π`) or `sin(x) = -1` (`x = 3π/2`). All three lie in `[0, 3π/2]` → `x ∈ {0, π, 3π/2}`.",
+      "(d) `3/cos(x) = 1` → `cos(x) = 3`. Because `-1 ≤ cos(x) ≤ 1`, there is **no solution** (`x ∈ ∅`)."
+    ],
+    "solutionStepsAr": [
+      "(a) `cos(x) = 1/2` ← الزوايا `π/3` و`5π/3`، لكن `5π/3` برّه `[0, π]` فتُرفض ← الحل `x = π/3` فقط.",
+      "(b) `sin(x) = √3/2` ← الزوايا `π/3` و`2π/3`، لكن `2π/3` برّه `[0, π/2]` ← الحل `x = π/3` فقط.",
+      "(c) نسحب عامل مشترك: `sin(x)(sin(x) + 1) = 0` ← إما `sin(x) = 0` (`x = 0, π`) أو `sin(x) = -1` (`x = 3π/2`) — التلاتة داخل `[0, 3π/2]` ← `{0, π, 3π/2}`.",
+      "(d) `3/cos(x) = 1` ← `cos(x) = 3` ومستحيل لأن `|cos(x)| ≤ 1` ← مجموعة الحل `∅` (لا يوجد حل)."
+    ],
+    "finalAnswer": "(a) `x = π/3` · (b) `x = π/3` · (c) `x ∈ {0, π, 3π/2}` · (d) `∅` (no solution).",
+    "finalAnswerAr": "(a) `x = π/3` · (b) `x = π/3` · (c) `x ∈ {0, π, 3π/2}` · (d) `∅` (لا يوجد حل)."
+  },
+  {
+    "id": "mat114-tut05-q3-periods",
+    "lectureId": "mat114-lec-5",
+    "number": 20,
+    "title": "Period, Boundedness & Asymptotes of Trig Functions (Q3)",
+    "titleAr": "الدورة والمدى (Boundedness) وخطوط التقارب للدوال المثلثية (س3)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 05 · Slides 4–7 · Q3 (a–d)",
+    "sourceRefAr": "توتوريال 5 · شرائح 4–7 · س3 (a–d)",
+    "prompt": "Find the period, sketch two successive periods, determine whether each function is bounded, and find all asymptotes (if any): (a) `2 cos(x)`, (b) `cos(2x)`, (c) `(1/2) sin(x/4)`, (d) `tan(x/2)`.",
+    "promptAr": "أوجد الدورة (**Period**)، وحدد هل الدالة محدودة (**Bounded**) أم لا، وأوجد خطوط التقارب (**Asymptotes**) إن وُجدت: (a) `2 cos(x)`، (b) `cos(2x)`، (c) `(1/2) sin(x/4)`، (d) `tan(x/2)`.",
+    "solutionStepsEn": [
+      "Period rules: for `A sin(cx)` or `A cos(cx)`, `P = 2π/|c|` and range is `[-|A|, |A|]` (bounded, no asymptotes); for `tan(cx)`, `P = π/|c|` (unbounded, vertical asymptotes where `cos(cx) = 0`).",
+      "(a) `2 cos(x)`: `P = 2π/1 = 2π`; bounded on `[-2, 2]`; no asymptotes. Two periods on `[0, 4π]` (or `[-π/2, 7π/2]`).",
+      "(b) `cos(2x)`: `P = 2π/2 = π`; bounded on `[-1, 1]`; no asymptotes. Two periods on `[0, 2π]`.",
+      "(c) `(1/2) sin(x/4)`: `P = 2π/(1/4) = 8π`; bounded on `[-1/2, 1/2]`; no asymptotes. Two periods on `[0, 16π]`.",
+      "(d) `tan(x/2)`: `P = π/(1/2) = 2π`; **not bounded** (`(-∞, ∞)`); infinitely many vertical asymptotes where `x/2 = (2n - 1)π/2` → `x = (2n - 1)π`, `n ∈ ℤ` (e.g., `x = ±π, ±3π`)."
+    ],
+    "solutionStepsAr": [
+      "قواعد الدورة: لـ `A sin(cx)` و`A cos(cx)` الدورة `P = 2π/|c|` ومحدودة على `[-|A|, |A|]` وبدون خطوط تقارب؛ ولـ `tan(cx)` الدورة `P = π/|c|` وغير محدودة.",
+      "(a) `2 cos(x)`: `P = 2π` · محدودة على `[-2, 2]` · لا توجد خطوط تقارب.",
+      "(b) `cos(2x)`: `P = 2π/2 = π` · محدودة على `[-1, 1]` · لا توجد خطوط تقارب.",
+      "(c) `(1/2) sin(x/4)`: `P = 2π/(1/4) = 8π` · محدودة على `[-1/2, 1/2]` · لا توجد خطوط تقارب.",
+      "(d) `tan(x/2)`: `P = π/(1/2) = 2π` · **غير محدودة** · عدد لا نهائي من خطوط التقارب الرأسية عند `x = (2n - 1)π` لكل `n ∈ ℤ` (مثل `±π, ±3π`)."
+    ],
+    "finalAnswer": "(a) `P = 2π`, bounded `[-2, 2]`, no VA · (b) `P = π`, bounded `[-1, 1]`, no VA · (c) `P = 8π`, bounded `[-1/2, 1/2]`, no VA · (d) `P = 2π`, unbounded, VAs `x = (2n - 1)π`.",
+    "finalAnswerAr": "(a) `P = 2π`, `[-2, 2]` · (b) `P = π`, `[-1, 1]` · (c) `P = 8π`, `[-1/2, 1/2]` · (d) `P = 2π`، غير محدودة، خطوط تقارب رأسية `x = (2n - 1)π`."
+  },
+  {
+    "id": "mat114-tut05-q4-quadrants",
+    "lectureId": "mat114-lec-5",
+    "number": 21,
+    "title": "Finding cos(θ) and tan(θ) from sin(θ) and Quadrant (Q4)",
+    "titleAr": "إيجاد cos(θ) و tan(θ) بمعلومية sin(θ) والربع (س4)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 05 · Slides 8–10 · Q4 (a–c)",
+    "sourceRefAr": "توتوريال 5 · شرائح 8–10 · س4 (a–c)",
+    "prompt": "Find `cos(θ)` and `tan(θ)` if: (a) `sin(θ) = 1/3`, `0 ≤ θ ≤ π/2`; (b) `sin(θ) = 1/2`, `π/2 ≤ θ ≤ π`; (c) `sin(θ) = -1/√2`, `π ≤ θ ≤ 2π`.",
+    "promptAr": "أوجد `cos(θ)` و`tan(θ)` في كل حالة: (a) `sin(θ) = 1/3` حيث `0 ≤ θ ≤ π/2`؛ (b) `sin(θ) = 1/2` حيث `π/2 ≤ θ ≤ π`؛ (c) `sin(θ) = -1/√2` حيث `π ≤ θ ≤ 2π`.",
+    "solutionStepsEn": [
+      "(a) Right triangle: opposite = `1`, hypotenuse = `3` → adjacent = `√(9 - 1) = √8 = 2√2`. In QI (`0 ≤ θ ≤ π/2`), all trig functions are `+`: `cos(θ) = √8/3 = 2√2/3`, `tan(θ) = 1/√8 = 1/(2√2)`.",
+      "(b) Opposite = `1`, hypotenuse = `2` → adjacent = `√(4 - 1) = √3`. In QII (`π/2 ≤ θ ≤ π`), `cos` and `tan` are `-`: `cos(θ) = -√3/2`, `tan(θ) = -1/√3`.",
+      "(c) Opposite = `1`, hypotenuse = `√2` → adjacent = `1`. The interval `π ≤ θ ≤ 2π` covers BOTH QIII and QIV!",
+      "In QIII: `cos(θ) = -1/√2`, `tan(θ) = +1`. In QIV: `cos(θ) = +1/√2`, `tan(θ) = -1`."
+    ],
+    "solutionStepsAr": [
+      "(a) مثلث قائم: المقابل `1` والوتر `3` ← المجاور `√(9 - 1) = √8 = 2√2`. في الربع الأول الكل موجب ← `cos(θ) = √8/3` و`tan(θ) = 1/√8`.",
+      "(b) المقابل `1` والوتر `2` ← المجاور `√3`. في الربع الثاني الـ `cos` والـ `tan` سالبتان ← `cos(θ) = -√3/2` و`tan(θ) = -1/√3`.",
+      "(c) فخ مهم! الفترة `π ≤ θ ≤ 2π` تشمل الربعين **الثالث والرابع** معًا!",
+      "في الربع الثالث: `cos(θ) = -1/√2` و`tan(θ) = +1`؛ وفي الربع الرابع: `cos(θ) = +1/√2` و`tan(θ) = -1`."
+    ],
+    "finalAnswer": "(a) `cos = √8/3, tan = 1/√8` · (b) `cos = -√3/2, tan = -1/√3` · (c) QIII: `cos = -1/√2, tan = 1`; QIV: `cos = 1/√2, tan = -1`.",
+    "finalAnswerAr": "(a) `cos = √8/3, tan = 1/√8` · (b) `cos = -√3/2, tan = -1/√3` · (c) ربع ثالث: `cos = -1/√2, tan = 1`؛ ربع رابع: `cos = 1/√2, tan = -1`."
+  },
+  {
+    "id": "mat114-tut05-q5-arctan",
+    "lectureId": "mat114-lec-5",
+    "number": 22,
+    "title": "Evaluating & Graphing y = tan⁻¹(x) Across Positive, Negative & Infinite Inputs (Q5)",
+    "titleAr": "حساب ورسم دالة y = tan⁻¹(x) للقيم الموجبة والسالبة وعند ±∞ (س5)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 05 · Slides 11–13 · Q5",
+    "sourceRefAr": "توتوريال 5 · شرائح 11–13 · س5",
+    "prompt": "In the principal interval `(-π/2, π/2)`, evaluate `tan⁻¹(x)` at `x = 0, 1/√3, 1, √3` and as `x → +∞`. Repeat for the corresponding negative values `x = -1/√3, -1, -√3` and `x → -∞`, using the graph of `y = tan⁻¹(x)`.",
+    "promptAr": "في الفترة الأساسية `(-π/2, π/2)`، احسب `tan⁻¹(x)` عند `x = 0, 1/√3, 1, √3` وعندما `x → +∞`، ثم كرّر للقيم السالبة المناظرة `-1/√3, -1, -√3` وعندما `x → -∞` بالاستعانة برسم `y = tan⁻¹(x)`.",
+    "imageUrl": "/images/mat114/tut05-arctan-graph.png",
+    "imageAlt": "Graph of y = tan⁻¹(x) showing odd symmetry through the origin and horizontal asymptotes at y = π/2 and y = -π/2.",
+    "solutionStepsEn": [
+      "Let `z = tan⁻¹(x)` ⟺ `tan(z) = x` with `z ∈ (-π/2, π/2)`.",
+      "Positive inputs: `tan⁻¹(0) = 0`, `tan⁻¹(1/√3) = π/6`, `tan⁻¹(1) = π/4`, `tan⁻¹(√3) = π/3`, and `lim_{x→+∞} tan⁻¹(x) = π/2` (upper horizontal asymptote).",
+      "Negative inputs (odd symmetry `tan⁻¹(-x) = -tan⁻¹(x)`): `tan⁻¹(-1/√3) = -π/6`, `tan⁻¹(-1) = -π/4`, `tan⁻¹(-√3) = -π/3`, and `lim_{x→-∞} tan⁻¹(x) = -π/2` (lower horizontal asymptote)."
+    ],
+    "solutionStepsAr": [
+      "نفرض `z = tan⁻¹(x)` يعني `tan(z) = x` بشرط `z ∈ (-π/2, π/2)`.",
+      "القيم الموجبة: `tan⁻¹(0) = 0`، `tan⁻¹(1/√3) = π/6`، `tan⁻¹(1) = π/4`، `tan⁻¹(√3) = π/3`، وعند `x → +∞` الدالة بتقرب من خط التقارب الأفقي `π/2`.",
+      "القيم السالبة (الدالة فردية `tan⁻¹(-x) = -tan⁻¹(x)`): `-π/6`، `-π/4`، `-π/3`، وعند `x → -∞` تقترب من `-π/2`."
+    ],
+    "finalAnswer": "`0 → 0`; `±1/√3 → ±π/6`; `±1 → ±π/4`; `±√3 → ±π/3`; `x → ±∞ ⇒ tan⁻¹(x) → ±π/2`.",
+    "finalAnswerAr": "`0 → 0` · `±1/√3 → ±π/6` · `±1 → ±π/4` · `±√3 → ±π/3` · وعند `±∞` النهاية `±π/2`."
+  },
+  {
+    "id": "mat114-tut06-exp-root-conv",
+    "lectureId": "mat114-lec-6",
+    "number": 23,
+    "title": "Converting Between Exponential, Fractional & Radical Forms (Q1–Q12)",
+    "titleAr": "التحويل بين الصورة الأسية والجذرية والكسرية (س1–س12)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slides 3–4 · Q1–Q12",
+    "sourceRefAr": "توتوريال 6 · شرائح 3–4 · س1–س12",
+    "prompt": "Convert (1)–(6) into fractional or root form: (1) `2⁻³`, (2) `4⁻²`, (3) `3^(1/2)`, (4) `6^(2/5)`, (5) `5^(2/3)`, (6) `4^(-2/3)`. Convert (7)–(12) into exponential form: (7) `1/x²`, (8) `∛(x²)`, (9) `2/x³`, (10) `4/x²`, (11) `1/(2√x)`, (12) `3/(2√(x³))`.",
+    "promptAr": "حوّل (1)–(6) لصورة كسرية أو جذرية: (1) `2⁻³`، (2) `4⁻²`، (3) `3^(1/2)`، (4) `6^(2/5)`، (5) `5^(2/3)`، (6) `4^(-2/3)`. وحوّل (7)–(12) لصورة أسية: (7) `1/x²`، (8) `∛(x²)`، (9) `2/x³`، (10) `4/x²`، (11) `1/(2√x)`، (12) `3/(2√(x³))`.",
+    "solutionStepsEn": [
+      "Rules: `a^(-n) = 1/a^n` and `a^(m/n) = ⁿ√(a^m)`.",
+      "Q1–Q6: (1) `1/2³ = 1/8`; (2) `1/4² = 1/16`; (3) `√3`; (4) `⁵√(6²) = ⁵√36`; (5) `∛(5²) = ∛25`; (6) `1/∛(4²) = 1/∛16`.",
+      "Q7–Q12: (7) `x⁻²`; (8) `x^(2/3)`; (9) `2x⁻³`; (10) `4x⁻²`; (11) `(1/2)x^(-1/2)`; (12) `(3/2)·(1/x^(3/2)) = (3/2)x^(-3/2)`."
+    ],
+    "solutionStepsAr": [
+      "القاعدتان: الأس السالب ينزّل للمقام `a^(-n) = 1/a^n`، والأس الكسري يتحول لجذر `a^(m/n) = ⁿ√(a^m)`.",
+      "س1–س6: (1) `1/8`؛ (2) `1/16`؛ (3) `√3`؛ (4) `⁵√36`؛ (5) `∛25`؛ (6) `1/∛16`.",
+      "س7–س12: (7) `x⁻²`؛ (8) `x^(2/3)`؛ (9) `2x⁻³`؛ (10) `4x⁻²`؛ (11) `(1/2)x^(-1/2)`؛ (12) `(3/2)x^(-3/2)` (لاحظ إن الـ `2` في المقام ثابتة مش بتترفع للأس!)."
+    ],
+    "finalAnswer": "(1) `1/8` · (2) `1/16` · (3) `√3` · (4) `⁵√36` · (5) `∛25` · (6) `1/∛16` · (7) `x⁻²` · (8) `x^(2/3)` · (9) `2x⁻³` · (10) `4x⁻²` · (11) `(1/2)x^(-1/2)` · (12) `(3/2)x^(-3/2)`.",
+    "finalAnswerAr": "(1) `1/8` · (2) `1/16` · (3) `√3` · (4) `⁵√36` · (5) `∛25` · (6) `1/∛16` · (7) `x⁻²` · (8) `x^(2/3)` · (9) `2x⁻³` · (10) `4x⁻²` · (11) `(1/2)x^(-1/2)` · (12) `(3/2)x^(-3/2)`."
+  },
+  {
+    "id": "mat114-tut06-int-exp",
+    "lectureId": "mat114-lec-6",
+    "number": 24,
+    "title": "Evaluating Rational Exponents Without a Calculator (Q13–Q16)",
+    "titleAr": "حساب قيم الأسس الكسرية بدون آلة حاسبة (س13–س16)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slide 5 · Q13–Q16",
+    "sourceRefAr": "توتوريال 6 · شريحة 5 · س13–س16",
+    "prompt": "Find the exact integer value of each expression without using a calculator: (13) `4^(3/2)`, (14) `8^(2/3)`, (15) `√8 / 2^(1/2)`, (16) `2 / (1/3)²`.",
+    "promptAr": "أوجد القيمة الصحيحة لكل مقدار بدون استخدام الآلة الحاسبة: (13) `4^(3/2)`، (14) `8^(2/3)`، (15) `√8 / 2^(1/2)`، (16) `2 / (1/3)²`.",
+    "solutionStepsEn": [
+      "Q13: `4^(3/2) = (2²)^(3/2) = 2³ = 8` (or `√(4³) = √64 = 8`).",
+      "Q14: `8^(2/3) = (2³)^(2/3) = 2² = 4` (or `∛(8²) = ∛64 = 4`).",
+      "Q15: `√8 / 2^(1/2) = 8^(1/2) / 2^(1/2) = (8/2)^(1/2) = 4^(1/2) = 2`.",
+      "Q16: `2 / (1/3)² = 2 / (1/9) = 2 × 9 = 18`."
+    ],
+    "solutionStepsAr": [
+      "س13: `4^(3/2) = (2²)^(3/2) = 2³ = 8`.",
+      "س14: `8^(2/3) = (2³)^(2/3) = 2² = 4`.",
+      "س15: `√8 / 2^(1/2) = (8/2)^(1/2) = √4 = 2`.",
+      "س16: `2 / (1/3)² = 2 / (1/9) = 2 × 9 = 18`."
+    ],
+    "finalAnswer": "(13) `8` · (14) `4` · (15) `2` · (16) `18`.",
+    "finalAnswerAr": "(13) `8` · (14) `4` · (15) `2` · (16) `18`."
+  },
+  {
+    "id": "mat114-tut06-eq-set-a",
+    "lectureId": "mat114-lec-6",
+    "number": 25,
+    "title": "Solving Exponential & Logarithmic Equations — Set A (Q27–Q31)",
+    "titleAr": "حل المعادلات الأسية واللوغاريتمية — المجموعة الأولى (س27–س31)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slide 6 · Q27–Q31",
+    "sourceRefAr": "توتوريال 6 · شريحة 6 · س27–س31",
+    "prompt": "Solve each equation for `x` and verify your answer: (27) `e^(2x) = 2`, (28) `e^(4x) = 3`, (29) `e^x(x² - 1) = 0`, (30) `x e^(-2x) + 2 e^(-2x) = 0`, (31) `4 ln(x) = -8`.",
+    "promptAr": "حل كل معادلة لإيجاد `x` وتحقق من الحل: (27) `e^(2x) = 2`، (28) `e^(4x) = 3`، (29) `e^x(x² - 1) = 0`، (30) `x e^(-2x) + 2 e^(-2x) = 0`، (31) `4 ln(x) = -8`.",
+    "solutionStepsEn": [
+      "Q27: Take `ln` of both sides: `2x = ln 2` → `x = (ln 2)/2`.",
+      "Q28: Take `ln` of both sides: `4x = ln 3` → `x = (ln 3)/4`.",
+      "Q29: Since `e^x > 0` for all real `x`, `e^x = 0` has NO solution. Solve `x² - 1 = 0` → `x = ±1`.",
+      "Q30: Factor out `e^(-2x)`: `e^(-2x)(x + 2) = 0`. Since `e^(-2x) > 0` never vanishes, `x + 2 = 0` → `x = -2`.",
+      "Q31: Divide by `4`: `ln(x) = -2` → exponentiate: `x = e⁻²` (valid since `e⁻² > 0`)."
+    ],
+    "solutionStepsAr": [
+      "س27: ناخد `ln` للطرفين: `2x = ln 2` ← `x = (ln 2)/2`.",
+      "س28: ناخد `ln` للطرفين: `4x = ln 3` ← `x = (ln 3)/4`.",
+      "س29: قاعدة ذهبية: `e^x > 0` دايمًا (مستحيل تساوي صفر) ← إذًا الحل من `x² - 1 = 0` فقط ← `x = ±1`.",
+      "س30: نسحب `e^(-2x)` عامل مشترك: `e^(-2x)(x + 2) = 0` ← وبما أن `e^(-2x) ≠ 0` إذًا `x = -2`.",
+      "س31: نقسم على `4`: `ln(x) = -2` ← نرفع الطرفين للأساس `e`: `x = e⁻²`."
+    ],
+    "finalAnswer": "(27) `(ln 2)/2` · (28) `(ln 3)/4` · (29) `±1` · (30) `-2` · (31) `e⁻²`.",
+    "finalAnswerAr": "(27) `(ln 2)/2` · (28) `(ln 3)/4` · (29) `±1` · (30) `-2` · (31) `e⁻²`."
+  },
+  {
+    "id": "mat114-tut06-eq-set-b",
+    "lectureId": "mat114-lec-6",
+    "number": 26,
+    "title": "Solving Exponential & Logarithmic Equations with Domain Checks — Set B (Q32–Q36)",
+    "titleAr": "حل المعادلات الأسية واللوغاريتمية مع فحص المجال (س32–س36)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slides 7–9 · Q32–Q36",
+    "sourceRefAr": "توتوريال 6 · شرائح 7–9 · س32–س36",
+    "prompt": "Solve each equation for `x` (be sure to reject extraneous roots outside the log domain!): (32) `x² ln(x) - 9 ln(x) = 0`, (33) `e^(2 ln x) = 4`, (34) `ln(e^(2x)) = 6`, (35) `e^x = 1 + 6 e^(-x)`, (36) `ln(x) + ln(x - 1) = ln(2)`.",
+    "promptAr": "حل كل معادلة لإيجاد `x` مع استبعاد أي حل مرفوض برّه مجال الـ `ln`: (32) `x² ln(x) - 9 ln(x) = 0`، (33) `e^(2 ln x) = 4`، (34) `ln(e^(2x)) = 6`، (35) `e^x = 1 + 6 e^(-x)`، (36) `ln(x) + ln(x - 1) = ln(2)`.",
+    "solutionStepsEn": [
+      "Q32: Factor `ln(x)(x² - 9) = 0` → `ln(x) = 0` (`x = 1`) or `x = ±3`. Domain of `ln(x)` requires `x > 0`, so **reject** `x = -3` → `x ∈ {1, 3}`.",
+      "Q33: `e^(2 ln x) = (e^(ln x))² = x² = 4` → `x = ±2`. Because `ln(x)` requires `x > 0`, **reject** `x = -2` → `x = 2`.",
+      "Q34: `ln(e^(2x)) = 2x = 6` → `x = 3`.",
+      "Q35: Multiply both sides by `e^x`: `(e^x)² = e^x + 6` → `(e^x)² - e^x - 6 = 0` → `(e^x + 2)(e^x - 3) = 0`. Reject `e^x = -2` (impossible since `e^x > 0`); `e^x = 3` → `x = ln 3`.",
+      "Q36: Combine logs: `ln(x(x - 1)) = ln(2)` → `x² - x - 2 = 0` → `(x + 1)(x - 2) = 0` → `x = -1` or `x = 2`. Domain requires `x > 1`, so **reject** `x = -1` → `x = 2`."
+    ],
+    "solutionStepsAr": [
+      "س32: نسحب عامل مشترك `ln(x)(x² - 9) = 0` ← الحلول المرشحة `x = 1, 3, -3`. لكن مجال `ln(x)` يشترط `x > 0` فنرفض `-3` ← `{1, 3}`.",
+      "س33: `e^(2 ln x) = e^(ln x²) = x² = 4` ← `x = ±2`. فخ خطير: نرفض `x = -2` عشان `ln(-2)` غير معرّفة ← الحل الوحيد `x = 2`.",
+      "س34: `ln(e^(2x)) = 2x = 6` ← `x = 3`.",
+      "س35: نضرب المعادلة كلها في `e^x`: تبقى `(e^x)² - e^x - 6 = 0` ← نحلّل `(e^x + 2)(e^x - 3) = 0`. نرفض `e^x = -2` ← إذًا `e^x = 3` ← `x = ln 3`.",
+      "س36: ندمج اللوغاريتمين: `ln(x(x - 1)) = ln 2` ← `x² - x - 2 = (x + 1)(x - 2) = 0`. نرفض `-1` (برّه مجال `ln`) ← `x = 2` فقط."
+    ],
+    "finalAnswer": "(32) `{1, 3}` · (33) `2` · (34) `3` · (35) `ln 3` · (36) `2`.",
+    "finalAnswerAr": "(32) `{1, 3}` · (33) `2` · (34) `3` · (35) `ln 3` · (36) `2`."
+  },
+  {
+    "id": "mat114-tut06-log-eval-condense",
+    "lectureId": "mat114-lec-6",
+    "number": 27,
+    "title": "Evaluating Logarithms by Definition & Condensing to a Single Log (Q37–38, Q41–46)",
+    "titleAr": "حساب اللوغاريتمات بالتعريف ودمج المقادير في لوغاريتم واحد (س37–38، س41–46)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slides 10–11 · Q37–38, Q41–46",
+    "sourceRefAr": "توتوريال 6 · شرائح 10–11 · س37–38، س41–46",
+    "prompt": "Evaluate using the logarithm definition: Q37 (a) `log₃ 9`, (b) `log₄ 64`, (c) `log₃(1/27)`; Q38 (a) `log₄(1/16)`, (b) `log₄ 2`, (c) `log₉ 3`. Then rewrite Q41–Q46 as a single logarithm (or constant): (41) `ln 3 - ln 4`, (42) `2 ln 4 - ln 3`, (43) `(1/2) ln 4 - ln 2`, (44) `3 ln 2 - ln(1/2)`, (45) `ln(3/4) + 4 ln 2`, (46) `ln 9 - 2 ln 3`.",
+    "promptAr": "احسب بالتعريف: س37 (a) `log₃ 9`، (b) `log₄ 64`، (c) `log₃(1/27)`؛ س38 (a) `log₄(1/16)`، (b) `log₄ 2`، (c) `log₉ 3`. ثم اكتب س41–س46 كلوغاريتم واحد: (41) `ln 3 - ln 4`، (42) `2 ln 4 - ln 3`، (43) `(1/2) ln 4 - ln 2`، (44) `3 ln 2 - ln(1/2)`، (45) `ln(3/4) + 4 ln 2`، (46) `ln 9 - 2 ln 3`.",
+    "solutionStepsEn": [
+      "Q37: (a) `log₃(3²) = 2`; (b) `log₄(4³) = 3`; (c) `log₃(3⁻³) = -3`.",
+      "Q38: (a) `log₄(4⁻²) = -2`; (b) `log₄(4^(1/2)) = 1/2`; (c) `log₉(9^(1/2)) = 1/2`.",
+      "Q41: `ln 3 - ln 4 = ln(3/4)` · Q42: `ln(4²) - ln 3 = ln(16/3)`.",
+      "Q43: `ln(4^(1/2)) - ln 2 = ln 2 - ln 2 = ln(1) = 0`.",
+      "Q44: `ln(2³) - ln(1/2) = ln(8 / (1/2)) = ln 16`.",
+      "Q45: `ln(3/4) + ln(2⁴) = ln((3/4) × 16) = ln 12` · Q46: `ln 9 - ln(3²) = ln 9 - ln 9 = 0`."
+    ],
+    "solutionStepsAr": [
+      "س37: (a) `log₃(3²) = 2`؛ (b) `log₄(4³) = 3`؛ (c) `log₃(3⁻³) = -3`.",
+      "س38: (a) `log₄(4⁻²) = -2`؛ (b) `2 = √4 = 4^(1/2)` إذًا `1/2`؛ (c) `3 = √9 = 9^(1/2)` إذًا `1/2`.",
+      "س41: `ln(3/4)` · س42: نرفع الـ `2` أس للـ `4`: `ln(16/3)`.",
+      "س43: `ln(√4) - ln 2 = ln 2 - ln 2 = ln(1) = 0`.",
+      "س44: `ln(8 / (1/2)) = ln 16`.",
+      "س45: `ln((3/4) × 16) = ln 12` · س46: `ln 9 - ln(3²) = ln 9 - ln 9 = 0`."
+    ],
+    "finalAnswer": "Q37: `2, 3, -3` · Q38: `-2, 1/2, 1/2` · Q41–46: `ln(3/4)`, `ln(16/3)`, `0`, `ln 16`, `ln 12`, `0`.",
+    "finalAnswerAr": "س37: `2, 3, -3` · س38: `-2, 1/2, 1/2` · س41–46: `ln(3/4)`، `ln(16/3)`، `0`، `ln 16`، `ln 12`، `0`."
+  },
+  {
+    "id": "mat114-tut06-exp-model",
+    "lectureId": "mat114-lec-6",
+    "number": 28,
+    "title": "Determining Exponential Models f(x) = a·e^(bx) (Q47–Q50)",
+    "titleAr": "إيجاد الدالة الأسية f(x) = a·e^(bx) من نقطتين (س47–س50)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slide 12 · Q47–Q50",
+    "sourceRefAr": "توتوريال 6 · شريحة 12 · س47–س50",
+    "prompt": "Find a function of the form `f(x) = a e^(bx)` with the given values: (47) `f(0) = 2, f(2) = 6`; (48) `f(0) = 3, f(3) = 4`; (49) `f(0) = 4, f(2) = 2`; (50) `f(0) = 5, f(1) = 2`.",
+    "promptAr": "أوجد الدالة على الصورة `f(x) = a e^(bx)` من القيم المعطاة: (47) `f(0) = 2, f(2) = 6`؛ (48) `f(0) = 3, f(3) = 4`؛ (49) `f(0) = 4, f(2) = 2`؛ (50) `f(0) = 5, f(1) = 2`.",
+    "solutionStepsEn": [
+      "Shortcut: `f(0) = a e⁰ = a`, so the first condition immediately gives `a`. Then plug the second point into `a e^(bx) = y` and take `ln` to solve for `b`.",
+      "Q47: `a = 2`; `2 e^(2b) = 6` → `e^(2b) = 3` → `b = (ln 3)/2` → `f(x) = 2 e^(((ln 3)/2) x)`.",
+      "Q48: `a = 3`; `3 e^(3b) = 4` → `e^(3b) = 4/3` → `b = (ln(4/3))/3` → `f(x) = 3 e^(((ln(4/3))/3) x)`.",
+      "Q49: `a = 4`; `4 e^(2b) = 2` → `e^(2b) = 1/2` → `b = (ln(1/2))/2 = -(ln 2)/2` → `f(x) = 4 e^((-(ln 2)/2) x)`.",
+      "Q50: `a = 5`; `5 e^b = 2` → `e^b = 2/5` → `b = ln(2/5)` → `f(x) = 5 e^(ln(2/5) x)` (equivalently `5 (2/5)^x`)."
+    ],
+    "solutionStepsAr": [
+      "اختصار سريع: `f(0) = a e⁰ = a` يعني أول معطى بيديك `a` مباشرة! بعدين نعوّض بالنقطة التانية وناخد `ln` نجيب `b`.",
+      "س47: `a = 2`، و`2 e^(2b) = 6` ← `e^(2b) = 3` ← `b = (ln 3)/2` ← `f(x) = 2 e^(((ln 3)/2) x)`.",
+      "س48: `a = 3`، و`3 e^(3b) = 4` ← `e^(3b) = 4/3` ← `b = (ln(4/3))/3` ← `f(x) = 3 e^(((ln(4/3))/3) x)`.",
+      "س49: `a = 4`، و`4 e^(2b) = 2` ← `e^(2b) = 1/2` ← `b = -(ln 2)/2` ← `f(x) = 4 e^((-(ln 2)/2) x)`.",
+      "س50: `a = 5`، و`5 e^b = 2` ← `e^b = 2/5` ← `b = ln(2/5)` ← `f(x) = 5 e^(ln(2/5) x)`."
+    ],
+    "finalAnswer": "(47) `2 e^(((ln 3)/2)x)` · (48) `3 e^(((ln(4/3))/3)x)` · (49) `4 e^((-(ln 2)/2)x)` · (50) `5 e^(ln(2/5)x)`.",
+    "finalAnswerAr": "(47) `2 e^(((ln 3)/2)x)` · (48) `3 e^(((ln(4/3))/3)x)` · (49) `4 e^((-(ln 2)/2)x)` · (50) `5 e^(ln(2/5)x)`."
+  },
+  {
+    "id": "mat114-tut06-transforms",
+    "lectureId": "mat114-lec-6",
+    "number": 29,
+    "title": "Graph Transformations of y = f(x) (Section 0.6 · Q23–Q30)",
+    "titleAr": "التحويلات الهندسية لمنحنى y = f(x) (س23–س30)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 06 · Slides 14–21 · Q23–Q30",
+    "sourceRefAr": "توتوريال 6 · شرائح 14–21 · س23–س30",
+    "prompt": "Using the blue base graph `y = f(x)` (parabola with vertex `(0, 0)` through `(±1, 1)` and `(±2, 4)` — green curve illustrates Q23), describe and sketch each transformation: (23) `f(x) - 3`, (24) `f(x + 2)`, (25) `f(x - 3)`, (26) `f(x) + 2`, (27) `f(2x)`, (28) `3f(x)`, (29) `-3f(x) + 2`, (30) `3f(x + 2)`.",
+    "promptAr": "باستخدام المنحنى الأزرق الأصلي `y = f(x)` (قطع مكافئ رأسه `(0, 0)` ويمر بـ `(±1, 1), (±2, 4)` — المنحنى الأخضر يوضح س23)، صِف وارسم كل تحويل: (23) `f(x) - 3`، (24) `f(x + 2)`، (25) `f(x - 3)`، (26) `f(x) + 2`، (27) `f(2x)`، (28) `3f(x)`، (29) `-3f(x) + 2`، (30) `3f(x + 2)`.",
+    "imageUrl": "/images/mat114/tut06-transform-base.png",
+    "imageAlt": "Blue base parabola y = f(x) with vertex at origin (0,0) and green shifted curve showing Q23: f(x) - 3.",
+    "solutionStepsEn": [
+      "Q23 `f(x) - 3`: Shift **down 3 units** (vertex `(0, -3)`, shown in green).",
+      "Q24 `f(x + 2)`: Shift **left 2 units** (vertex `(-2, 0)` — remember inside `x` shifts opposite to the sign!).",
+      "Q25 `f(x - 3)`: Shift **right 3 units** (vertex `(3, 0)`).",
+      "Q26 `f(x) + 2`: Shift **up 2 units** (vertex `(0, 2)`).",
+      "Q27 `f(2x)`: **Horizontal compression** by factor `1/2` (divide every x-coordinate by `2`: `(±1, 1)` → `(±1/2, 1)`, vertex stays `(0, 0)`).",
+      "Q28 `3f(x)`: **Vertical stretch** by factor `3` (multiply every y-coordinate by `3`: `(±1, 1)` → `(±1, 3)`, vertex stays `(0, 0)`).",
+      "Q29 `-3f(x) + 2`: Vertically stretch by `3`, **reflect across the x-axis** (opens downward), then shift **up 2 units** (vertex `(0, 2)`, passes through `(±1, -1)`).",
+      "Q30 `3f(x + 2)`: Shift **left 2 units**, then vertically stretch by `3` (vertex `(-2, 0)`, passes through `(-1, 3)` and `(-3, 3)`)."
+    ],
+    "solutionStepsAr": [
+      "س23 `f(x) - 3`: إزاحة **لأسفل 3 وحدات** ← الرأس `(0, -3)` (مرسومة بالأخضر).",
+      "س24 `f(x + 2)`: إزاحة **لليسار وحدتين** ← الرأس `(-2, 0)` (اللي جوه القوس بيمشي عكس الإشارة!).",
+      "س25 `f(x - 3)`: إزاحة **لليمين 3 وحدات** ← الرأس `(3, 0)`.",
+      "س26 `f(x) + 2`: إزاحة **لأعلى وحدتين** ← الرأس `(0, 2)`.",
+      "س27 `f(2x)`: **انضغاط أفقي** بمقدار النصف (نقسم كل `x` على `2` فتبقى `(±1/2, 1)` والرأس `(0, 0)`).",
+      "س28 `3f(x)`: **تمدد رأسي** بضرب كل `y` في `3` (تبقى `(±1, 3)` والرأس `(0, 0)`).",
+      "س29 `-3f(x) + 2`: تمدد رأسي `× 3`، ثم **انعكاس حول محور x** (مقلوب لتحت)، ثم إزاحة **لأعلى وحدتين** ← الرأس `(0, 2)` ويمر بـ `(±1, -1)`.",
+      "س30 `3f(x + 2)`: إزاحة **لليسار وحدتين** مع تمدد رأسي `× 3` ← الرأس `(-2, 0)` ويمر بـ `(-1, 3)` و`(-3, 3)`."
+    ],
+    "finalAnswer": "(23) down 3 · (24) left 2 · (25) right 3 · (26) up 2 · (27) horiz. shrink `×1/2` · (28) vert. stretch `×3` · (29) vert. stretch `×3`, flip x-axis, up 2 · (30) left 2, vert. stretch `×3`.",
+    "finalAnswerAr": "(23) أسفل 3 · (24) يسار 2 · (25) يمين 3 · (26) أعلى 2 · (27) انضغاط أفقي للنصف · (28) تمدد رأسي `×3` · (29) تمدد `×3` وانعكاس وأعلى 2 · (30) يسار 2 وتمدد رأسي `×3`."
+  },
+  {
+    "id": "mat114-tut07-trig-double",
+    "lectureId": "mat114-lec-7",
+    "number": 30,
+    "title": "Midterm Review: Solving sin(2x) − cos(x) = 0 Using Double-Angle Identity",
+    "titleAr": "مراجعة الميدتيرم: حل المعادلة sin(2x) − cos(x) = 0 بمتطابقة ضعف الزاوية",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Lecture + Tutorial 07 · Slide 2",
+    "sourceRefAr": "محاضرة وتوتوريال 7 · شريحة 2",
+    "prompt": "Solve the trigonometric equation `sin(2x) - cos(x) = 0` on `[0, 2π)`.",
+    "promptAr": "حل المعادلة المثلثية `sin(2x) - cos(x) = 0` على الفترة `[0, 2π)`.",
+    "solutionStepsEn": [
+      "Apply the double-angle identity `sin(2x) = 2 sin(x) cos(x)` (from `sin(x + x) = sin x cos x + cos x sin x`).",
+      "Substitute: `2 sin(x) cos(x) - cos(x) = 0`.",
+      "Factor out `cos(x)` (NEVER divide by `cos(x)` or you will lose roots!): `cos(x)(2 sin(x) - 1) = 0`.",
+      "Branch 1: `cos(x) = 0` → `x = π/2, 3π/2`.",
+      "Branch 2: `sin(x) = 1/2` → `x = π/6, 5π/6`."
+    ],
+    "solutionStepsAr": [
+      "نفك ضعف الزاوية: `sin(2x) = 2 sin(x) cos(x)`.",
+      "المعادلة تبقى `2 sin(x) cos(x) - cos(x) = 0`.",
+      "نسحب `cos(x)` عامل مشترك (إوعى تقسم عليها عشان ما تضيعش نص الحلول!): `cos(x)(2 sin(x) - 1) = 0`.",
+      "إما `cos(x) = 0` ← `x = π/2, 3π/2`، أو `sin(x) = 1/2` ← `x = π/6, 5π/6`."
+    ],
+    "finalAnswer": "`x ∈ {π/6, π/2, 5π/6, 3π/2}`.",
+    "finalAnswerAr": "`x ∈ {π/6, π/2, 5π/6, 3π/2}`."
+  },
+  {
+    "id": "mat114-tut07-sqrt-inverse",
+    "lectureId": "mat114-lec-7",
+    "number": 31,
+    "title": "Midterm Review: Inverse, Restricted Domain & Plot of f(x) = √x − 3",
+    "titleAr": "مراجعة الميدتيرم: الدالة العكسية والمجال المقيّد ورسم f(x) = √x − 3",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Lecture + Tutorial 07 · Slides 4 & 9",
+    "sourceRefAr": "محاضرة وتوتوريال 7 · شريحتا 4 و 9",
+    "prompt": "Find the inverse function `f⁻¹(x)` (including its exact domain) for `f(x) = √x - 3` (`x ≥ 0`), and describe how to plot both `f` and `f⁻¹`.",
+    "promptAr": "أوجد الدالة العكسية `f⁻¹(x)` مع تحديد مجالها الدقيق للدالة `f(x) = √x - 3` حيث `x ≥ 0`، ثم صِف رسم كل من `f` و`f⁻¹`.",
+    "solutionStepsEn": [
+      "First find the range of `f`: since `x ≥ 0`, `√x ≥ 0`, so `y = √x - 3 ≥ -3`. This range `[-3, ∞)` becomes the **domain of `f⁻¹`**!",
+      "Solve `y = √x - 3` for `x`: `√x = y + 3` (with `y + 3 ≥ 0` ⟺ `y ≥ -3`) → square both sides: `x = (y + 3)²`.",
+      "Swap `x` and `y`: `f⁻¹(x) = (x + 3)²`, restricted to `x ≥ -3` (only the right half of the parabola!).",
+      "Plot guide: `f` starts at `(0, -3)` curving right/up through `(9, 0)`; `f⁻¹` starts at `(-3, 0)` curving up/right through `(0, 9)` as the reflection across `y = x`."
+    ],
+    "solutionStepsAr": [
+      "أولاً نجيب مدى `f`: بما إن `√x ≥ 0` ← `y = √x - 3 ≥ -3`. المدى ده `[-3, ∞)` هو نفسه **مجال الدالة العكسية `f⁻¹`**!",
+      "نحل `y = √x - 3` لـ `x`: `√x = y + 3` (شرط `y ≥ -3`) ← نربّع الطرفين: `x = (y + 3)²`.",
+      "نبدّل `x` و`y`: `f⁻¹(x) = (x + 3)²` بشرط `x ≥ -3` (النص اليمين بس من القطع المكافئ — لو ما كتبتش الشرط الدالة مش هتكون عكسية!).",
+      "الرسم: `f` تبدأ من `(0, -3)` وتمتد يمينًا وأعلى، و`f⁻¹` تبدأ من `(-3, 0)` وتمتد أعلى كصورة انعكاس حول `y = x`."
+    ],
+    "finalAnswer": "`f⁻¹(x) = (x + 3)²` with domain `x ≥ -3` (`[-3, ∞)`).",
+    "finalAnswerAr": "`f⁻¹(x) = (x + 3)²` بشرط المجال `x ≥ -3` (`[-3, ∞)`)."
+  },
+  {
+    "id": "mat114-tut07-log-solve-y",
+    "lectureId": "mat114-lec-7",
+    "number": 32,
+    "title": "Midterm Review: Solving ln(y − 3) − ln(9) = x + ln(x) for y",
+    "titleAr": "مراجعة الميدتيرم: حل المعادلة اللوغاريتمية ln(y − 3) − ln(9) = x + ln(x) لـ y",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Lecture + Tutorial 07 · Slide 4",
+    "sourceRefAr": "محاضرة وتوتوريال 7 · شريحة 4",
+    "prompt": "Solve the logarithmic equation `ln(y - 3) - ln(9) = x + ln(x)` explicitly for `y` in terms of `x` (`x > 0, y > 3`).",
+    "promptAr": "حل المعادلة اللوغاريتمية `ln(y - 3) - ln(9) = x + ln(x)` لإيجاد `y` بدلالة `x` (`x > 0, y > 3`).",
+    "solutionStepsEn": [
+      "Move all `ln` terms to the left side: `ln(y - 3) - ln(9) - ln(x) = x`.",
+      "Combine using logarithm subtraction rules: `ln((y - 3) / (9x)) = x`.",
+      "Exponentiate both sides (base `e`): `(y - 3) / (9x) = e^x`.",
+      "Multiply by `9x` and add `3`: `y - 3 = 9x e^x` → `y = 9x e^x + 3`."
+    ],
+    "solutionStepsAr": [
+      "نجمّع كل حدود الـ `ln` في الطرف الشمال: `ln(y - 3) - ln(9) - ln(x) = x`.",
+      "ندمجهم في لوغاريتم واحد: `ln((y - 3) / (9x)) = x`.",
+      "نرفع الطرفين للأساس `e`: `(y - 3) / (9x) = e^x`.",
+      "نضرب في `9x` ونجمع `3`: `y = 9x e^x + 3`."
+    ],
+    "finalAnswer": "`y = 9x e^x + 3`.",
+    "finalAnswerAr": "`y = 9x e^x + 3`."
+  },
+  {
+    "id": "mat114-tut07-cts-and-rat-inv",
+    "lectureId": "mat114-lec-7",
+    "number": 33,
+    "title": "Midterm Review: Completing-the-Square Domain & Inverse of 5/(x − 3)",
+    "titleAr": "مراجعة الميدتيرم: إكمال المربع للمجال والدالة العكسية لـ 5/(x − 3)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Lecture + Tutorial 07 · Slides 5–6",
+    "sourceRefAr": "محاضرة وتوتوريال 7 · شريحتا 5 و 6",
+    "prompt": "(1) Find the domain of `f(x) = 4x / (x² - 2x - 6)` by completing the square. (2) Find the inverse `f⁻¹(x)` of the rational function `f(x) = 5 / (x - 3)` (`x ≠ 3`).",
+    "promptAr": "(1) أوجد مجال الدالة `f(x) = 4x / (x² - 2x - 6)` بإكمال المربع (**Completing the Square**). (2) أوجد الدالة العكسية `f⁻¹(x)` للدالة الكسرية `f(x) = 5 / (x - 3)` (`x ≠ 3`).",
+    "solutionStepsEn": [
+      "(1) Set denominator `x² - 2x - 6 = 0`. Complete the square: `(x - 1)² - 1 - 6 = 0` → `(x - 1)² = 7` → `x = 1 ± √7`. Therefore `D_f = ℝ - {1 - √7, 1 + √7}`.",
+      "(2) Set `y = 5 / (x - 3)` (`y ≠ 0`). Swap `(x - 3)` and `y`: `x - 3 = 5/y` → `x = 5/y + 3`.",
+      "Interchange `x` and `y`: `f⁻¹(x) = 5/x + 3 = (5 + 3x)/x` (`x ≠ 0`)."
+    ],
+    "solutionStepsAr": [
+      "(1) نساوي المقام بالصفر ونكمل المربع: `x² - 2x - 6 = (x - 1)² - 1 - 6 = 0` ← `(x - 1)² = 7` ← `x = 1 ± √7`. إذًا المجال `ℝ - {1 ± √7}`.",
+      "(2) نضع `y = 5 / (x - 3)` ← نبدّل طرفين في وسطين: `x - 3 = 5/y` ← `x = 5/y + 3`.",
+      "نبدّل `x` و`y`: `f⁻¹(x) = 5/x + 3 = (5 + 3x)/x` بشرط `x ≠ 0`."
+    ],
+    "finalAnswer": "(1) `D_f = ℝ - {1 ± √7}` · (2) `f⁻¹(x) = 5/x + 3 = (5 + 3x)/x` (`x ≠ 0`).",
+    "finalAnswerAr": "(1) `D_f = ℝ - {1 ± √7}` · (2) `f⁻¹(x) = 5/x + 3 = (5 + 3x)/x` (`x ≠ 0`)."
+  },
+  {
+    "id": "mat114-tut07-mixed-drill",
+    "lectureId": "mat114-lec-7",
+    "number": 34,
+    "title": "Midterm Review: cot⁻¹(−1), e^(2t) = 49 & Quadrant Trig sin(x) = 3/5",
+    "titleAr": "مراجعة الميدتيرم: cot⁻¹(−1) و e^(2t) = 49 وإيجاد cos و tan في الربع الثاني",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Lecture + Tutorial 07 · Slides 7–8, 12",
+    "sourceRefAr": "محاضرة وتوتوريال 7 · شرائح 7–8، 12",
+    "prompt": "(1) Evaluate `cot⁻¹(-1)` and `tan⁻¹(1)`. (2) Solve `e^(2t) = 49` by two methods and verify. (3) Given `sin(x) = 3/5` with `x ∈ [π/2, π]`, find `cos(x)` and `tan(x)`.",
+    "promptAr": "(1) احسب `cot⁻¹(-1)` و`tan⁻¹(1)`. (2) حل المعادلة `e^(2t) = 49` بطريقتين وتحقق. (3) إذا كان `sin(x) = 3/5` حيث `x ∈ [π/2, π]`، أوجد `cos(x)` و`tan(x)`.",
+    "solutionStepsEn": [
+      "(1) `tan⁻¹(1) = π/4`. For `z = cot⁻¹(-1)`, `cot(z) = -1` ⟺ `tan(z) = -1` → in Dr. Ahmed's `(-π/2, π/2)` convention, `z = -π/4` (note: in `(0, π)` convention it is `3π/4`).",
+      "(2) Method A (log): `2t = ln(49) = ln(7²) = 2 ln 7` → `t = ln 7`. Method B (factor): `(e^t)² = 7²` → `e^t = 7` (reject `e^t = -7 < 0`) → `t = ln 7`. Check: `e^(2 ln 7) = e^(ln 49) = 49` ✓.",
+      "(3) Right triangle with opposite = `3`, hypotenuse = `5` → adjacent = `√(25 - 9) = 4`. In QII (`[π/2, π]`), `cos < 0` and `tan < 0` → `cos(x) = -4/5`, `tan(x) = -3/4`."
+    ],
+    "solutionStepsAr": [
+      "(1) `tan⁻¹(1) = π/4`؛ ولـ `z = cot⁻¹(-1)` يعني `tan(z) = -1` ← حسب اتفاقية الدكتور في المحاضرة `z = -π/4` (مع ملاحظة إن بعض الكتب بتاخد `(0, π)` فتكون `3π/4`).",
+      "(2) الطريقة الأولى: `2t = ln(49) = 2 ln 7` ← `t = ln 7`. الطريقة التانية: `(e^t)² = 7²` ← نرفض `e^t = -7` السالب وناخد `e^t = 7` ← `t = ln 7`.",
+      "(3) مثلث `3-4-5`: المجاور `= 4`. وبما إن `x` في الربع الثاني (`[π/2, π]`) فإشارة `cos` و`tan` سالبة ← `cos(x) = -4/5` و`tan(x) = -3/4`."
+    ],
+    "finalAnswer": "(1) `-π/4` and `π/4` · (2) `t = ln 7` · (3) `cos(x) = -4/5`, `tan(x) = -3/4`.",
+    "finalAnswerAr": "(1) `-π/4` و`π/4` · (2) `t = ln 7` · (3) `cos(x) = -4/5` و`tan(x) = -3/4`."
+  },
+  {
+    "id": "mat114-tut08-factor-limits",
+    "lectureId": "mat114-lec-8",
+    "number": 35,
+    "title": "Evaluating Indeterminate 0/0 Rational Limits by Factoring",
+    "titleAr": "حساب نهايات 0/0 الكسرية بالتحليل والاختصار",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slides 2–3",
+    "sourceRefAr": "توتوريال 8 · شريحتا 2 و 3",
+    "prompt": "Evaluate each limit: (1) `lim_{x→-1} (x² + x) / (x² - x - 2)`, (2) `lim_{x→3} (3x - 9) / (x² - 5x + 6)`.",
+    "promptAr": "احسب النهايتين التاليتين: (1) `lim_{x→-1} (x² + x) / (x² - x - 2)`، (2) `lim_{x→3} (3x - 9) / (x² - 5x + 6)`.",
+    "solutionStepsEn": [
+      "(1) Direct substitution gives `0/0`. Factor numerator & denominator: `x(x + 1) / ((x + 1)(x - 2))`. Cancel `(x + 1)`: `lim_{x→-1} x / (x - 2) = (-1) / (-3) = 1/3`.",
+      "(2) Direct substitution gives `0/0`. Factor: `3(x - 3) / ((x - 3)(x - 2))`. Cancel `(x - 3)`: `lim_{x→3} 3 / (x - 2) = 3 / (3 - 2) = 3`."
+    ],
+    "solutionStepsAr": [
+      "(1) التعويض المباشر يدي `0/0` ← نحلّل: `x(x + 1) / ((x + 1)(x - 2))` ونختصر `(x + 1)` ← نعوّض `x = -1`: `(-1)/(-3) = 1/3`.",
+      "(2) التعويض المباشر يدي `0/0` ← نحلّل: `3(x - 3) / ((x - 3)(x - 2))` ونختصر `(x - 3)` ← نعوّض `x = 3`: `3/(3 - 2) = 3`."
+    ],
+    "finalAnswer": "(1) `1/3` · (2) `3`.",
+    "finalAnswerAr": "(1) `1/3` · (2) `3`."
+  },
+  {
+    "id": "mat114-tut08-graph1",
+    "lectureId": "mat114-lec-8",
+    "number": 36,
+    "title": "Graphical Limits — Set 1 (x → 0, −2, −1, 1⁻)",
+    "titleAr": "حساب النهايات من الرسم البياني — المجموعة الأولى (x → 0, −2, −1, 1⁻)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slide 4 · (a–h)",
+    "sourceRefAr": "توتوريال 8 · شريحة 4 · (a–h)",
+    "prompt": "Using the given graph of `y = f(x)`, identify each limit or state that it does not exist (DNE): (a) `lim_{x→0⁻} f(x)`, (b) `lim_{x→0⁺} f(x)`, (c) `lim_{x→0} f(x)`, (d) `lim_{x→-2⁻} f(x)`, (e) `lim_{x→-2⁺} f(x)`, (f) `lim_{x→-2} f(x)`, (g) `lim_{x→-1} f(x)`, (h) `lim_{x→1⁻} f(x)`.",
+    "promptAr": "من الرسم البياني المعطى لـ `y = f(x)`، أوجد كل نهاية أو اكتب غير موجودة (**DNE**): (a) `lim_{x→0⁻} f(x)`، (b) `lim_{x→0⁺} f(x)`، (c) `lim_{x→0} f(x)`، (d) `lim_{x→-2⁻} f(x)`، (e) `lim_{x→-2⁺} f(x)`، (f) `lim_{x→-2} f(x)`، (g) `lim_{x→-1} f(x)`، (h) `lim_{x→1⁻} f(x)`.",
+    "imageUrl": "/images/mat114/tut08-s04-graph.png",
+    "imageAlt": "Piecewise graph of f(x) with peak at (-2, 2), jump at x=0 from -2 to 2, passing through (-1, 0) and (1, 1), and jump at x=2 from -1 to 3.",
+    "solutionStepsEn": [
+      "At `x = 0`: approaching from the left lands on `(0, -2)` → (a) `-2`; approaching from the right lands on the open circle `(0, 2)` → (b) `2`. Since `-2 ≠ 2`, (c) `lim_{x→0} f(x)` **DNE**.",
+      "At `x = -2`: the curve smoothly peaks at `(-2, 2)` from both sides → (d) `2`, (e) `2`, (f) `2`.",
+      "At `x = -1`: the curve crosses the x-axis smoothly at `(-1, 0)` → (g) `0`.",
+      "At `x = 1⁻`: the middle arch passes smoothly through `(1, 1)` → (h) `1`."
+    ],
+    "solutionStepsAr": [
+      "عند `x = 0`: من الشمال المنحنى واصل لـ `(0, -2)` ← (a) `-2`؛ ومن اليمين واصل للدائرة المفتوحة `(0, 2)` ← (b) `2`. وبما إن الشمال `≠` اليمين ← (c) **DNE**.",
+      "عند `x = -2`: المنحنى متصل وله قمة عند `(-2, 2)` من الناحيتين ← (d) `2`، (e) `2`، (f) `2`.",
+      "عند `x = -1`: المنحنى يقطع محور `x` عند `(-1, 0)` ← (g) `0`.",
+      "عند `x = 1⁻`: القوس الأوسط يمر بالنقطة `(1, 1)` ← (h) `1`."
+    ],
+    "finalAnswer": "(a) `-2` · (b) `2` · (c) `DNE` · (d) `2` · (e) `2` · (f) `2` · (g) `0` · (h) `1`.",
+    "finalAnswerAr": "(a) `-2` · (b) `2` · (c) `DNE` · (d) `2` · (e) `2` · (f) `2` · (g) `0` · (h) `1`."
+  },
+  {
+    "id": "mat114-tut08-graph2",
+    "lectureId": "mat114-lec-8",
+    "number": 37,
+    "title": "Graphical Limits — Set 2 (x → 1, 2, −2⁺, 3⁻, −3)",
+    "titleAr": "حساب النهايات من الرسم البياني — المجموعة الثانية (x → 1, 2, −2⁺, 3⁻, −3)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slide 5 · (a–h)",
+    "sourceRefAr": "توتوريال 8 · شريحة 5 · (a–h)",
+    "prompt": "Using the given graph of `y = f(x)`, identify each limit or state that it does not exist (DNE): (a) `lim_{x→1⁻} f(x)`, (b) `lim_{x→1⁺} f(x)`, (c) `lim_{x→1} f(x)`, (d) `lim_{x→2⁻} f(x)`, (e) `lim_{x→-2⁺} f(x)`, (f) `lim_{x→2} f(x)`, (g) `lim_{x→3⁻} f(x)`, (h) `lim_{x→-3} f(x)`.",
+    "promptAr": "من الرسم البياني المعطى لـ `y = f(x)`، أوجد كل نهاية أو اكتب **DNE**: (a) `lim_{x→1⁻} f(x)`، (b) `lim_{x→1⁺} f(x)`، (c) `lim_{x→1} f(x)`، (d) `lim_{x→2⁻} f(x)`، (e) `lim_{x→-2⁺} f(x)`، (f) `lim_{x→2} f(x)`، (g) `lim_{x→3⁻} f(x)`، (h) `lim_{x→-3} f(x)`.",
+    "imageUrl": "/images/mat114/tut08-s05-graph.png",
+    "imageAlt": "Clean piecewise graph of f(x) for evaluating limits at x = 1, 2, -2, 3, and -3.",
+    "solutionStepsEn": [
+      "At `x = 1`: the curve is continuous through `(1, 1)` from both sides → (a) `1`, (b) `1`, (c) `1`.",
+      "At `x = 2`: from the left the curve ends at solid dot `(2, -1)` → (d) `-1`; from the right it starts at open circle `(2, 3)` (`lim_{x→2⁺} f(x) = 3`). Since `-1 ≠ 3`, (f) `lim_{x→2} f(x)` **DNE**.",
+      "At `x = -2⁺`: approaching the peak `(-2, 2)` from the right gives (e) `2`.",
+      "At `x = 3⁻`: on the right branch sloping gently from `(2, 3)` through `(4, 2)` to `(5, 1)`, at `x = 3` the height is `y ≈ 2.5` → (g) `≈ 2.5`.",
+      "At `x = -3`: on the left arch rising from `(-4, 0)` to peak `(-2, 2)`, at `x = -3` the height is `y ≈ 1.4` (roughly `1.5`) → (h) `≈ 1.4`."
+    ],
+    "solutionStepsAr": [
+      "عند `x = 1`: المنحنى متصل وبيمر بـ `(1, 1)` من الجهتين ← (a) `1`، (b) `1`، (c) `1`.",
+      "عند `x = 2`: من الشمال بيوصل للنقطة `(2, -1)` ← (d) `-1`؛ ومن اليمين بيوصل للدائرة المفتوحة `(2, 3)` ← وبما إن `-1 ≠ 3` فالنهاية الكلية (f) **DNE**.",
+      "عند `x = -2⁺`: القمة عند `(-2, 2)` ← (e) `2`.",
+      "عند `x = 3⁻`: الفرع اليمين نازل من `(2, 3)` إلى `(4, 2)` فارتفاعه عند `x = 3` حوالي `2.5` ← (g) `≈ 2.5`.",
+      "عند `x = -3`: الفرع الشمال طالع من `(-4, 0)` لقمة `(-2, 2)` فارتفاعه عند `x = -3` حوالي `1.4` ← (h) `≈ 1.4`."
+    ],
+    "finalAnswer": "(a) `1` · (b) `1` · (c) `1` · (d) `-1` · (e) `2` · (f) `DNE` · (g) `≈ 2.5` · (h) `≈ 1.4`.",
+    "finalAnswerAr": "(a) `1` · (b) `1` · (c) `1` · (d) `-1` · (e) `2` · (f) `DNE` · (g) `≈ 2.5` · (h) `≈ 1.4`."
+  },
+  {
+    "id": "mat114-tut08-piecewise-sketch",
+    "lectureId": "mat114-lec-8",
+    "number": 38,
+    "title": "Sketching Piecewise Functions & Identifying One- and Two-Sided Limits",
+    "titleAr": "رسم الدوال متعددة التعريف وحساب نهاياتها",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slides 6–7",
+    "sourceRefAr": "توتوريال 8 · شريحتا 6 و 7",
+    "prompt": "(1) For `f(x) = { 2x if x < 2; x² if x ≥ 2 }`, sketch `f` and find: (a) `lim_{x→2⁻}`, (b) `lim_{x→2⁺}`, (c) `lim_{x→2}`, (d) `lim_{x→1}`, (e) `lim_{x→3}`. (2) For `f(x) = { x³ - 1 if x < 0; 0 if x = 0; √(x + 1) - 2 if x > 0 }`, sketch `f` and find: (a) `lim_{x→0⁻}`, (b) `lim_{x→0⁺}`, (c) `lim_{x→0}`, (d) `lim_{x→-1}`, (e) `lim_{x→1⁻}`.",
+    "promptAr": "(1) للدالة `f(x) = { 2x (x < 2); x² (x ≥ 2) }` ارسم وأوجد: (a) `x→2⁻`، (b) `x→2⁺`، (c) `x→2`، (d) `x→1`، (e) `x→3`. (2) للدالة `f(x) = { x³ - 1 (x < 0); 0 (x = 0); √(x + 1) - 2 (x > 0) }` ارسم وأوجد: (a) `x→0⁻`، (b) `x→0⁺`، (c) `x→0`، (d) `x→-1`، (e) `x→1⁻`.",
+    "solutionStepsEn": [
+      "Function (1): For `x < 2` use `2x`; for `x ≥ 2` use `x²`.",
+      "(1a) `lim_{x→2⁻} 2x = 4`; (1b) `lim_{x→2⁺} x² = 4`; (1c) LHL = RHL = `4` → `4`; (1d) `1 < 2` → `2(1) = 2`; (1e) `3 > 2` → `3² = 9`.",
+      "Function (2): Remember a limit as `x → 0` ignores the isolated value `f(0) = 0`!",
+      "(2a) `lim_{x→0⁻} (x³ - 1) = 0 - 1 = -1`; (2b) `lim_{x→0⁺} (√(x + 1) - 2) = √1 - 2 = -1`; (2c) LHL = RHL = `-1` → `-1` (even though `f(0) = 0`!).",
+      "(2d) `x = -1 < 0` → `(-1)³ - 1 = -2`; (2e) `x → 1⁻` lies inside `x > 0` → `√(1 + 1) - 2 = √2 - 2`."
+    ],
+    "solutionStepsAr": [
+      "الدالة (1): يسار `2` نستخدم `2x`، ويمين `2` نستخدم `x²`.",
+      "(1a) `2(2) = 4`؛ (1b) `2² = 4`؛ (1c) اليمين = الشمال = `4`؛ (1d) `1 < 2` ← `2`؛ (1e) `3 > 2` ← `9`.",
+      "الدالة (2): خلي بالك! النهاية عند `x → 0` مالهاش دعوة بقيمة `f(0) = 0` المنفردة!",
+      "(2a) `lim_{x→0⁻} (x³ - 1) = -1`؛ (2b) `lim_{x→0⁺} (√(x + 1) - 2) = 1 - 2 = -1`؛ (2c) اليمين = الشمال = `-1`.",
+      "(2d) `-1 < 0` ← `(-1)³ - 1 = -2`؛ (2e) `1⁻` لا تزال أكبر من `0` ← `√2 - 2`."
+    ],
+    "finalAnswer": "(1) `4, 4, 4, 2, 9` · (2) `-1, -1, -1, -2, √2 - 2`.",
+    "finalAnswerAr": "(1) `4, 4, 4, 2, 9` · (2) `-1, -1, -1, -2, √2 - 2`."
+  },
+  {
+    "id": "mat114-tut08-q1-q9",
+    "lectureId": "mat114-lec-8",
+    "number": 39,
+    "title": "Evaluating Direct, Factoring & Basic Trig Limits (Q1–Q9)",
+    "titleAr": "حساب النهايات بالتعويض المباشر والتحليل والمثلثية الأساسية (س1–س9)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slide 8 · Q1–Q9",
+    "sourceRefAr": "توتوريال 8 · شريحة 8 · س1–س9",
+    "prompt": "Evaluate each limit (assuming `lim_{x→0} (sin x)/x = 1`): (1) `lim_{x→0} (x² - 3x + 1)`, (2) `lim_{x→2} ∛(2x + 1)`, (3) `lim_{x→0} cos⁻¹(x)`, (4) `lim_{x→2} (x - 5)/(x² + 4)`, (5) `lim_{x→3} (x² - x - 6)/(x - 3)`, (6) `lim_{x→1} (x² + x - 2)/(x² - 3x + 2)`, (7) `lim_{x→2} (x² - x - 2)/(x² - 4)`, (8) `lim_{x→1} (x³ - 1)/(x² + 2x - 3)`, (9) `lim_{x→0} (sin x)/(tan x)`.",
+    "promptAr": "احسب النهايات التالية: (1) `lim_{x→0} (x² - 3x + 1)`، (2) `lim_{x→2} ∛(2x + 1)`، (3) `lim_{x→0} cos⁻¹(x)`، (4) `lim_{x→2} (x - 5)/(x² + 4)`، (5) `lim_{x→3} (x² - x - 6)/(x - 3)`، (6) `lim_{x→1} (x² + x - 2)/(x² - 3x + 2)`، (7) `lim_{x→2} (x² - x - 2)/(x² - 4)`، (8) `lim_{x→1} (x³ - 1)/(x² + 2x - 3)`، (9) `lim_{x→0} (sin x)/(tan x)`.",
+    "solutionStepsEn": [
+      "Direct substitution (Q1–Q4): (1) `0 - 0 + 1 = 1`; (2) `∛(4 + 1) = ∛5`; (3) `cos⁻¹(0) = π/2`; (4) `(2 - 5)/(4 + 4) = -3/8`.",
+      "Q5 (`0/0`): `((x - 3)(x + 2))/(x - 3) → 3 + 2 = 5`.",
+      "Q6 (`0/0`): `((x - 1)(x + 2))/((x - 1)(x - 2)) → (1 + 2)/(1 - 2) = -3`.",
+      "Q7 (`0/0`): `((x - 2)(x + 1))/((x - 2)(x + 2)) → (2 + 1)/(2 + 2) = 3/4`.",
+      "Q8 (`0/0`): `((x - 1)(x² + x + 1))/((x - 1)(x + 3)) → (1 + 1 + 1)/(1 + 3) = 3/4`.",
+      "Q9: `(sin x) / (sin x / cos x) = cos x → cos(0) = 1`."
+    ],
+    "solutionStepsAr": [
+      "تعويض مباشر (س1–س4): (1) `1`؛ (2) `∛5`؛ (3) `cos⁻¹(0) = π/2`؛ (4) `-3/8`.",
+      "س5: نحلّل `((x - 3)(x + 2))/(x - 3)` ونختصر ← `3 + 2 = 5`.",
+      "س6: نحلّل `((x - 1)(x + 2))/((x - 1)(x - 2))` ← `3/(-1) = -3`.",
+      "س7: نحلّل `((x - 2)(x + 1))/((x - 2)(x + 2))` ← `3/4`.",
+      "س8: فرق مكعبين `((x - 1)(x² + x + 1))/((x - 1)(x + 3))` ← `3/4`.",
+      "س9: نفك `tan x = sin x / cos x` فتختصر `sin x` ويبقى `lim_{x→0} cos x = 1`."
+    ],
+    "finalAnswer": "(1) `1` · (2) `∛5` · (3) `π/2` · (4) `-3/8` · (5) `5` · (6) `-3` · (7) `3/4` · (8) `3/4` · (9) `1`.",
+    "finalAnswerAr": "(1) `1` · (2) `∛5` · (3) `π/2` · (4) `-3/8` · (5) `5` · (6) `-3` · (7) `3/4` · (8) `3/4` · (9) `1`."
+  },
+  {
+    "id": "mat114-tut08-q10-q16",
+    "lectureId": "mat114-lec-8",
+    "number": 40,
+    "title": "Trig, Exponential, Conjugate & Power-Formula Limits (Q10–Q16)",
+    "titleAr": "نهايات الدوال المثلثية والمرافق وقانون القوى (س10–س16)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slide 9 · Q10–Q16",
+    "sourceRefAr": "توتوريال 8 · شريحة 9 · س10–س16",
+    "prompt": "Evaluate each limit: (10) `lim_{x→0} (tan x)/x`, (11) `lim_{x→0} (x e^(-2x+1))/(x² + x)`, (12) `lim_{x→0} x² csc²(x)`, (13) `lim_{x→0} (√(x + 4) - 2)/x`, (14) `lim_{x→0} 2x / (3 - √(x + 9))`, (15) `lim_{x→1} (x - 1)/(√x - 1)`, (16) `lim_{x→4} (x³ - 64)/(x - 4)`.",
+    "promptAr": "احسب النهايات التالية: (10) `lim_{x→0} (tan x)/x`، (11) `lim_{x→0} (x e^(-2x+1))/(x² + x)`، (12) `lim_{x→0} x² csc²(x)`، (13) `lim_{x→0} (√(x + 4) - 2)/x`، (14) `lim_{x→0} 2x / (3 - √(x + 9))`، (15) `lim_{x→1} (x - 1)/(√x - 1)`، (16) `lim_{x→4} (x³ - 64)/(x - 4)`.",
+    "solutionStepsEn": [
+      "Q10: `(sin x / x) · (1 / cos x) → 1 · 1 = 1`.",
+      "Q11: Cancel common `x`: `lim_{x→0} e^(-2x+1) / (x + 1) = e¹ / 1 = e`.",
+      "Q12: `x² / sin²(x) = (1 / (sin x / x))² → 1² = 1`.",
+      "Q13: Multiply by conjugate `(√(x + 4) + 2)`: `((x + 4) - 4) / (x(√(x + 4) + 2)) = 1 / (√(x + 4) + 2) → 1/4`.",
+      "Q14: Multiply by conjugate `(3 + √(x + 9))`: `2x(3 + √(x + 9)) / (9 - (x + 9)) = 2x(3 + √(x + 9)) / (-x) = -2(3 + √(x + 9)) → -2(6) = -12`.",
+      "Q15: Factor `x - 1 = (√x - 1)(√x + 1)` → cancel `(√x - 1)` → `lim_{x→1} (√x + 1) = 2`.",
+      "Q16: Factor `(x - 4)(x² + 4x + 16)/(x - 4)` → `16 + 16 + 16 = 48` (or power law `lim_{x→a} (x^m - a^m)/(x - a) = m·a^(m-1) = 3(4²) = 48`)."
+    ],
+    "solutionStepsAr": [
+      "س10: `(sin x / x)·(1 / cos x) → 1`.",
+      "س11: نسحب `x` من المقام ونختصرها مع البسط: `e^(-2x+1)/(x + 1) → e¹/1 = e`.",
+      "س12: `x² csc²(x) = (x / sin x)² → 1² = 1`.",
+      "س13: نضرب في المرافق `(√(x + 4) + 2)` فتختصر `x` ويبقى `1/(√4 + 2) = 1/4`.",
+      "س14: نضرب في المرافق `(3 + √(x + 9))`: المقام يصبح `9 - (x + 9) = -x` ← نختصر `x` يفضل `-2(3 + 3) = -12`.",
+      "س15: نحلّل `x - 1 = (√x - 1)(√x + 1)` ونختصر ← `√1 + 1 = 2`.",
+      "س16: فرق مكعبين أو قانون القوى `3 × 4² = 48`."
+    ],
+    "finalAnswer": "(10) `1` · (11) `e` · (12) `1` · (13) `1/4` · (14) `-12` · (15) `2` · (16) `48`.",
+    "finalAnswerAr": "(10) `1` · (11) `e` · (12) `1` · (13) `1/4` · (14) `-12` · (15) `2` · (16) `48`."
+  },
+  {
+    "id": "mat114-tut08-q21-q24",
+    "lectureId": "mat114-lec-8",
+    "number": 41,
+    "title": "Two-Sided Limits of Piecewise Functions (Q21–Q24)",
+    "titleAr": "النهايات من جهتين للدوال متعددة التعريف (س21–س24)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slide 10 · Q21–Q24",
+    "sourceRefAr": "توتوريال 8 · شريحة 10 · س21–س24",
+    "prompt": "Evaluate each limit if it exists: (21) `lim_{x→2} f(x)` for `f(x) = { 2x (x < 2); x² (x ≥ 2) }`; (22) `lim_{x→-1} f(x)` for `f(x) = { x² + 1 (x < -1); 3x + 1 (x ≥ -1) }`; (23) `lim_{x→-1} f(x)` and (24) `lim_{x→1} f(x)` for `f(x) = { 2x + 1 (x < -1); 3 (-1 < x < 1); 2x + 1 (x > 1) }`.",
+    "promptAr": "احسب النهاية إن وُجدت: (21) `lim_{x→2} f(x)` حيث `f(x) = { 2x (x < 2); x² (x ≥ 2) }`؛ (22) `lim_{x→-1} f(x)` حيث `f(x) = { x² + 1 (x < -1); 3x + 1 (x ≥ -1) }`؛ (23) `lim_{x→-1} f(x)` و(24) `lim_{x→1} f(x)` للدالة `f(x) = { 2x + 1 (x < -1); 3 (-1 < x < 1); 2x + 1 (x > 1) }`.",
+    "solutionStepsEn": [
+      "Q21: LHL `lim_{x→2⁻} 2x = 4`; RHL `lim_{x→2⁺} x² = 4` → equal → `4`.",
+      "Q22: LHL `lim_{x→-1⁻} (x² + 1) = 2`; RHL `lim_{x→-1⁺} (3x + 1) = -2` → `2 ≠ -2` → **DNE**.",
+      "Q23: LHL `lim_{x→-1⁻} (2x + 1) = -1`; RHL `lim_{x→-1⁺} 3 = 3` → `-1 ≠ 3` → **DNE**.",
+      "Q24: LHL `lim_{x→1⁻} 3 = 3`; RHL `lim_{x→1⁺} (2x + 1) = 3` → equal → `3`."
+    ],
+    "solutionStepsAr": [
+      "س21: الشمال `2(2) = 4` واليمين `2² = 4` ← متساويتان إذًا النهاية `4`.",
+      "س22: الشمال `(-1)² + 1 = 2` واليمين `3(-1) + 1 = -2` ← مختلفتان إذًا **DNE**.",
+      "س23: الشمال `2(-1) + 1 = -1` واليمين `3` ← مختلفتان إذًا **DNE**.",
+      "س24: الشمال `3` واليمين `2(1) + 1 = 3` ← متساويتان إذًا النهاية `3`."
+    ],
+    "finalAnswer": "(21) `4` · (22) `DNE` · (23) `DNE` · (24) `3`.",
+    "finalAnswerAr": "(21) `4` · (22) `DNE` · (23) `DNE` · (24) `3`."
+  },
+  {
+    "id": "mat114-tut08-q25-q37",
+    "lectureId": "mat114-lec-8",
+    "number": 42,
+    "title": "Difference Quotients, Trig Substitutions & sin(ax)/x Limits (Q25–28, Q33–37)",
+    "titleAr": "نهايات فرق النسبة والتعويض المثلثي وقانون sin(ax)/x (س25–28، س33–37)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 08 · Slides 11–12 · Q25–28, Q33–37",
+    "sourceRefAr": "توتوريال 8 · شريحتا 11 و 12 · س25–28، س33–37",
+    "prompt": "Evaluate each limit if it exists: (25) `lim_{h→0} ((2 + h)² - 4)/h`, (26) `lim_{h→0} ((1 + h)³ - 1)/h`, (27) `lim_{x→2} sin(x² - 4)/(x² - 4)`, (28) `lim_{x→0} (tan x)/(5x)`, (33) `lim_{t→0} (1 - √(t² + 1))/(4t²)`, (34) `lim_{t→4} 4t/(5 - √(t² + 9))`, (35) `lim_{x→0} x/sin(4x)`, (36) `lim_{x→0} sin(2x)/sin(4x)`, (37) `lim_{x→0} tan(5x)/sin(5x)`.",
+    "promptAr": "احسب النهايات التالية إن وُجدت: (25) `lim_{h→0} ((2 + h)² - 4)/h`، (26) `lim_{h→0} ((1 + h)³ - 1)/h`، (27) `lim_{x→2} sin(x² - 4)/(x² - 4)`، (28) `lim_{x→0} (tan x)/(5x)`، (33) `lim_{t→0} (1 - √(t² + 1))/(4t²)`، (34) `lim_{t→4} 4t/(5 - √(t² + 9))`، (35) `lim_{x→0} x/sin(4x)`، (36) `lim_{x→0} sin(2x)/sin(4x)`، (37) `lim_{x→0} tan(5x)/sin(5x)`.",
+    "solutionStepsEn": [
+      "Q25: Expand `(4 + 4h + h² - 4)/h = 4 + h → 4`.",
+      "Q26: Factor difference of cubes `((1 + h) - 1)((1 + h)² + (1 + h) + 1) / h → 1 + 1 + 1 = 3`.",
+      "Q27: Let `y = x² - 4`; as `x → 2`, `y → 0`, so `lim_{y→0} (sin y)/y = 1`.",
+      "Q28: `(1/5) · lim_{x→0} (tan x)/x = 1/5`.",
+      "Q33: Multiply by conjugate `(1 + √(t² + 1))`: `(1 - (t² + 1)) / (4t²(1 + √(t² + 1))) = -1 / (4(1 + √(t² + 1))) → -1/8`.",
+      "Q34: Direct substitution gives `16 / 0` (nonzero over zero!). As `t → 4⁻`, denominator `→ 0⁺` (`+∞`); as `t → 4⁺`, denominator `→ 0⁻` (`-∞`) → **DNE**.",
+      "Q35–Q37 using `lim_{x→0} sin(ax)/x = a` and `lim_{x→0} tan(ax)/x = a`: (35) `1 / (sin(4x)/x) → 1/4`; (36) `(sin(2x)/x) / (sin(4x)/x) → 2/4 = 1/2`; (37) `(tan(5x)/x) / (sin(5x)/x) → 5/5 = 1`."
+    ],
+    "solutionStepsAr": [
+      "س25: نفك المربع `(4 + 4h + h² - 4)/h = 4 + h → 4`.",
+      "س26: فرق مكعبين أو قانون القوى: `lim_{h→0} ((1+h)³ - 1³)/((1+h) - 1) = 3(1²) = 3`.",
+      "س27: نفرض `y = x² - 4` ← لما `x → 2` تكون `y → 0` ← `lim_{y→0} (sin y)/y = 1`.",
+      "س28: `(1/5) × lim (tan x)/x = 1/5`.",
+      "س33: نضرب في المرافق `(1 + √(t² + 1))` ← البسط `-t²` يختصر مع `t²` في المقام ← `-1/(4 × 2) = -1/8`.",
+      "س34: فخ! التعويض المباشر `16 / 0` (عدد على صفر، مش `0/0`) ← من الشمال `+∞` ومن اليمين `-∞` ← **DNE**.",
+      "س35–س37 (نقسم البسط والمقام على `x`): (35) `1/4`؛ (36) `2/4 = 1/2`؛ (37) `5/5 = 1`."
+    ],
+    "finalAnswer": "(25) `4` · (26) `3` · (27) `1` · (28) `1/5` · (33) `-1/8` · (34) `DNE` · (35) `1/4` · (36) `1/2` · (37) `1`.",
+    "finalAnswerAr": "(25) `4` · (26) `3` · (27) `1` · (28) `1/5` · (33) `-1/8` · (34) `DNE` · (35) `1/4` · (36) `1/2` · (37) `1`."
+  },
+  {
+    "id": "mat114-tut09-cont-intervals",
+    "lectureId": "mat114-lec-9",
+    "number": 43,
+    "title": "Determining Intervals of Continuity for Piecewise Functions",
+    "titleAr": "تحديد فترات الاتصال للدوال متعددة التعريف",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slide 2",
+    "sourceRefAr": "توتوريال 9 · شريحة 2",
+    "prompt": "Determine the intervals of continuity for: (1) `f(x) = { 2x + 1 (x < -1); 3 (-1 < x < 1); 2x + 1 (x > 1) }`, and (2) `g(x) = { 1/x (x ≠ 0); sin(x) (x = 0) }`.",
+    "promptAr": "حدّد فترات اتصال (**Intervals of Continuity**) كل دالة: (1) `f(x) = { 2x + 1 (x < -1); 3 (-1 < x < 1); 2x + 1 (x > 1) }`، و(2) `g(x) = { 1/x (x ≠ 0); sin(x) (x = 0) }`.",
+    "solutionStepsEn": [
+      "(1) Each piece (`2x + 1`, `3`, `2x + 1`) is a polynomial, hence continuous on its open interval `(-∞, -1)`, `(-1, 1)`, and `(1, ∞)`. At `x = -1` and `x = 1`, `f` is **not even defined** (strict inequalities `<` and `>`), so `f` is discontinuous at BOTH `-1` and `1`.",
+      "Thus `f` is continuous on `(-∞, -1) ∪ (-1, 1) ∪ (1, ∞)` (i.e., `ℝ - {-1, 1}`).",
+      "(2) For `x ≠ 0`, `1/x` is continuous on `(-∞, 0)` and `(0, ∞)`. At `x = 0`, `g(0) = sin(0) = 0`, but `lim_{x→0} 1/x` **DNE** (`±∞`), so `g` is discontinuous at `x = 0`.",
+      "Thus `g` is continuous on `(-∞, 0) ∪ (0, ∞)` (i.e., `ℝ - {0}`)."
+    ],
+    "solutionStepsAr": [
+      "(1) كل فرع كثيرة حدود متصلة على فترتها المفتوحة، لكن عند `x = -1` و`x = 1` الدالة أصلاً **غير معرّفة** (مفيش علامة يساوي!) ← إذًا غير متصلة عند `-1` و`1`.",
+      "وبالتالي `f` متصلة على `(-∞, -1) ∪ (-1, 1) ∪ (1, ∞)`.",
+      "(2) `1/x` متصلة عند كل `x ≠ 0`، وعند `x = 0` صحيح إن `g(0) = 0` لكن `lim_{x→0} 1/x` غير موجودة (`±∞`) ← غير متصلة عند `0`.",
+      "وبالتالي `g` متصلة على `(-∞, 0) ∪ (0, ∞)`."
+    ],
+    "finalAnswer": "(1) `(-∞, -1) ∪ (-1, 1) ∪ (1, ∞)` · (2) `(-∞, 0) ∪ (0, ∞)`.",
+    "finalAnswerAr": "(1) `(-∞, -1) ∪ (-1, 1) ∪ (1, ∞)` · (2) `(-∞, 0) ∪ (0, ∞)`."
+  },
+  {
+    "id": "mat114-tut09-inf-comp-limits",
+    "lectureId": "mat114-lec-9",
+    "number": 44,
+    "title": "Limits at Infinity & Logarithmic / Exponential Composition Limits",
+    "titleAr": "النهايات عند اللانهاية ونهايات الدوال اللوغاريتمية والأسية المركبة",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slides 3–4",
+    "sourceRefAr": "توتوريال 9 · شريحتا 3 و 4",
+    "prompt": "Evaluate each limit: (1) `lim_{x→∞} (x² - 3x - 2) / (3x² + 4x - 3)` (and identify its HA and VAs), (2) `lim_{x→3⁺} ln((x - 3)/(x + 2))`, (3) `lim_{x→∞} e^(-(x + 1)/(x² + 2))`.",
+    "promptAr": "احسب النهايات التالية: (1) `lim_{x→∞} (x² - 3x - 2) / (3x² + 4x - 3)` (مع خطوط التقارب)، (2) `lim_{x→3⁺} ln((x - 3)/(x + 2))`، (3) `lim_{x→∞} e^(-(x + 1)/(x² + 2))`.",
+    "solutionStepsEn": [
+      "(1) Equal degrees (`2` over `2`): ratio of leading coefficients gives `1/3`, so **HA** is `y = 1/3`. For **VAs**, solve `3x² + 4x - 3 = 0` → `x = (-4 ± √(16 + 36))/6 = (-2 ± √13)/3`.",
+      "(2) Move the limit inside `ln`: as `x → 3⁺`, `(x - 3)/(x + 2) → 0⁺ / 5 = 0⁺`. Since `lim_{u→0⁺} ln(u) = -∞`, the limit is `-∞`.",
+      "(3) Move the limit into the exponent: `lim_{x→∞} -(x + 1)/(x² + 2) = 0` (bottom degree `2` > top degree `1`). Therefore `e⁰ = 1`."
+    ],
+    "solutionStepsAr": [
+      "(1) درجة البسط = درجة المقام = `2` ← نقسم المعاملات الرئيسية تطلع `1/3` (إذًا **HA**: `y = 1/3`). وللـ **VA** نحل `3x² + 4x - 3 = 0` بالقانون العام: `x = (-2 ± √13)/3`.",
+      "(2) ندخّل النهاية جوه `ln`: لما `x → 3⁺` الكسر `(x - 3)/(x + 2) → 0⁺`، ونهاية `ln(0⁺) = -∞`.",
+      "(3) ندخّل النهاية في الأس: درجة المقام (`2`) أكبر من البسط (`1`) فالأس يؤول لصفر ← `e⁰ = 1`."
+    ],
+    "finalAnswer": "(1) `1/3` (HA `y = 1/3`, VAs `x = (-2 ± √13)/3`) · (2) `-∞` · (3) `1`.",
+    "finalAnswerAr": "(1) `1/3` (**HA**: `y = 1/3`، **VA**: `x = (-2 ± √13)/3`) · (2) `-∞` · (3) `1`."
+  },
+  {
+    "id": "mat114-tut09-param-c",
+    "lectureId": "mat114-lec-9",
+    "number": 45,
+    "title": "Finding Parameter c So a Piecewise Limit Exists",
+    "titleAr": "إيجاد قيمة الثابت c لكي توجد نهاية دالة متعددة التعريف",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slide 5",
+    "sourceRefAr": "توتوريال 9 · شريحة 5",
+    "prompt": "Let `B(t) = { 4 - (1/2)t if t < 2; √(t + c) if t ≥ 2 }`. Find the value of `c` so that `lim_{t→2} B(t)` exists.",
+    "promptAr": "لتكن `B(t) = { 4 - (1/2)t (t < 2); √(t + c) (t ≥ 2) }`. أوجد قيمة الثابت `c` بحيث تكون النهاية `lim_{t→2} B(t)` موجودة.",
+    "solutionStepsEn": [
+      "For `lim_{t→2} B(t)` to exist, we must have LHL = RHL.",
+      "LHL: `lim_{t→2⁻} (4 - (1/2)t) = 4 - (1/2)(2) = 4 - 1 = 3`.",
+      "RHL: `lim_{t→2⁺} √(t + c) = √(2 + c)`.",
+      "Equate and solve: `√(2 + c) = 3` → square both sides: `2 + c = 9` → `c = 7`."
+    ],
+    "solutionStepsAr": [
+      "عشان النهاية عند `t = 2` تكون موجودة لازم النهاية من الشمال = النهاية من اليمين.",
+      "من الشمال: `4 - (1/2)(2) = 3`.",
+      "من اليمين: `√(2 + c)`.",
+      "نساويهم: `√(2 + c) = 3` ← نربّع الطرفين: `2 + c = 9` ← `c = 7`."
+    ],
+    "finalAnswer": "`c = 7`.",
+    "finalAnswerAr": "`c = 7`."
+  },
+  {
+    "id": "mat114-tut09-graph-limits",
+    "lectureId": "mat114-lec-9",
+    "number": 46,
+    "title": "Graphical Limits Review (Tutorial 09 · Slide 6)",
+    "titleAr": "مراجعة حساب النهايات من الرسم البياني (توتوريال 9 · شريحة 6)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slide 6 · (a–h)",
+    "sourceRefAr": "توتوريال 9 · شريحة 6 · (a–h)",
+    "prompt": "Use the given graph of `f(x)` to find each indicated limit (or write DNE): (a) `lim_{x→0⁻} f(x)`, (b) `lim_{x→0⁺} f(x)`, (c) `lim_{x→0} f(x)`, (d) `lim_{x→-2⁻} f(x)`, (e) `lim_{x→-2⁺} f(x)`, (f) `lim_{x→-2} f(x)`, (g) `lim_{x→-1} f(x)`, (h) `lim_{x→1⁻} f(x)`.",
+    "promptAr": "استخدم الرسم المعطى لـ `f(x)` لإيجاد النهايات التالية (أو اكتب **DNE**): (a) `x→0⁻`، (b) `x→0⁺`، (c) `x→0`، (d) `x→-2⁻`، (e) `x→-2⁺`، (f) `x→-2`، (g) `x→-1`، (h) `x→1⁻`.",
+    "imageUrl": "/images/mat114/tut09-s06-graph.png",
+    "imageAlt": "Clean graph of piecewise function f(x) showing jump discontinuities at x=0 and x=2 and smooth points at x=-2, x=-1, and x=1.",
+    "solutionStepsEn": [
+      "At `x = 0`: LHL = `-2` (solid dot), RHL = `2` (open circle) → (a) `-2`, (b) `2`, (c) **DNE** (jump discontinuity).",
+      "At `x = -2`: smooth peak at `(-2, 2)` → (d) `2`, (e) `2`, (f) `2`.",
+      "At `x = -1`: curve crosses `(-1, 0)` → (g) `0`.",
+      "At `x = 1⁻`: curve passes smoothly through `(1, 1)` → (h) `1`."
+    ],
+    "solutionStepsAr": [
+      "عند `x = 0`: الشمال `-2` واليمين `2` ← (a) `-2`، (b) `2`، (c) **DNE** (قفزة).",
+      "عند `x = -2`: قمة متصلة عند `2` ← (d) `2`، (e) `2`، (f) `2`.",
+      "عند `x = -1`: المنحنى يقطع محور `x` عند `0` ← (g) `0`.",
+      "عند `x = 1⁻`: المنحنى يمر بـ `(1, 1)` ← (h) `1`."
+    ],
+    "finalAnswer": "(a) `-2` · (b) `2` · (c) `DNE` · (d) `2` · (e) `2` · (f) `2` · (g) `0` · (h) `1`.",
+    "finalAnswerAr": "(a) `-2` · (b) `2` · (c) `DNE` · (d) `2` · (e) `2` · (f) `2` · (g) `0` · (h) `1`."
+  },
+  {
+    "id": "mat114-tut09-asymptotes",
+    "lectureId": "mat114-lec-9",
+    "number": 47,
+    "title": "Vertical & Horizontal Asymptotes of Rational & Trigonometric Functions",
+    "titleAr": "خطوط التقارب الرأسية والأفقية للدوال الكسرية و tan(x)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slides 7–9",
+    "sourceRefAr": "توتوريال 9 · شرائح 7–9",
+    "prompt": "Find all vertical asymptotes (VA) and horizontal asymptotes (HA) of: (1) `f(x) = 3/(x - 1)`, (2) `f(x) = 6/(x² - 9)`, (3) `f(x) = (3x² + 1)/(x² - 2x - 3)`, (4) `f(x) = (x - 1)/(x² + 4)`, (5) `f(x) = tan(x)` (VAs only).",
+    "promptAr": "أوجد جميع خطوط التقارب الرأسية (**VA**) والأفقية (**HA**) لكل دالة: (1) `f(x) = 3/(x - 1)`، (2) `f(x) = 6/(x² - 9)`، (3) `f(x) = (3x² + 1)/(x² - 2x - 3)`، (4) `f(x) = (x - 1)/(x² + 4)`، (5) `f(x) = tan(x)` (الرأسية فقط).",
+    "solutionStepsEn": [
+      "(1) `3/(x - 1)`: `x - 1 = 0` → VA `x = 1`; `lim_{x→±∞} 3/(x - 1) = 0` → HA `y = 0`.",
+      "(2) `6/(x² - 9)`: `x² - 9 = 0` → VAs `x = -3, x = 3`; bottom degree > top degree → HA `y = 0`.",
+      "(3) `(3x² + 1)/(x² - 2x - 3)`: denominator `(x - 3)(x + 1) = 0` (numerator nonzero at both) → VAs `x = 3, x = -1`; equal degrees → HA `y = 3/1 = 3`.",
+      "(4) `(x - 1)/(x² + 4)`: `x² + 4 = 0` has NO real solution → **No VA**; bottom degree > top degree → HA `y = 0`.",
+      "(5) `tan(x) = sin(x)/cos(x)`: VAs occur wherever `cos(x) = 0` → `x = ±π/2, ±3π/2, ±5π/2, ...`, written compactly as `x = (2n - 1)π/2` (or `(2n + 1)π/2`), `n ∈ ℤ`."
+    ],
+    "solutionStepsAr": [
+      "(1) `3/(x - 1)`: المقام صفر عند **VA**: `x = 1`، ودرجة المقام أكبر ← **HA**: `y = 0`.",
+      "(2) `6/(x² - 9)`: **VA**: `x = ±3`، و**HA**: `y = 0`.",
+      "(3) `(3x² + 1)/((x - 3)(x + 1))`: **VA**: `x = 3, x = -1`، وبما إن الدرجتين متساويتان ← **HA**: `y = 3`.",
+      "(4) `(x - 1)/(x² + 4)`: `x² + 4 = 0` ملوش حل حقيقي ← **لا يوجد VA**؛ ودرجة المقام أكبر ← **HA**: `y = 0`.",
+      "(5) `tan(x) = sin x / cos x`: خطوط التقارب الرأسية عند أصفار `cos x` ← `x = (2n - 1)π/2` (أو `(2n + 1)π/2`) لكل `n ∈ ℤ`."
+    ],
+    "finalAnswer": "(1) VA `x = 1`, HA `y = 0` · (2) VA `x = ±3`, HA `y = 0` · (3) VA `x = 3, -1`, HA `y = 3` · (4) No VA, HA `y = 0` · (5) VAs `x = (2n - 1)π/2, n ∈ ℤ`.",
+    "finalAnswerAr": "(1) `x = 1`, `y = 0` · (2) `x = ±3`, `y = 0` · (3) `x = 3, -1`, `y = 3` · (4) لا يوجد VA، `y = 0` · (5) `x = (2n - 1)π/2, n ∈ ℤ`."
+  },
+  {
+    "id": "mat114-tut09-piecewise-cont-ab",
+    "lectureId": "mat114-lec-9",
+    "number": 48,
+    "title": "Piecewise Continuity Verification & Solving for Constants a and b",
+    "titleAr": "اختبار اتصال دالة متعددة التعريف وإيجاد الثابتين a و b",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slides 10–11",
+    "sourceRefAr": "توتوريال 9 · شريحتا 10 و 11",
+    "prompt": "(1) Determine if `f(x) = { 2x (x ≤ 0); sin(x) (0 < x ≤ π); x - π (x > π) }` is continuous at `x = 0` and `x = π`. (2) Find constants `a` and `b` so that `g(x) = { a(tan⁻¹ x + 2) (x < 0); 2e^(bx) + 1 (0 ≤ x ≤ 3); ln(x - 2) + x² (x > 3) }` is continuous at `x = 0` and `x = 3`.",
+    "promptAr": "(1) حدّد هل `f(x) = { 2x (x ≤ 0); sin(x) (0 < x ≤ π); x - π (x > π) }` متصلة عند `x = 0` و`x = π`؟ (2) أوجد `a` و`b` لتكون `g(x) = { a(tan⁻¹ x + 2) (x < 0); 2e^(bx) + 1 (0 ≤ x ≤ 3); ln(x - 2) + x² (x > 3) }` متصلة عند `x = 0` و`x = 3`.",
+    "solutionStepsEn": [
+      "(1) At `x = 0`: LHL `lim_{x→0⁻} 2x = 0`, RHL `lim_{x→0⁺} sin(x) = 0`, and `f(0) = 2(0) = 0` → all equal → **continuous at `x = 0`**.",
+      "(1) At `x = π`: LHL `lim_{x→π⁻} sin(x) = 0`, RHL `lim_{x→π⁺} (x - π) = 0`, and `f(π) = sin(π) = 0` → all equal → **continuous at `x = π`**.",
+      "(2) Continuity at `x = 0`: equate LHL = RHL = `g(0)`: `a(tan⁻¹(0) + 2) = 2e⁰ + 1` → `2a = 3` → `a = 3/2`.",
+      "(2) Continuity at `x = 3`: equate LHL = RHL: `2e^(3b) + 1 = ln(3 - 2) + 3² = ln(1) + 9 = 9` → `2e^(3b) = 8` → `e^(3b) = 4` → `3b = ln 4` → `b = (ln 4)/3`."
+    ],
+    "solutionStepsAr": [
+      "(1) عند `x = 0`: الشمال `2(0) = 0`، اليمين `sin(0) = 0`، والقيمة `f(0) = 0` ← الثلاثة متساوية إذًا **متصلة عند `x = 0`**.",
+      "(1) عند `x = π`: الشمال `sin(π) = 0`، اليمين `π - π = 0`، والقيمة `f(π) = 0` ← إذًا **متصلة عند `x = π`**.",
+      "(2) الاتصال عند `x = 0`: نساوي الشمال باليمين: `a(tan⁻¹(0) + 2) = 2e⁰ + 1` ← `2a = 3` ← `a = 3/2`.",
+      "(2) الاتصال عند `x = 3`: `2e^(3b) + 1 = ln(1) + 3² = 0 + 9 = 9` ← `2e^(3b) = 8` ← `e^(3b) = 4` ← `3b = ln 4` ← `b = (ln 4)/3`."
+    ],
+    "finalAnswer": "(1) Continuous at BOTH `x = 0` and `x = π` · (2) `a = 3/2`, `b = (ln 4)/3`.",
+    "finalAnswerAr": "(1) متصلة عند `x = 0` و`x = π` معًا · (2) `a = 3/2` و`b = (ln 4)/3`."
+  },
+  {
+    "id": "mat114-tut09-graph-cont",
+    "lectureId": "mat114-lec-9",
+    "number": 49,
+    "title": "Graphical Continuity, One-Sided Limits & Limits at ±∞",
+    "titleAr": "الاتصال والنهايات عند ±∞ وخطوط التقارب من الرسم البياني",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 09 · Slide 12 · (a–f)",
+    "sourceRefAr": "توتوريال 9 · شريحة 12 · (a–f)",
+    "prompt": "Use the graph of `f(x)` to answer: (a) `f(0)`, (b) `lim_{x→0.5⁻} f(x)`, (c) Is `f` continuous at `x = 0.5`? Justify. (d) Is `f` continuous at `x = 1`? Justify. (e) `lim_{x→-∞} f(x)`, (f) `lim_{x→+∞} f(x)` (and state how many HAs and VAs `f` has).",
+    "promptAr": "من الرسم المعطى لـ `f(x)` أجب عما يلي: (a) `f(0)`، (b) `lim_{x→0.5⁻} f(x)`، (c) هل `f` متصلة عند `x = 0.5`؟ علّل، (d) هل `f` متصلة عند `x = 1`؟ علّل، (e) `lim_{x→-∞} f(x)`، (f) `lim_{x→+∞} f(x)` (وحدد عدد الـ **HA** والـ **VA**).",
+    "imageUrl": "/images/mat114/tut09-s12-graph.png",
+    "imageAlt": "Graph of f(x) passing through (0, -2), jumping at x=0.5 from -1.6 to -0.5 with solid dot at (0.5, -1), hole at (1, -0.5), and horizontal asymptotes y=-1 (left) and y=1 (right).",
+    "solutionStepsEn": [
+      "(a) At `x = 0`, the curve sits at `(0, -2)` → `f(0) = -2`.",
+      "(b) Approaching `x = 0.5` from the left follows the lower curve to the open circle at `y ≈ -1.6` → `lim_{x→0.5⁻} f(x) = -1.6`.",
+      "(c) **No**: `lim_{x→0.5⁻} f(x) = -1.6 ≠ -0.5 = lim_{x→0.5⁺} f(x)`, so `lim_{x→0.5} f(x)` DNE (jump discontinuity).",
+      "(d) **No**: there is an open circle at `(1, -0.5)` with no solid dot, so `f(1)` is **undefined** (removable discontinuity).",
+      "(e) As `x → -∞`, the blue curve levels off along the lower yellow line `y = -1` → `-1`.",
+      "(f) As `x → +∞`, the blue curve levels off along the upper yellow line `y = 1` → `1`. Therefore `f` has **2 Horizontal Asymptotes** (`y = -1, y = 1`) and **0 Vertical Asymptotes**."
+    ],
+    "solutionStepsAr": [
+      "(a) عند `x = 0` المنحنى واصل عند `(0, -2)` ← `f(0) = -2`.",
+      "(b) من يسار `0.5` المنحنى طالع للدائرة المفتوحة عند `y ≈ -1.6` ← `lim_{x→0.5⁻} f(x) = -1.6`.",
+      "(c) **لا**: النهاية من الشمال (`-1.6`) `≠` النهاية من اليمين (`-0.5`) ← النهاية غير موجودة (**Jump Discontinuity**).",
+      "(d) **لا**: فيه دائرة مفتوحة عند `x = 1` ومفيش نقطة مغلقة ← `f(1)` **غير معرّفة**.",
+      "(e) لما `x → -∞` المنحنى بيقرّب من الخط الأصفر السفلي ← `-1`.",
+      "(f) لما `x → +∞` المنحنى بيقرّب من الخط الأصفر العلوي ← `1`. إذًا للدالة **خطّا تقارب أفقيان** (`y = ±1`) و**لا يوجد أي VA**."
+    ],
+    "finalAnswer": "(a) `-2` · (b) `-1.6` · (c) No (LHL ≠ RHL) · (d) No (`f(1)` undefined) · (e) `-1` · (f) `1` (2 HAs, 0 VAs).",
+    "finalAnswerAr": "(a) `-2` · (b) `-1.6` · (c) لا (النهايتان مختلفتان) · (d) لا (`f(1)` غير معرّفة) · (e) `-1` · (f) `1` (خطّا تقارب أفقيان ولا يوجد رأسي)."
+  },
+  {
+    "id": "mat114-tut10-alg-derivs",
+    "lectureId": "mat114-lec-10",
+    "number": 50,
+    "title": "Power, Product, Quotient & Chain Rule Derivatives (Set 1 · Q1–Q6)",
+    "titleAr": "مشتقات القوى وحاصل الضرب والقسمة وقاعدة السلسلة (المجموعة 1 · س1–س6)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 10 · Slides 4–9 · Set 1 Q1–Q6",
+    "sourceRefAr": "توتوريال 10 · شرائح 4–9 · س1–س6",
+    "prompt": "Find the first derivative `f'(x)` of each function: (1) `f(x) = x² - 3x + 10`, (2) `f(x) = (x² - 1)(x³ - 2x + 1)`, (3) `f(x) = (x³ + 2x² - 1)/x`, (4) `f(x) = 1/(x² + 4)³`, (5) `f(x) = √(x³ + 1)`, (6) `f(x) = x² / √(x³ + 1)`.",
+    "promptAr": "أوجد المشتقة الأولى `f'(x)` لكل دالة: (1) `f(x) = x² - 3x + 10`، (2) `f(x) = (x² - 1)(x³ - 2x + 1)`، (3) `f(x) = (x³ + 2x² - 1)/x`، (4) `f(x) = 1/(x² + 4)³`، (5) `f(x) = √(x³ + 1)`، (6) `f(x) = x² / √(x³ + 1)`.",
+    "solutionStepsEn": [
+      "Q1: `f'(x) = 2x - 3`.",
+      "Q2 (Product Rule): `f'(x) = (x² - 1)(3x² - 2) + (2x)(x³ - 2x + 1) = 5x⁴ - 9x² + 2x + 2` (or expand `x⁵ - 3x³ + x² + 2x - 1` first!).",
+      "Q3 (Simplify first — fastest!): `f(x) = x² + 2x - x⁻¹` → `f'(x) = 2x + 2 + x⁻² = (2x³ + 2x² + 1)/x²`.",
+      "Q4 (Rewrite as `(x² + 4)⁻³` + Chain Rule): `f'(x) = -3(x² + 4)⁻⁴ · (2x) = -6x / (x² + 4)⁴`.",
+      "Q5 (Chain Rule on `(x³ + 1)^(1/2)`): `f'(x) = (1/2)(x³ + 1)^(-1/2) · (3x²) = 3x² / (2√(x³ + 1))`.",
+      "Q6 (Rewrite as `x² · (x³ + 1)^(-1/2)` + Product/Chain Rule): `f'(x) = x²·(-1/2)(x³ + 1)^(-3/2)·(3x²) + 2x(x³ + 1)^(-1/2) = -3x⁴/(2√((x³ + 1)³)) + 2x/√(x³ + 1)` (simplifies to `(x⁴ + 4x)/(2(x³ + 1)^(3/2))`)."
+    ],
+    "solutionStepsAr": [
+      "س1: `f'(x) = 2x - 3`.",
+      "س2 (ضرب دالتين): `(x² - 1)(3x² - 2) + 2x(x³ - 2x + 1) = 5x⁴ - 9x² + 2x + 2`.",
+      "س3 (التبسيط قبل الاشتقاق أسرع!): نقسم على `x` فتبقى `x² + 2x - x⁻¹` ← مشتقتها `2x + 2 + x⁻² = (2x³ + 2x² + 1)/x²`.",
+      "س4: نطلع المقام بأس سالب `(x² + 4)⁻³` ← مشتقتها `-3(x² + 4)⁻⁴ · (2x) = -6x/(x² + 4)⁴`.",
+      "س5: مشتقة الجذر = مشتقة ما بداخله على ضعف الجذر: `3x² / (2√(x³ + 1))`.",
+      "س6: نكتبها `x²(x³ + 1)^(-1/2)` ونشتق كحاصل ضرب: `-3x⁴ / (2(x³ + 1)^(3/2)) + 2x / √(x³ + 1)`."
+    ],
+    "finalAnswer": "(1) `2x - 3` · (2) `5x⁴ - 9x² + 2x + 2` · (3) `2x + 2 + x⁻²` · (4) `-6x/(x² + 4)⁴` · (5) `3x²/(2√(x³ + 1))` · (6) `-3x⁴/(2(x³ + 1)^(3/2)) + 2x/√(x³ + 1)`.",
+    "finalAnswerAr": "(1) `2x - 3` · (2) `5x⁴ - 9x² + 2x + 2` · (3) `2x + 2 + x⁻²` · (4) `-6x/(x² + 4)⁴` · (5) `3x²/(2√(x³ + 1))` · (6) `-3x⁴/(2(x³ + 1)^(3/2)) + 2x/√(x³ + 1)`."
+  },
+  {
+    "id": "mat114-tut10-tangent-normal",
+    "lectureId": "mat114-lec-10",
+    "number": 51,
+    "title": "Equations of the Tangent Line & Normal Line at x = a (Set 2 · Q1–Q2)",
+    "titleAr": "معادلتا المماس والعمودي على المنحنى عند x = a (المجموعة 2 · س1–س2)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 10 · Slides 10–11 · Set 2 Q1–Q2",
+    "sourceRefAr": "توتوريال 10 · شريحتا 10 و 11 · س1–س2",
+    "prompt": "Find an equation of both the **tangent line** (`L_T`) and the **normal line** (`L_N`) to the graph of `y = f(x)` at `x = a`: (1) `f(x) = √(x² + 16)` at `a = 3`; (2) `f(x) = 6 / (x² + 4)` at `a = -2`.",
+    "promptAr": "أوجد معادلة كل من **الخط المماس** (`L_T`) و**الخط العمودي** (`L_N`) لمنحنى `y = f(x)` عند `x = a`: (1) `f(x) = √(x² + 16)` عند `a = 3`؛ (2) `f(x) = 6 / (x² + 4)` عند `a = -2`.",
+    "solutionStepsEn": [
+      "Workflow: find point `(a, f(a))`, tangent slope `m_T = f'(a)`, normal slope `m_N = -1/m_T`, then apply `y = m(x - a) + f(a)`.",
+      "Q1 (`f(x) = √(x² + 16)`, `a = 3`): `y₀ = √(9 + 16) = 5` → point `(3, 5)`. Derivative: `f'(x) = 2x / (2√(x² + 16)) = x / √(x² + 16)` → `m_T = 3/5`, `m_N = -5/3`.",
+      "Q1 lines: `L_T: y = (3/5)(x - 3) + 5` (i.e., `(3/5)x + 16/5`) and `L_N: y = -(5/3)(x - 3) + 5` (i.e., `-(5/3)x + 10`).",
+      "Q2 (`f(x) = 6(x² + 4)⁻¹`, `a = -2`): `y₀ = 6 / (4 + 4) = 3/4` → point `(-2, 3/4)`. Derivative: `f'(x) = -6(x² + 4)⁻² · (2x) = -12x / (x² + 4)²` → `m_T = 24/64 = 3/8`, `m_N = -8/3`.",
+      "Q2 lines: `L_T: y = (3/8)(x + 2) + 3/4` (i.e., `(3/8)x + 3/2`) and `L_N: y = -(8/3)(x + 2) + 3/4` (i.e., `-(8/3)x - 55/12`)."
+    ],
+    "solutionStepsAr": [
+      "الخطوات الثابتة: (1) نجيب النقطة `(a, f(a))`، (2) نجيب ميل المماس `m_T = f'(a)`، (3) ميل العمودي `m_N = -1/m_T`، (4) نكتب المعادلتين.",
+      "س1 (`a = 3`): `y₀ = √(9 + 16) = 5` ← النقطة `(3, 5)`. والمشتقة `f'(x) = x / √(x² + 16)` ← `m_T = 3/5` و`m_N = -5/3`.",
+      "معادلتا س1: المماس `L_T: y = (3/5)(x - 3) + 5`، والعمودي `L_N: y = -(5/3)(x - 3) + 5`.",
+      "س2 (`a = -2`): `y₀ = 6/8 = 3/4` ← النقطة `(-2, 3/4)`. والمشتقة `f'(x) = -12x/(x² + 4)²` ← `m_T = 24/64 = 3/8` و`m_N = -8/3`.",
+      "معادلتا س2: المماس `L_T: y = (3/8)(x + 2) + 3/4`، والعمودي `L_N: y = -(8/3)(x + 2) + 3/4`."
+    ],
+    "finalAnswer": "(1) `L_T: y = (3/5)(x - 3) + 5`, `L_N: y = -(5/3)(x - 3) + 5` · (2) `L_T: y = (3/8)(x + 2) + 3/4`, `L_N: y = -(8/3)(x + 2) + 3/4`.",
+    "finalAnswerAr": "(1) `L_T: y = (3/5)(x - 3) + 5` و `L_N: y = -(5/3)(x - 3) + 5` · (2) `L_T: y = (3/8)(x + 2) + 3/4` و `L_N: y = -(8/3)(x + 2) + 3/4`."
+  },
+  {
+    "id": "mat114-tut10-exp-log-derivs",
+    "lectureId": "mat114-lec-10",
+    "number": 52,
+    "title": "Exponential & Logarithmic Derivatives (Set 3 · Q1–Q3)",
+    "titleAr": "مشتقات الدوال الأسية واللوغاريتمية (المجموعة 3 · س1–س3)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 10 · Slide 12 · Set 3 Q1–Q3",
+    "sourceRefAr": "توتوريال 10 · شريحة 12 · س1–س3",
+    "prompt": "Find the first derivative `f'(x)`: (1) `f(x) = x² - 3x e^x`, (2) `f(x) = (x² - 1) ln(2x + 1)`, (3) `f(x) = √(x³ + e^x)`.",
+    "promptAr": "أوجد المشتقة الأولى `f'(x)`: (1) `f(x) = x² - 3x e^x`، (2) `f(x) = (x² - 1) ln(2x + 1)`، (3) `f(x) = √(x³ + e^x)`.",
+    "solutionStepsEn": [
+      "Q1 (Product Rule on `x e^x`): `f'(x) = 2x - 3[x·e^x + 1·e^x] = 2x - 3e^x(x + 1)`.",
+      "Q2 (Product + Chain Rule): `f'(x) = (x² - 1) · (2 / (2x + 1)) + (2x) ln(2x + 1)`. Note: this is a product, NOT `ln((2x + 1)^(x² - 1))` unless rewritten carefully!",
+      "Q3 (Chain Rule on square root): `f'(x) = (3x² + e^x) / (2√(x³ + e^x))`."
+    ],
+    "solutionStepsAr": [
+      "س1 (قاعدة الضرب على `x e^x`): `f'(x) = 2x - 3(x e^x + e^x) = 2x - 3e^x(x + 1)`.",
+      "س2 (ضرب + سلسلة): `f'(x) = (x² - 1)·(2/(2x + 1)) + 2x ln(2x + 1)`.",
+      "س3 (مشتقة ما تحت الجذر على ضعف الجذر): `f'(x) = (3x² + e^x) / (2√(x³ + e^x))`."
+    ],
+    "finalAnswer": "(1) `2x - 3e^x(x + 1)` · (2) `2(x² - 1)/(2x + 1) + 2x ln(2x + 1)` · (3) `(3x² + e^x)/(2√(x³ + e^x))`.",
+    "finalAnswerAr": "(1) `2x - 3e^x(x + 1)` · (2) `2(x² - 1)/(2x + 1) + 2x ln(2x + 1)` · (3) `(3x² + e^x)/(2√(x³ + e^x))`."
+  },
+  {
+    "id": "mat114-tut10-invtrig-log-derivs",
+    "lectureId": "mat114-lec-10",
+    "number": 53,
+    "title": "Inverse Trig & Log-Simplified Derivatives (Set 3 · Q4–Q6)",
+    "titleAr": "مشتقات الدوال المثلثية العكسية وتبسيط اللوغاريتم قبل الاشتقاق (المجموعة 3 · س4–س6)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 10 · Slide 13 · Set 3 Q4–Q6",
+    "sourceRefAr": "توتوريال 10 · شريحة 13 · س4–س6",
+    "prompt": "Find the first derivative `f'(x)`: (4) `f(x) = cos⁻¹(x) / ln(√(x³ + 1))`, (5) `f(x) = ln((x + 2√x)³)`, (6) `f(x) = e^(-2x) + sin⁻¹(2x)`.",
+    "promptAr": "أوجد المشتقة الأولى `f'(x)`: (4) `f(x) = cos⁻¹(x) / ln(√(x³ + 1))`، (5) `f(x) = ln((x + 2√x)³)`، (6) `f(x) = e^(-2x) + sin⁻¹(2x)`.",
+    "solutionStepsEn": [
+      "Q4: First simplify denominator using log power rule: `ln((x³ + 1)^(1/2)) = (1/2) ln(x³ + 1)`, so `f(x) = 2 cos⁻¹(x) / ln(x³ + 1)`. Apply Quotient Rule: `f'(x) = [(-2/√(1 - x²))·ln(x³ + 1) - 2 cos⁻¹(x)·(3x²/(x³ + 1))] / (ln(x³ + 1))²`.",
+      "Q5: Pull power `3` out of `ln` BEFORE differentiating: `f(x) = 3 ln(x + 2x^(1/2))` → `f'(x) = 3 · (1 + 1/√x) / (x + 2√x)`.",
+      "Q6 (Chain Rule): `d/dx(e^(-2x)) = -2e^(-2x)` and `d/dx(sin⁻¹(2x)) = 2 / √(1 - (2x)²) = 2 / √(1 - 4x²)` → `f'(x) = -2e^(-2x) + 2/√(1 - 4x²)`."
+    ],
+    "solutionStepsAr": [
+      "س4: أولًا نبسط المقام `ln(√(x³ + 1)) = (1/2) ln(x³ + 1)` فتبقى `f(x) = 2 cos⁻¹(x) / ln(x³ + 1)`، ثم نطبق قاعدة القسمة: `[(-2/√(1 - x²))·ln(x³ + 1) - (6x² cos⁻¹(x))/(x³ + 1)] / (ln(x³ + 1))²`.",
+      "س5: نزّل الأس `3` برّه الـ `ln` قبل ما تشتق: `f(x) = 3 ln(x + 2√x)` ← `f'(x) = 3(1 + 1/√x) / (x + 2√x)`.",
+      "س6 (قاعدة السلسلة): `f'(x) = -2e^(-2x) + 2 / √(1 - 4x²)` (ما تنساش تضرب في مشتقة `2x` اللي هي `2` وتربّع `2x` لـ `4x²`!)."
+    ],
+    "finalAnswer": "(4) `[(-2/√(1 - x²)) ln(x³ + 1) - 6x² cos⁻¹(x)/(x³ + 1)] / (ln(x³ + 1))²` · (5) `3(1 + 1/√x)/(x + 2√x)` · (6) `-2e^(-2x) + 2/√(1 - 4x²)`.",
+    "finalAnswerAr": "(4) `[(-2/√(1 - x²)) ln(x³ + 1) - 6x² cos⁻¹(x)/(x³ + 1)] / (ln(x³ + 1))²` · (5) `3(1 + 1/√x)/(x + 2√x)` · (6) `-2e^(-2x) + 2/√(1 - 4x²)`."
+  },
+  {
+    "id": "mat114-tut10-invtrig-mixed-derivs",
+    "lectureId": "mat114-lec-10",
+    "number": 54,
+    "title": "Mixed Inverse Trig, Log & Exponential Chain-Rule Derivatives (Set 3 · Q7–Q10)",
+    "titleAr": "مشتقات الدوال المثلثية العكسية المركبة مع اللوغاريتم والأسية (المجموعة 3 · س7–س10)",
+    "sourceBadge": "lab-assignment",
+    "sourceRef": "Tutorial 10 · Slides 14–15 · Set 3 Q7–Q10",
+    "sourceRefAr": "توتوريال 10 · شريحتا 14 و 15 · س7–س10",
+    "prompt": "Find the first derivative `f'(x)`: (7) `f(x) = tan⁻¹(3x) + cos(ln(x))`, (8) `f(x) = (x² + 1) cos⁻¹(x)`, (9) `f(x) = ln(x) · tan⁻¹(e^x)`, (10) `f(x) = x² · sin⁻¹(√(2x))`.",
+    "promptAr": "أوجد المشتقة الأولى `f'(x)`: (7) `f(x) = tan⁻¹(3x) + cos(ln(x))`، (8) `f(x) = (x² + 1) cos⁻¹(x)`، (9) `f(x) = ln(x) · tan⁻¹(e^x)`، (10) `f(x) = x² · sin⁻¹(√(2x))`.",
+    "solutionStepsEn": [
+      "Q7: `d/dx(tan⁻¹(3x)) = 3 / (1 + 9x²)` and `d/dx(cos(ln x)) = -sin(ln x) · (1/x)` → `f'(x) = 3/(1 + 9x²) - sin(ln x)/x`.",
+      "Q8 (Product Rule): `f'(x) = (x² + 1) · (-1 / √(1 - x²)) + 2x · cos⁻¹(x)`.",
+      "Q9 (Product + Chain Rule — trap: `(e^x)² = e^(2x)`, NOT `e^(x²)`!): `f'(x) = ln(x) · (e^x / (1 + e^(2x))) + (1/x) · tan⁻¹(e^x)`.",
+      "Q10 (Product + Double Chain Rule): `d/dx(sin⁻¹(√(2x))) = (1 / √(1 - 2x)) · (2 / (2√(2x))) = 1 / √(2x(1 - 2x))`. Thus `f'(x) = x² / (√(1 - 2x) · √(2x)) + 2x · sin⁻¹(√(2x))`."
+    ],
+    "solutionStepsAr": [
+      "س7: `f'(x) = 3 / (1 + 9x²) - sin(ln x) / x`.",
+      "س8 (ضرب دالتين): `f'(x) = -(x² + 1) / √(1 - x²) + 2x cos⁻¹(x)`.",
+      "س9 (فخ مهم: `(e^x)² = e^(2x)` مش `e^(x²)`!): `f'(x) = ln(x) · e^x / (1 + e^(2x)) + (1/x) tan⁻¹(e^x)`.",
+      "س10 (ضرب + سلسلتين): مشتقة `sin⁻¹(√(2x))` هي `1/√(1 - 2x) · 1/√(2x)` ← إذًا `f'(x) = x² / √(2x(1 - 2x)) + 2x sin⁻¹(√(2x))`."
+    ],
+    "finalAnswer": "(7) `3/(1 + 9x²) - sin(ln x)/x` · (8) `-(x² + 1)/√(1 - x²) + 2x cos⁻¹(x)` · (9) `e^x ln(x)/(1 + e^(2x)) + tan⁻¹(e^x)/x` · (10) `x²/√(2x(1 - 2x)) + 2x sin⁻¹(√(2x))`.",
+    "finalAnswerAr": "(7) `3/(1 + 9x²) - sin(ln x)/x` · (8) `-(x² + 1)/√(1 - x²) + 2x cos⁻¹(x)` · (9) `e^x ln(x)/(1 + e^(2x)) + tan⁻¹(e^x)/x` · (10) `x²/√(2x(1 - 2x)) + 2x sin⁻¹(√(2x))`."
   }
 ]
