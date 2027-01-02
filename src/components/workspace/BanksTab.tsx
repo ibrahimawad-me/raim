@@ -2151,6 +2151,15 @@ export function BanksTab({
               <CodingEssayCards />
             </div>
           )}
+
+          {/* Subtle Print-Only PDF Footer */}
+          <div
+            dir="ltr"
+            className="hidden print:flex items-center justify-between border-t border-[var(--border-hairline)] pt-3 mt-6 text-[11px] font-mono text-[var(--text-secondary)]"
+          >
+            <span>Raim · {subject.code} · Verified Question Bank</span>
+            <span>raimcs.vercel.app</span>
+          </div>
         </div>
       )}
 

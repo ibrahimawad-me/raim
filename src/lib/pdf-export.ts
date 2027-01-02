@@ -211,7 +211,7 @@ function buildRunningFooterHtml(
 ): string {
   return `
     <div dir="ltr" style="height:${RUNNING_FOOTER_H}px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #d4d4d8;padding-top:8px;margin-top:10px;font-family:${LATIN_FONT};font-size:10px;color:#666666;">
-      <span><strong style="color:#111111;">Raim</strong> · ${escapeHtml(courseCode)} · ${escapeHtml(docKind)}</span>
+      <span><strong style="color:#111111;">Raim</strong> · ${escapeHtml(courseCode)} · ${escapeHtml(docKind)} · <span style="font-family:${MONO_FONT};color:#444444;">raimcs.vercel.app</span></span>
       <span style="font-family:${MONO_FONT};font-variant-numeric:tabular-nums;color:#444444;">Page ${pageNumber} of ${totalPages}</span>
     </div>
   `;
@@ -1273,17 +1273,32 @@ function buildLearnBlockPdfEntries(params: {
 export async function exportExamNightPdf(
   subject: Subject,
   sheet: ExamNightSheet,
-  copy: UiCopy
+  copy: UiCopy,
+  mode: "en" | "ar" = "en"
 ): Promise<string> {
   if (typeof document === "undefined") {
     throw new Error("PDF export is only available in the browser.");
   }
 
+  const hasArabicLayer =
+    sheet.keyNumbers.some((k) => Boolean(k.labelAr || k.valueAr || k.noteAr)) ||
+    sheet.distinctions.some((d) =>
+      Boolean(
+        d.leftLabelAr ||
+          d.rightLabelAr ||
+          d.leftDetailAr ||
+          d.rightDetailAr ||
+          d.examTrapAr
+      )
+    ) ||
+    sheet.keyFormulasOrProofs.some((f) => Boolean(f.titleAr || f.noteAr));
+
   const isNativeAr = subject.lang === "ar";
-  const dir: "ltr" | "rtl" = isNativeAr ? "rtl" : "ltr";
-  const align = isNativeAr ? "right" : "left";
-  const fontFamily = isNativeAr ? ARABIC_FONT : LATIN_FONT;
-  const tracking = isNativeAr ? "0" : "-0.015em";
+  const isArabicSheet = isNativeAr || (mode === "ar" && hasArabicLayer);
+  const dir: "ltr" | "rtl" = isArabicSheet ? "rtl" : "ltr";
+  const align = isArabicSheet ? "right" : "left";
+  const fontFamily = isArabicSheet ? ARABIC_FONT : LATIN_FONT;
+  const tracking = isArabicSheet ? "0" : "-0.015em";
 
   const host = createOffscreenHost();
 
@@ -1297,16 +1312,17 @@ export async function exportExamNightPdf(
       return { el, keepWithNext };
     };
 
-    const nativeTitle = isNativeAr ? subject.titleAr : subject.title;
+    const displayTitle = isArabicSheet ? subject.titleAr : subject.title;
+    const modeTag = !isNativeAr && isArabicSheet ? " · MASRI EDITION" : "";
     entries.push(
       makeEntry(
         `
         <div style="padding-bottom:12px;border-bottom:1.5px solid #111111;margin-bottom:4px;">
-          <div dir="ltr" style="font-family:${MONO_FONT};font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555555;">
-            RAIM · ${escapeHtml(subject.code)} · EXAM NIGHT SHEET · ${escapeHtml(subject.updatedAt)}
+          <div dir="ltr" style="font-family:${MONO_FONT};font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555555;text-align:${align};">
+            RAIM · ${escapeHtml(subject.code)} · EXAM NIGHT SHEET${modeTag} · ${escapeHtml(subject.updatedAt)}
           </div>
           <h1 style="margin:6px 0 0 0;font-size:20px;font-weight:700;color:#111111;letter-spacing:${tracking};">
-            ${escapeHtml(nativeTitle)}
+            ${escapeHtml(displayTitle)}
           </h1>
         </div>
       `,
@@ -1328,17 +1344,25 @@ export async function exportExamNightPdf(
       for (let i = 0; i < sheet.keyNumbers.length; i += 2) {
         const pair = sheet.keyNumbers.slice(i, i + 2);
         const cards = pair
-          .map(
-            (item) => `
+          .map((item) => {
+            const val =
+              isArabicSheet && item.valueAr ? item.valueAr : item.value;
+            const lbl =
+              isArabicSheet && item.labelAr ? item.labelAr : item.label;
+            const note =
+              isArabicSheet && item.noteAr ? item.noteAr : item.note;
+            const valDir =
+              item.isNumeric || !(isArabicSheet && item.valueAr) ? "ltr" : dir;
+            return `
             <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
-              <div dir="${item.isNumeric ? "ltr" : dir}" style="display:inline-block;font-size:16.5px;font-weight:700;color:#111111;font-variant-numeric:tabular-nums;">
-                ${escapeHtml(item.value)}
+              <div dir="${valDir}" style="display:inline-block;font-size:16px;font-weight:700;color:#111111;font-variant-numeric:tabular-nums;">
+                ${escapeHtml(val)}
               </div>
-              <div style="margin-top:5px;font-size:12px;font-weight:600;color:#111111;">${escapeHtml(item.label)}</div>
-              ${item.note ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:4px;font-size:11px;line-height:1.55;color:#444444;">${escapeHtml(item.note)}</div>` : ""}
+              <div style="margin-top:5px;font-size:12px;font-weight:600;color:#111111;">${formatInlineRichHtml(lbl)}</div>
+              ${note ? `<div style="margin-top:4px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;">${formatInlineRichHtml(note)}</div>` : ""}
             </div>
-          `
-          )
+          `;
+          })
           .join("");
         entries.push(
           makeEntry(
@@ -1351,22 +1375,40 @@ export async function exportExamNightPdf(
     if (sheet.distinctions.length > 0) {
       pushSectionTitle(copy.workspace.examNight.distinctionsTitle);
       for (const item of sheet.distinctions) {
+        const leftLabel =
+          isArabicSheet && item.leftLabelAr ? item.leftLabelAr : item.leftLabel;
+        const rightLabel =
+          isArabicSheet && item.rightLabelAr
+            ? item.rightLabelAr
+            : item.rightLabel;
+        const leftDetail =
+          isArabicSheet && item.leftDetailAr
+            ? item.leftDetailAr
+            : item.leftDetail;
+        const rightDetail =
+          isArabicSheet && item.rightDetailAr
+            ? item.rightDetailAr
+            : item.rightDetail;
+        const examTrap =
+          isArabicSheet && item.examTrapAr ? item.examTrapAr : item.examTrap;
+        const detailLineHeight = isArabicSheet ? "1.75" : "1.62";
+
         entries.push(
           makeEntry(`
             <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;overflow:hidden;">
               <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));">
-                <div style="padding:12px 14px;border-${isNativeAr ? "left" : "right"}:1px solid #d4d4d8;">
-                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${escapeHtml(item.leftLabel)}</div>
-                  <div dir="auto" style="unicode-bidi:plaintext;margin-top:5px;font-size:11.5px;line-height:1.62;color:#333333;">${escapeHtml(item.leftDetail)}</div>
+                <div style="padding:12px 14px;border-${isArabicSheet ? "left" : "right"}:1px solid #d4d4d8;">
+                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${formatInlineRichHtml(leftLabel)}</div>
+                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;">${formatInlineRichHtml(leftDetail)}</div>
                 </div>
                 <div style="padding:12px 14px;">
-                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${escapeHtml(item.rightLabel)}</div>
-                  <div dir="auto" style="unicode-bidi:plaintext;margin-top:5px;font-size:11.5px;line-height:1.62;color:#333333;">${escapeHtml(item.rightDetail)}</div>
+                  <div style="font-size:12.5px;font-weight:700;color:#111111;">${formatInlineRichHtml(rightLabel)}</div>
+                  <div style="margin-top:5px;font-size:11.5px;line-height:${detailLineHeight};color:#333333;">${formatInlineRichHtml(rightDetail)}</div>
                 </div>
               </div>
               ${
-                item.examTrap
-                  ? `<div dir="auto" style="unicode-bidi:plaintext;border-top:1px solid #fcd34d;background:#fffbeb;padding:8px 14px;font-size:11px;line-height:1.58;color:#111111;"><strong style="color:#92400e;">${escapeHtml(copy.workspace.examNight.examTrapLabel)}:</strong> ${escapeHtml(item.examTrap)}</div>`
+                examTrap
+                  ? `<div style="border-top:1px solid #fcd34d;background:#fffbeb;padding:8px 14px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.58"};color:#111111;"><strong style="color:#92400e;">${escapeHtml(copy.workspace.examNight.examTrapLabel)}:</strong> ${formatInlineRichHtml(examTrap)}</div>`
                   : ""
               }
             </div>
@@ -1381,14 +1423,18 @@ export async function exportExamNightPdf(
         const pair = sheet.keyFormulasOrProofs.slice(i, i + 2);
         const cards = pair
           .map((item) => {
+            const titleText =
+              isArabicSheet && item.titleAr ? item.titleAr : item.title;
+            const noteText =
+              isArabicSheet && item.noteAr ? item.noteAr : item.note;
             const expr = item.isCode
               ? `<pre dir="ltr" style="margin:7px 0 0 0;padding:8px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-family:${MONO_FONT};font-size:10.5px;line-height:1.55;color:#111111;white-space:pre-wrap;word-break:break-word;text-align:left;">${escapeHtml(item.expression)}</pre>`
               : `<div dir="auto" style="unicode-bidi:plaintext;margin-top:7px;padding:8px 10px;border-radius:6px;background:#f4f4f5;border:1px solid #d4d4d8;font-size:11.5px;font-weight:600;line-height:1.6;color:#111111;">${escapeHtml(item.expression)}</div>`;
             return `
               <div style="border:1px solid #d4d4d8;border-radius:10px;background:#ffffff;padding:12px 14px;">
-                <div style="font-size:12px;font-weight:700;color:#111111;">${escapeHtml(item.title)}</div>
+                <div style="font-size:12px;font-weight:700;color:#111111;">${formatInlineRichHtml(titleText)}</div>
                 ${expr}
-                ${item.note ? `<div dir="auto" style="unicode-bidi:plaintext;margin-top:6px;font-size:11px;line-height:1.55;color:#444444;">${escapeHtml(item.note)}</div>` : ""}
+                ${noteText ? `<div style="margin-top:6px;font-size:11px;line-height:${isArabicSheet ? "1.7" : "1.55"};color:#444444;">${formatInlineRichHtml(noteText)}</div>` : ""}
               </div>
             `;
           })
@@ -1402,13 +1448,16 @@ export async function exportExamNightPdf(
     }
 
     const safeCode = sanitizeFileSegment(subject.code.toUpperCase()) || "COURSE";
-    const filename = `Raim-${safeCode}-Exam-Night.pdf`;
+    const filename =
+      !isNativeAr && isArabicSheet
+        ? `Raim-${safeCode}-Exam-Night-Masri.pdf`
+        : `Raim-${safeCode}-Exam-Night.pdf`;
 
     return await renderEntriesToPdf({
       host,
       entries,
       runningLeft: `Raim · ${subject.code} · Exam Night`,
-      runningRight: nativeTitle,
+      runningRight: displayTitle,
       courseCode: subject.code,
       docKind: "Exam Night Sheet",
       filename,

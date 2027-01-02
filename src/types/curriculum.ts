@@ -238,24 +238,34 @@ export interface PdfResource {
 
 export interface ExamNightNumberItem {
   label: string;
+  labelAr?: string;
   value: string;
+  valueAr?: string;
   isNumeric?: boolean;
   note?: string;
+  noteAr?: string;
 }
 
 export interface ExamNightDistinction {
   leftLabel: string;
+  leftLabelAr?: string;
   rightLabel: string;
+  rightLabelAr?: string;
   leftDetail: string;
+  leftDetailAr?: string;
   rightDetail: string;
+  rightDetailAr?: string;
   examTrap?: string;
+  examTrapAr?: string;
 }
 
 export interface ExamNightFormulaOrProof {
   title: string;
+  titleAr?: string;
   expression: string;
   isCode?: boolean;
   note?: string;
+  noteAr?: string;
 }
 
 export interface ExamNightSheet {

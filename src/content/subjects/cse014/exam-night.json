@@ -2,120 +2,172 @@
   "keyNumbers": [
     {
       "label": "C# Entry Point & Output",
+      "labelAr": "نقطة بداية برنامج C# والطباعة",
       "value": "Main() · WriteLine()",
       "isNumeric": false,
-      "note": "Every C# program starts in static void Main(string[] args). Console.WriteLine() appends a newline; Console.Write() stays on the same line."
+      "note": "Every C# program starts in static void Main(string[] args). Console.WriteLine() appends a newline; Console.Write() stays on the same line.",
+      "noteAr": "أي برنامج C# بيبدأ من `static void Main(string[] args)`. الفرق المهم: `Console.WriteLine()` بينزل سطر جديد بعد الطباعة، أما `Console.Write()` فبيكمّل على نفس السطر."
     },
     {
       "label": "Common Value Type Sizes",
+      "labelAr": "أحجام أنواع البيانات الأساسية (Value Types)",
       "value": "int 4B · double 8B · char 2B",
       "isNumeric": false,
-      "note": "int (4 bytes), float (4B, needs f suffix), double (8B, default decimal), char (2B, 'a'), byte (1B, 0–255), bool (true/false lowercase)."
+      "note": "int (4 bytes), float (4B, needs f suffix), double (8B, default decimal), char (2B, 'a'), byte (1B, 0–255), bool (true/false lowercase).",
+      "noteAr": "`int` (`4B`)، `float` (`4B` ولازم لاحقة `f`)، `double` (`8B` الافتراضي للأرقام العشرية)، `char` (`2B` بين `'a'`)، `byte` (`1B` من `0` لـ `255`)، و`bool` (`true`/`false` حروف صغيرة)."
     },
     {
       "label": "Array Indexing Rule",
+      "labelAr": "قاعدة فهرسة المصفوفات (Array Indexing)",
       "value": "0 to Length − 1",
       "isNumeric": false,
-      "note": "0-based indexing: first element is arr[0], last is arr[arr.Length - 1]. Accessing arr[arr.Length] throws IndexOutOfRangeException."
+      "note": "0-based indexing: first element is arr[0], last is arr[arr.Length - 1]. Accessing arr[arr.Length] throws IndexOutOfRangeException.",
+      "noteAr": "العدّ بيبدأ من **صفر** (**0-based**): أول عنصر هو `arr[0]` وآخر عنصر هو `arr[arr.Length - 1]`. لو حاولت تقرأ `arr[arr.Length]` بيحصل خطأ وقت التشغيل `IndexOutOfRangeException`."
     },
     {
       "label": "2D Array Dimensions",
+      "labelAr": "أبعاد المصفوفة ثنائية الأبعاد (2D Array)",
       "value": "GetLength(0) · GetLength(1)",
       "isNumeric": false,
-      "note": "For int[,] m = new int[rows, cols]: GetLength(0) = row count, GetLength(1) = column count, Length = rows × cols."
+      "note": "For int[,] m = new int[rows, cols]: GetLength(0) = row count, GetLength(1) = column count, Length = rows × cols.",
+      "noteAr": "في `int[,] m = new int[rows, cols]`: `GetLength(0)` بيرجع عدد **الصفوف**، و`GetLength(1)` بيرجع عدد **الأعمدة**، أما `m.Length` فبيرجع العدد الكلي `rows × cols`."
     },
     {
       "label": "C# Unsafe Pointers (Ch. 9)",
+      "labelAr": "المؤشرات في C# (الفصل 9 · Unsafe Pointers)",
       "value": "unsafe · fixed · stackalloc",
       "isNumeric": false,
-      "note": "Requires AllowUnsafeBlocks + unsafe { }. &x = address-of, *p = dereference, fixed (int* p = arr) pins GC arrays, stackalloc allocates on stack."
+      "note": "Requires AllowUnsafeBlocks + unsafe { }. &x = address-of, *p = dereference, fixed (int* p = arr) pins GC arrays, stackalloc allocates on stack.",
+      "noteAr": "لازم تفعيل **Allow Unsafe Code** وكتابة بلوك `unsafe { }`. `&x` بيجيب العنوان، `*p` بيجيب القيمة، `fixed (int* p = arr)` بيثبّت المصفوفة ضد الـ **Garbage Collector**، و`stackalloc` بيحجز على الـ **Stack**."
     },
     {
       "label": "Flowchart Symbols",
+      "labelAr": "أشكال خرائط التدفق (Flowchart Symbols)",
       "value": "5 Core Shapes",
+      "valueAr": "5 أشكال أساسية",
       "isNumeric": true,
-      "note": "Oval (Start/End) · Parallelogram (Input/Output) · Rectangle (Process) · Diamond (Decision) · Arrow (Flow Direction)."
+      "note": "Oval (Start/End) · Parallelogram (Input/Output) · Rectangle (Process) · Diamond (Decision) · Arrow (Flow Direction).",
+      "noteAr": "بيضاوي **Oval** (بداية/نهاية) · متوازي أضلاع **Parallelogram** (إدخال/إخراج) · مستطيل **Rectangle** (معالجة/حساب) · معيّن **Diamond** (شرط/قرار) · سهم **Arrow** (اتجاه التنفيذ)."
     },
     {
       "label": "C# Operator Precedence (High → Low)",
+      "labelAr": "أولوية العوامل في C# (من الأعلى للأقل)",
       "value": "() → ++/-- → */% → +- → < > → == != → && → || → =",
       "isNumeric": false,
-      "note": "Remember: && ALWAYS binds tighter than || (e.g. true && false || true evaluates as (true && false) || true = true)."
+      "note": "Remember: && ALWAYS binds tighter than || (e.g. true && false || true evaluates as (true && false) || true = true).",
+      "noteAr": "افتكر دايمًا: `&&` أولويتها أعلى من `||` (يعني `true && false || true` بتتحسب `(true && false) || true = true`)."
     }
   ],
   "distinctions": [
     {
       "leftLabel": "C# Rapid Syntax · Input, Types & Conditionals",
+      "leftLabelAr": "ملخص سريع · الإدخال والأنواع والشروط في C#",
       "rightLabel": "C# Rapid Syntax · Loops, Arrays & Methods",
+      "rightLabelAr": "ملخص سريع · الحلقات والمصفوفات والدوال في C#",
       "leftDetail": "INPUT: string s = Console.ReadLine(); int n = int.Parse(Console.ReadLine()); double d = Convert.ToDouble(Console.ReadLine()); || CONDITIONALS: if (cond) { ... } else if (cond2) { ... } else { ... } || SWITCH: switch (val) { case 1: ... break; default: ... break; }",
+      "leftDetailAr": "الإدخال (**Input**): `string s = Console.ReadLine();` و `int n = int.Parse(Console.ReadLine());` و `double d = Convert.ToDouble(Console.ReadLine());` || الشروط (**Conditionals**): `if (cond) { ... } else if (cond2) { ... } else { ... }` || الـ `switch`: `switch (val) { case 1: ... break; default: ... break; }`.",
       "rightDetail": "LOOPS: for (int i = 0; i < n; i++) | while (cond) { ... } | do { ... } while (cond); | foreach (int x in arr) || ARRAYS: int[] a = new int[5]; int[,] m = new int[3, 4]; Array.Sort(a); Array.Reverse(a); || METHODS: static int Add(int a, int b = 0) { return a + b; }",
-      "examTrap": "C# is strictly case-sensitive: `Main`, `Console.WriteLine`, `string`, `int`, `true`, `false`, `Length`, `GetLength(0)`."
+      "rightDetailAr": "الحلقات (**Loops**): `for (int i = 0; i < n; i++)` و `while (cond)` و `do { ... } while (cond);` و `foreach (int x in arr)` || المصفوفات (**Arrays**): `int[] a = new int[5];` و `int[,] m = new int[3, 4];` و `Array.Sort(a); Array.Reverse(a);` || الدوال (**Methods**): `static int Add(int a, int b = 0) { return a + b; }`.",
+      "examTrap": "C# is strictly case-sensitive: `Main`, `Console.WriteLine`, `string`, `int`, `true`, `false`, `Length`, `GetLength(0)`.",
+      "examTrapAr": "لغة C# حساسة جدًا لحالة الحروف (**Case-Sensitive**): انتبه للكتابة الدقيقة لـ `Main`، `Console.WriteLine`، `string`، `int`، `true`، `false`، `Length`، و`GetLength(0)`."
     },
     {
       "leftLabel": "Trace-the-Output Survival Rules (Traps 1–4)",
+      "leftLabelAr": "قواعد النجاة في أسئلة التتبع (فخاخ 1–4)",
       "rightLabel": "Trace-the-Output Survival Rules (Traps 5–8)",
+      "rightLabelAr": "قواعد النجاة في أسئلة التتبع (فخاخ 5–8)",
       "leftDetail": "1. INT DIVISION: 5 / 2 == 2 (truncates); need 5 / 2.0 or (double)5 / 2 for 2.5. (double)(5 / 2) is STILL 2.0! || 2. PRE vs POST: y = x++ assigns old x then increments x; y = ++x increments x first then assigns. || 3. WRITE vs WRITELINE: WriteLine adds \\n; Write(\"x\") prints literal x, NOT variable x. || 4. STRING + INT: \"A\" + 3 + 4 -> \"A34\" (left-to-right!).",
+      "leftDetailAr": "1. **قسمة الأعداد الصحيحة**: `5 / 2 == 2` (بتقص الكسر)؛ لازم `5 / 2.0` أو `(double)5 / 2` عشان تطلع `2.5`، وخد بالك `(double)(5 / 2)` لسه `2.0`! || 2. **Pre vs Post**: `y = x++` بياخد القديمة الأول وبعدين يزود `x`؛ أما `y = ++x` بيزود الأول. || 3. **Write vs WriteLine**: `Write(\"x\")` بتطبع حرف `x` مش قيمة المتغير `x`. || 4. **String + Int**: `\"A\" + 3 + 4` بتتحسب من الشمال لليمين فتطلع `\"A34\"`.",
       "rightDetail": "5. BREAK vs CONTINUE: break exits the whole loop; continue skips only the current iteration. || 6. WHILE vs DO-WHILE: do-while ALWAYS runs at least once even if condition starts false. || 7. CHAR vs STRING: 'a' is char (single quotes); \"a\" is string (double quotes). || 8. CONST & UNASSIGNED: const MUST be initialized at declaration and cannot change; local variables MUST be assigned before reading.",
-      "examTrap": "Watch `float x = 5.2;` (compile error — missing `f` suffix), `bool b = True;` (compile error — must be lowercase `true`), and `switch` cases missing `break;` (compile error in C#)."
+      "rightDetailAr": "5. **break vs continue**: `break` بتكسر اللوب كلها وتخرج؛ `continue` بتعدّي اللفة الحالية بس وتكمل. || 6. **while vs do-while**: `do-while` بتتنفذ **مرة واحدة على الأقل** حتى لو الشرط غلط من البداية. || 7. **char vs string**: `'a'` حرف مفرد (`char`) و`\"a\"` نص (`string`). || 8. **const والمتغيرات المحلية**: `const` لازم تاخد قيمة وقت التعريف، وأي متغير محلي لازم ياخد قيمة قبل القراءة.",
+      "examTrap": "Watch `float x = 5.2;` (compile error — missing `f` suffix), `bool b = True;` (compile error — must be lowercase `true`), and `switch` cases missing `break;` (compile error in C#).",
+      "examTrapAr": "انتبه لـ `float x = 5.2;` (خطأ ترجمة — ناقص `f`)، و`bool b = True;` (خطأ — لازم `true` حروف صغيرة)، وحالات `switch` بدون `break;` (خطأ ترجمة في C#)."
     },
     {
       "leftLabel": "Pass by Value (`int a`) & Array Reference Copy",
+      "leftLabelAr": "التمرير بالقيمة (`int a`) ونسخ مرجع المصفوفة",
       "rightLabel": "Pass by Reference (`ref int b`) & `ref int[]`",
+      "rightLabelAr": "التمرير بالمرجع (`ref int b`) و`ref int[]`",
       "leftDetail": "VALUE PARAMETER (`static void F(int a)`): Receives a copy — changing `a` does NOT change caller's `x`. || ARRAY BY VALUE (`static void F(int[] a)`): Copies the array reference — mutating elements `a[i]++` DOES modify caller's array, but reassigning `a = new int[5]` does NOT replace caller's array.",
+      "leftDetailAr": "**Pass by Value** (`static void F(int a)`): الدالة بتستلم نسخة — تعديل `a` مش بيغيّر `x` الأصلية. || **مصفوفة بالقيمة** (`static void F(int[] a)`): بتنسخ المرجع — تعديل العناصر `a[i]++` بيسمّع في مصفوفة `Main`، لكن لو عملت `a = new int[5]` مش هتبدّل مصفوفة `Main`.",
       "rightDetail": "REF PARAMETER (`static void F(ref int b)`): Caller must write `F(ref y)` — modifying `b` directly modifies `y`. || ARRAY BY REF (`static void F(ref int[] a)`): Both element mutations AND `a = new int[5]` replace caller's original array variable.",
-      "examTrap": "Writing `int[] b = a;` does NOT copy array elements — both point to the same array! Use `a.CopyTo(b, 0)` to copy elements independently."
+      "rightDetailAr": "**Pass by Reference** (`static void F(ref int b)`): لازم تكتب `F(ref y)` في الاستدعاء — تعديل `b` بيعدّل `y` مباشرةً. || **مصفوفة بـ `ref`** (`static void F(ref int[] a)`): تعديل العناصر وكمان إعادة الحجز `a = new int[5]` بيغيّروا متغير المصفوفة الأصلي في `Main`.",
+      "examTrap": "Writing `int[] b = a;` does NOT copy array elements — both point to the same array! Use `a.CopyTo(b, 0)` to copy elements independently.",
+      "examTrapAr": "كتابة `int[] b = a;` مش بتنسخ العناصر — الاتنين بيشاوروا على **نفس المصفوفة في الذاكرة**! استخدم `a.CopyTo(b, 0)` لعمل نسخة مستقلة."
     },
     {
       "leftLabel": "Chapter 9 · C# Pointers (`unsafe`, `&`, `*`, `fixed`)",
+      "leftLabelAr": "الفصل 9 · مؤشرات C# (`unsafe`, `&`, `*`, `fixed`)",
       "rightLabel": "Chapter 9 · Pointer Arithmetic, `stackalloc` & Type Rules",
+      "rightLabelAr": "الفصل 9 · حسابات المؤشرات و`stackalloc` وقواعد الأنواع",
       "leftDetail": "ENABLE: Allow Unsafe code in Build settings + `unsafe { }` block/method. || OPERATORS: `int* p = &x;` stores address of `x`; `*p = 20;` reads/writes `x` via pointer. || MANAGED ARRAYS: `fixed (int* p = arr) { ... }` pins `arr` on the heap so the Garbage Collector cannot move it (`p` is read-only inside `fixed` — no `p++`!).",
+      "leftDetailAr": "التشغيل: لازم تفعيل **Allow Unsafe Code** + بلوك `unsafe { }`. || العوامل: `int* p = &x;` بيخزن عنوان `x`، و`*p = 20;` بيقرأ/يعدل قيمة `x`. || المصفوفات المُدارة: `fixed (int* p = arr)` بيثبّت `arr` عشان الـ **GC** ما يحركهاش (وخد بالك `p` للقراءة فقط جوه `fixed` يعني ممنوع `p++`!).",
       "rightDetail": "ARITHMETIC: `*(p + i)` == `p[i]`; `p + 1` advances by `sizeof(T)` bytes (+4B for `int*`, +8B for `double*`). || STACKALLOC: `int* buf = stackalloc int[5];` allocates fast temporary memory on the call stack (zero GC overhead; keep small to avoid stack overflow). || GRAMMAR: `int* a, b;` makes BOTH `a` and `b` pointers in C#!",
-      "examTrap": "Pointers in C# ONLY target unmanaged value types (`int*`, `double*`, `char*`, `byte*`) — `string*` and unfixed `&arr[0]` are immediate COMPILE ERRORS!"
+      "rightDetailAr": "حسابات المؤشرات (**Pointer Arithmetic**): `*(p + i)` هي نفسها `p[i]`، و`p + 1` بتتحرك بمقدار `sizeof(T)` بايت (`+4B` لـ `int*` و`+8B` لـ `double*`). || `stackalloc`: `int* buf = stackalloc int[5];` بيحجز ذاكرة سريعة على الـ **Stack** بدون حمل على الـ **GC**. || قاعدة نحوية مهمة: `int* a, b;` في C# بتخلي الاتنين `a` و`b` مؤشرات!",
+      "examTrap": "Pointers in C# ONLY target unmanaged value types (`int*`, `double*`, `char*`, `byte*`) — `string*` and unfixed `&arr[0]` are immediate COMPILE ERRORS!",
+      "examTrapAr": "المؤشرات في C# بتشتغل بس على **Unmanaged Value Types** (`int*`, `double*`, `char*`, `byte*`) — أما `string*` أو `&arr[0]` من غير `fixed` فهي أخطاء ترجمة فورية!"
     },
     {
       "leftLabel": "Structured vs. Unstructured Programming",
+      "leftLabelAr": "البرمجة الهيكلية مقابل غير الهيكلية",
       "rightLabel": "Implicit vs. Explicit Type Casting",
+      "rightLabelAr": "التحويل الضمني مقابل الصريح للأنواع",
       "leftDetail": "STRUCTURED (Modular): Divides code into functions/modules using if/else and loops; avoids goto; easy to read, test, and debug; eliminates code duplication.",
+      "leftDetailAr": "**Structured Programming (Modular)**: بتقسّم البرنامج لوحدات ودوال صغيرة باستخدام `if/else` والحلقات وبتتجنب `goto`؛ أسهل في القراءة والاختبار وتصحيح الأخطاء وبتمنع تكرار الكود.",
       "rightDetail": "IMPLICIT (Automatic, safe widening): char -> int -> long -> float -> double (`double x = 3;` compiles). EXPLICIT (Manual narrowing): `(int)9.78` truncates to `9` (does NOT round!).",
-      "examTrap": "In C#, `bool x = 1;` and `int x = 3.0;` NEVER compile without valid types/casts."
+      "rightDetailAr": "**Implicit Casting** (تلقائي وآمن من الأصغر للأكبر): `char -> int -> long -> float -> double` (`double x = 3;` شغالة عادي). **Explicit Casting** (يدوي من الأكبر للأصغر): `(int)9.78` بيقص الكسر لـ `9` (مش بيقرّب!).",
+      "examTrap": "In C#, `bool x = 1;` and `int x = 3.0;` NEVER compile without valid types/casts.",
+      "examTrapAr": "في C#، جمل زي `bool x = 1;` أو `int x = 3.0;` مستحيل تترجم بدون أنواع صحيحة أو **Explicit Cast**."
     }
   ],
   "keyFormulasOrProofs": [
     {
       "title": "Template 1 · Right-Triangle & Number Patterns (Labs 6 & 9)",
+      "titleAr": "قالب 1 · أنماط المثلث والنجوم والأرقام (معمل 6 و 9)",
       "expression": "for (int i = 1; i <= 4; i++) { for (int j = 1; j <= i; j++) Console.Write(j + \" \"); Console.WriteLine(); }",
       "isCode": true,
-      "note": "Swap `j` with `\"*\"` for star triangle (Lab 6 Ex. 4), `i` for repeated row numbers `1 / 2 2 / 3 3 3` (Lab 9 Ex. 4), or `count++` for sequential `1 / 2 3 / 4 5 6` (Lab 9 Ex. 5)."
+      "note": "Swap `j` with `\"*\"` for star triangle (Lab 6 Ex. 4), `i` for repeated row numbers `1 / 2 2 / 3 3 3` (Lab 9 Ex. 4), or `count++` for sequential `1 / 2 3 / 4 5 6` (Lab 9 Ex. 5).",
+      "noteAr": "بدّل `j` بـ `\"*\"` لمثلث النجوم، أو بـ `i` لتكرار رقم الصف `1 / 2 2 / 3 3 3`، أو بـ `count++` للأرقام المتسلسلة `1 / 2 3 / 4 5 6`."
     },
     {
       "title": "Template 2 · Sentinel Loop (Stop on Zero or Negative — Lab 9 Ex. 2)",
+      "titleAr": "قالب 2 · حلقة التوقف بشرط (Sentinel Loop — معمل 9)",
       "expression": "int n; do { n = Convert.ToInt32(Console.ReadLine()); } while (n > 0);",
       "isCode": true,
-      "note": "Use `do-while` whenever you must prompt/read at least once before checking the stopping condition."
+      "note": "Use `do-while` whenever you must prompt/read at least once before checking the stopping condition.",
+      "noteAr": "استخدم `do-while` دايمًا لما تحتاج تقرأ قيمة من المستخدم مرة واحدة على الأقل قبل ما تختبر شرط التوقف."
     },
     {
       "title": "Template 3 · 1D Array Input, Sum, Even Filter & Min/Max (Labs 7 & 8)",
+      "titleAr": "قالب 3 · مجموع وأكبر وأصغر عنصر في مصفوفة أحادية (معمل 7 و 8)",
       "expression": "int sum = 0, max = arr[0], min = arr[0]; foreach (int x in arr) { sum += x; if (x > max) max = x; if (x < min) min = x; }",
       "isCode": true,
-      "note": "Always initialize `max` and `min` to `arr[0]` (NOT `0`, which breaks when all numbers are negative!). For descending sort: `Array.Sort(arr); Array.Reverse(arr);`."
+      "note": "Always initialize `max` and `min` to `arr[0]` (NOT `0`, which breaks when all numbers are negative!). For descending sort: `Array.Sort(arr); Array.Reverse(arr);`.",
+      "noteAr": "دايمًا ابدأ `max` و`min` بقيمة `arr[0]` (مش `0` عشان الكود ما يبوظش لو كل الأرقام سالبة!). وللترتيب التنازلي: `Array.Sort(arr); Array.Reverse(arr);`."
     },
     {
       "title": "Template 4 · 2D Array Even/Odd Value & Row Averages (Lab 9 & Ch. 10)",
+      "titleAr": "قالب 4 · متوسط كل صف في مصفوفة ثنائية الأبعاد (معمل 9 وفصل 10)",
       "expression": "for (int r = 0; r < a.GetLength(0); r++) { float rowSum = 0; for (int c = 0; c < a.GetLength(1); c++) rowSum += a[r, c]; avgs[r] = rowSum / a.GetLength(1); }",
       "isCode": true,
-      "note": "Reset `rowSum = 0` INSIDE the outer row loop (`r`), and use `a.GetLength(0)` for rows and `a.GetLength(1)` for columns."
+      "note": "Reset `rowSum = 0` INSIDE the outer row loop (`r`), and use `a.GetLength(0)` for rows and `a.GetLength(1)` for columns.",
+      "noteAr": "لازم تصفر `rowSum = 0` **جوه** اللوب الخارجية بتاعة الصفوف (`r`) مش براها، وتستخدم `a.GetLength(0)` للصفوف و`a.GetLength(1)` للأعمدة."
     },
     {
       "title": "Template 5 · Reusable Methods, Default Params & Overloading (Lab 10)",
+      "titleAr": "قالب 5 · الدوال وإعادة التحميل (Overloading — معمل 10)",
       "expression": "static double Calc(double a, double b, char op) { switch (op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return b != 0 ? a / b : 0; default: return 0; } }",
       "isCode": true,
-      "note": "Overloading requires different parameter counts or types (`static int Add(int a, int b)` vs `static double Add(double a, double b)`)."
+      "note": "Overloading requires different parameter counts or types (`static int Add(int a, int b)` vs `static double Add(double a, double b)`).",
+      "noteAr": "الـ **Method Overloading** بيشترط اختلاف عدد أو نوع الـ **Parameters** — تغيير نوع الإرجاع (`return type`) بس بيعمل خطأ ترجمة."
     },
     {
       "title": "Template 6 · Chapter 9 Unsafe Pointer Array Sum & `stackalloc`",
+      "titleAr": "قالب 6 · جمع مصفوفة بالمؤشرات (`fixed`) وحجز `stackalloc` (فصل 9)",
       "expression": "unsafe static int PointerSum(int[] arr) { int sum = 0; fixed (int* p = arr) { for (int i = 0; i < arr.Length; i++) sum += *(p + i); } return sum; }",
       "isCode": true,
-      "note": "For stack buffers: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (requires Unsafe code build flag)."
+      "note": "For stack buffers: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (requires Unsafe code build flag).",
+      "noteAr": "لحجز مصفوفة مؤقتة على الـ **Stack**: `unsafe { int* buf = stackalloc int[5]; for (int i = 0; i < 5; i++) buf[i] = i * 10; }` (يتطلب تفعيل خيار **Unsafe Code**)."
     }
   ]
 }

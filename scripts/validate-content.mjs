@@ -781,6 +781,34 @@ function validateExamNightJson(sheet, sourceLabel) {
       addError(sourceLabel, `\`${key}\` must be an array when present.`);
     }
   }
+  if (Array.isArray(sheet.keyNumbers)) {
+    sheet.keyNumbers.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const ref = `${sourceLabel}.keyNumbers[${idx}]`;
+      validateOptionalString(item.labelAr, ref, "labelAr");
+      validateOptionalString(item.valueAr, ref, "valueAr");
+      validateOptionalString(item.noteAr, ref, "noteAr");
+    });
+  }
+  if (Array.isArray(sheet.distinctions)) {
+    sheet.distinctions.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const ref = `${sourceLabel}.distinctions[${idx}]`;
+      validateOptionalString(item.leftLabelAr, ref, "leftLabelAr");
+      validateOptionalString(item.rightLabelAr, ref, "rightLabelAr");
+      validateOptionalString(item.leftDetailAr, ref, "leftDetailAr");
+      validateOptionalString(item.rightDetailAr, ref, "rightDetailAr");
+      validateOptionalString(item.examTrapAr, ref, "examTrapAr");
+    });
+  }
+  if (Array.isArray(sheet.keyFormulasOrProofs)) {
+    sheet.keyFormulasOrProofs.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const ref = `${sourceLabel}.keyFormulasOrProofs[${idx}]`;
+      validateOptionalString(item.titleAr, ref, "titleAr");
+      validateOptionalString(item.noteAr, ref, "noteAr");
+    });
+  }
 }
 
 function validateGeneratedPdfs() {

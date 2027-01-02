@@ -14,7 +14,9 @@
       "false"
     ],
     "correctAnswerText": "true",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q1] Operator precedence evaluates relational operators first, then &&, then ||: a > 5 is true, b < 2 is false, a == 8 is true. So (true && false) || true = false || true = true."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q1] Operator precedence evaluates relational operators first, then &&, then ||: a > 5 is true, b < 2 is false, a == 8 is true. So (true && false) || true = false || true = true.",
+    "explanationAr": "في الـ **Operator Precedence**، المقارنات بتتنفذ الأول ثم `&&` ثم `||`. هنا `a > 5` صح (`true`) و`b < 2` غلط (`false`) و`a == 8` صح (`true`)، فتبقى `(true && false) || true = false || true = true`.",
+    "explanationEn": "Operator precedence evaluates relational operators first, then `&&`, then `||`. Since `a > 5` is `true`, `b < 2` is `false`, and `a == 8` is `true`, `(true && false) || true` evaluates to `true`."
   },
   {
     "id": "cse014-d1-02",
@@ -30,7 +32,9 @@
       "5 / 2"
     ],
     "correctAnswerText": "5 / 2.0",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q2] In 5 / 2.0, the double literal 2.0 promotes 5 to double before division, producing 2.5. By contrast, (double)(5 / 2) does integer division first (2) then casts to 2.0; (int)(5.0 / 2) truncates to 2; 5 / 2 is integer 2."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q2] In 5 / 2.0, the double literal 2.0 promotes 5 to double before division, producing 2.5. By contrast, (double)(5 / 2) does integer division first (2) then casts to 2.0; (int)(5.0 / 2) truncates to 2; 5 / 2 is integer 2.",
+    "explanationAr": "عشان القسمة تطلع كسر عشري (`2.5`) لازم واحد من الرقمين على الأقل يكون `double` **قبل** القسمة، زي `5 / 2.0`. أما `(double)(5 / 2)` فبيقسم `5 / 2 = 2` الأول وبعدين يحولها `2.0`، و`(int)(5.0 / 2)` بيقص الكسر لـ `2`.",
+    "explanationEn": "In `5 / 2.0`, the `double` literal promotes `5` to `double` before dividing, yielding `2.5`. By contrast, `(double)(5 / 2)` performs integer division first (`2.0`), `(int)(5.0 / 2)` truncates to `2`, and `5 / 2` yields integer `2`."
   },
   {
     "id": "cse014-d1-03",
@@ -47,7 +51,9 @@
       "a / b == 2.25"
     ],
     "correctAnswerText": "a % b == 1",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q3] 9 divided by 4 is 2 with remainder 1, so a % b == 1 is true. Meanwhile a / (double)b is 2.25 (not 2) and integer division a / b is 2 (not 2.25)."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q3] 9 divided by 4 is 2 with remainder 1, so a % b == 1 is true. Meanwhile a / (double)b is 2.25 (not 2) and integer division a / b is 2 (not 2.25).",
+    "explanationAr": "باقي قسمة `9` على `4` هو `1` (`9 = 4×2 + 1`)، فـ `a % b == 1` صح (`true`). خد بالك: `a / (double)b` بيساوي `2.25` مش `2`، و`a / b` قسمة صحيحة بـ `2` مش `2.25`.",
+    "explanationEn": "`9` divided by `4` leaves remainder `1`, so `a % b == 1` is `true`. Meanwhile `a / (double)b` is `2.25` (not `2`) and integer division `a / b` is `2` (not `2.25`)."
   },
   {
     "id": "cse014-d1-04",
@@ -63,7 +69,9 @@
       "bool x = 1;"
     ],
     "correctAnswerText": "double x = 3;",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q4] Assigning int 3 to double x is an implicit widening conversion (no data loss). Narrowing double to int (3.0 or 3.5) requires an explicit cast (int), and C# never implicitly converts int to bool."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q4] Assigning int 3 to double x is an implicit widening conversion (no data loss). Narrowing double to int (3.0 or 3.5) requires an explicit cast (int), and C# never implicitly converts int to bool.",
+    "explanationAr": "`double x = 3;` بتعمل **Implicit Widening Cast** من `int` لـ `double` بدون فقدان بيانات. أما تحويل `double` لـ `int` (`3.0` أو `3.5`) فمحتاج **Explicit Cast** `(int)`، وC# بتمنع تحويل `int` لـ `bool` تمامًا.",
+    "explanationEn": "Assigning `int` `3` to `double x` is a safe implicit widening conversion. Narrowing `double` to `int` (`3.0` or `3.5`) requires an explicit `(int)` cast, and C# never converts `int` to `bool`."
   },
   {
     "id": "cse014-d1-05",
@@ -80,7 +88,9 @@
       "7"
     ],
     "correctAnswerText": "1",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q5] Trace: Line 1 -> x = 6. Line 2 (postfix x++) -> y gets old value 6, then x increments to 7. Line 3 -> x - y = 7 - 6 = 1."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q5] Trace: Line 1 -> x = 6. Line 2 (postfix x++) -> y gets old value 6, then x increments to 7. Line 3 -> x - y = 7 - 6 = 1.",
+    "explanationAr": "في الـ **Post-Increment** (`y = x++`): الأول `y` بتاخد القيمة القديمة `6`، وبعدين `x` بتزيد وتبقى `7`. يبقى `x - y = 7 - 6 = 1`.",
+    "explanationEn": "With postfix `x++`, `y` receives the old value `6` first, then `x` increments to `7`. Therefore `x - y` prints `7 - 6 = 1`."
   },
   {
     "id": "cse014-d1-06",
@@ -97,7 +107,9 @@
       "8"
     ],
     "correctAnswerText": "8",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q6] Trace (a.Length = 4): i = 0 -> sum = 0 + a[0] = 2; i = 2 -> sum = 2 + a[2] = 2 + 6 = 8; i = 4 -> loop terminates (4 < 4 is false). Prints 8."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q6] Trace (a.Length = 4): i = 0 -> sum = 0 + a[0] = 2; i = 2 -> sum = 2 + a[2] = 2 + 6 = 8; i = 4 -> loop terminates (4 < 4 is false). Prints 8.",
+    "explanationAr": "اللوب بتمشي بخطوة `i += 2` وطول المصفوفة `a.Length = 4`: عند `i = 0` بتجمع `a[0] = 2`، عند `i = 2` بتجمع `a[2] = 6` فيبقى `sum = 8`، وعند `i = 4` الشرط `4 < 4` غلط فتقف وتطبع `8`.",
+    "explanationEn": "With `a.Length == 4` and step `i += 2`: `i = 0` adds `a[0] = 2`, `i = 2` adds `a[2] = 6` (`sum = 8`), and `i = 4` exits the loop. Output: `8`."
   },
   {
     "id": "cse014-d1-07",
@@ -114,7 +126,9 @@
       "4"
     ],
     "correctAnswerText": "2",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q7] C# arrays are 0-indexed: x[0] = 1, x[1] = 2, x[2] = 3, x[3] = 4, x[4] = 5. Therefore x[1] prints 2."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q7] C# arrays are 0-indexed: x[0] = 1, x[1] = 2, x[2] = 3, x[3] = 4, x[4] = 5. Therefore x[1] prints 2.",
+    "explanationAr": "المصفوفات في C# بتبدأ الفهرسة من **صفر** (**0-based indexing**): `x[0] = 1` و`x[1] = 2`. يبقى `x[1]` يطبع `2`.",
+    "explanationEn": "C# arrays are 0-indexed: `x[0] = 1`, `x[1] = 2`, `x[2] = 3`, `x[3] = 4`, `x[4] = 5`. Therefore `x[1]` prints `2`."
   },
   {
     "id": "cse014-d1-08",
@@ -131,7 +145,9 @@
       "3"
     ],
     "correctAnswerText": "8",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q8] Row 0 is {1,2,3,4}, row 1 is {5,6,7,8}, row 2 is {9,10,11,12}. In row 1, column 3 (0-based: 5->0, 6->1, 7->2, 8->3) is 8."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q8] Row 0 is {1,2,3,4}, row 1 is {5,6,7,8}, row 2 is {9,10,11,12}. In row 1, column 3 (0-based: 5->0, 6->1, 7->2, 8->3) is 8.",
+    "explanationAr": "الصفوف والأعمدة تبدأ من `0`: الصف `1` هو `{ 5, 6, 7, 8 }`، والعمود `3` فيه هو الرابع (`8`). يبقى `x[1, 3]` يطبع `8`.",
+    "explanationEn": "Row `1` (0-based) is `{ 5, 6, 7, 8 }`, and column `3` within that row is `8`. Thus `x[1, 3]` prints `8`."
   },
   {
     "id": "cse014-d1-09",
@@ -147,7 +163,9 @@
       "int[5] array = new int[];"
     ],
     "correctAnswerText": "int[] array = new int[5];",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q9] In C#, the square brackets belong on the type (`int[]`), and the size belongs inside `new int[5]`. Placing `[5]` after the variable name or on the left type is invalid syntax in C#."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q9] In C#, the square brackets belong on the type (`int[]`), and the size belongs inside `new int[5]`. Placing `[5]` after the variable name or on the left type is invalid syntax in C#.",
+    "explanationAr": "في C# الأقواس المربعة `[]` لازم تيجي بعد **نوع البيانات** (`int[]`) مش بعد اسم المتغير، والحجم بيتكتب جوه `new int[5]`. الصيغة الصحيحة الوحيدة هي `int[] array = new int[5];`.",
+    "explanationEn": "In C#, brackets belong on the type (`int[]`), and the length goes inside `new int[5]`. Putting `[5]` after the variable name or on the left type is invalid C# syntax."
   },
   {
     "id": "cse014-d1-10",
@@ -164,7 +182,9 @@
       "5"
     ],
     "correctAnswerText": "an error",
-    "explanation": "[Deck 1 · CSE014 Test Bank · Q10] An array of length 5 has valid indices 0, 1, 2, 3, and 4. Accessing x[5] throws a runtime IndexOutOfRangeException (an error)."
+    "explanation": "[Deck 1 · CSE014 Test Bank · Q10] An array of length 5 has valid indices 0, 1, 2, 3, and 4. Accessing x[5] throws a runtime IndexOutOfRangeException (an error).",
+    "explanationAr": "المصفوفة طولها `5` يعني الفهارس الصالحة من `0` لحد `4` بس (`0..Length - 1`). الوصول لـ `x[5]` برّه الحدود وبيطلع خطأ وقت التشغيل `IndexOutOfRangeException`.",
+    "explanationEn": "An array of length `5` has valid indices `0` through `4`. Accessing `x[5]` throws a runtime `IndexOutOfRangeException`."
   },
   {
     "id": "cse014-d2-e1-01",
@@ -180,7 +200,9 @@
       "Flowchart"
     ],
     "correctAnswerText": "Hardware",
-    "explanation": "[Deck 2 · Exercise 1 · Q1] The four main components of a computer system (CSE014 Ch. 1.1) are Hardware, Operating System, Application Programs, and Users."
+    "explanation": "[Deck 2 · Exercise 1 · Q1] The four main components of a computer system (CSE014 Ch. 1.1) are Hardware, Operating System, Application Programs, and Users.",
+    "explanationAr": "مكونات نظام الكمبيوتر الأربعة الأساسية هي: **Hardware**، **Operating System**، **Application Programs**، و**Users**. أما الـ Algorithm وPseudocode وFlowchart فهي أدوات تصميم برامج مش مكونات للنظام.",
+    "explanationEn": "The four core components of a computer system are Hardware, Operating System, Application Programs, and Users."
   },
   {
     "id": "cse014-d2-e1-02",
@@ -196,7 +218,9 @@
       "Several software instructions"
     ],
     "correctAnswerText": "Basic computing resources",
-    "explanation": "[Deck 2 · Exercise 1 · Q2] Hardware (CPU, memory, and I/O devices) provides the basic computing resources of the system."
+    "explanation": "[Deck 2 · Exercise 1 · Q2] Hardware (CPU, memory, and I/O devices) provides the basic computing resources of the system.",
+    "explanationAr": "الـ **Hardware** (زي المعالج `CPU` والذاكرة وأجهزة الإدخال والإخراج) هو اللي بيوفّر الموارد الحسابية الأساسية (**Basic computing resources**) للنظام.",
+    "explanationEn": "Hardware (CPU, memory, and I/O devices) provides the basic computing resources of a computer system."
   },
   {
     "id": "cse014-d2-e1-03",
@@ -212,7 +236,9 @@
       "Web Browser"
     ],
     "correctAnswerText": "Central Processing Unit",
-    "explanation": "[Deck 2 · Exercise 1 · Q3] The Central Processing Unit (CPU) is physical hardware; Windows and Android are operating systems, and a web browser is an application program."
+    "explanation": "[Deck 2 · Exercise 1 · Q3] The Central Processing Unit (CPU) is physical hardware; Windows and Android are operating systems, and a web browser is an application program.",
+    "explanationAr": "المعالج **Central Processing Unit (CPU)** هو مكوّن مادي (**Hardware**)، بينما Windows وAndroid أنظمة تشغيل، والمتصفح برنامج تطبيقي.",
+    "explanationEn": "The Central Processing Unit (CPU) is physical hardware; Windows and Android are operating systems, and a web browser is an application program."
   },
   {
     "id": "cse014-d2-e1-04",
@@ -228,7 +254,9 @@
       "Translate source code"
     ],
     "correctAnswerText": "Define resource usage",
-    "explanation": "[Deck 2 · Exercise 1 · Q4] Application programs define the ways in which system resources are used to solve the computing problems of the users (while the OS controls the hardware)."
+    "explanation": "[Deck 2 · Exercise 1 · Q4] Application programs define the ways in which system resources are used to solve the computing problems of the users (while the OS controls the hardware).",
+    "explanationAr": "وظيفة الـ **Application Programs** إنها تحدّد إزاي موارد النظام تُستخدم لحل مشاكل المستخدمين (**Define resource usage**)، بينما نظام التشغيل هو اللي بيتحكم في الهاردوير.",
+    "explanationEn": "Application programs define how system resources are used to solve users' computing problems, whereas the OS controls hardware directly."
   },
   {
     "id": "cse014-d2-e1-05",
@@ -244,7 +272,9 @@
       "Input Device"
     ],
     "correctAnswerText": "Word Processor",
-    "explanation": "[Deck 2 · Exercise 1 · Q5] A word processor is user-facing application software; CPU, memory, and input devices are hardware components."
+    "explanation": "[Deck 2 · Exercise 1 · Q5] A word processor is user-facing application software; CPU, memory, and input devices are hardware components.",
+    "explanationAr": "معالج النصوص (**Word Processor**) مثال مباشر على برنامج تطبيقي (**Application Program**)، أما المعالج والذاكرة وأجهزة الإدخال فهي هاردوير.",
+    "explanationEn": "A word processor is user-facing application software; CPU, memory, and input devices are hardware components."
   },
   {
     "id": "cse014-d2-e1-06",
@@ -260,7 +290,9 @@
       "Draw graphical symbols"
     ],
     "correctAnswerText": "Control hardware usage",
-    "explanation": "[Deck 2 · Exercise 1 · Q6] The operating system controls and coordinates the use of hardware among various application programs and users."
+    "explanation": "[Deck 2 · Exercise 1 · Q6] The operating system controls and coordinates the use of hardware among various application programs and users.",
+    "explanationAr": "الدور الأساسي لنظام التشغيل (**Operating System**) هو التحكم في استخدام الهاردوير وتنسيقه بين البرامج والمستخدمين (**Control hardware usage**).",
+    "explanationEn": "The operating system controls and coordinates hardware usage across application programs and users."
   },
   {
     "id": "cse014-d2-e1-07",
@@ -276,7 +308,9 @@
       "Visual Studio"
     ],
     "correctAnswerText": "Microsoft Windows",
-    "explanation": "[Deck 2 · Exercise 1 · Q7] Microsoft Windows is an operating system; Word, Chrome, and Visual Studio are application programs / IDEs."
+    "explanation": "[Deck 2 · Exercise 1 · Q7] Microsoft Windows is an operating system; Word, Chrome, and Visual Studio are application programs / IDEs.",
+    "explanationAr": "**Microsoft Windows** نظام تشغيل (**Operating System**)، أما Word وChrome وVisual Studio فهي برامج تطبيقية / بيئات تطوير.",
+    "explanationEn": "Microsoft Windows is an operating system; Word, Chrome, and Visual Studio are application programs / IDEs."
   },
   {
     "id": "cse014-d2-e1-08",
@@ -292,7 +326,9 @@
       "Browsers or spreadsheets"
     ],
     "correctAnswerText": "Humans or machines",
-    "explanation": "[Deck 2 · Exercise 1 · Q8] In computer system architecture (Ch. 1.1), users include people (humans), other machines, or connected computers."
+    "explanation": "[Deck 2 · Exercise 1 · Q8] In computer system architecture (Ch. 1.1), users include people (humans), other machines, or connected computers.",
+    "explanationAr": "المستخدم (**User**) في معمارية أنظمة الكمبيوتر ممكن يكون بشر (**Humans**) أو أجهزة وكمبيوترات تانية (**Machines**) بتتفاعل مع النظام.",
+    "explanationEn": "In computer system architecture, users can be people (humans), other machines, or connected computers."
   },
   {
     "id": "cse014-d2-e1-09",
@@ -308,7 +344,9 @@
       "Functions or modules"
     ],
     "correctAnswerText": "CPUs or processors",
-    "explanation": "[Deck 2 · Exercise 1 · Q9] A modern general-purpose computer system consists of one or more CPUs (processors) and device controllers connected through a common bus."
+    "explanation": "[Deck 2 · Exercise 1 · Q9] A modern general-purpose computer system consists of one or more CPUs (processors) and device controllers connected through a common bus.",
+    "explanationAr": "أي نظام كمبيوتر حديث بيتكوّن من معالج واحد أو أكتر (**CPUs or processors**) مع متحكمات أجهزة متوصلة على ناقل مشترك.",
+    "explanationEn": "A modern general-purpose computer system consists of one or more CPUs (processors) and device controllers connected through a common bus."
   },
   {
     "id": "cse014-d2-e1-10",
@@ -324,7 +362,9 @@
       "A compiler program"
     ],
     "correctAnswerText": "A common bus",
-    "explanation": "[Deck 2 · Exercise 1 · Q10] CPUs and device controllers for I/O devices connect via a common bus that provides access to shared memory."
+    "explanation": "[Deck 2 · Exercise 1 · Q10] CPUs and device controllers for I/O devices connect via a common bus that provides access to shared memory.",
+    "explanationAr": "المعالجات ومتحكمات أجهزة الإدخال والإخراج (**I/O devices**) بتتوصل مع بعض ومع الذاكرة المشتركة عن طريق **Common Bus**.",
+    "explanationEn": "CPUs and I/O device controllers connect through a common bus that provides access to shared memory."
   },
   {
     "id": "cse014-d2-e1-11",
@@ -340,7 +380,9 @@
       "Processing and memory units"
     ],
     "correctAnswerText": "Data or computer instructions",
-    "explanation": "[Deck 2 · Exercise 1 · Q11] Software is a collection of data or computer instructions that tell the computer how to work, in contrast to physical hardware."
+    "explanation": "[Deck 2 · Exercise 1 · Q11] Software is a collection of data or computer instructions that tell the computer how to work, in contrast to physical hardware.",
+    "explanationAr": "الـ **Software** عبارة عن بيانات أو تعليمات برمجية (**Data or computer instructions**) بتوجّه الكمبيوتر يشتغل إزاي، عكس الـ Hardware المادي.",
+    "explanationEn": "Software is a collection of data or computer instructions that tell the computer how to operate, as opposed to physical hardware."
   },
   {
     "id": "cse014-d2-e1-12",
@@ -356,7 +398,9 @@
       "A collection of processors"
     ],
     "correctAnswerText": "A collection of instructions",
-    "explanation": "[Deck 2 · Exercise 1 · Q12] A computer program is a collection of instructions executed by a computer to perform a specific task."
+    "explanation": "[Deck 2 · Exercise 1 · Q12] A computer program is a collection of instructions executed by a computer to perform a specific task.",
+    "explanationAr": "البرنامج (**Program**) هو مجموعة مرتّبة من التعليمات (**Collection of instructions**) بينفذها الكمبيوتر لأداء مهمة محددة.",
+    "explanationEn": "A program is a structured collection of instructions executed by a computer to perform a specific task."
   },
   {
     "id": "cse014-d2-e1-13",
@@ -372,7 +416,9 @@
       "Computer resources"
     ],
     "correctAnswerText": "Program instructions",
-    "explanation": "[Deck 2 · Exercise 1 · Q13] Source code is the human-readable list of program instructions written in a programming language before compilation."
+    "explanation": "[Deck 2 · Exercise 1 · Q13] Source code is the human-readable list of program instructions written in a programming language before compilation.",
+    "explanationAr": "الـ **Source Code** هو الكود اللي بيكتبه المبرمج بلغة برمجة وبيمثل تعليمات البرنامج (**Program instructions**) قبل الترجمة.",
+    "explanationEn": "Source code represents the human-readable program instructions written in a programming language prior to compilation."
   },
   {
     "id": "cse014-d2-e1-14",
@@ -388,7 +434,9 @@
       "Operating system"
     ],
     "correctAnswerText": "Compiler",
-    "explanation": "[Deck 2 · Exercise 1 · Q14] A compiler translates high-level source code (such as C#) into executable machine/intermediate code."
+    "explanation": "[Deck 2 · Exercise 1 · Q14] A compiler translates high-level source code (such as C#) into executable machine/intermediate code.",
+    "explanationAr": "المترجم (**Compiler**) هو الأداة اللي بتحوّل الـ **Source Code** (زي C#) لبرنامج قابل للتنفيذ (**Executable**).",
+    "explanationEn": "A compiler translates high-level source code (such as C#) into executable machine or intermediate code."
   },
   {
     "id": "cse014-d2-e1-15",
@@ -404,7 +452,9 @@
       "Memory locations"
     ],
     "correctAnswerText": "Language rules",
-    "explanation": "[Deck 2 · Exercise 1 · Q15] Every programming language has strict syntax and grammar rules that the programmer must follow so the code compiles."
+    "explanation": "[Deck 2 · Exercise 1 · Q15] Every programming language has strict syntax and grammar rules that the programmer must follow so the code compiles.",
+    "explanationAr": "كل لغة برمجة ليها قواعد نحو وبناء صارمة (**Language rules / Syntax**) لازم المبرمج يلتزم بيها عشان الكود يترجم بدون أخطاء.",
+    "explanationEn": "Programmers must follow the syntax and grammar rules of a programming language so the source code compiles cleanly."
   },
   {
     "id": "cse014-d2-e1-16",
@@ -420,7 +470,9 @@
       "All have identical syntax"
     ],
     "correctAnswerText": "Each has different features",
-    "explanation": "[Deck 2 · Exercise 1 · Q16] Programming languages differ in syntax, features, and strengths; developers choose a language suited to the problem domain."
+    "explanation": "[Deck 2 · Exercise 1 · Q16] Programming languages differ in syntax, features, and strengths; developers choose a language suited to the problem domain.",
+    "explanationAr": "كل لغة برمجة ليها مميزات وخصائص مختلفة (**Each has different features**) بتخليها أنسب لنوع معيّن من المشاريع، ومفيش لغة واحدة تناسب كل حاجة.",
+    "explanationEn": "Each programming language has different syntax, features, and strengths suited to different problem domains."
   },
   {
     "id": "cse014-d2-e1-17",
@@ -436,7 +488,9 @@
       "A computer memory component"
     ],
     "correctAnswerText": "A general-purpose language",
-    "explanation": "[Deck 2 · Exercise 1 · Q17] C# is a modern, general-purpose, structured & object-oriented programming language running on the .NET platform."
+    "explanation": "[Deck 2 · Exercise 1 · Q17] C# is a modern, general-purpose, structured & object-oriented programming language running on the .NET platform.",
+    "explanationAr": "لغة **C#** هي لغة برمجة حديثة متعددة الأغراض (**General-purpose language**) بتشتغل على منصة `.NET`.",
+    "explanationEn": "C# is a modern, general-purpose structured and object-oriented programming language built on the .NET platform."
   },
   {
     "id": "cse014-d2-e1-18",
@@ -452,7 +506,9 @@
       "Apple platform"
     ],
     "correctAnswerText": "Microsoft platform",
-    "explanation": "[Deck 2 · Exercise 1 · Q18] C# was created by Microsoft for the .NET platform (Visual Studio / .NET SDK)."
+    "explanation": "[Deck 2 · Exercise 1 · Q18] C# was created by Microsoft for the .NET platform (Visual Studio / .NET SDK).",
+    "explanationAr": "لغة C# طوّرتها شركة **Microsoft** بشكل أساسي لمنصة `.NET` وVisual Studio.",
+    "explanationEn": "C# was developed by Microsoft and is closely associated with the Microsoft .NET platform."
   },
   {
     "id": "cse014-d2-e1-19",
@@ -468,7 +524,9 @@
       "Browser Game Engine"
     ],
     "correctAnswerText": "Unity Game Engine",
-    "explanation": "[Deck 2 · Exercise 1 · Q19] Unity Game Engine uses C# as its primary scripting language for 2D, 3D, and VR games."
+    "explanation": "[Deck 2 · Exercise 1 · Q19] Unity Game Engine uses C# as its primary scripting language for 2D, 3D, and VR games.",
+    "explanationAr": "محرك الألعاب **Unity Game Engine** بيعتمد على لغة C# كلغة البرمجة الأساسية لتطوير ألعاب 2D و3D.",
+    "explanationEn": "The Unity Game Engine uses C# as its primary scripting language."
   },
   {
     "id": "cse014-d2-e1-20",
@@ -484,7 +542,9 @@
       "Internal Design Engine"
     ],
     "correctAnswerText": "Integrated Development Environment",
-    "explanation": "[Deck 2 · Exercise 1 · Q20] IDE stands for Integrated Development Environment (such as Visual Studio), combining a code editor, compiler, and debugger."
+    "explanation": "[Deck 2 · Exercise 1 · Q20] IDE stands for Integrated Development Environment (such as Visual Studio), combining a code editor, compiler, and debugger.",
+    "explanationAr": "اختصار **IDE** هو **Integrated Development Environment** (بيئة التطوير المتكاملة زي Visual Studio) اللي بتجمع المحرر والمترجم والـ Debugger في مكان واحد.",
+    "explanationEn": "IDE stands for Integrated Development Environment (such as Visual Studio), combining an editor, compiler, and debugger."
   },
   {
     "id": "cse014-d2-e1-21",
@@ -500,7 +560,9 @@
       "Replace computer hardware"
     ],
     "correctAnswerText": "Help write computer code",
-    "explanation": "[Deck 2 · Exercise 1 · Q21] An IDE helps programmers write, edit, compile, and debug computer code efficiently."
+    "explanation": "[Deck 2 · Exercise 1 · Q21] An IDE helps programmers write, edit, compile, and debug computer code efficiently.",
+    "explanationAr": "من أهم وظائف الـ **IDE** إنه يساعد المبرمج في كتابة الكود وتعديله وترجمته وتصحيح أخطائه (**Help write computer code**).",
+    "explanationEn": "An IDE helps programmers write, edit, compile, and debug computer code efficiently."
   },
   {
     "id": "cse014-d2-e1-22",
@@ -516,7 +578,9 @@
       "Visual programming"
     ],
     "correctAnswerText": "Modular programming",
-    "explanation": "[Deck 2 · Exercise 1 · Q22] Structured programming is also known as modular programming because it breaks programs into well-defined modules/functions."
+    "explanation": "[Deck 2 · Exercise 1 · Q22] Structured programming is also known as modular programming because it breaks programs into well-defined modules/functions.",
+    "explanationAr": "البرمجة الهيكلية (**Structured Programming**) معروفة كمان بالبرمجة الوحدية (**Modular Programming**) لأنها بتقسّم البرنامج لوحدات/دوال منظّمة.",
+    "explanationEn": "Structured programming is also known as modular programming because it organizes programs into clean, self-contained modules."
   },
   {
     "id": "cse014-d2-e1-23",
@@ -532,7 +596,9 @@
       "Inputs or outputs"
     ],
     "correctAnswerText": "Functions or modules",
-    "explanation": "[Deck 2 · Exercise 1 · Q23] Structured programming divides a large program into smaller, manageable functions or modules, each performing a specific subtask."
+    "explanation": "[Deck 2 · Exercise 1 · Q23] Structured programming divides a large program into smaller, manageable functions or modules, each performing a specific subtask.",
+    "explanationAr": "في **Structured Programming** الكود بيتقسّم لدوال أو وحدات صغيرة (**Functions or modules**)، كل واحدة مسئولة عن مهمة محددة.",
+    "explanationEn": "Structured programming divides code into smaller, manageable functions or modules, each responsible for a specific task."
   },
   {
     "id": "cse014-d2-e1-24",
@@ -548,7 +614,9 @@
       "Tasks avoid computer memory"
     ],
     "correctAnswerText": "Tasks use separate modules",
-    "explanation": "[Deck 2 · Exercise 1 · Q24] Because each task lives in its own separate module/method, bugs can be isolated, tested, and fixed independently without disturbing the entire codebase."
+    "explanation": "[Deck 2 · Exercise 1 · Q24] Because each task lives in its own separate module/method, bugs can be isolated, tested, and fixed independently without disturbing the entire codebase.",
+    "explanationAr": "اكتشاف الأخطاء أسهل في **Structured Programming** لأن كل مهمة محطوطة في وحدة مستقلة (**Tasks use separate modules**)، فتقدر تختبر وتصلّح الغلط من غير ما تبوّظ باقي البرنامج.",
+    "explanationEn": "Because each task lives in a separate module, bugs can be isolated, tested, and fixed independently."
   },
   {
     "id": "cse014-d2-e1-25",
@@ -564,7 +632,9 @@
       "Different reusable components"
     ],
     "correctAnswerText": "One single block",
-    "explanation": "[Deck 2 · Exercise 1 · Q25] Unstructured programming writes the entire program linearly in one single continuous block (often relying on jumps like goto)."
+    "explanation": "[Deck 2 · Exercise 1 · Q25] Unstructured programming writes the entire program linearly in one single continuous block (often relying on jumps like goto).",
+    "explanationAr": "البرمجة غير الهيكلية (**Unstructured Programming**) بتكتب البرنامج كله ككتلة واحدة متصلة (**One single block**) من غير تقسيم لدوال.",
+    "explanationEn": "Unstructured programming places all program statements linearly inside one single continuous block."
   },
   {
     "id": "cse014-d2-e1-26",
@@ -580,7 +650,9 @@
       "Object-oriented programming"
     ],
     "correctAnswerText": "Unstructured programming",
-    "explanation": "[Deck 2 · Exercise 1 · Q26] Without reusable modules/functions, unstructured programming repeats identical sequences of statements throughout the single block."
+    "explanation": "[Deck 2 · Exercise 1 · Q26] Without reusable modules/functions, unstructured programming repeats identical sequences of statements throughout the single block.",
+    "explanationAr": "**Unstructured Programming** بيحصل فيها تكرار للكود (**Code duplication**) لأن مفيش دوال قابلة لإعادة الاستخدام فبتضطر تعيد كتابة نفس السطور.",
+    "explanationEn": "Without reusable functions or modules, unstructured programming frequently duplicates identical blocks of statements."
   },
   {
     "id": "cse014-d2-e1-27",
@@ -596,7 +668,9 @@
       "A set of graphical symbols"
     ],
     "correctAnswerText": "A set of specific steps",
-    "explanation": "[Deck 2 · Exercise 1 · Q27] An algorithm is a finite, well-defined set of specific step-by-step instructions to solve a problem."
+    "explanation": "[Deck 2 · Exercise 1 · Q27] An algorithm is a finite, well-defined set of specific step-by-step instructions to solve a problem.",
+    "explanationAr": "الخوارزمية (**Algorithm**) هي مجموعة خطوات محددة ومرتبة ومنتهية (**A set of specific steps**) لحل مشكلة معينة.",
+    "explanationEn": "An algorithm is a finite, well-defined set of step-by-step instructions for solving a problem."
   },
   {
     "id": "cse014-d2-e1-28",
@@ -612,7 +686,9 @@
       "Hardware execution"
     ],
     "correctAnswerText": "Human reading",
-    "explanation": "[Deck 2 · Exercise 1 · Q28] Pseudocode is structured, English-like logic designed for human reading and planning—it cannot be directly compiled or executed by a machine."
+    "explanation": "[Deck 2 · Exercise 1 · Q28] Pseudocode is structured, English-like logic designed for human reading and planning—it cannot be directly compiled or executed by a machine.",
+    "explanationAr": "الـ **Pseudocode** مكتوب بلغة قريبة من الإنجليزي عشان **الإنسان** يقراه ويخطط بيه المنطق (**Human reading**) — الكمبيوتر مش بيترجمه ولا ينفذه مباشرة.",
+    "explanationEn": "Pseudocode is structured, English-like logic designed for human reading and planning—it is not directly compiled or executed by a machine."
   },
   {
     "id": "cse014-d2-e1-29",
@@ -628,7 +704,9 @@
       "Arrow"
     ],
     "correctAnswerText": "Diamond",
-    "explanation": "[Deck 2 · Exercise 1 · Q29] Flowchart symbols: Oval/Terminator = Start/End, Parallelogram = Input/Output, Rectangle = Process, Diamond = Decision (Yes/No branch), Arrow = Flow direction."
+    "explanation": "[Deck 2 · Exercise 1 · Q29] Flowchart symbols: Oval/Terminator = Start/End, Parallelogram = Input/Output, Rectangle = Process, Diamond = Decision (Yes/No branch), Arrow = Flow direction.",
+    "explanationAr": "شكل المعيّن (**Diamond**) في الـ **Flowchart** بيمثل الشرط أو القرار (**Decision** — تفرّع `Yes/No`). أما المستطيل للمعالجة والبيضاوي للبداية والنهاية.",
+    "explanationEn": "In a flowchart, the Diamond represents a Decision (Yes/No branch), Rectangle is Process, Oval/Terminator is Start/End, and Arrow is flow direction."
   },
   {
     "id": "cse014-d2-e1-30",
@@ -644,7 +722,9 @@
       "Input and output data"
     ],
     "correctAnswerText": "Process flow direction",
-    "explanation": "[Deck 2 · Exercise 1 · Q30] Arrows (flowlines) connect flowchart shapes and indicate the sequence and direction of execution."
+    "explanation": "[Deck 2 · Exercise 1 · Q30] Arrows (flowlines) connect flowchart shapes and indicate the sequence and direction of execution.",
+    "explanationAr": "الأسهم (**Arrows**) في خريطة التدفق بتربط الأشكال ببعضها وتوضّح اتجاه وترتيب سير التنفيذ (**Process flow direction**).",
+    "explanationEn": "Arrows (flowlines) connect flowchart symbols and show the execution sequence and direction of flow."
   },
   {
     "id": "cse014-d2-e2-01",
@@ -660,7 +740,9 @@
       "Namespace"
     ],
     "correctAnswerText": "Class",
-    "explanation": "[Deck 2 · Exercise 2 · Q1] `Console` is a built-in class inside the `System` namespace that provides standard input/output methods."
+    "explanation": "[Deck 2 · Exercise 2 · Q1] `Console` is a built-in class inside the `System` namespace that provides standard input/output methods.",
+    "explanationAr": "`Console` هو **Class** جاهز جوه `System` بيوفّر دوال الإدخال والإخراج زي `WriteLine()` و`ReadLine()`.",
+    "explanationEn": "`Console` is a built-in class inside the `System` namespace providing standard console input and output methods."
   },
   {
     "id": "cse014-d2-e2-02",
@@ -675,7 +757,9 @@
       "Namespace"
     ],
     "correctAnswerText": "Method",
-    "explanation": "[Deck 2 · Exercise 2 · Q2] `WriteLine()` and `Write()` are methods belonging to the `Console` class (recognizable by their parentheses `()`)."
+    "explanation": "[Deck 2 · Exercise 2 · Q2] `WriteLine()` and `Write()` are methods belonging to the `Console` class (recognizable by their parentheses `()`).",
+    "explanationAr": "`WriteLine()` و`Write()` هما **Methods** (دوال) تابعة لكلاس `Console`، وبنعرفهم على طول من الأقواس `()`.",
+    "explanationEn": "`WriteLine()` and `Write()` are methods belonging to the `Console` class."
   },
   {
     "id": "cse014-d2-e2-03",
@@ -690,7 +774,9 @@
       "Namespace"
     ],
     "correctAnswerText": "Namespace",
-    "explanation": "[Deck 2 · Exercise 2 · Q3] Both `System` (built-in) and `Section1` (user-defined) are namespaces used to organize classes."
+    "explanation": "[Deck 2 · Exercise 2 · Q3] Both `System` (built-in) and `Section1` (user-defined) are namespaces used to organize classes.",
+    "explanationAr": "`System` (جاهز) و`Section1` (مُعرّف بواسطة المبرمج) الاتنين **Namespaces** تُستخدم لتنظيم الكلاسات ومنع تعارض الأسماء.",
+    "explanationEn": "Both `System` (built-in) and `Section1` (user-defined) are namespaces used to group and organize classes."
   },
   {
     "id": "cse014-d2-e2-04",
@@ -704,7 +790,9 @@
       "False"
     ],
     "correctAnswerText": "True",
-    "explanation": "[Deck 2 · Exercise 2 · Q4] True. Writing `using System;` lets you access `Console.WriteLine(...)` directly without prefixing `System.Console.WriteLine(...)` every time."
+    "explanation": "[Deck 2 · Exercise 2 · Q4] True. Writing `using System;` lets you access `Console.WriteLine(...)` directly without prefixing `System.Console.WriteLine(...)` every time.",
+    "explanationAr": "صح (**True**). كلمة `using` بتضمّن الـ **Namespace** (زي `using System;`) عشان تستخدم `Console` مباشرة من غير ما تكتب `System.Console` كل مرة.",
+    "explanationEn": "True. The `using` directive imports a namespace (e.g., `using System;`) so its classes can be used directly without full qualification."
   },
   {
     "id": "cse014-d2-e2-05",
@@ -719,7 +807,9 @@
       "False"
     ],
     "correctAnswerText": "False",
-    "explanation": "[Deck 2 · Exercise 2 · Q5] False. Line 9 (`WriteLine`) prints `***` followed by a newline, moving the cursor to the next line; Line 10 (`Write`) prints `***` and keeps the cursor on the same line."
+    "explanation": "[Deck 2 · Exercise 2 · Q5] False. Line 9 (`WriteLine`) prints `***` followed by a newline, moving the cursor to the next line; Line 10 (`Write`) prints `***` and keeps the cursor on the same line.",
+    "explanationAr": "غلط (**False**). السطر 9 بيستخدم `WriteLine` فبيطبع `***` وينزل سطر جديد، أما السطر 10 بيستخدم `Write` فبيطبع `***` والمؤشر بيفضل على نفس السطر.",
+    "explanationEn": "False. `WriteLine(\"***\")` appends a newline after printing, whereas `Write(\"***\")` leaves the cursor on the same line."
   },
   {
     "id": "cse014-d2-e2-06",
@@ -735,7 +825,9 @@
       "None"
     ],
     "correctAnswerText": "WriteLine()",
-    "explanation": "[Deck 2 · Exercise 2 · Q6] `Console.WriteLine()` automatically appends a line terminator at the end of the output, whereas `Console.Write()` does not."
+    "explanation": "[Deck 2 · Exercise 2 · Q6] `Console.WriteLine()` automatically appends a line terminator at the end of the output, whereas `Console.Write()` does not.",
+    "explanationAr": "دالة `WriteLine()` هي اللي بتضيف سطر جديد تلقائيًا في نهاية الطباعة، عكس `Write()` اللي بتكمّل على نفس السطر.",
+    "explanationEn": "`Console.WriteLine()` appends a line terminator automatically, whereas `Console.Write()` does not."
   },
   {
     "id": "cse014-d2-e2-07",
@@ -751,7 +843,9 @@
       "None"
     ],
     "correctAnswerText": "Both",
-    "explanation": "[Deck 2 · Exercise 2 · Q7] Both insert a newline: `WriteLine()` adds a newline automatically, and `Write(\"\\n\")` explicitly outputs the newline escape sequence `\\n`."
+    "explanation": "[Deck 2 · Exercise 2 · Q7] Both insert a newline: `WriteLine()` adds a newline automatically, and `Write(\"\\n\")` explicitly outputs the newline escape sequence `\\n`.",
+    "explanationAr": "الاتنين (**Both**) بيعملوا سطر جديد: `WriteLine()` تلقائيًا، و`Write(\"\\n\")` عن طريق حرف السطر الجديد `\\n` (**Escape Sequence**).",
+    "explanationEn": "Both insert a newline: `WriteLine()` adds one automatically, and `Write(\"\\n\")` prints the newline escape character explicitly."
   },
   {
     "id": "cse014-d2-e2-08",
@@ -767,7 +861,9 @@
       "None"
     ],
     "correctAnswerText": "Main()",
-    "explanation": "[Deck 2 · Exercise 2 · Q8] Execution of a standard C# console program always begins at `static void Main(string[] args)`."
+    "explanation": "[Deck 2 · Exercise 2 · Q8] Execution of a standard C# console program always begins at `static void Main(string[] args)`.",
+    "explanationAr": "دالة `Main()` هي نقطة البداية (**Entry Point**) لأي برنامج C# قياسي — التنفيذ دايمًا بيبدأ من `static void Main(string[] args)`.",
+    "explanationEn": "`Main()` (`static void Main(string[] args)`) is the required entry point where execution starts in standard C# programs."
   },
   {
     "id": "cse014-d2-e2-09",
@@ -782,7 +878,9 @@
       "Console.Write();"
     ],
     "correctAnswerText": "Console.ReadKey()",
-    "explanation": "[Deck 2 · Exercise 2 · Q9] `Console.ReadKey()` pauses execution until the user presses any key on the keyboard."
+    "explanation": "[Deck 2 · Exercise 2 · Q9] `Console.ReadKey()` pauses execution until the user presses any key on the keyboard.",
+    "explanationAr": "`Console.ReadKey()` بتوقف البرنامج مؤقتًا وتستنى المستخدم يضغط أي مفتاح عشان شاشة الـ Console ما تقفلش فورًا.",
+    "explanationEn": "`Console.ReadKey()` pauses execution until a key is pressed, preventing the console window from closing immediately."
   },
   {
     "id": "cse014-d2-e2-10",
@@ -799,7 +897,9 @@
       "Error"
     ],
     "correctAnswerText": "x",
-    "explanation": "[Deck 2 · Exercise 2 · Q10] String literal trap: `\"x\"` is enclosed in double quotes, so C# prints the literal character `x` instead of the value of variable `x` (10)."
+    "explanation": "[Deck 2 · Exercise 2 · Q10] String literal trap: `\"x\"` is enclosed in double quotes, so C# prints the literal character `x` instead of the value of variable `x` (10).",
+    "explanationAr": "فخ علامات التنصيص: `\"x\"` بين علامتي تنصيص يعني نص ثابت (**String Literal**) مش المتغير `x`! عشان كده بيطبع حرف `x` نفسه مش `10`.",
+    "explanationEn": "String literal trap: because `\"x\"` is quoted, C# prints the literal character `x` rather than the variable's value (`10`)."
   },
   {
     "id": "cse014-d2-e2-11",
@@ -816,7 +916,9 @@
       "error"
     ],
     "correctAnswerText": "x = 10",
-    "explanation": "[Deck 2 · Exercise 2 · Q11] Trace: `x` starts at 5, then `x = 10` overwrites it to 10. Concatenating `\"x = \" + x` prints `x = 10`."
+    "explanation": "[Deck 2 · Exercise 2 · Q11] Trace: `x` starts at 5, then `x = 10` overwrites it to 10. Concatenating `\"x = \" + x` prints `x = 10`.",
+    "explanationAr": "الأول `x = 5` وبعدين السطر اللي بعده غيّرها لـ `10`. دمج النص `\"x = \" + x` بيطبع `x = 10`.",
+    "explanationEn": "`x` starts at `5`, is reassigned to `10`, and string concatenation `\"x = \" + x` prints `x = 10`."
   },
   {
     "id": "cse014-d2-e2-12",
@@ -833,7 +935,9 @@
       "none of the mentioned"
     ],
     "correctAnswerText": "Error",
-    "explanation": "[Deck 2 · Exercise 2 · Q12] Compile-time error (CS0165): In C#, a local variable (`int x;`) MUST be assigned a value before it can be read or printed."
+    "explanation": "[Deck 2 · Exercise 2 · Q12] Compile-time error (CS0165): In C#, a local variable (`int x;`) MUST be assigned a value before it can be read or printed.",
+    "explanationAr": "خطأ ترجمة (**Compile Error CS0165**): في C# ممنوع تقرأ أو تطبع متغير محلي (`int x;`) قبل ما تديله قيمة ابتدائية (**Definite Assignment**).",
+    "explanationEn": "Compile-time error (CS0165): C# enforces definite assignment—a local variable (`int x;`) must be initialized before it is read."
   },
   {
     "id": "cse014-d2-e2-13",
@@ -850,7 +954,9 @@
       "none of the mentioned"
     ],
     "correctAnswerText": "Error",
-    "explanation": "[Deck 2 · Exercise 2 · Q13] Compile-time error (CS0145): In C#, a `const` variable MUST be initialized on the exact same line it is declared (`const float PI = 3.14f;`)."
+    "explanation": "[Deck 2 · Exercise 2 · Q13] Compile-time error (CS0145): In C#, a `const` variable MUST be initialized on the exact same line it is declared (`const float PI = 3.14f;`).",
+    "explanationAr": "خطأ ترجمة (**Compile Error CS0145**): أي ثابت `const` لازم ياخد قيمته في **نفس سطر التعريف** (`const float PI = 3.14f;`) ومينفعش تسيبه فاضي وتديله قيمة في السطر اللي بعده.",
+    "explanationEn": "Compile-time error (CS0145): a `const` variable must be initialized on the exact line of declaration (`const float PI = 3.14f;`)."
   },
   {
     "id": "cse014-d2-e2-14",
@@ -867,7 +973,9 @@
       "none of the mentioned"
     ],
     "correctAnswerText": "3.14",
-    "explanation": "[Deck 2 · Exercise 2 · Q14] Valid declaration: `const float PI = 3.14f;` initializes the float constant with the `f` suffix on declaration, so `Console.WriteLine(PI)` prints `3.14`."
+    "explanation": "[Deck 2 · Exercise 2 · Q14] Valid declaration: `const float PI = 3.14f;` initializes the float constant with the `f` suffix on declaration, so `Console.WriteLine(PI)` prints `3.14`.",
+    "explanationAr": "تعريف سليم 100%: `const float PI = 3.14f;` ادّى القيمة وقت التعريف وحط لاحقة `f` للـ `float`، فـ `Console.WriteLine(PI)` بتطبع `3.14`.",
+    "explanationEn": "Valid declaration: `const float PI = 3.14f;` initializes the constant with the `f` suffix on declaration, printing `3.14`."
   },
   {
     "id": "cse014-d2-e2-15",
@@ -884,7 +992,9 @@
       "none of the mentioned"
     ],
     "correctAnswerText": "Error",
-    "explanation": "[Deck 2 · Exercise 2 · Q15] Compile-time error: A `const` variable is read-only and cannot be reassigned (`PI = 3.144;` fails). Additionally, `3.144` is a double literal missing the `f` suffix."
+    "explanation": "[Deck 2 · Exercise 2 · Q15] Compile-time error: A `const` variable is read-only and cannot be reassigned (`PI = 3.144;` fails). Additionally, `3.144` is a double literal missing the `f` suffix.",
+    "explanationAr": "خطأ ترجمة (**Error**): الثابت `const` ممنوع يتغيّر بعد تعريفه (`PI = 3.144;` مرفوضة)، وكمان `3.144` من نوع `double` وناقصها لاحقة `f`.",
+    "explanationEn": "Compile-time error: a `const` cannot be reassigned after declaration, and `3.144` is also a `double` literal missing the `f` suffix."
   },
   {
     "id": "cse014-d2-e2-16",
@@ -901,7 +1011,9 @@
       "int"
     ],
     "correctAnswerText": "_name",
-    "explanation": "[Deck 2 · Exercise 2 · Q16] C# identifiers must start with a letter or underscore (`_`), contain no spaces or hyphens, and cannot be reserved keywords. Only `_name` satisfies all rules."
+    "explanation": "[Deck 2 · Exercise 2 · Q16] C# identifiers must start with a letter or underscore (`_`), contain no spaces or hyphens, and cannot be reserved keywords. Only `_name` satisfies all rules.",
+    "explanationAr": "قواعد أسماء المتغيرات (**Identifiers**) في C#: لازم تبدأ بحرف أو `_`، ممنوع تبدأ برقم (`123Name`) أو فيها مسافة (`My name`) أو شرطة (`My-name`) أو تكون كلمة محجوزة (`int`). الوحيد الصح هو `_name`.",
+    "explanationEn": "C# identifiers must start with a letter or `_`, contain no spaces or hyphens, and cannot be reserved keywords. Only `_name` is valid."
   },
   {
     "id": "cse014-d2-e2-17",
@@ -918,7 +1030,9 @@
       "None of the mentioned"
     ],
     "correctAnswerText": "uint is unsigned int and the value is signed",
-    "explanation": "[Deck 2 · Exercise 2 · Q17] `uint` is an unsigned 32-bit integer (range `0` to `4,294,967,295`) and cannot store a negative (signed) value like `-5`."
+    "explanation": "[Deck 2 · Exercise 2 · Q17] `uint` is an unsigned 32-bit integer (range `0` to `4,294,967,295`) and cannot store a negative (signed) value like `-5`.",
+    "explanationAr": "نوع `uint` هو **Unsigned Integer** يعني بيخزّن أعداد موجبة وصفر فقط (`0` لحد `4,294,967,295`)، ومينفعش يخزّن قيمة سالبة زي `-5`.",
+    "explanationEn": "`uint` is an unsigned 32-bit integer (`0` to `4,294,967,295`) and cannot hold a negative (signed) value like `-5`."
   },
   {
     "id": "cse014-d2-e2-18",
@@ -935,7 +1049,9 @@
       "Both a and b"
     ],
     "correctAnswerText": "Both a and b",
-    "explanation": "[Deck 2 · Exercise 2 · Q18] In C#, decimal literals like `5.2` default to `double` (double-precision) and cannot be implicitly narrowed to `float`—you must append the `f` suffix (`5.2f`). So both (a) and (b) are true."
+    "explanation": "[Deck 2 · Exercise 2 · Q18] In C#, decimal literals like `5.2` default to `double` (double-precision) and cannot be implicitly narrowed to `float`—you must append the `f` suffix (`5.2f`). So both (a) and (b) are true.",
+    "explanationAr": "الاختيارين (a) و(b) صح (**Both a and b**): أي رقم عشري زي `5.2` بيتعامل كـ `double` تلقائيًا في C# ومش بيتحول ضمنيًا لـ `float`، فلازم تحطله لاحقة `f` (`5.2f`).",
+    "explanationEn": "In C#, decimal literals like `5.2` default to `double` and cannot implicitly narrow to `float`—they require the `f` suffix (`5.2f`), so both (a) and (b) are true."
   },
   {
     "id": "cse014-d2-e2-19",
@@ -949,7 +1065,9 @@
       "False"
     ],
     "correctAnswerText": "True",
-    "explanation": "[Deck 2 · Exercise 2 · Q19] True. The C# `byte` type is an unsigned 8-bit integer with valid range `0` to `255`, so `150000` overflows `byte` at compile time."
+    "explanation": "[Deck 2 · Exercise 2 · Q19] True. The C# `byte` type is an unsigned 8-bit integer with valid range `0` to `255`, so `150000` overflows `byte` at compile time.",
+    "explanationAr": "صح (**True**). نوع `byte` مساحته 1 بايت بس (`0` إلى `255`)، فالقيمة `150000` أكبر بكتير من الحد الأقصى وبتعمل خطأ ترجمة.",
+    "explanationEn": "True. A C# `byte` is an unsigned 8-bit integer (`0` to `255`), so `150000` overflows its range at compile time."
   },
   {
     "id": "cse014-d2-e2-20",
@@ -963,7 +1081,9 @@
       "False"
     ],
     "correctAnswerText": "True",
-    "explanation": "[Deck 2 · Exercise 2 · Q20] True. C# is strictly case-sensitive: Boolean literals MUST be lowercase `true` or `false` (`True` is treated as an undeclared identifier)."
+    "explanation": "[Deck 2 · Exercise 2 · Q20] True. C# is strictly case-sensitive: Boolean literals MUST be lowercase `true` or `false` (`True` is treated as an undeclared identifier).",
+    "explanationAr": "صح (**True**). لغة C# حساسة لحالة الحروف (**Case-Sensitive**): القيم المنطقية لازم تكون `true` أو `false` بحروف صغيرة، أما `True` فالمترجم بيشوفها اسم غير معرّف.",
+    "explanationEn": "True. C# is case-sensitive: Boolean literals must be lowercase `true` or `false`, so `True` fails to compile."
   },
   {
     "id": "cse014-d2-e2-21",
@@ -977,7 +1097,9 @@
       "False"
     ],
     "correctAnswerText": "True",
-    "explanation": "[Deck 2 · Exercise 2 · Q21] True. `int` stores whole numbers only, and C# forbids implicit conversion from `double` (`5.5`) to `int`."
+    "explanation": "[Deck 2 · Exercise 2 · Q21] True. `int` stores whole numbers only, and C# forbids implicit conversion from `double` (`5.5`) to `int`.",
+    "explanationAr": "صح (**True**). نوع `int` للأعداد الصحيحة فقط، وC# بتمنع التحويل الضمني من `double` (`5.5`) إلى `int`.",
+    "explanationEn": "True. `int` stores whole numbers only, and C# forbids implicit conversion from `double` (`5.5`) to `int`."
   },
   {
     "id": "cse014-d4-01",
@@ -993,7 +1115,9 @@
       "Run the program without a compiler using pseudocode mode"
     ],
     "correctAnswerText": "Enable 'Unsafe code' in Project Build settings AND place pointer operations inside an `unsafe` block or method",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q1] C# disables raw pointers by default for memory safety. You must enable Unsafe code in the compiler/project Build properties AND mark the code block or method with the `unsafe` keyword."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q1] C# disables raw pointers by default for memory safety. You must enable Unsafe code in the compiler/project Build properties AND mark the code block or method with the `unsafe` keyword.",
+    "explanationAr": "لغة C# بتقفل المؤشرات افتراضيًا للأمان؛ عشان تشتغل لازم الشرطين مع بعض: تفعيل **Allow Unsafe Code** في إعدادات المشروع **وكمان** كتابة الكود جوه بلوك أو دالة `unsafe`.",
+    "explanationEn": "C# disables raw pointers by default for safety. Both enabling Unsafe code in project Build settings AND marking the block/method `unsafe` are required."
   },
   {
     "id": "cse014-d4-02",
@@ -1010,7 +1134,9 @@
       "Compilation error"
     ],
     "correctAnswerText": "10",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q2] `&x` obtains the memory address of `x` and stores it in `int* p`. The dereference operator `*p` reads the integer value stored at that address (`10`)."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q2] `&x` obtains the memory address of `x` and stores it in `int* p`. The dereference operator `*p` reads the integer value stored at that address (`10`).",
+    "explanationAr": "`&x` بيجيب عنوان المتغير `x` في الذاكرة ويحطه في `int* p`، وعامل `*p` (**Dereference**) بيقرأ القيمة اللي جوه العنوان ده فتطبع `10`.",
+    "explanationEn": "`&x` takes the memory address of `x` and stores it in `int* p`; dereferencing `*p` reads the value at that address, printing `10`."
   },
   {
     "id": "cse014-d4-03",
@@ -1027,7 +1153,9 @@
       "Compilation error"
     ],
     "correctAnswerText": "20",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q3] Because `p` holds the address of `x` (`&x`), writing `*p = 20;` directly overwrites `x`'s memory slot with `20`. Printing `x` outputs `20`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q3] Because `p` holds the address of `x` (`&x`), writing `*p = 20;` directly overwrites `x`'s memory slot with `20`. Printing `x` outputs `20`.",
+    "explanationAr": "لأن `p` شايل عنوان `x` (`&x`)، جملة `*p = 20;` بتعدل قيمة `x` نفسها في الذاكرة مباشرة لـ `20`، فلما نطبع `x` يطلع `20`.",
+    "explanationEn": "Because `p` points to `x` (`&x`), `*p = 20;` directly overwrites `x` in memory. Printing `x` outputs `20`."
   },
   {
     "id": "cse014-d4-04",
@@ -1043,7 +1171,9 @@
       "It converts the integer array into a string array"
     ],
     "correctAnswerText": "It pins the array in memory so the .NET Garbage Collector does not move it while the pointer is active",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q4] Managed arrays live on the GC heap and can be relocated during garbage collection. `fixed` temporarily pins `arr` at a fixed address for the duration of the `fixed` block."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q4] Managed arrays live on the GC heap and can be relocated during garbage collection. `fixed` temporarily pins `arr` at a fixed address for the duration of the `fixed` block.",
+    "explanationAr": "المصفوفات في C# بتعيش على الـ **Managed Heap** والـ **Garbage Collector** ممكن يحرك مكانها في الذاكرة. كلمة `fixed` بتثبّت المصفوفة (**Pinning**) في مكانها طول ما المؤشر شغال عشان العنوان ما يتغيرش.",
+    "explanationEn": "Managed arrays live on the GC heap and may be relocated during garbage collection. `fixed` pins `arr` at a stable memory address for the block's duration."
   },
   {
     "id": "cse014-d4-05",
@@ -1060,7 +1190,9 @@
       "It prints 4"
     ],
     "correctAnswerText": "Compilation error because `arr` is an unfixed managed array (missing `fixed` statement)",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q5] C# compiler error CS0212: You cannot take the address of an element of a managed heap array without pinning it inside `fixed (int* p = arr)` (or `fixed (int* p = &arr[0])`)."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q5] C# compiler error CS0212: You cannot take the address of an element of a managed heap array without pinning it inside `fixed (int* p = arr)` (or `fixed (int* p = &arr[0])`).",
+    "explanationAr": "خطأ ترجمة (**CS0212**): ممنوع تاخد عنوان عنصر في مصفوفة مُدارة (`&arr[0]`) من غير ما تثبتها الأول باستخدام `fixed (int* p = arr)`.",
+    "explanationEn": "Compile error (CS0212): taking the address of a managed heap array element requires pinning it with a `fixed` statement."
   },
   {
     "id": "cse014-d4-06",
@@ -1077,7 +1209,9 @@
       "40"
     ],
     "correctAnswerText": "30",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q6] `p` points to `arr[0]` (`10`). Pointer arithmetic `p + 2` advances by 2 integer elements to `arr[2]`, so `*(p + 2)` evaluates to `30`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q6] `p` points to `arr[0]` (`10`). Pointer arithmetic `p + 2` advances by 2 integer elements to `arr[2]`, so `*(p + 2)` evaluates to `30`.",
+    "explanationAr": "`p` بيشاور على أول عنصر `arr[0]` (`10`). في الـ **Pointer Arithmetic**، `p + 2` بيتحرك عنصرين لقدام لـ `arr[2]`، فـ `*(p + 2)` بيساوي `30`.",
+    "explanationEn": "`p` points to `arr[0]` (`10`). Pointer arithmetic `p + 2` advances two `int` elements to `arr[2]`, so `*(p + 2)` prints `30`."
   },
   {
     "id": "cse014-d4-07",
@@ -1093,7 +1227,9 @@
       "3000"
     ],
     "correctAnswerText": "1012",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q7] Pointer arithmetic automatically scales by `sizeof(T)`: for `int*` (`4` bytes), `p + 3` advances by `3 × 4 = 12` bytes, giving address `1000 + 12 = 1012`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q7] Pointer arithmetic automatically scales by `sizeof(T)`: for `int*` (`4` bytes), `p + 3` advances by `3 × 4 = 12` bytes, giving address `1000 + 12 = 1012`.",
+    "explanationAr": "حسابات المؤشرات بتضرب الإزاحة تلقائيًا في `sizeof(T)`: بما إن `int` حجمه `4` بايت، يبقى `p + 3` بيتحرك `3 × 4 = 12` بايت، والعنوان يبقى `1000 + 12 = 1012`.",
+    "explanationEn": "Pointer arithmetic scales by `sizeof(T)`: for 4-byte `int*`, `p + 3` advances `3 × 4 = 12` bytes, yielding address `1000 + 12 = 1012`."
   },
   {
     "id": "cse014-d4-08",
@@ -1109,7 +1245,9 @@
       "string* p;"
     ],
     "correctAnswerText": "string* p;",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q8] In C#, a pointer target must be an unmanaged value type (`int`, `double`, `char`, `byte`, `bool`, etc.). Because `string` is a managed reference type on the GC heap, `string*` is forbidden (CS0208)."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q8] In C#, a pointer target must be an unmanaged value type (`int`, `double`, `char`, `byte`, `bool`, etc.). Because `string` is a managed reference type on the GC heap, `string*` is forbidden (CS0208).",
+    "explanationAr": "المؤشرات في C# مسموحة بس على **Unmanaged Value Types** (`int*`, `double*`, `char*`). أما `string` فهو **Managed Reference Type** على الـ Heap، فـ `string* p;` خطأ ترجمة فوري (**CS0208**).",
+    "explanationEn": "C# pointers can only target unmanaged value types (`int`, `double`, `char`, etc.). Because `string` is a managed reference type, `string*` is a compile error (CS0208)."
   },
   {
     "id": "cse014-d4-09",
@@ -1125,7 +1263,9 @@
       "Compilation error — C# forbids declaring two pointers on one line"
     ],
     "correctAnswerText": "Both `a` and `b` are pointers to `int` (`int*`)",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q9] In C# grammar, `*` is part of the type (`int*`), NOT the variable name! Therefore `int* a, b;` declares BOTH `a` and `b` as `int*`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q9] In C# grammar, `*` is part of the type (`int*`), NOT the variable name! Therefore `int* a, b;` declares BOTH `a` and `b` as `int*`.",
+    "explanationAr": "قاعدة نحوية مهمة في C#: النجمة `*` جزء من **النوع** (`int*`) مش من اسم المتغير (عكس C/C++!). عشان كده `int* a, b;` بتعرّف الاتنين `a` و`b` كمؤشرات `int*`.",
+    "explanationEn": "In C# grammar, `*` belongs to the type (`int*`), not the variable name—so `int* a, b;` declares both `a` and `b` as `int*`."
   },
   {
     "id": "cse014-d4-10",
@@ -1142,7 +1282,9 @@
       "Because `fixed` can only be used with `double[]` arrays"
     ],
     "correctAnswerText": "Because a pointer variable declared in a `fixed` header (`p`) is read-only and cannot be incremented (`p++`)",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q10] C# makes the pinned pointer `p` inside `fixed (int* p = arr)` read-only (CS1656) so it never loses track of the pinned object. Use `*(p + 1)` or copy `int* q = p; q++;`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q10] C# makes the pinned pointer `p` inside `fixed (int* p = arr)` read-only (CS1656) so it never loses track of the pinned object. Use `*(p + 1)` or copy `int* q = p; q++;`.",
+    "explanationAr": "في C# المؤشر اللي بتعرّفه في رأس جملة `fixed (int* p = arr)` بيكون **Read-Only** (خطأ **CS1656** لو عملت `p++`) عشان ما يضيعش عنوان التثبيت. البديل الصحيح: `*(p + 1)` أو انسخه لمؤشر تاني `int* q = p; q++;`.",
+    "explanationEn": "A pointer declared in a `fixed` header is read-only (CS1656), so `p++` fails to compile. Use `*(p + 1)` or copy it to a local pointer (`int* q = p; q++;`)."
   },
   {
     "id": "cse014-d4-11",
@@ -1159,7 +1301,9 @@
       "16"
     ],
     "correctAnswerText": "18",
-    "explanation": "[Deck 4 · Ch. 9.10 Practice Exercise · Q11] `*(p + i)` visits each element of `{ 2, 5, 3, 8 }` in order: `0 + 2 + 5 + 3 + 8 = 18`."
+    "explanation": "[Deck 4 · Ch. 9.10 Practice Exercise · Q11] `*(p + i)` visits each element of `{ 2, 5, 3, 8 }` in order: `0 + 2 + 5 + 3 + 8 = 18`.",
+    "explanationAr": "اللوب بتعدّي على عناصر `{ 2, 5, 3, 8 }` واحد واحد عن طريق `*(p + i)` وتجمعهم: `2 + 5 + 3 + 8 = 18`.",
+    "explanationEn": "`*(p + i)` reads each element of `{ 2, 5, 3, 8 }` in sequence: `0 + 2 + 5 + 3 + 8 = 18`."
   },
   {
     "id": "cse014-d4-12",
@@ -1176,7 +1320,9 @@
       "5 9 5"
     ],
     "correctAnswerText": "1 9 5",
-    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q12] Trace: `p` points to `arr[0]` (`1`). `*(p + 1) = 9` sets `arr[1] = 9`. `*p` is `arr[0]` (`1`), so `p[2] = 1 + 4 = 5` sets `arr[2] = 5`. Output: `1 9 5`."
+    "explanation": "[Deck 4 · Ch. 9 Pointers in C# · Q12] Trace: `p` points to `arr[0]` (`1`). `*(p + 1) = 9` sets `arr[1] = 9`. `*p` is `arr[0]` (`1`), so `p[2] = 1 + 4 = 5` sets `arr[2] = 5`. Output: `1 9 5`.",
+    "explanationAr": "`p` بيشاور على `arr[0] = 1`. السطر `*(p + 1) = 9` بيخلي `arr[1] = 9`. بعدين `p[2] = *p + 4` معناه `arr[2] = 1 + 4 = 5`. الناتج: `1 9 5`.",
+    "explanationEn": "`p` points to `arr[0]` (`1`). `*(p + 1) = 9` sets `arr[1] = 9`, and `p[2] = *p + 4` sets `arr[2] = 1 + 4 = 5`. Output: `1 9 5`."
   },
   {
     "id": "cse014-d4-13",
@@ -1192,7 +1338,9 @@
       "Automatically resizes a heap array when full"
     ],
     "correctAnswerText": "Allocates a block of memory directly on the call stack instead of the heap, reducing Garbage Collector pressure",
-    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q13] `stackalloc` allocates a fixed-size temporary buffer on the current method's stack frame (freed automatically when the method returns, with zero GC overhead)."
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q13] `stackalloc` allocates a fixed-size temporary buffer on the current method's stack frame (freed automatically when the method returns, with zero GC overhead).",
+    "explanationAr": "كلمة `stackalloc` بتحجز مصفوفة مؤقتة مباشرة على الـ **Call Stack** بدل الـ Heap، وبتتفضّى تلقائيًا أول ما الدالة تخلص بدون أي حمل على الـ **Garbage Collector**.",
+    "explanationEn": "`stackalloc` allocates a temporary fixed-size memory block directly on the current method's call stack, avoiding heap allocation and GC overhead."
   },
   {
     "id": "cse014-d4-14",
@@ -1209,7 +1357,9 @@
       "20"
     ],
     "correctAnswerText": "40",
-    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q14] `buffer` stores `{ 0, 10, 20, 30, 40 }`. `buffer[3]` is `30` and `*(buffer + 1)` is `buffer[1]` (`10`), so `30 + 10 = 40`."
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q14] `buffer` stores `{ 0, 10, 20, 30, 40 }`. `buffer[3]` is `30` and `*(buffer + 1)` is `buffer[1]` (`10`), so `30 + 10 = 40`.",
+    "explanationAr": "اللوب بتملا `buffer` بالقيم `{ 0, 10, 20, 30, 40 }`. هنا `buffer[3] = 30` و`*(buffer + 1)` هي نفسها `buffer[1] = 10`، والمجموع `30 + 10 = 40`.",
+    "explanationEn": "`buffer` is filled with `{ 0, 10, 20, 30, 40 }`. `buffer[3]` is `30` and `*(buffer + 1)` is `10`, so `30 + 10` prints `40`."
   },
   {
     "id": "cse014-d4-15",
@@ -1225,7 +1375,9 @@
       "Because `stackalloc` requires an active internet connection"
     ],
     "correctAnswerText": "Because thread stack space is small and limited, risking a stack overflow crash (`StackOverflowException`)",
-    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q15] Unlike the large managed heap, call-stack memory is typically ~1 MB; allocating huge buffers via `stackalloc` risks overflowing the stack."
+    "explanation": "[Deck 4 · Ch. 9.11 stackalloc · Q15] Unlike the large managed heap, call-stack memory is typically ~1 MB; allocating huge buffers via `stackalloc` risks overflowing the stack.",
+    "explanationAr": "مساحة الـ **Call Stack** محدودة وصغيرة (حوالي `1 MB` للـ Thread) مقارنة بالـ Heap؛ فلو حجزت حجم كبير جدًا بـ `stackalloc` هيحصل **StackOverflowException** والبرنامج يقع.",
+    "explanationEn": "Thread stack space is small (~1 MB), so allocating very large buffers with `stackalloc` risks crashing with a `StackOverflowException`."
   },
   {
     "id": "cse014-d4-16",
@@ -1242,7 +1394,9 @@
       "Prints 0"
     ],
     "correctAnswerText": "Compilation error because `Main` is neither marked `unsafe` nor wraps the pointer lines in `unsafe { ... }`",
-    "explanation": "[Deck 4 · Ch. 9.2 Unsafe Scope · Q16] Enabling Unsafe code in project settings is necessary but NOT sufficient—pointer types (`int*`), `&`, and `*` are still compile errors (CS0214) outside an `unsafe` block or `unsafe` method."
+    "explanation": "[Deck 4 · Ch. 9.2 Unsafe Scope · Q16] Enabling Unsafe code in project settings is necessary but NOT sufficient—pointer types (`int*`), `&`, and `*` are still compile errors (CS0214) outside an `unsafe` block or `unsafe` method.",
+    "explanationAr": "تفعيل **Unsafe Code** في إعدادات المشروع لوحده مش كفاية! لازم الدالة نفسها تبقى `unsafe static void Main()` أو تحط سطور المؤشر جوه `unsafe { ... }`، وإلا هيطلع خطأ ترجمة **CS0214**.",
+    "explanationEn": "Enabling Unsafe code in project settings is necessary but not sufficient—pointer syntax (`int*`, `&`, `*`) still triggers CS0214 unless inside an `unsafe` block or method."
   },
   {
     "id": "cse014-d4-17",
@@ -1259,7 +1413,9 @@
       "3:1"
     ],
     "correctAnswerText": "5:0",
-    "explanation": "[Deck 4 · Ch. 8.10.2 Array by Reference · Q17] Because `x` is passed with `ref`, `a` aliases `x` directly. Reassigning `a = new int[5];` replaces `Main`'s `x` with the new 5-element zero-initialized array `{0,0,0,0,0}`, giving `5:0`."
+    "explanation": "[Deck 4 · Ch. 8.10.2 Array by Reference · Q17] Because `x` is passed with `ref`, `a` aliases `x` directly. Reassigning `a = new int[5];` replaces `Main`'s `x` with the new 5-element zero-initialized array `{0,0,0,0,0}`, giving `5:0`.",
+    "explanationAr": "لأن المصفوفة `x` مبعوتة بـ `ref` (`ref int[] a`)، المتغير `a` بقى اسم بديل لـ `x` نفسه في `Main`. لما الدالة عملت `a = new int[5];` استبدلت `x` بمصفوفة جديدة طولها `5` وقيمها الابتدائية أصفار `{0,0,0,0,0}`، فيطبع `5:0`.",
+    "explanationEn": "Passing `x` with `ref` makes `a` alias `Main`'s `x` directly. Reassigning `a = new int[5];` replaces `x` with a new 5-element zero-initialized array, printing `5:0`."
   },
   {
     "id": "cse014-d4-18",
@@ -1276,7 +1432,9 @@
       "Runtime exception"
     ],
     "correctAnswerText": "Compilation error because the call site omitted the `ref` keyword (`AddTen(ref score);`)",
-    "explanation": "[Deck 4 · Ch. 8.9 ref Rule · Q18] In C#, `ref` must appear explicitly in BOTH the method signature (`ref int n`) AND the call expression (`AddTen(ref score)`). Omitting it causes CS1620."
+    "explanation": "[Deck 4 · Ch. 8.9 ref Rule · Q18] In C#, `ref` must appear explicitly in BOTH the method signature (`ref int n`) AND the call expression (`AddTen(ref score)`). Omitting it causes CS1620.",
+    "explanationAr": "خطأ ترجمة (**CS1620**): في C# لازم كلمة `ref` تتكتب في المكانين — في تعريف الدالة (`ref int n`) **وكمان** وقت الاستدعاء (`AddTen(ref score);`). لو نسيتها في الاستدعاء الكود مش هيترجم.",
+    "explanationEn": "Compile error (CS1620): C# requires the `ref` keyword explicitly at BOTH the parameter declaration (`ref int n`) and the call site (`AddTen(ref score);`)."
   },
   {
     "id": "cse014-d4-19",
@@ -1293,7 +1451,9 @@
       "90 90 "
     ],
     "correctAnswerText": "90 150 ",
-    "explanation": "[Deck 4 · Ch. 10 Case Study Bug Trace · Q19] Student 0 (`s=0`): `sum = 80 + 100 = 180`, prints `180 / 2 = 90 `. Because `sum` was not reset to `0`, Student 1 (`s=1`) adds onto `180`: `sum = 180 + 60 + 60 = 300`, printing `300 / 2 = 150 `!"
+    "explanation": "[Deck 4 · Ch. 10 Case Study Bug Trace · Q19] Student 0 (`s=0`): `sum = 80 + 100 = 180`, prints `180 / 2 = 90 `. Because `sum` was not reset to `0`, Student 1 (`s=1`) adds onto `180`: `sum = 180 + 60 + 60 = 300`, printing `300 / 2 = 150 `!",
+    "explanationAr": "فخ شهير في التراكم: الطالب الأول (`s = 0`) حسب `sum = 80 + 100 = 180` وطبع `180 / 2 = 90 `. لأن `sum = 0` ما اتصفرتش جوه اللوب، الطالب التاني (`s = 1`) كمّل جمع على `180` فبقى `sum = 180 + 60 + 60 = 300` وطبع `300 / 2 = 150 `!",
+    "explanationEn": "Student `0` computes `sum = 80 + 100 = 180`, printing `90 `. Because `sum` was never reset inside the outer loop, Student `1` accumulates onto `180` (`300`), printing `150 `."
   },
   {
     "id": "cse014-d4-20",
@@ -1310,7 +1470,9 @@
       "0:Very Good"
     ],
     "correctAnswerText": "1:Very Good",
-    "explanation": "[Deck 4 · Ch. 10 Case Study · Q20] `s + 1` evaluates to `1` for `{0}`. Inside `GetGrade(75)`: `75 >= 85` is false, `75 >= 75` is true and immediately returns `\"Very Good\"` for `{1}`. Output: `1:Very Good`."
+    "explanation": "[Deck 4 · Ch. 10 Case Study · Q20] `s + 1` evaluates to `1` for `{0}`. Inside `GetGrade(75)`: `75 >= 85` is false, `75 >= 75` is true and immediately returns `\"Very Good\"` for `{1}`. Output: `1:Very Good`.",
+    "explanationAr": "العنصر `{0}` هو `s + 1 = 0 + 1 = 1`. في `GetGrade(75)`: الشرط `75 >= 85` غلط، والشرط اللي بعده `75 >= 75` صح فيرجّع `\"Very Good\"` فورًا مكان `{1}`. الناتج: `1:Very Good`.",
+    "explanationEn": "`s + 1` evaluates to `1` for `{0}`. Inside `GetGrade(75)`, `75 >= 85` is false, then `75 >= 75` is true and immediately returns `\"Very Good\"` for `{1}`. Output: `1:Very Good`."
   },
   {
     "id": "cse014-d5-01",
@@ -1331,13 +1493,37 @@
     "explanationAr": "خد بالك من فرق الأقواس في الـ **Explicit Casting**: أول جزء `(double)(a / b)` بيقسم `17 / 4` قسمة أعداد صحيحة (**Integer Division**) الأول فتطلع `4` وبعدين يحولها لـ `4.0`. أما `(double)a / b` فبيحول `a` الأول فتبقى `17.0 / 4 = 4.25`، فالمجموع `x = 8.25`. في الطباعة: `(int)(x * 2)` يعني `(int)(16.5)` والـ cast للـ `int` بيقص الكسر (**Truncation**) مش بيقرب فتبقى `16`، أما `Convert.ToInt32(24.75)` فبيقرب لأقرب عدد صحيح فتطلع `25`.",
     "explanationEn": "Notice the parentheses difference: `(double)(a / b)` performs integer division `17 / 4 = 4` first, then casts to `4.0`. In contrast, `(double)a / b` casts `a` first, giving `17.0 / 4 = 4.25`, so `x = 8.25`. Then `(int)(x * 2)` truncates `16.5` to `16`, while `Convert.ToInt32(x * 3)` rounds `24.75` to `25`. Final output: `16 25`.",
     "traceTable": {
-      "headers": ["Expression", "Evaluation", "Value"],
+      "headers": [
+        "Expression",
+        "Evaluation",
+        "Value"
+      ],
       "rows": [
-        ["(double)(a / b)", "(double)(17 / 4) -> (double)4", "4.0"],
-        ["(double)a / b", "17.0 / 4", "4.25"],
-        ["x", "4.0 + 4.25", "8.25"],
-        ["(int)(x * 2)", "(int)(16.5) [truncate]", "16"],
-        ["Convert.ToInt32(x * 3)", "Convert.ToInt32(24.75) [round]", "25"]
+        [
+          "(double)(a / b)",
+          "(double)(17 / 4) -> (double)4",
+          "4.0"
+        ],
+        [
+          "(double)a / b",
+          "17.0 / 4",
+          "4.25"
+        ],
+        [
+          "x",
+          "4.0 + 4.25",
+          "8.25"
+        ],
+        [
+          "(int)(x * 2)",
+          "(int)(16.5) [truncate]",
+          "16"
+        ],
+        [
+          "Convert.ToInt32(x * 3)",
+          "Convert.ToInt32(24.75) [round]",
+          "25"
+        ]
       ]
     }
   },
@@ -1360,13 +1546,49 @@
     "explanationAr": "في الـ **Operator Precedence**، الـ `&&` بتتنفذ قبل الـ `||`. نبدأ بشمال `&&`: `x++ > y` بيقارن `3 > 4` (غلط `false`) وبعد المقارنة `x` بتزيد وتبقى `4`. بسبب الـ **Short-Circuit Evaluation**، لما شمال `&&` يطلع `false`، الجزء بتاع `++z > 1` مش بيتنفذ أصلاً فـ `z` تفضل `2`! نروح لليمين بتاع `||`: `++y` تزود `y` وتبقى `5`، وتقارنها بـ `x + 1` اللي هي `4 + 1 = 5` فتطلع `true`. ندخل الـ `if`: `z += x++` تضيف `4` على `z` فتبقى `6`، وبعدين `x` تزيد وتبقى `5`. الناتج: `5 5 6`.",
     "explanationEn": "Because `&&` has higher precedence than `||`, C# evaluates `(x++ > y && ++z > 1) || (++y == x + 1)`. First `x++ > y` checks `3 > 4` (`false`) and post-increments `x` to `4`. Short-circuiting skips `++z > 1`, so `z` remains `2`. Next, the right side of `||` runs: `++y` makes `y = 5`, and `5 == 4 + 1` is `true`. Entering the `if` branch, `z += x++` sets `z = 2 + 4 = 6` and post-increments `x` to `5`. Output: `5 5 6`.",
     "traceTable": {
-      "headers": ["Step", "x", "y", "z", "Result"],
+      "headers": [
+        "Step",
+        "x",
+        "y",
+        "z",
+        "Result"
+      ],
       "rows": [
-        ["Init", "3", "4", "2", "-"],
-        ["x++ > y", "4", "4", "2", "3 > 4 -> false"],
-        ["&& ++z > 1", "4", "4", "2", "Skipped (short-circuit)"],
-        ["|| ++y == x + 1", "4", "5", "2", "5 == 5 -> true"],
-        ["z += x++", "5", "5", "6", "z = 2 + 4; x -> 5"]
+        [
+          "Init",
+          "3",
+          "4",
+          "2",
+          "-"
+        ],
+        [
+          "x++ > y",
+          "4",
+          "4",
+          "2",
+          "3 > 4 -> false"
+        ],
+        [
+          "&& ++z > 1",
+          "4",
+          "4",
+          "2",
+          "Skipped (short-circuit)"
+        ],
+        [
+          "|| ++y == x + 1",
+          "4",
+          "5",
+          "2",
+          "5 == 5 -> true"
+        ],
+        [
+          "z += x++",
+          "5",
+          "5",
+          "6",
+          "z = 2 + 4; x -> 5"
+        ]
       ]
     }
   },
@@ -1389,12 +1611,37 @@
     "explanationAr": "فخ جامد جدًا في ترتيب `continue` قبل `break`! كل لفة بنجمع `i + j` طول ما `(i + j) % 3 != 0` ولسه موصلناش لـ `j == i`. عند `i = 1`: نجمع `1` (`j=0`) ثم `j=1` تعمل `break`. عند `i = 2`: نجمع `2` (`j=0`)، نعدّي `j=1` (`continue`)، وعند `j=2` تعمل `break`. **الفخ عند `i = 3`**: عند `j = 3`، الشرط `(3 + 3) % 3 == 0` يتحقق الأول وينفذ `continue` **قبل** ما يوصل لـ `if (j == i) break;`! فاللوب متكسرش وتكمل لـ `j = 4` وتضيف `3 + 4 = 7`! وعند `i = 4`: نضيف `4, 5, 7` ثم `j = 4` تعمل `break`. المجموع النهائي = `35`.",
     "explanationEn": "Watch the critical trap at `i = 3, j = 3`: `(3 + 3) % 3 == 0` hits `continue` BEFORE `if (j == i) break;` is checked! Because the loop does not break there, `j = 4` (`< 5`) still runs and adds `3 + 4 = 7` to `sum`. Summing all contributions across `i = 1..4` yields `1 + 2 + (4 + 5 + 7) + (4 + 5 + 7) = 35`.",
     "traceTable": {
-      "headers": ["i", "j values visited", "Added (i + j)", "sum"],
+      "headers": [
+        "i",
+        "j values visited",
+        "Added (i + j)",
+        "sum"
+      ],
       "rows": [
-        ["1", "0 (+1), 1 (break)", "+1", "1"],
-        ["2", "0 (+2), 1 (cont), 2 (break)", "+2", "3"],
-        ["3", "0 (cont), 1 (+4), 2 (+5), 3 (cont! skips break), 4 (+7)", "+4, +5, +7", "19"],
-        ["4", "0 (+4), 1 (+5), 2 (cont), 3 (+7), 4 (break)", "+4, +5, +7", "35"]
+        [
+          "1",
+          "0 (+1), 1 (break)",
+          "+1",
+          "1"
+        ],
+        [
+          "2",
+          "0 (+2), 1 (cont), 2 (break)",
+          "+2",
+          "3"
+        ],
+        [
+          "3",
+          "0 (cont), 1 (+4), 2 (+5), 3 (cont! skips break), 4 (+7)",
+          "+4, +5, +7",
+          "19"
+        ],
+        [
+          "4",
+          "0 (+4), 1 (+5), 2 (cont), 3 (+7), 4 (break)",
+          "+4, +5, +7",
+          "35"
+        ]
       ]
     }
   },
@@ -1417,12 +1664,42 @@
     "explanationAr": "كل خطوة في اللوب بتعتمد على القيمة **الجديدة** لـ `a[i - 1]` بعد التعديل. نمشي واحدة واحدة: `a[0] = 2` (زوجي) فـ `a[1] = 4 + 2 = 6`؛ `a[1] = 6` (زوجي) فـ `a[2] = 1 + 6 = 7`؛ `a[2] = 7` (فردي) فـ `a[3] = 5 - 7 = -2`. خد بالك هنا: `-2 % 2 == 0` لأن `-2` عدد **زوجي** حتى لو سالب! فـ `a[4] = 3 + (-2) = 1`. المصفوفة النهائية `{ 2, 6, 7, -2, 1 }` ومجموعها `14` و`a[3] = -2`. الناتج: `-2 14`.",
     "explanationEn": "Each iteration mutates `a[i]` in place using the newly updated `a[i - 1]`. Tracing `i = 1..4`: `a[1] = 4 + 2 = 6`, `a[2] = 1 + 6 = 7`, `a[3] = 5 - 7 = -2`, and since `-2 % 2 == 0` is `true` (negative even number), `a[4] = 3 + (-2) = 1`. Final array is `{ 2, 6, 7, -2, 1 }`, giving `a[3] = -2` and `sum = 14`. Output: `-2 14`.",
     "traceTable": {
-      "headers": ["i", "a[i-1]", "Even?", "Update", "Array a"],
+      "headers": [
+        "i",
+        "a[i-1]",
+        "Even?",
+        "Update",
+        "Array a"
+      ],
       "rows": [
-        ["1", "2", "Yes", "a[1] = 4 + 2 = 6", "{ 2, 6, 1, 5, 3 }"],
-        ["2", "6", "Yes", "a[2] = 1 + 6 = 7", "{ 2, 6, 7, 5, 3 }"],
-        ["3", "7", "No", "a[3] = 5 - 7 = -2", "{ 2, 6, 7, -2, 3 }"],
-        ["4", "-2", "Yes (-2%2==0)", "a[4] = 3 + (-2) = 1", "{ 2, 6, 7, -2, 1 }"]
+        [
+          "1",
+          "2",
+          "Yes",
+          "a[1] = 4 + 2 = 6",
+          "{ 2, 6, 1, 5, 3 }"
+        ],
+        [
+          "2",
+          "6",
+          "Yes",
+          "a[2] = 1 + 6 = 7",
+          "{ 2, 6, 7, 5, 3 }"
+        ],
+        [
+          "3",
+          "7",
+          "No",
+          "a[3] = 5 - 7 = -2",
+          "{ 2, 6, 7, -2, 3 }"
+        ],
+        [
+          "4",
+          "-2",
+          "Yes (-2%2==0)",
+          "a[4] = 3 + (-2) = 1",
+          "{ 2, 6, 7, -2, 1 }"
+        ]
       ]
     }
   },
@@ -1445,12 +1722,37 @@
     "explanationAr": "اللوب الأولى بتمشي عمود بعمود (`j = 0, 1, 2`) وتعدّل الصف التاني الأول `a[1, j] += a[0, j]`، ولو `j > 0` تضيف العنصر اللي على شماله في الصف التاني (`a[1, j - 1]`) على الصف الأول! بعد التتبع: الصف 0 بيبقى `{ 2, 9, 6 }` والصف 1 بيبقى `{ 5, 5, 6 }`. في اللوب التانية بنجمع `a[0, 1] + a[1, 2] = 9 + 6 = 15`، ومعانا `a[0, 2] = 6`. الناتج: `15 6`.",
     "explanationEn": "In each column `j = 0..2`, `a[1, j]` first adds `a[0, j]`, then (for `j > 0`) `a[0, j]` adds the already-updated `a[1, j - 1]`. This produces Row 0 = `{ 2, 9, 6 }` and Row 1 = `{ 5, 5, 6 }`. The second loop sums `a[0, 1] + a[1, 2] = 9 + 6 = 15`, and `a[0, 2]` is `6`. Output: `15 6`.",
     "traceTable": {
-      "headers": ["j", "a[1, j] update", "a[0, j] update", "Row 0 / Row 1"],
+      "headers": [
+        "j",
+        "a[1, j] update",
+        "a[0, j] update",
+        "Row 0 / Row 1"
+      ],
       "rows": [
-        ["0", "a[1,0] = 3 + 2 = 5", "skipped (j == 0)", "{2,4,1} / {5,1,5}"],
-        ["1", "a[1,1] = 1 + 4 = 5", "a[0,1] = 4 + 5 = 9", "{2,9,1} / {5,5,5}"],
-        ["2", "a[1,2] = 5 + 1 = 6", "a[0,2] = 1 + 5 = 6", "{2,9,6} / {5,5,6}"],
-        ["Sum", "a[0,1] + a[1,2] = 9 + 6", "a[0,2] = 6", "15 6"]
+        [
+          "0",
+          "a[1,0] = 3 + 2 = 5",
+          "skipped (j == 0)",
+          "{2,4,1} / {5,1,5}"
+        ],
+        [
+          "1",
+          "a[1,1] = 1 + 4 = 5",
+          "a[0,1] = 4 + 5 = 9",
+          "{2,9,1} / {5,5,5}"
+        ],
+        [
+          "2",
+          "a[1,2] = 5 + 1 = 6",
+          "a[0,2] = 1 + 5 = 6",
+          "{2,9,6} / {5,5,6}"
+        ],
+        [
+          "Sum",
+          "a[0,1] + a[1,2] = 9 + 6",
+          "a[0,2] = 6",
+          "15 6"
+        ]
       ]
     }
   },
@@ -1473,11 +1775,31 @@
     "explanationAr": "في الـ **Method Overloading** مع **Named & Optional Arguments**: أول استدعاء `Calc(b: 4, a: 7)` بعت `int` لـ `a` فيختار نسخة الـ `int` ويرجع `7 - 4 = 3`. تاني استدعاء `Calc(a: 2.5)` بعت `double` فيختار نسخة الـ `double` ويستخدم القيمة الافتراضية `b = 3` فـ `(int)(2.5 * 3) = (int)7.5 = 7`. تالت استدعاء `Calc(5)` الرقم `5` نوعه `int` بالظبط (تطابق مباشر أفضل من تحويله لـ `double`) فيختار نسخة الـ `int` مع `b = 2` ويرجع `5 - 2 = 3`. الناتج: `3 7 3`.",
     "explanationEn": "C# overload resolution picks the best exact match for each call: `Calc(b: 4, a: 7)` binds to `Calc(int, int)` returning `7 - 4 = 3`; `Calc(a: 2.5)` binds to `Calc(double, int = 3)` returning `(int)(2.5 * 3) = 7`; `Calc(5)` prefers the exact `int` parameter over implicit conversion to `double`, binding to `Calc(int, int = 2)` returning `5 - 2 = 3`. Output: `3 7 3`.",
     "traceTable": {
-      "headers": ["Call", "Selected Overload", "Calculation", "Return"],
+      "headers": [
+        "Call",
+        "Selected Overload",
+        "Calculation",
+        "Return"
+      ],
       "rows": [
-        ["Calc(b: 4, a: 7)", "Calc(int a, int b)", "7 - 4", "3"],
-        ["Calc(a: 2.5)", "Calc(double a, int b = 3)", "(int)(2.5 * 3) = (int)7.5", "7"],
-        ["Calc(5)", "Calc(int a, int b = 2)", "5 - 2", "3"]
+        [
+          "Calc(b: 4, a: 7)",
+          "Calc(int a, int b)",
+          "7 - 4",
+          "3"
+        ],
+        [
+          "Calc(a: 2.5)",
+          "Calc(double a, int b = 3)",
+          "(int)(2.5 * 3) = (int)7.5",
+          "7"
+        ],
+        [
+          "Calc(5)",
+          "Calc(int a, int b = 2)",
+          "5 - 2",
+          "3"
+        ]
       ]
     }
   },
@@ -1500,11 +1822,31 @@
     "explanationAr": "هنا `a` مبعوتة **Pass by Value** (نسخة منفصلة)، لكن `b` مبعوتة **Pass by Reference** (`ref x`) يعني أي تعديل في `b` بيعدّل `x` مباشرةً! في أول استدعاء `F(x, ref x)`: `a = 3` (نسخة) و`b` هو نفسه `x = 3`. نعمل `a += 2` فتبقى `a = 5` (و`x` لسه `3`)، بعدين `b += a` فتبقى `x = 3 + 5 = 8`، ويرجع `5 + 8 = 13` تتحط في `y`. في تاني استدعاء `F(y, ref x)`: `a = 13` و`b` هو `x = 8`. تبقى `a = 15`، بعدين `x = 8 + 15 = 23`، ويرجع `15 + 23 = 38` تتحط في `y`. الناتج: `23 38`.",
     "explanationEn": "Parameter `a` is passed by value (independent copy), whereas `ref int b` aliases `Main`'s `x` directly. In Call 1 `F(3, ref x)`: `a` becomes `5`, `x` (`b`) becomes `3 + 5 = 8`, and `F` returns `5 + 8 = 13` (`y = 13`). In Call 2 `F(13, ref x)`: `a` becomes `15`, `x` (`b`) becomes `8 + 15 = 23`, and `F` returns `15 + 23 = 38` (`y = 38`). Output: `23 38`.",
     "traceTable": {
-      "headers": ["Call", "a (val)", "b / x (ref)", "Return -> y"],
+      "headers": [
+        "Call",
+        "a (val)",
+        "b / x (ref)",
+        "Return -> y"
+      ],
       "rows": [
-        ["Init", "-", "x = 3", "-"],
-        ["Call 1: F(x, ref x)", "3 -> 5", "3 + 5 = 8", "5 + 8 = 13"],
-        ["Call 2: F(y, ref x)", "13 -> 15", "8 + 15 = 23", "15 + 23 = 38"]
+        [
+          "Init",
+          "-",
+          "x = 3",
+          "-"
+        ],
+        [
+          "Call 1: F(x, ref x)",
+          "3 -> 5",
+          "3 + 5 = 8",
+          "5 + 8 = 13"
+        ],
+        [
+          "Call 2: F(y, ref x)",
+          "13 -> 15",
+          "8 + 15 = 23",
+          "15 + 23 = 38"
+        ]
       ]
     }
   }
